@@ -404,7 +404,7 @@
     <value>从1.7版本开始Kunos官方增加了对于第三方启动器的支持.简而言之,现在启动器的工作方式和之前的Starter+启动模式类似,但是现在CM不再需要替换AssettoCorsa.exe文件,而且效果很好!你想要切换到最新的官方启动模式吗?</value>
   </data>
   <data name="Main_CannotProcessArgument" xml:space="preserve">
-    <value>无法处理输入值</value>
+    <value>无法处理参数：“{0}”</value>
   </data>
   <data name="Main_CannotProcessArgument_Commentary" xml:space="preserve">
     <value>请确定格式正确</value>
@@ -1436,7 +1436,7 @@
     <value>缺少字体</value>
   </data>
   <data name="Common_DisablingFormat" xml:space="preserve">
-    <value>正在关闭 {)</value>
+    <value>正在关闭 {0}…</value>
   </data>
   <data name="Common_CannotFindCarById" xml:space="preserve">
     <value>无法找到指定ID对应的车辆</value>
@@ -1960,7 +1960,7 @@
     <value>天气:</value>
   </data>
   <data name="Drive_Weather_Warning" xml:space="preserve">
-    <value>游戏不支持{}赛道现实天气天气 ({0})</value>
+    <value>游戏不支持{}实时天气（{0}）</value>
   </data>
   <data name="Drive_Temperature" xml:space="preserve">
     <value>温度</value>
@@ -4305,7 +4305,7 @@
     <value>在比赛中监测FPS</value>
   </data>
   <data name="Settings_Drive_MonitorFPS_Tooltip" xml:space="preserve">
-    <value>你将在此看到相关规则[b]Settings/Assetto Corsa/Video[/b]</value>
+    <value>结果会显示在 [b]设置/Assetto Corsa/视频[/b] 中</value>
   </data>
   <data name="Settings_Drive_RHMLocation" xml:space="preserve">
     <value>RHM安装位置:</value>
@@ -4804,5 +4804,164 @@
   </data>
   <data name="TrackStateEditor_LapGain" xml:space="preserve">
     <value>每一圈增加的橡胶堆积量</value>
+  </data>
+  <data name="Arguments_SharedMessage_EmptyValue" xml:space="preserve">
+    <value>[/b][i]?[/i][b]</value>
+  </data>
+  <data name="Arguments_SharedMessage_Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Main_ContentManager" xml:space="preserve">
+    <value>Content Manager</value>
+  </data>
+  <data name="Main_AssettoCorsa" xml:space="preserve">
+    <value>Assetto Corsa</value>
+  </data>
+  <data name="Main_LuaApps" xml:space="preserve">
+    <value>Lua 应用</value>
+  </data>
+  <data name="Settings_Drive_CMLaunch_Tooltip" xml:space="preserve">
+    <value>该命令会在 Content Manager 启动时执行，工作目录将设为 Assetto Corsa 根目录。</value>
+  </data>
+  <data name="Common_MillisecondsFormat" xml:space="preserve">
+    <value>{0:F2} ms</value>
+  </data>
+  <data name="Settings_Sharing_HistoryTableUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="AcObject_IdLabel" xml:space="preserve">
+    <value>ID:</value>
+  </data>
+  <data name="LiveryIcon_Style_Miura" xml:space="preserve">
+    <value>Miura</value>
+  </data>
+  <data name="LiveryIcon_Style_Tesla" xml:space="preserve">
+    <value>Tesla</value>
+  </data>
+  <data name="Controls_Abs" xml:space="preserve">
+    <value>ABS:</value>
+  </data>
+  <data name="Controls_MguK" xml:space="preserve">
+    <value>MGU-K:</value>
+  </data>
+  <data name="AcSettings_Video_Fxaa" xml:space="preserve">
+    <value>FXAA</value>
+  </data>
+  <data name="AcSettings_Video_OculusHeader" xml:space="preserve">
+    <value>Oculus:</value>
+  </data>
+  <data name="About_CopyrightFormat" xml:space="preserve">
+    <value>版权所有 © 2016–{0:yyyy} AcClub.</value>
+  </data>
+  <data name="Main_AppsSettings" xml:space="preserve">
+    <value>应用设置</value>
+  </data>
+  <data name="Main_Challenges_Hotlaps" xml:space="preserve">
+    <value>热门圈速榜</value>
+  </data>
+  <data name="Main_Challenges_TimeAttacks" xml:space="preserve">
+    <value>计时挑战</value>
+  </data>
+  <data name="Main_Online_KunosLobbySection" xml:space="preserve">
+    <value>Kunos</value>
+  </data>
+  <data name="Main_FPS_ValueShortFormat" xml:space="preserve">
+    <value>{0:F1} FPS</value>
+  </data>
+  <data name="Arguments_SharedMessage_LocalSource" xml:space="preserve">
+    <value>名称: [b]{0}[/b]</value>
+  </data>
+  <data name="RaceResults_Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="RaceResults_FailedToParse" xml:space="preserve">
+    <value>解析失败: {0}</value>
+  </data>
+  <data name="PlayerStats_Sessions" xml:space="preserve">
+    <value>场次</value>
+  </data>
+  <data name="PlayerStats_AverageSpeed" xml:space="preserve">
+    <value>平均速度</value>
+  </data>
+  <data name="PlayerStats_TotalDrivenDistance" xml:space="preserve">
+    <value>累计行驶里程</value>
+  </data>
+  <data name="PlayerStats_GoneOffroad" xml:space="preserve">
+    <value>冲出赛道</value>
+  </data>
+  <data name="PlayerStats_DrivingTime" xml:space="preserve">
+    <value>驾驶时长</value>
+  </data>
+  <data name="PlayerStats_BurntFuel" xml:space="preserve">
+    <value>消耗燃油</value>
+  </data>
+  <data name="PlayerStats_FuelConsumption" xml:space="preserve">
+    <value>燃油消耗量</value>
+  </data>
+  <data name="PlayerStats_MaximumSpeed" xml:space="preserve">
+    <value>最高速度</value>
+  </data>
+  <data name="PlayerStats_DrivenDistance" xml:space="preserve">
+    <value>行驶里程</value>
+  </data>
+  <data name="PlayerStats_FavouriteTrack" xml:space="preserve">
+    <value>最常跑的赛道</value>
+  </data>
+  <data name="PlayerStats_LongestJump" xml:space="preserve">
+    <value>最长飞跃</value>
+  </data>
+  <data name="PlayerStats_LongestWheelie" xml:space="preserve">
+    <value>最长翘头</value>
+  </data>
+  <data name="PlayerStats_LongestTwoWheels" xml:space="preserve">
+    <value>最长两轮行驶</value>
+  </data>
+  <data name="PlayerStats_TotalJumpsDistance" xml:space="preserve">
+    <value>飞跃总距离</value>
+  </data>
+  <data name="PlayerStats_TyresWorn" xml:space="preserve">
+    <value>轮胎磨损</value>
+  </data>
+  <data name="PlayerStats_TotalCrashes" xml:space="preserve">
+    <value>碰撞总数</value>
+  </data>
+  <data name="PlayerStats_TotalCrashes_Unit" xml:space="preserve">
+    <value>次碰撞</value>
+  </data>
+  <data name="PlayerStats_TyresWorn_Unit" xml:space="preserve">
+    <value>条轮胎</value>
+  </data>
+  <data name="PlayerStats_GoneOffroad_Unit" xml:space="preserve">
+    <value>次</value>
+  </data>
+  <data name="PlayerStats_BurntFuel_ValueFormat" xml:space="preserve">
+    <value>{0:F1} 升</value>
+  </data>
+  <data name="SpecialEvents_SyncProgress" xml:space="preserve">
+    <value>同步进度</value>
+  </data>
+  <data name="CarSkinsSection_Format" xml:space="preserve">
+    <value>{0} 的涂装</value>
+  </data>
+  <data name="GenericMods_NothingToDisplay" xml:space="preserve">
+    <value>没有可显示的内容</value>
+  </data>
+  <data name="Toolbar_QuickDrive_FirstLine" xml:space="preserve">
+    <value>用当前车辆与赛道开始快速驾驶（Ctrl+Alt+G）</value>
+  </data>
+  <data name="Toolbar_QuickDrive_SecondLine" xml:space="preserve">
+    <value>按住 Shift 再点击可配置快速驾驶</value>
+  </data>
+  <data name="Common.SliderPostfix.Hours" xml:space="preserve">
+    <value> 小时</value>
+  </data>
+  <data name="QuickDrive_Mode_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Online_DriversOnServer" xml:space="preserve">
+    <value>服务器上有 {0} 位车手</value>
+  </data>
+  <data name="UserChampionships_CreateNew" xml:space="preserve">
+    <value>新建</value>
   </data>
 </root>
