@@ -4964,4 +4964,1090 @@
   <data name="UserChampionships_CreateNew" xml:space="preserve">
     <value>新建</value>
   </data>
+  <data name="Xaml_2b4736ca" xml:space="preserve">
+    <value>更新所选涂装（无需确认）</value>
+  </data>
+  <data name="Xaml_aec075b8" xml:space="preserve">
+    <value>在这里你只能修改着色器的数值，但对于修复老车辆（反射度低于应有水平）的着色器应该已经足够。首先，建议先加载几辆 Kunos 原厂车辆，用下方的预设控件保存其数值。然后，为你想更新的老车辆加载已保存的预设，即可得到理想数值。[br][br]顺便一提，这些预设与 [url="https://ascobash.wordpress.com/2015/07/22/kseditor/"]补丁版 KsEditor[/url] 的材质库兼容。</value>
+  </data>
+  <data name="Xaml_1c8db270" xml:space="preserve">
+    <value>复制材质，仅供此网格使用</value>
+  </data>
+  <data name="Xaml_75e8c185" xml:space="preserve">
+    <value>复制纹理，仅供此材质使用</value>
+  </data>
+  <data name="Xaml_df591114" xml:space="preserve">
+    <value>用其他内容替换 KN5 中的纹理</value>
+  </data>
+  <data name="Xaml_f646d876" xml:space="preserve">
+    <value>将车手位置保存到“steer.ksanim”文件</value>
+  </data>
+  <data name="Xaml_e3c51b13" xml:space="preserve">
+    <value>将车手位置保存到“driver_base_pos.knh”文件（不确定 AC 或 CM 是否真的会用到它）</value>
+  </data>
+  <data name="Xaml_7eae25b9" xml:space="preserve">
+    <value>保存已移动的悬挂、尾焰、尾翼或油箱</value>
+  </data>
+  <data name="Xaml_1dff1a11" xml:space="preserve">
+    <value>重置悬挂、尾焰、尾翼或油箱的所有改动</value>
+  </data>
+  <data name="Xaml_0c6d5eca" xml:space="preserve">
+    <value>由于对齐并不完全准确，你可能需要手动调整部分选项。所有这些参数仅影响本次会话中车辆在自定义展厅里的外观</value>
+  </data>
+  <data name="Xaml_ee551130" xml:space="preserve">
+    <value>保存模型状态，例如车轮位置、轮圈模糊开关（实验性功能；当前版本将被移至回收站）</value>
+  </data>
+  <data name="Xaml_d0c98c69" xml:space="preserve">
+    <value>简化法线贴图以提升运行速度</value>
+  </data>
+  <data name="Xaml_0351a1c4" xml:space="preserve">
+    <value>速度大约慢两倍，但画面看起来更锐利一些</value>
+  </data>
+  <data name="Xaml_abf21397" xml:space="preserve">
+    <value>使用“.png”扩展名可生成带透明背景的预览图</value>
+  </data>
+  <data name="Xaml_8266d797" xml:space="preserve">
+    <value>除随刹车灯亮起外，还会按给定倍率与前大灯一起工作</value>
+  </data>
+  <data name="Xaml_064794e6" xml:space="preserve">
+    <value>向场景添加新的额外灯光（Ctrl+Shift+Alt+A）</value>
+  </data>
+  <data name="Xaml_b694f934" xml:space="preserve">
+    <value>调整设置时将像素密度限制为 4 倍。实际预览仍会按你选择的设置渲染。</value>
+  </data>
+  <data name="Xaml_1912c399" xml:space="preserve">
+    <value>[b]想获得最佳抗锯齿效果？[/b]启用累积景深并将光圈大小设为 0，迭代 20–50 次便绰绰有余。另外，采用这种方式时，最好同时关闭 MSAA、FXAA 和提高的像素密度。[br][br]要快速启用，请点击 [url="cmd://setAccumulationAa"]这里[/url]。</value>
+  </data>
+  <data name="Xaml_00bdb202" xml:space="preserve">
+    <value>按住 Ctrl 并点击某处，即可聚焦到该对象。</value>
+  </data>
+  <data name="Xaml_8b44b931" xml:space="preserve">
+    <value>建议保持原始尺寸（1022×575）——这样 CM 加载预览图更快、占用内存更少，能在缓存中保留更多预览图，界面也绝不会显示异常。</value>
+  </data>
+  <data name="Xaml_ac4c1cd0" xml:space="preserve">
+    <value>AC 就是这样处理的，但不确定展厅是否也能接受这种方式</value>
+  </data>
+  <data name="Xaml_759263f6" xml:space="preserve">
+    <value>在展厅窗口按“T”可切换移动模式。</value>
+  </data>
+  <data name="Xaml_a1849304" xml:space="preserve">
+    <value>要把灯光分配给车辆或展厅，只需将它移到对应列表中。</value>
+  </data>
+  <data name="Xaml_124f1b21" xml:space="preserve">
+    <value>尝试根据 lights.ini 中的条目及其网格推测灯光</value>
+  </data>
+  <data name="Xaml_3090f264" xml:space="preserve">
+    <value>将车辆灯光保存到“cm_lights.json”，作为车辆专属配置</value>
+  </data>
+  <data name="Xaml_a7e84494" xml:space="preserve">
+    <value>从“cm_lights.json”重新加载车辆灯光</value>
+  </data>
+  <data name="Xaml_573dc834" xml:space="preserve">
+    <value>将展厅灯光保存到“cm_lights.json”，作为展厅专属配置</value>
+  </data>
+  <data name="Xaml_2dd909d9" xml:space="preserve">
+    <value>从“cm_lights.json”重新加载展厅灯光</value>
+  </data>
+  <data name="Xaml_bca14770" xml:space="preserve">
+    <value>别忘了保存车辆和展厅的灯光：二者各有独立的灯光组，不会随场景预设一起保存！</value>
+  </data>
+  <data name="Xaml_46d005df" xml:space="preserve">
+    <value>MSAA 目前与 FXAA 或 SSLR 不兼容，请不要一起使用（FXAA+SSLR 则可以）。</value>
+  </data>
+  <data name="Xaml_5b252a69" xml:space="preserve">
+    <value>想获得最佳抗锯齿效果？请在“其他”选项卡中查看累积景深。</value>
+  </data>
+  <data name="Xaml_9c6f8d4d" xml:space="preserve">
+    <value>涂装工坊需要 Magick.NET 插件才能运行。</value>
+  </data>
+  <data name="Xaml_8d26e682" xml:space="preserve">
+    <value>涂装工坊需要以下插件才能运行：</value>
+  </data>
+  <data name="Xaml_b7c15dc6" xml:space="preserve">
+    <value>查看详细的三角形分布，以便判断可以删减哪些部分来获得更好的结果</value>
+  </data>
+  <data name="Xaml_6f96c5c9" xml:space="preserve">
+    <value>按 Alt+H 隐藏所选网格，Alt+Shift+H 取消隐藏所有网格，或 Alt+Ctrl+H 隐藏除所选网格外的全部网格。烘焙 AO 时，这可能有助于阻止部分网格投射阴影。</value>
+  </data>
+  <data name="Xaml_c87ff648" xml:space="preserve">
+    <value>启用以提高精度（不影响性能）</value>
+  </data>
+  <data name="Xaml_b6c1f010" xml:space="preserve">
+    <value>生成更平滑的阴影，尤其在迭代次数较少时</value>
+  </data>
+  <data name="Xaml_4c78a3cc" xml:space="preserve">
+    <value>[b]Magick.NET 插件未启用。[/b]请前往“设置/插件”安装该插件，以便生成高质量截图。</value>
+  </data>
+  <data name="Xaml_94b7cff5" xml:space="preserve">
+    <value>将分辨率额外放大两倍后再缩小，以获得平滑效果</value>
+  </data>
+  <data name="Xaml_54676de0" xml:space="preserve">
+    <value>生成超分辨率截图需要 ImageMagick Montage 插件。</value>
+  </data>
+  <data name="Xaml_610120d6" xml:space="preserve">
+    <value>生成超分辨率截图需要以下插件：</value>
+  </data>
+  <data name="Xaml_385d008e" xml:space="preserve">
+    <value>列表最上方的车辆即为正在调整的车辆。</value>
+  </data>
+  <data name="Xaml_6864ee6d" xml:space="preserve">
+    <value>保存新的 map.png 和 map.ini（原文件将被移至回收站）</value>
+  </data>
+  <data name="Xaml_7deb49a1" xml:space="preserve">
+    <value>保存新的 outline.png（原文件将被移至回收站）</value>
+  </data>
+  <data name="Xaml_546d8dc1" xml:space="preserve">
+    <value>首先，感谢你的支持！</value>
+  </data>
+  <data name="Xaml_65e40590" xml:space="preserve">
+    <value>如果你想进一步支持 Content Manager 和 [url="https://acstuff.club/f/t/mods"]其他项目[/url] 的开发，这里是 [url="https://www.patreon.com/x4fab"]Patreon 链接[/url]。</value>
+  </data>
+  <data name="Xaml_f0cf040c" xml:space="preserve">
+    <value>[url="https://github.com/chrisraff"]chrisraff[/url], [url="https://github.com/Conor94"]Conor94[/url], [url="https://github.com/isaac-weisberg"]isaac-weisberg[/url], [url="https://github.com/Marco01ok"]Marco01ok[/url], [url="https://github.com/MrXANA91"]MrXANA91[/url], [url="https://github.com/Ultrawipf"]Ultrawipf[/url].</value>
+  </data>
+  <data name="Xaml_0361d614" xml:space="preserve">
+    <value>AJ, Alex, Alex Kim, Alessandro Branchi, Alexandr (alexandrvob), andrewz, Artyom Korychev (corych), Byoung Chul Kim, Chris33, Christian Rask, Epistolarius, Gerard Rex, Fetzcat, Haluk, kevin, Krom &amp; Joshker, J D, jimke, Jinho Kim, Joojo19, mayto, Mumaransa, Roberto Geminiani, Roberto Zagallo, shadow118, Shijie Zhang (St3fan), Stanislav Minakov, Tesla Hunt, Tuomas, Vanildo Junior, Xeins, Zhiyu Zhong.</value>
+  </data>
+  <data name="Xaml_31fef838" xml:space="preserve">
+    <value>Anton Malishev, cq.mysk, dr8008, /u/FolkSong, leBluem, lianju, MadMat, Marco Mollace, MicaLovesKPOP, Peter Boese, Scott Shaw, Topuz, Tsuka, visionaryBlender, Zkirtaem.</value>
+  </data>
+  <data name="Xaml_2ce0b70e" xml:space="preserve">
+    <value>[url="https://twitter.com/beesandbombs"]Bees &amp; Bombs (/u/davebees)[/url], [url="https://www.reddit.com/user/blueconcepts"]/u/blueconcepts[/url], [url="https://www.reddit.com/user/FastAsUcan"]/u/FastAsUcan[/url], [url="https://codepen.io/Akiletour/"]Pascal Gault[/url], [url="https://dribbble.com/PellyBenassi"]Pelly Benassi[/url], [url="https://twitter.com/tobiasahlin"]tobiasahlin[/url], [url="https://codepen.io/tomhazledine/"]Tom Hazledine[/url].</value>
+  </data>
+  <data name="Xaml_1cb3910b" xml:space="preserve">
+    <value>[url="https://www.dropbox.com"]Dropbox[/url], [url="https://www.google.com/drive/"]Google Drive[/url], [url="https://maps.google.com/"]Google Maps[/url], [url="https://icons8.com/"]Icons8[/url], [url="http://ipinfo.io/"]ipinfo[/url], [url="https://mega.nz/"]Mega[/url], [url="https://onedrive.live.com/"]Microsoft OneDrive[/url], [url="http://www.radiators-champ.com/RSRLiveTiming/index.php"]RSR[/url], [url="http://store.steampowered.com/"]Steam[/url], [url="https://openweathermap.org/"]OpenWeatherMap[/url], [url="https://www.yahoo.com/"]Yahoo[/url], [url="https://disk.yandex.ru"]Yandex.Disk[/url].</value>
+  </data>
+  <data name="Xaml_8a96a4fa" xml:space="preserve">
+    <value>[b]Microsoft 公共许可证（Ms-PL）[/b] [br] [br]本许可证管辖对随附软件的使用。使用本软件即表示你接受本许可证；若不接受，请勿使用本软件。 [br] [br][b]定义[/b] [br] • “复制”“复制品”“演绎作品”和“分发”在本许可证中的含义与美国版权法中的含义相同。 [br] • “贡献”指原始软件，或对软件的任何添加或修改。 [br] • “贡献者”指依据本许可证分发其贡献的任何人。 [br] • “授权专利”指贡献者针对其贡献直接提出的专利主张。 [br] [br][b]权利授予[/b] [br] • 版权授予：在遵守本许可证条款（包括第 3 节的许可条件与限制）的前提下，每位贡献者授予你一项非独占的、全球范围内的、免版税的版权许可，允许你复制其贡献、基于其贡献制作演绎作品，并分发其贡献或你所创作的任何演绎作品。 [br] • 专利授予：在遵守本许可证条款（包括第 3 节的许可条件与限制）的前提下，每位贡献者依据其授权专利授予你一项非独占的、全球范围内的、免版税的许可，允许你在软件中制造、委托制造、使用、销售、要约销售、进口和/或以其他方式处置其贡献或软件中基于该贡献的演绎作品。 [br] [br][b]条件与限制[/b] [br] • 不授予商标许可：本许可证不授予你使用任何贡献者的名称、标志或商标的权利。 [br] • 如果你就声称被软件侵犯的专利对任何贡献者提起专利诉讼，则该贡献者授予你对本软件的专利许可自动终止。 [br] • 如果你分发软件的任何部分，必须保留软件中存在的所有版权、专利、商标和署名声明。 [br] • 如果你以源代码形式分发软件的任何部分，只能依据本许可证进行，并在分发中附上本许可证的完整副本。如果你以编译形式或目标代码形式分发软件的任何部分，只能依据符合本许可证的许可证进行。 [br] • 软件按“现状”提供许可。使用软件的风险由你自行承担。贡献者不提供任何明示的保证、担保或条件。依据当地法律，你可能享有本许可证无法改变的其他消费者权利。在当地法律允许的范围内，贡献者排除对适销性、特定用途适用性和不侵权的默示保证。</value>
+  </data>
+  <data name="Xaml_c9314df8" xml:space="preserve">
+    <value>Content Manager 会提前扫描设备，以减少需要用到设备时的等待时间。这不会对性能造成负面影响。</value>
+  </data>
+  <data name="Xaml_4c240e8c" xml:space="preserve">
+    <value>对于同类型的多个控制器，保留第一个</value>
+  </data>
+  <data name="Xaml_9b28e915" xml:space="preserve">
+    <value>部分（少见）控制器可能在设备列表中出现两次。一般来说保留最后一个更好；如果在 CM 中设置后 AC 仍识别不到它们，请更改此选项并重新加载 CM。</value>
+  </data>
+  <data name="Xaml_b0477a99" xml:space="preserve">
+    <value>启用 CSP 后，可使用内置的 Controller Tweaks 应用，配合 DualShock 或 DualSense 手柄（或其他任意手柄）实时调整按键。</value>
+  </data>
+  <data name="Xaml_6cb0df35" xml:space="preserve">
+    <value>强制油门（需配合自定义着色器补丁）</value>
+  </data>
+  <data name="Xaml_f127d121" xml:space="preserve">
+    <value>Assetto Corsa 为键盘油门按键内置了一种类似牵引力控制的机制；它有助于常规竞速，但可能会让漂移等操作变得相当困难。你可以在踏板应用中观察到这一点。[br] [br]自定义着色器补丁提供了覆盖该牵引力控制、获得全油门的选项，有两种方式：[br]• 强制修饰键：按住主油门按键时可再按下的按键，以获得全油门；[br]• 强制油门：油门按键的替代项，作用相同，但输出全油门（一种用法是将“↑”绑定到它）。[br] [br]滞后上调/下调可平滑全油门输出；滞后值为 1 时完全不作改动。</value>
+  </data>
+  <data name="Xaml_9c414e9b" xml:space="preserve">
+    <value>CM 将尝试调整设备的转向锁角，[b]实验性功能[/b]。[br][br]如果你曾调整过 [mono][b]STEER/SCALE[/b][/mono]（位于 [mono][b]config.ini[/mono][/b]），可能需要改回原值，尤其是现在 CM 可以自动同步虚拟与真实方向盘。万一 CM 无法自动还原，请准备好在设备设置中手动修正转向锁角。[br][br]如果你希望自己的设备被添加到这里，并愿意参与各类预发布版本的测试，请联系我，或许可行。</value>
+  </data>
+  <data name="Xaml_7eab8269" xml:space="preserve">
+    <value>虽然 CM 使用的是官方 Logitech SDK，且只调用了几个文档完善的函数，但仍有很小的可能会弄乱你的方向盘，需要花时间修复。请小心操作。</value>
+  </data>
+  <data name="Xaml_12dc9b24" xml:space="preserve">
+    <value>CM 应会尝试自动检测方向盘设置；如果检测失败，你可以手动指定：</value>
+  </data>
+  <data name="Xaml_1370b33d" xml:space="preserve">
+    <value>把 [mono]LUTLibrary.dll[/mono]（取自 [url="http://www.racedepartment.com/downloads/lut-generator-for-ac.9740/"]LUT Generator[/url]）放到 CM 可执行文件旁边，或放到“…\AppData\Local\AcTools Content Manager\Plugins”目录（也可以直接拖到这里），重启 CM 后即可将 [url="http://racingcentral.org/wheelcheck/"]WheelCheck[/url] 的 CSV 文件转换为 LUT 文件。</value>
+  </data>
+  <data name="Xaml_3df1c1bd" xml:space="preserve">
+    <value>在这里可以为 [url="https://acstuff.club/patch/"]自定义着色器补丁[/url] 设置额外的输入绑定。</value>
+  </data>
+  <data name="Xaml_11872030" xml:space="preserve">
+    <value>[i]你知道吗？[/i]在本节中，你也可以使用 POV 按键。</value>
+  </data>
+  <data name="Xaml_f9695331" xml:space="preserve">
+    <value>非默认操作，仅在 Content Manager 中生效（如果可用）</value>
+  </data>
+  <data name="Xaml_eaa22c2d" xml:space="preserve">
+    <value>非默认操作，因此仅在 Content Manager 中生效，或配合 [url="https://labs.assettocorsa.jp/downloads/addon/addshortcutkey"]这个 Python 应用[/url]使用。感谢 [url="https://twitter.com/Tsuka1427"]Tsuka[/url] 在实现过程中提供的大力帮助！</value>
+  </data>
+  <data name="Xaml_1e94835b" xml:space="preserve">
+    <value>将结束比赛的命令延迟半秒</value>
+  </data>
+  <data name="Xaml_b3300e89" xml:space="preserve">
+    <value>[i]请先阅读！[/i]要显示弹窗（例如 Discord 加入请求），CM 需要能够在 AC 中显示部分内容。目前有两种方式：一种是直接在 AC 上层显示内容，但 [b]前提是 AC 未处于全屏模式[/b]；另一种是我为此制作的 [url="acmanager://install?url=https%3A%2F%2Fyadi.sk%2Fd%2F4_42zhk03RtCAL"]小型 Python 应用[/url]。它应该可以工作，但效果没那么美观流畅。例如，如果在加载过程中或维修区收到加入请求，它将完全不起作用。[br][br]如果你正在开发界面应用并希望集成此功能，请联系我。</value>
+  </data>
+  <data name="Xaml_73096f77" xml:space="preserve">
+    <value>这里提供了部分 Fanatec 方向盘的选项。感谢 Brandon Powell 协助完成！</value>
+  </data>
+  <data name="Xaml_d4726a4a" xml:space="preserve">
+    <value>调高此项即可让其始终显示当前挡位</value>
+  </data>
+  <data name="Xaml_7ce60395" xml:space="preserve">
+    <value>根据车辆组别和年份推测对应设置</value>
+  </data>
+  <data name="Xaml_344f85d3" xml:space="preserve">
+    <value>使用 AC 1.14 更新中新增的机制自动保存回放</value>
+  </data>
+  <data name="Xaml_76ac1098" xml:space="preserve">
+    <value>如果你想在比赛中在多个预设之间切换，可使用此项。但请注意，所有用到的应用都会被启用并加载。</value>
+  </data>
+  <data name="Xaml_9bc25614" xml:space="preserve">
+    <value>很遗憾，缩放目前仅适用于 Kunos 原厂应用。</value>
+  </data>
+  <data name="Xaml_61e6e3db" xml:space="preserve">
+    <value>自定义着色器补丁支持以 PNG 格式截图等功能，例如加入累积抗锯齿。</value>
+  </data>
+  <data name="Xaml_bdbaf70f" xml:space="preserve">
+    <value>[b]重要提示：[/b]如果 Content Manager 位于 AC 根目录下，Oculus Rift 可能无法正常工作。最好将其移到其他位置，以避免潜在问题。</value>
+  </data>
+  <data name="Xaml_db83091b" xml:space="preserve">
+    <value>可平滑 FPS，但会使输入延迟增加约 15 毫秒</value>
+  </data>
+  <data name="Xaml_7ef82e32" xml:space="preserve">
+    <value>需要自定义着色器补丁，且仅在非全屏模式下可用</value>
+  </data>
+  <data name="Xaml_df6ed66f" xml:space="preserve">
+    <value>如有需要，备份将保存为“acs_backup_shadows.exe”。更多信息见“设置/Content Manager/驾驶”部分。如果你在使用自定义着色器补丁，则不建议使用此项——补丁也可以处理相关事宜</value>
+  </data>
+  <data name="Xaml_3b15cb42" xml:space="preserve">
+    <value>如果关闭阴影，修改 AC 以完全禁用阴影（全局）</value>
+  </data>
+  <data name="Xaml_da085798" xml:space="preserve">
+    <value>开始比赛前，如果当前分辨率不在列表中，自动切换分辨率（仅在启用全屏模式时生效）</value>
+  </data>
+  <data name="Xaml_4eae6349" xml:space="preserve">
+    <value>显示降挡保护提示</value>
+  </data>
+  <data name="Xaml_9d9ee318" xml:space="preserve">
+    <value>想让 CM 根据你使用的模式自动选择特定的画面/控制/应用预设？就在这里设置！所有改动都会在比赛结束后自动还原。[br][br]如果需要，你也可以通过修改部分 Data 文件，用 Lua 定义自己的模式。</value>
+  </data>
+  <data name="Xaml_da1d1172" xml:space="preserve">
+    <value>如果已应用自定义预设（如应用预设），但比赛期间设置被改动，则更新该预设。</value>
+  </data>
+  <data name="Xaml_b4ded127" xml:space="preserve">
+    <value>此工具需要 BC7 插件才能运行。</value>
+  </data>
+  <data name="Xaml_b82e2205" xml:space="preserve">
+    <value>BC7 格式每个像素用 1 字节存储颜色和透明通道信息。与 DXT5（又称 BC5）类似，但质量要好得多。原版 Assetto Corsa（或 ksEditor）无法读取此格式，但自定义着色器补丁已添加支持；因此，如果你制作的内容需要 CSP，采用这种编码方式可以在不牺牲质量的前提下节省磁盘空间和显存，是一个可行选项。</value>
+  </data>
+  <data name="Xaml_24f3f02c" xml:space="preserve">
+    <value>使用方法：在 ksEditor 中以带 MIP 贴图的普通 RGBA8888 编码保存 KN5，然后在本工具中选择已保存的 KN5。模型更新后，本工具会重新编码所有纹理。注意：要使用 BC7（或 DXT1/DXT5），纹理尺寸必须能被 4 整除。</value>
+  </data>
+  <data name="Xaml_7138d0f1" xml:space="preserve">
+    <value>JPG、PNG 等格式也会被重新编码。如果缺少 MIP 贴图，也会一并生成，以节省加载时间（否则 AC/CSP 必须在加载时生成缺失的 MIP 贴图）。</value>
+  </data>
+  <data name="Xaml_2d571899" xml:space="preserve">
+    <value>如果你并不制作模组，虽然本工具有助于提升加载速度、降低显存占用，但新版 CSP 已提供在后台自动将纹理转换为 BC7 的选项，以加快后续加载，因此不必使用本工具。</value>
+  </data>
+  <data name="Xaml_db510ef9" xml:space="preserve">
+    <value>受跟踪的转换会在源文件更改时自动刷新</value>
+  </data>
+  <data name="Xaml_e65e089f" xml:space="preserve">
+    <value>将此模型从受跟踪的转换列表中移除</value>
+  </data>
+  <data name="Xaml_eab61f5c" xml:space="preserve">
+    <value>以 DXT1、DXT5 等格式保存的纹理已因压缩而受损，再处理收益不大（除非缺少 MIP 贴图，这样转换后的纹理就不必在加载时重新生成 MIP 贴图）。</value>
+  </data>
+  <data name="Xaml_563342b9" xml:space="preserve">
+    <value>转换所有 BC… 纹理（不推荐）</value>
+  </data>
+  <data name="Xaml_ab6af941" xml:space="preserve">
+    <value>转换非 RGBA8888 纹理（不含 HDR 纹理）</value>
+  </data>
+  <data name="Xaml_8d4465ee" xml:space="preserve">
+    <value>此选项可修复尺寸不能被 4 整除的纹理问题，但一般来说，最好从一开始就正确保存纹理。</value>
+  </data>
+  <data name="Xaml_e233e91c" xml:space="preserve">
+    <value>这是 Kunos 原厂车辆，请务必小心。实际上，我完全不建议使用本工具处理它。</value>
+  </data>
+  <data name="Xaml_7c35b783" xml:space="preserve">
+    <value>当加载“[MODEL_REPLACEMENT_…]”一节中提到的新 KN5 时，如果同名纹理已从其他 KN5 加载，CSP 将不再加载纹理。因此，打包未修改的原始纹理没有意义，移除它们有助于节省磁盘空间、提升加载性能，还能避免潜在的版权问题。</value>
+  </data>
+  <data name="Xaml_30fbe996" xml:space="preserve">
+    <value>如果你正在制作 CSP 配置并使用这些替换项，建议在向仓库提交更改之前先运行本工具。</value>
+  </data>
+  <data name="Xaml_167b4d94" xml:space="preserve">
+    <value>生成可用于尾翼的 .ksanim，以便在车辆调校菜单中配置隐藏或显示几何模型。本工具会生成高效动画，强制 CSP 完全隐藏被隐藏的几何模型，从而节省渲染开销。</value>
+  </data>
+  <data name="Xaml_c2ecf453" xml:space="preserve">
+    <value>可选：把这段内容加入车辆配置，以确保 CSP 正确隐藏相关内容（不加通常也能正常工作）。</value>
+  </data>
+  <data name="Xaml_79066cc4" xml:space="preserve">
+    <value>将不同的 LOD 网格保存在一个 FBX 文件中，然后在此选择。请确保每个网格的轴心位于树干中部、最低点。另外，请确保为树木分配漫反射和法线纹理（需要两种或更多材质时使用多材质）。</value>
+  </data>
+  <data name="Xaml_792c1a18" xml:space="preserve">
+    <value>这是一项实验性功能，更多选项将陆续加入。</value>
+  </data>
+  <data name="Xaml_208858cf" xml:space="preserve">
+    <value>从此前跟踪的转换列表中移除该树木</value>
+  </data>
+  <data name="Xaml_e58d9d06" xml:space="preserve">
+    <value>按常规方式（用 ksEditor）把 FBX 转换为 KN5，然后在此选择 FBX 和 KN5 文件，即可自动生成 UV2 补丁，并以“.uv2”扩展名保存在 KN5 文件旁边。如果原始 FBX 文件中的网格包含两组以上 UV 集，将生成多个 UV2 补丁：你可以把它们移动到涂装文件夹中（记得把扩展名改为常规的“.uv2”），从而为特定涂装使用备选的 UV2 映射。</value>
+  </data>
+  <data name="Xaml_32a57385" xml:space="preserve">
+    <value>借助 UV2 补丁，你可以为车漆等 CSP 材质使用贴纸图层，让带 AO 的主漫反射纹理更小，整体获得更好的质量与性能。</value>
+  </data>
+  <data name="Xaml_ec848e6f" xml:space="preserve">
+    <value>要调整图像缩放或文字大小，在移动模式下使用鼠标滚轮，或使用 [b]+[/b] 和 [b]−[/b]。</value>
+  </data>
+  <data name="Xaml_9251bda3" xml:space="preserve">
+    <value>通常有助于修补孔洞并平滑模型，但也可能明显拖慢速度，因此在调整优先级等设置时，暂时禁用它可能更合适。</value>
+  </data>
+  <data name="Xaml_98928295" xml:space="preserve">
+    <value>保存前，你可以在展厅中检查 LOD、进行对比；如果生成了多个变体，可挑选最佳方案。现有文件将被移至回收站，以防万一。</value>
+  </data>
+  <data name="Xaml_771fb639" xml:space="preserve">
+    <value>LOD 生成后，你可以在保存前查看所有更改。</value>
+  </data>
+  <data name="Xaml_295328d9" xml:space="preserve">
+    <value>在展厅中查看车辆并对比 LOD（Alt+H）</value>
+  </data>
+  <data name="Xaml_cd8f5788" xml:space="preserve">
+    <value>新 LOD 已生成，但尚未保存。保存前你可以在展厅中检查几何模型。</value>
+  </data>
+  <data name="Xaml_68177fd5" xml:space="preserve">
+    <value>LOD 生成器需要 FbxConverter 插件才能工作。</value>
+  </data>
+  <data name="Xaml_23043549" xml:space="preserve">
+    <value>LOD 生成器需要以下插件才能工作：</value>
+  </data>
+  <data name="Xaml_2b9cc3b0" xml:space="preserve">
+    <value>未找到用于生成 LOD 的工具，请手动选择：</value>
+  </data>
+  <data name="Xaml_4bc8099a" xml:space="preserve">
+    <value>默认配置通常能为部分模组生成尚可接受的结果，但要获得更好的效果，你可能需要调整一些设置。例如：从更远的 LOD 中移除车底多余的网格、禁止低分辨率座舱生成器移除透明网格，或调整各类网格的优先级。[url="cmd://openPage/importantTips?param=carLodsGeneration"]更多信息[/url]</value>
+  </data>
+  <data name="Xaml_ac3b7593" xml:space="preserve">
+    <value>已找到用于生成当前 LOD 的设置，点击即可应用</value>
+  </data>
+  <data name="Xaml_a3759aa4" xml:space="preserve">
+    <value>LOD 生成器会保留部分文件作为缓存，但在未开启此选项时会删除其余文件。</value>
+  </data>
+  <data name="Xaml_ae04d086" xml:space="preserve">
+    <value>目前，工具配置以及其他所有文件都不会随预设和分享链接一并导出。</value>
+  </data>
+  <data name="Xaml_2ce5a00f" xml:space="preserve">
+    <value>与当前版本不兼容；如已使用，必须移除现有条目。</value>
+  </data>
+  <data name="Xaml_65b35e28" xml:space="preserve">
+    <value>生成轮胎需要 FANN 插件。</value>
+  </data>
+  <data name="Xaml_1539dbe1" xml:space="preserve">
+    <value>更换不同轮胎可能导致车辆操控变差、出现意外状况。</value>
+  </data>
+  <data name="Xaml_e49df22e" xml:space="preserve">
+    <value>此配置与之前某一配置完全相同，将不会被保存。</value>
+  </data>
+  <data name="Xaml_69855c3f" xml:space="preserve">
+    <value>将添加星号（“*”），用于标记这些数值为车轮功率与扭矩。</value>
+  </data>
+  <data name="Xaml_68e059d6" xml:space="preserve">
+    <value>开启此选项，可帮助其他 CM 用户获得正确的定义。</value>
+  </data>
+  <data name="Xaml_225e934a" xml:space="preserve">
+    <value>名称最好简短一些。例如，写“Logitech G29”，而不是“Logitech G29 Driving Force Racing Wheel USB”。</value>
+  </data>
+  <data name="Xaml_84b50d95" xml:space="preserve">
+    <value>可作为虚拟键盘使用；点击任意按键即可复制对应符号。</value>
+  </data>
+  <data name="Xaml_cbfae41e" xml:space="preserve">
+    <value>需要安装 Enigma Virtual Box，并将其与 .EVB 文件关联。仅适用于未启用 Wrapper 的 Windows。</value>
+  </data>
+  <data name="Xaml_ea886e7b" xml:space="preserve">
+    <value>所有服务器默认得分为 50%，投票会使其偏向 100% 或 0%。</value>
+  </data>
+  <data name="Xaml_bb550789" xml:space="preserve">
+    <value>Grid Finder 需要 CefSharp 插件才能工作。</value>
+  </data>
+  <data name="Xaml_0af47050" xml:space="preserve">
+    <value>Grid Finder 需要以下插件才能工作：</value>
+  </data>
+  <data name="Xaml_7d96a928" xml:space="preserve">
+    <value>速度可能更快。最好配合直接加载信息使用，以进一步提速。</value>
+  </data>
+  <data name="Xaml_d1b9cfee" xml:space="preserve">
+    <value>[b]请注意：[/b] 此选项生效前，你至少需要加载一次常规服务器列表。</value>
+  </data>
+  <data name="Xaml_0fd74767" xml:space="preserve">
+    <value>缓存服务器有助于减轻 AC 主大厅服务器的负载、加快速度，并在 AC 大厅服务器维护期间持续提供一段时间的数据。而不经过 AC 大厅服务器、直接从远程服务器加载数据，则能保证数据最新。</value>
+  </data>
+  <data name="Xaml_e1e69872" xml:space="preserve">
+    <value>切换到缓存服务器并直接加载</value>
+  </data>
+  <data name="Xaml_7241ad2f" xml:space="preserve">
+    <value>请确认你和好友都已在 CM 设置/集成中开启 Steam 集成（目前处于实验阶段，默认关闭）。</value>
+  </data>
+  <data name="Xaml_7f0931ec" xml:space="preserve">
+    <value>供用户为服务器评分的全新实验机制，目前处于概念验证阶段。</value>
+  </data>
+  <data name="Xaml_a21af06c" xml:space="preserve">
+    <value>自动加入已开启。一旦出现所选车辆的空位，比赛就会开始。要取消自动加入，请离开本页面或点击“停止”。</value>
+  </data>
+  <data name="Xaml_e510cdf8" xml:space="preserve">
+    <value>自动加入已开启。一旦出现空位，比赛就会开始。要取消自动加入，请离开本页面或点击“停止”。</value>
+  </data>
+  <data name="Xaml_ddffdbbf" xml:space="preserve">
+    <value>其他竞速模式已移至此处，请把常用的模式固定下来。</value>
+  </data>
+  <data name="Xaml_8de37bf1" xml:space="preserve">
+    <value>此功能为实验性。如果使用后在线服务器出现任何问题，请运行 Steam 完整性校验。</value>
+  </data>
+  <data name="Xaml_5b465c98" xml:space="preserve">
+    <value>已注册但“加入”按钮无法使用？该问题正在修复中；目前请 [url="cmd://findSrsServers"]点击此处[/url] 手动加入。</value>
+  </data>
+  <data name="Xaml_b303f1c7" xml:space="preserve">
+    <value>RaceU 需要 CefSharp 插件才能工作。</value>
+  </data>
+  <data name="Xaml_e12fef64" xml:space="preserve">
+    <value>支持私密 Steam 资料，但需安装 UI 模块且 AC 启动器正在运行。</value>
+  </data>
+  <data name="Xaml_73c27ba2" xml:space="preserve">
+    <value>支持私密 Steam 资料，但应使用 AC Service 作为启动器。</value>
+  </data>
+  <data name="Xaml_046d11c8" xml:space="preserve">
+    <value>仅支持非私密的 Steam 资料。</value>
+  </data>
+  <data name="Xaml_f2166047" xml:space="preserve">
+    <value>SRS 需要 CefSharp 插件才能工作。</value>
+  </data>
+  <data name="Xaml_e22be902" xml:space="preserve">
+    <value>如果你喜欢竞技线上竞速，也许有兴趣填写[url="https://docs.google.com/forms/d/e/1FAIpQLSdEsZHa9RWyQo65Po3zBjdq-q1NE-yunm6F08WC87NC3icqlg/viewform"]这份问卷[/url]，帮我一位朋友确定下一个项目？你的反馈对把它设计得更好非常重要，谢谢！</value>
+  </data>
+  <data name="Xaml_db85f3dc" xml:space="preserve">
+    <value>你似乎尚未安装任何锦标赛。如需创建，请前往 [url="/Pages/Lists/UserChampionshipsListPage.xaml"]Content/Miscellaneuos/User Championships[/url]。</value>
+  </data>
+  <data name="Xaml_9a72e719" xml:space="preserve">
+    <value>恭喜！你已完成本届锦标赛，获得 {0} 名并夺冠！想重新开始请按“重置”。</value>
+  </data>
+  <data name="Xaml_d01d52e1" xml:space="preserve">
+    <value>你已完成本届锦标赛，获得 {0} 名。很遗憾，成绩还不够理想，请按“重置”再试一次！</value>
+  </data>
+  <data name="Xaml_11c2ac32" xml:space="preserve">
+    <value>直播服务需要 CefSharp 插件才能工作。</value>
+  </data>
+  <data name="Xaml_4c4c6f2c" xml:space="preserve">
+    <value>直播服务需要以下插件才能工作：</value>
+  </data>
+  <data name="Xaml_4e8ae306" xml:space="preserve">
+    <value>World Sim Series 需要 CefSharp 插件才能工作。</value>
+  </data>
+  <data name="Xaml_e26de1e2" xml:space="preserve">
+    <value>World Sim Series 需要以下插件才能工作：</value>
+  </data>
+  <data name="Xaml_a5560de0" xml:space="preserve">
+    <value>添加“cm_skin_for.json”，确保 CM 知道把该涂装安装到哪里。</value>
+  </data>
+  <data name="Xaml_be940270" xml:space="preserve">
+    <value>若存在带有涂装工坊数值的“cm_skin.json”，请保留它。</value>
+  </data>
+  <data name="Xaml_01a71ff3" xml:space="preserve">
+    <value>包含“skin.ini”及非标准的引用纹理</value>
+  </data>
+  <data name="Xaml_481c4ffc" xml:space="preserve">
+    <value>只需把所有模板放入“templates”目录即可。</value>
+  </data>
+  <data name="Xaml_76959db0" xml:space="preserve">
+    <value>在车辆名称中间搜索品牌名</value>
+  </data>
+  <data name="Xaml_e04c4e9c" xml:space="preserve">
+    <value>把品牌名放到车辆名称开头</value>
+  </data>
+  <data name="Xaml_7d349193" xml:space="preserve">
+    <value>确保品牌位于车辆名称开头</value>
+  </data>
+  <data name="Xaml_b1f0a88e" xml:space="preserve">
+    <value>更新所有数值（请注意算法准确度有限）</value>
+  </data>
+  <data name="Xaml_06a83571" xml:space="preserve">
+    <value>若“data.acd”已存在，开启此选项后将被回收并替换；未开启则跳过该车辆。</value>
+  </data>
+  <data name="Xaml_8044c971" xml:space="preserve">
+    <value>仅在大小或最后修改日期不同时</value>
+  </data>
+  <data name="Xaml_4600f99f" xml:space="preserve">
+    <value>本页面支持以 JSGME 方式管理模组。所有与 JSGME 相关的注意事项依然适用。此外，它未与 CM 的其他部分集成，请谨慎使用。如有需要，部分设置位于 [url="/Pages/Settings/SettingsGenericMods.xaml|_top"]Settings/Generic Mods[/url]。</value>
+  </data>
+  <data name="Xaml_bda83053" xml:space="preserve">
+    <value>Content Manager 通过其在线服务器插件收集 GUID 与名称的关联信息。</value>
+  </data>
+  <data name="Xaml_2bdbf207" xml:space="preserve">
+    <value>将 KN5 文件中的纹理转换为高效的 DDS BC7 格式。</value>
+  </data>
+  <data name="Xaml_dc617939" xml:space="preserve">
+    <value>生成高效的尾翼 .ksanim，用于在车辆调校菜单中切换节点显示。</value>
+  </data>
+  <data name="Xaml_8ef38cde" xml:space="preserve">
+    <value>将含树木网格的 FBX 转换为树木模型，供 CSP 0.1.79 使用。</value>
+  </data>
+  <data name="Xaml_83947709" xml:space="preserve">
+    <value>将 FBX 中的第二组纹理坐标添加到现有 KN5 文件中。配合 CSP，可用于贴纸。</value>
+  </data>
+  <data name="Xaml_9b38120d" xml:space="preserve">
+    <value>从用于“extension/config”配置（修改车辆与赛道）的 KN5 中移除不必要的纹理。</value>
+  </data>
+  <data name="Xaml_503c18b2" xml:space="preserve">
+    <value>是否要通过筛选器指定需要扫描的车辆？</value>
+  </data>
+  <data name="Xaml_7f66ac1b" xml:space="preserve">
+    <value>修复并升级已安装车辆的部分内容，使其符合新的 AC 标准。将检查数据与资源。</value>
+  </data>
+  <data name="Xaml_711d4542" xml:space="preserve">
+    <value>修复并升级已安装车辆的部分内容，使其符合新的 AC 标准。仅检查数据，速度更快。</value>
+  </data>
+  <data name="Xaml_aa4452dc" xml:space="preserve">
+    <value>勾选需要更新的车辆和预览图，然后让 Content Manager 开始处理。</value>
+  </data>
+  <data name="Xaml_4a23b01c" xml:space="preserve">
+    <value>压缩纹理与模型，以节省磁盘空间并缩短加载时间。</value>
+  </data>
+  <data name="Xaml_1cdd09ee" xml:space="preserve">
+    <value>一键查找已安装部分内容的更新。</value>
+  </data>
+  <data name="Xaml_4b96beb2" xml:space="preserve">
+    <value>为未安装 CM 的用户安装赛道涂装</value>
+  </data>
+  <data name="Xaml_02072b39" xml:space="preserve">
+    <value>从其他已启用的来源导出圈速</value>
+  </data>
+  <data name="Xaml_a332fb36" xml:space="preserve">
+    <value>复制本网页的链接，供 CM 安装</value>
+  </data>
+  <data name="Xaml_37f0ad4f" xml:space="preserve">
+    <value>下载功能需要 CefSharp 插件才能工作。</value>
+  </data>
+  <data name="Xaml_858ec5f1" xml:space="preserve">
+    <value>下载功能需要以下插件才能工作（如果已在本页面，安装后别忘了重启 CM）：</value>
+  </data>
+  <data name="Xaml_df67d4b2" xml:space="preserve">
+    <value>在这里可以直接下载并安装模组。你已安装 CefSharp 插件，接下来只需添加一些网站。</value>
+  </data>
+  <data name="Xaml_0ccf571f" xml:space="preserve">
+    <value>CM 可以为你预置一份常用网站清单，只需勾选想添加的网站：</value>
+  </data>
+  <data name="Xaml_9ec0f18b" xml:space="preserve">
+    <value>在这里可以直接下载并安装模组。要使用全部功能，需要安装 CefSharp 插件，可在 设置/插件 中安装。</value>
+  </data>
+  <data name="Xaml_351e0100" xml:space="preserve">
+    <value>在这里可以直接下载并安装模组。要使用全部功能，需要安装 CefSharp 插件：</value>
+  </data>
+  <data name="Xaml_de62511e" xml:space="preserve">
+    <value>如果希望你的网站出现在快速添加清单中，请[url="https://acstuff.club/app/#contacts"]联系我[/url]。</value>
+  </data>
+  <data name="Xaml_f65909bc" xml:space="preserve">
+    <value>对受支持的网盘，捕获下载并进行重定向</value>
+  </data>
+  <data name="Xaml_e92ae7ee" xml:space="preserve">
+    <value>受支持的网盘包括 Google Drive、Dropbox、OneDrive、Mega、Yandex.Disk、MediaFire、AdFly。</value>
+  </data>
+  <data name="Xaml_66e1e9df" xml:space="preserve">
+    <value>自动加载社区推荐的规则：</value>
+  </data>
+  <data name="Xaml_c0e6fadd" xml:space="preserve">
+    <value>添加新网站时，如果已有他人分享过，CM 会自动设置自动下载规则</value>
+  </data>
+  <data name="Xaml_bd7ea9fd" xml:space="preserve">
+    <value>同时采用建议的网站名称和图标</value>
+  </data>
+  <data name="Xaml_534491d8" xml:space="preserve">
+    <value>从未知网站下载文件时，CM 会检查已分享的规则，看看有没有可临时借用的内容</value>
+  </data>
+  <data name="Xaml_95f9aca7" xml:space="preserve">
+    <value>通过浏览器从网站下载文件</value>
+  </data>
+  <data name="Xaml_e9027335" xml:space="preserve">
+    <value>在任何栏目中直接下载文件，而不是打开新标签页</value>
+  </data>
+  <data name="Xaml_47fc2881" xml:space="preserve">
+    <value>要轻松设置这条规则，只需开始一次下载（例如通过 Ctrl+V 把文件链接粘贴到 CM 中），然后按提示操作即可。或者，你也可以在[url="https://acstuff.club/f/d/24-content-manager-rules-for-clicking-download-buttons-automatically"]这里[/url]找到一些现成可用的规则。另外，如果想把设置分享成链接，点击[url="cmd://shareSettings?format=link"]这里[/url]；如果想在该帖子里分享设置来帮助其他用户，点击[url="cmd://shareSettings?format=markdown"]这里[/url]。</value>
+  </data>
+  <data name="Xaml_40f404e1" xml:space="preserve">
+    <value>需要安装插件才能正常下载：</value>
+  </data>
+  <data name="Xaml_d2ec8c0c" xml:space="preserve">
+    <value>允许包含从其他游戏（如 Forza）移植内容的网站</value>
+  </data>
+  <data name="Xaml_c37db702" xml:space="preserve">
+    <value>条目缺失。重新计算或许能解决。</value>
+  </data>
+  <data name="Xaml_e2f79f57" xml:space="preserve">
+    <value>如果数字出现异常，请点击「重新计算」按钮。</value>
+  </data>
+  <data name="Xaml_f378421d" xml:space="preserve">
+    <value>车辆组别（如「race」或「street」），使用小写</value>
+  </data>
+  <data name="Xaml_be9d202d" xml:space="preserve">
+    <value>检查常见问题并立即修复（Alt+A）</value>
+  </data>
+  <data name="Xaml_92124e2b" xml:space="preserve">
+    <value>用 Kunos 的轮胎替换整套轮胎（Alt+T）</value>
+  </data>
+  <data name="Xaml_f48a3925" xml:space="preserve">
+    <value>借助 [url="https://acstuff.club/patch/"]自定义着色器补丁[/url]，你可以在游戏内创建和编辑滤镜，并实时看到变化。</value>
+  </data>
+  <data name="Xaml_1dc85258" xml:space="preserve">
+    <value>这是内置的后处理滤镜之一。请勿直接编辑它，建议先复制一份再编辑副本。</value>
+  </data>
+  <data name="Xaml_38c0d4bc" xml:space="preserve">
+    <value>你可以在代码中添加类似「# app window: Window Name」的注释，帮助 CM 识别窗口名称</value>
+  </data>
+  <data name="Xaml_30b3683d" xml:space="preserve">
+    <value>在浏览器中查看该调校设置的页面（Ctrl+F）</value>
+  </data>
+  <data name="Xaml_327d8d66" xml:space="preserve">
+    <value>复制该调校设置的链接到剪贴板（Ctrl+Alt+Page Up）</value>
+  </data>
+  <data name="Xaml_f5c3cb49" xml:space="preserve">
+    <value>复制链接，以便通过 Content Manager 快速安装该调校设置（Ctrl+Page Up）</value>
+  </data>
+  <data name="Xaml_a3d21172" xml:space="preserve">
+    <value>这个回放是自动保存的，很快就会被覆盖。请把它从「Autosave」分类中移出来保存好。</value>
+  </data>
+  <data name="Xaml_c6a30682" xml:space="preserve">
+    <value>由于夜间模式仍在开发中，如果你要回放一个未保存扩展信息的夜间比赛，需要告知 CM 和 AC 它发生的时间段。</value>
+  </data>
+  <data name="Xaml_5d534a95" xml:space="preserve">
+    <value>为解决光照问题（全景图只有一半被太阳照亮），CM 会像 Kunos 展厅那样把法线朝上重定向。[br][br]原始版本将被移至回收站。</value>
+  </data>
+  <data name="Xaml_3eaea803" xml:space="preserve">
+    <value>发现新的 AI 行驶路线候选，是否应用？现有路线（如有）将被移至回收站</value>
+  </data>
+  <data name="Xaml_3a610215" xml:space="preserve">
+    <value>清除该赛道的统计数据（全部布局）</value>
+  </data>
+  <data name="Xaml_8d4f9719" xml:space="preserve">
+    <value>根据 fast_lane.ai 重新计算赛道长度</value>
+  </data>
+  <data name="Xaml_f1025b3f" xml:space="preserve">
+    <value>根据 fast_lane.ai 重新计算赛道宽度</value>
+  </data>
+  <data name="Xaml_558c5c9d" xml:space="preserve">
+    <value>要获胜，你需要在最终排名表中达到这个名次</value>
+  </data>
+  <data name="Xaml_fa851f32" xml:space="preserve">
+    <value>无法应用更改：锦标赛正在进行中。请重启锦标赛以获得更新后的发车格。</value>
+  </data>
+  <data name="Xaml_73c058d3" xml:space="preserve">
+    <value>设置方形裁剪版预览图的偏移量和尺寸</value>
+  </data>
+  <data name="Xaml_5b791920" xml:space="preserve">
+    <value>无法修改：锦标赛正在进行中。请重置锦标赛进度以获得更新后的发车格。</value>
+  </data>
+  <data name="Xaml_6a1bce76" xml:space="preserve">
+    <value>首选温度区间（摄氏度），示例：「10-15,17-20,22」</value>
+  </data>
+  <data name="Xaml_b50cfe47" xml:space="preserve">
+    <value>首选时间区间（24 小时制），示例：「10:30-11:00,11:30-15:25」</value>
+  </data>
+  <data name="Xaml_5893eea8" xml:space="preserve">
+    <value>使用该预设启动新服务器（Ctrl+G）</value>
+  </data>
+  <data name="Xaml_c953b8db" xml:space="preserve">
+    <value>使用该预设重启服务器（Ctrl+Shift+G）</value>
+  </data>
+  <data name="Xaml_6fb9eec8" xml:space="preserve">
+    <value>将对象移至回收站（Ctrl+Delete）</value>
+  </data>
+  <data name="Xaml_2e16f170" xml:space="preserve">
+    <value>内容子文件夹中未使用的文件将被移至回收站</value>
+  </data>
+  <data name="Xaml_163225f2" xml:space="preserve">
+    <value>这不是为本服务器选定的车辆</value>
+  </data>
+  <data name="Xaml_08d5510c" xml:space="preserve">
+    <value>勾选的调校设置为默认应用的设置。</value>
+  </data>
+  <data name="Xaml_f6e9339f" xml:space="preserve">
+    <value>本栏目不会影响实际的 AC 服务器，仅用于通过 FTP 把所有必要文件（包括可执行文件）快速上传到远程服务器。</value>
+  </data>
+  <data name="Xaml_7fda465c" xml:space="preserve">
+    <value>将 CM 作为服务器插件使用，可以跟踪服务器状态、使用动态天气，并同时连接多个其他插件。启用此选项后，服务器插件参数将变为 CM 插件的参数。要连接额外插件，请在 CM 插件设置中添加新的地址和端口组合。</value>
+  </data>
+  <data name="Xaml_c91e347a" xml:space="preserve">
+    <value>覆盖常规天气条件设置，需要客户端安装 CSP。默认仅同步天气类型和过渡；但如果服务器要求 CSP 构建版本 1643 或以上，物理条件也会同步。</value>
+  </data>
+  <data name="Xaml_c7102bdd" xml:space="preserve">
+    <value>若设为「Live」，开始时间将结合时区与现实时间保持一致，并可设置可选偏移</value>
+  </data>
+  <data name="Xaml_f886459a" xml:space="preserve">
+    <value>如果现实时间不太符合你的作息安排，可使用此选项</value>
+  </data>
+  <data name="Xaml_63fa1657" xml:space="preserve">
+    <value>时间倍率；若模式设为「Live」且倍率为 1，时间将始终与现实时间一致</value>
+  </data>
+  <data name="Xaml_8c96d74f" xml:space="preserve">
+    <value>若设为「Real」，天气将通过 OpenWeatherMap 服务与现实同步</value>
+  </data>
+  <data name="Xaml_8b3bae2a" xml:space="preserve">
+    <value>随机天气变化之间的间隔（实际间隔会在此值的 50%～150% 之间随机选取）</value>
+  </data>
+  <data name="Xaml_6f749a93" xml:space="preserve">
+    <value>让天气变化更平缓、波动更小，避免一步之内从晴天直接切换到全阴天之类的情况</value>
+  </data>
+  <data name="Xaml_dddf3aff" xml:space="preserve">
+    <value>累积抓地力提升中有多少会延续到下一节</value>
+  </data>
+  <data name="Xaml_c2a843c6" xml:space="preserve">
+    <value>调大可让雨天相关变化更慢，调小则更快</value>
+  </data>
+  <data name="Xaml_13b2cadd" xml:space="preserve">
+    <value>降雨开始后赛道变湿（不含积水）所需时间；实际值可能因雨势而异</value>
+  </data>
+  <data name="Xaml_6e51539a" xml:space="preserve">
+    <value>降雨停止后赛道干燥（保留积水）所需时间；实际值可能因天气类型和温度而异</value>
+  </data>
+  <data name="Xaml_63527cbc" xml:space="preserve">
+    <value>赛道按雨势累积出积水所需时间；实际值可能因雨势而异</value>
+  </data>
+  <data name="Xaml_302cff4f" xml:space="preserve">
+    <value>降雨停止后积水退去所需时间；实际值可能因天气类型和温度而异</value>
+  </data>
+  <data name="Xaml_55f3ae13" xml:space="preserve">
+    <value>启用后，AI 会协助你控制车辆</value>
+  </data>
+  <data name="Xaml_6b5e5ced" xml:space="preserve">
+    <value>如果想关闭比赛的加速处罚，请勾选此项。抄近路记录仍会写入结果 JSON。</value>
+  </data>
+  <data name="Xaml_afb6f41e" xml:space="preserve">
+    <value>如果想设立私有服务器，请设置密码</value>
+  </data>
+  <data name="Xaml_d20f66ac" xml:space="preserve">
+    <value>如果你希望用户直接通过 IP 加入（或通过局域网连接），请取消勾选</value>
+  </data>
+  <data name="Xaml_9769d99e" xml:space="preserve">
+    <value>可能比主大厅人数更少</value>
+  </data>
+  <data name="Xaml_4561d08b" xml:space="preserve">
+    <value>关闭完整性校验后，客户端可以修改自己的车辆和赛道版本，从而获得不公平优势</value>
+  </data>
+  <data name="Xaml_20507eeb" xml:space="preserve">
+    <value>关闭完整性校验（不推荐）</value>
+  </data>
+  <data name="Xaml_eb543362" xml:space="preserve">
+    <value>记得在防火墙中开放此端口</value>
+  </data>
+  <data name="Xaml_5163a6f1" xml:space="preserve">
+    <value>数值越高，多人联机质量越好，但对网络连接要求也更高</value>
+  </data>
+  <data name="Xaml_ee2e176a" xml:space="preserve">
+    <value>如果未安装 CSP，赛道将显示为不可用</value>
+  </data>
+  <data name="Xaml_7f41a37f" xml:space="preserve">
+    <value>在这里可以为自定义着色器补丁定义一些额外选项，自构建版本 1266（v0.1.69）起可用</value>
+  </data>
+  <data name="Xaml_161a33c1" xml:space="preserve">
+    <value>加入服务器时使用它，或稍后通过「/admin [i]password[/i]」输入；输入「/help」可查看命令列表</value>
+  </data>
+  <data name="Xaml_fc9f0e1b" xml:space="preserve">
+    <value>天气设置与已启用的节次数目无关：每一节都会从这些天气中随机选用一种。</value>
+  </data>
+  <data name="Xaml_e831cd7c" xml:space="preserve">
+    <value>文件缺失！请从右侧菜单选择「Repack」，或选择一个已有的压缩包。</value>
+  </data>
+  <data name="Xaml_002bbd9d" xml:space="preserve">
+    <value>版本与已安装内容不一致</value>
+  </data>
+  <data name="Xaml_9828202f" xml:space="preserve">
+    <value>补充服务器的详细信息，例如附加内容链接、辅助驾驶或描述</value>
+  </data>
+  <data name="Xaml_5fad5233" xml:space="preserve">
+    <value>Content Manager 会在服务器名称后添加若干额外符号，客户端机器上的应用再利用这些符号获取完整描述。无需运行任何脚本，各处均可生效。功能略少，但能提供所有重要信息。[br][br]要分享额外的车辆和赛道，可以提供下载链接。</value>
+  </data>
+  <data name="Xaml_51387a70" xml:space="preserve">
+    <value>如有需要，保存时会自动更新</value>
+  </data>
+  <data name="Xaml_a956f722" xml:space="preserve">
+    <value>AC Server Wrapper 是一个包裹 acServer 的小脚本，会在其旁边另起一个 HTTP 服务器并提供更详细的响应。它允许客户端下载缺失内容并远程控制服务器。这是一个完全开源的附属项目，仍在大量开发中，更多信息可在[url="https://github.com/gro-ove/ac-server-wrapper"]这里[/url]找到。[br][br]要分享额外的车辆和赛道，你既可以提供下载链接，也可以通过服务器直接分享。</value>
+  </data>
+  <data name="Xaml_d0cb8bc9" xml:space="preserve">
+    <value>服务器描述（支持 BBCode 和表情符号）：</value>
+  </data>
+  <data name="Xaml_9799af5c" xml:space="preserve">
+    <value>密码无效时，不允许下载缺失内容</value>
+  </data>
+  <data name="Xaml_d6781d49" xml:space="preserve">
+    <value>仅允许凭正确密码下载</value>
+  </data>
+  <data name="Xaml_3de0a886" xml:space="preserve">
+    <value>如果不想让从服务器下载内容的客户端占满全部带宽，可以设置一个限制</value>
+  </data>
+  <data name="Xaml_ad112f19" xml:space="preserve">
+    <value>要加载已保存的条目，只需将其拖放到表格中。拖动时按住 Shift 可强制新增条目，而不是把参数加载到现有条目上。车辆操作同理。</value>
+  </data>
+  <data name="Xaml_9f2f3350" xml:space="preserve">
+    <value>部分列已被隐藏。把窗口拉宽即可查看。</value>
+  </data>
+  <data name="Xaml_df670345" xml:space="preserve">
+    <value>如果想把服务器限制为仅允许名单中 GUID 对应的玩家加入、并忽略密码，请勾选此项</value>
+  </data>
+  <data name="Xaml_7709670f" xml:space="preserve">
+    <value>缺少打包数据时，任何人都可以改动自己车辆的驾驶表现。[br][br][b]警告！[/b]别忘了把打包数据分享给客户端，否则他们将无法加入。</value>
+  </data>
+  <data name="Xaml_7a26cd0f" xml:space="preserve">
+    <value>需要在服务器 CSP 配置中列出允许的目标地址</value>
+  </data>
+  <data name="Xaml_1aa36a0e" xml:space="preserve">
+    <value>将 CM 作为服务器插件使用，可以跟踪服务器状态，并同时连接多个其他插件</value>
+  </data>
+  <data name="Xaml_29908714" xml:space="preserve">
+    <value>使用「#CAR_ID 消息」或「#DRIVER_NAME 消息」可向单个车手发送消息，而不是向所有人广播</value>
+  </data>
+  <data name="Xaml_b5899318" xml:space="preserve">
+    <value>反向发车格重复比赛；顶部 X 个位置，或 −1 表示所有有效位置</value>
+  </data>
+  <data name="Xaml_d0315f9a" xml:space="preserve">
+    <value>改善大屏幕最大化状态下的排版</value>
+  </data>
+  <data name="Xaml_749bfe42" xml:space="preserve">
+    <value>在选择对话框中显示详细信息提示</value>
+  </data>
+  <data name="Xaml_0a406446" xml:space="preserve">
+    <value>在内容区列表中显示详细信息提示</value>
+  </data>
+  <data name="Xaml_8444cb06" xml:space="preserve">
+    <value>如果存在「preview.png」，优先使用它而不是「preview.jpg」</value>
+  </data>
+  <data name="Xaml_38a68316" xml:space="preserve">
+    <value>登记库是提供新版本信息的网站。如果你想创建自己的登记库，请告诉我，我会详细说明。</value>
+  </data>
+  <data name="Xaml_feeec788" xml:space="preserve">
+    <value>如果你正在制作模组，也想让自己的图标显示在那里，请[url=&amp;quot;https://acstuff.club/app/#contacts&amp;quot;]联系我们[/url]，或在[url=&amp;quot;https://github.com/gro-ove/actools-data/tree/master/Origin%20Icons&amp;quot;]这里[/url]提交合并请求。</value>
+  </data>
+  <data name="Xaml_f7f9aa45" xml:space="preserve">
+    <value>启用缓存后，CM 之后只需要名称时就不必再加载涂装 JSON 文件，从而加快速度。如果你在 CM 之外编辑涂装，可能会产生副作用。</value>
+  </data>
+  <data name="Xaml_6543832b" xml:space="preserve">
+    <value>例如在 内容/车辆 中双击车辆的涂装图标</value>
+  </data>
+  <data name="Xaml_a4db5cbb" xml:space="preserve">
+    <value>自定义展厅运行更快，并带有一些额外功能，例如反射（地面反射和 SSLR，即局部反射）、平滑阴影（采用 PCSS 技术），以及开灯或转动车轮的选项。</value>
+  </data>
+  <data name="Xaml_01b6ce43" xml:space="preserve">
+    <value>它的渲染精度低很多，也不支持蒙皮网格，但或许你出于某种原因仍需要它？</value>
+  </data>
+  <data name="Xaml_105d11cd" xml:space="preserve">
+    <value>在旧版本中有一个 Fancy 展厅，但我们已经移除了它。说实话，它并不精致，也很难称得上「展厅」，尤其是和新展厅相比，而且速度非常慢。</value>
+  </data>
+  <data name="Xaml_2ebff36b" xml:space="preserve">
+    <value>🐱 这 😛 就 👩‍👩‍👦‍👦 是 😼 一段 🤖 文字 🌵，里面 🐟 有 🍳 一大串 🚔 那种 🚘 现代 🚦 表情符号 🙆🏾 👮🏿，这 🚴🏻 都要 ⁉ 归功于 Twemoji 🇱🇦🇭🇹🇫🇮 包 🍷</value>
+  </data>
+  <data name="Xaml_23123dc7" xml:space="preserve">
+    <value>请帮我们补充数据库中的年份信息</value>
+  </data>
+  <data name="Xaml_169bd807" xml:space="preserve">
+    <value>更新所有已安装并启用车辆的轮胎和刹车信息</value>
+  </data>
+  <data name="Xaml_a3c0fdc0" xml:space="preserve">
+    <value>分析时额外检查部分车辆的详细信息</value>
+  </data>
+  <data name="Xaml_0825d48d" xml:space="preserve">
+    <value>或许有助于检查模组车辆的质量</value>
+  </data>
+  <data name="Xaml_049b82bd" xml:space="preserve">
+    <value>用于选择随机组合时（Alt+R）</value>
+  </data>
+  <data name="Xaml_4d874b10" xml:space="preserve">
+    <value>非常实验性的功能，后续可能被移除</value>
+  </data>
+  <data name="Xaml_93c71ee7" xml:space="preserve">
+    <value>若找到，则临时用解包数据替换打包数据；更多信息请前往“关于”栏目，查找 Custom Car Data 文章</value>
+  </data>
+  <data name="Xaml_11110292" xml:space="preserve">
+    <value>请谨慎使用，此功能非常实验性；若出现任何问题，请运行 Steam 完整性检查</value>
+  </data>
+  <data name="Xaml_b7e39d83" xml:space="preserve">
+    <value>允许通过修改车辆数据来启用扩展物理效果</value>
+  </data>
+  <data name="Xaml_9229c82c" xml:space="preserve">
+    <value>用 Ctrl+Alt+~ 快捷键打开 CSP 设置</value>
+  </data>
+  <data name="Xaml_315bdd45" xml:space="preserve">
+    <value>Content Manager 在后台时降低优先级</value>
+  </data>
+  <data name="Xaml_5aec0510" xml:space="preserve">
+    <value>若 Assetto Corsa 被标记，加载时间可能大幅增加</value>
+  </data>
+  <data name="Xaml_693dc08f" xml:space="preserve">
+    <value>检查 Assetto Corsa 是否被标记为使用容错堆，并提供修复方案</value>
+  </data>
+  <data name="Xaml_2f028edb" xml:space="preserve">
+    <value>这里唯一可能的问题是：在某些情况下，如果你修改模组文件夹中的文件或已放置的模组文件，另一个也会随之改变</value>
+  </data>
+  <data name="Xaml_5eb68d7f" xml:space="preserve">
+    <value>使用硬链接以节省磁盘空间（推荐）</value>
+  </data>
+  <data name="Xaml_3dc8251a" xml:space="preserve">
+    <value>所选目录位于其他驱动器！硬链接无法使用，这会使启用和禁用模组的整个过程稍慢，并造成空间浪费。</value>
+  </data>
+  <data name="Xaml_d04488c1" xml:space="preserve">
+    <value>完全集成后，启动 Assetto Corsa 或收到比赛邀请而 Content Manager 未打开时，Steam 将打开 Content Manager</value>
+  </data>
+  <data name="Xaml_14b433ee" xml:space="preserve">
+    <value>在 Content Manager 中使用 Steam 界面，将其计为 Assetto Corsa 正在运行，可发送和接受线上比赛邀请</value>
+  </data>
+  <data name="Xaml_06849451" xml:space="preserve">
+    <value>启动时连接 Steam API（需重启）</value>
+  </data>
+  <data name="Xaml_9f8df5f7" xml:space="preserve">
+    <value>要禁用完全集成，请将 Content Manager 移到其他位置，并把“AssettoCorsa_original.exe”改回“AssettoCorsa.exe”</value>
+  </data>
+  <data name="Xaml_8e09d3db" xml:space="preserve">
+    <value>有传言称，若把温度设置得低于 10 °C，你可能会在 RSR 上被封禁；启用此选项后，如果你开启了 RSR 应用，CM 会在必要时自动把温度调高至 10 °C，以避免被封禁</value>
+  </data>
+  <data name="Xaml_ef0eb8b4" xml:space="preserve">
+    <value>将最低温度限制为 10 °C，以避免在 RSR 上被封禁</value>
+  </data>
+  <data name="Xaml_aa579723" xml:space="preserve">
+    <value>收集比赛组合，便于快速测试和练习</value>
+  </data>
+  <data name="Xaml_3cadf911" xml:space="preserve">
+    <value>必要时补充 Sidekick 的轮胎信息</value>
+  </data>
+  <data name="Xaml_8b4b60e4" xml:space="preserve">
+    <value>若有差异，更新 Kunos 车辆的条目</value>
+  </data>
+  <data name="Xaml_f4a75ea2" xml:space="preserve">
+    <value>默认情况下，CM 只会在比赛前更新所选车辆的数值</value>
+  </data>
+  <data name="Xaml_afb6a6c0" xml:space="preserve">
+    <value>若 Sidekick 应用记录的行驶里程更大，则从其导入</value>
+  </data>
+  <data name="Xaml_0f541934" xml:space="preserve">
+    <value>若行驶里程更大，则导出到 Sidekick 应用</value>
+  </data>
+  <data name="Xaml_56270d95" xml:space="preserve">
+    <value>必要时补充 RaceEssentials 的轮胎信息</value>
+  </data>
+  <data name="Xaml_35934ae9" xml:space="preserve">
+    <value>若 Odometer 应用记录的行驶里程更大，则从其导入</value>
+  </data>
+  <data name="Xaml_b11d84de" xml:space="preserve">
+    <value>若行驶里程更大，则导出到 Odometer 应用</value>
+  </data>
+  <data name="Xaml_2db3dd16" xml:space="preserve">
+    <value>请注意，Odometer 计算的是车轮转动产生的距离，而 CM 记录的是车辆在空间中移动的距离。若要移除已导入的数值，只需取消勾选“导入行驶里程……”复选框，并在统计栏目中使用“重新计算”按钮。</value>
+  </data>
+  <data name="Xaml_a7405856" xml:space="preserve">
+    <value>比赛结束后 RHM 继续运行多久（避免反复重启）</value>
+  </data>
+  <data name="Xaml_409e9482" xml:space="preserve">
+    <value>你可以使用自定义着色器补丁降低时速低于 6 km/h 车辆的 G 力。通用设置中有相应选项。</value>
+  </data>
+  <data name="Xaml_f41e5251" xml:space="preserve">
+    <value>实验性新增功能，允许用户为服务器评分。内容可能调整，修改后请重启应用。今后若该方案可行，将加入更多功能（例如按社区评分排序或隐藏）。</value>
+  </data>
+  <data name="Xaml_ef5bea99" xml:space="preserve">
+    <value>CM 使用 [url="https://cup.acstuff.club/"]CUPv2 数据库[/url] 查找缺失内容。如果你也想在那里登记自己的内容，可申请邀请码。</value>
+  </data>
+  <data name="Xaml_c5610af6" xml:space="preserve">
+    <value>速度可能更快，同时 ping 25 台服务器</value>
+  </data>
+  <data name="Xaml_8a44188f" xml:space="preserve">
+    <value>可能对某些需要把服务器配置复制到此处的插件有帮助</value>
+  </data>
+  <data name="Xaml_51055a35" xml:space="preserve">
+    <value>启动前将服务器配置复制到“cfg”文件夹</value>
+  </data>
+  <data name="Xaml_48cc08f1" xml:space="preserve">
+    <value>CM 格式下，每行还会带有时间和消息类型的前缀</value>
+  </data>
+  <data name="Xaml_1bc1b25a" xml:space="preserve">
+    <value>启动服务器前自动更新服务器数据</value>
+  </data>
+  <data name="Xaml_81e0b791" xml:space="preserve">
+    <value>如果你全屏运行 Content Manager，可能需要启用此选项。另外，快捷键 Alt+F1…Alt+F5 可快速在这些标签页之间切换。</value>
+  </data>
+  <data name="Xaml_0c55c215" xml:space="preserve">
+    <value>将主页面、辅助、条件和场次标签页合并在一起</value>
+  </data>
+  <data name="Xaml_a90297ca" xml:space="preserve">
+    <value>如果你确定不需要了解缺少内容的服务器的信息，可禁用此选项以减少 ping 时间（修改后请重新加载列表）</value>
+  </data>
+  <data name="Xaml_c6a6d1bd" xml:space="preserve">
+    <value>也可用鼠标右键切换快速菜单</value>
+  </data>
+  <data name="Xaml_6ccad178" xml:space="preserve">
+    <value>关联文件扩展名后，在 Windows 资源管理器中双击回放文件即可快速启动（用 Content Manager 打开）。</value>
+  </data>
+  <data name="Xaml_004f94d9" xml:space="preserve">
+    <value>自动保存回放（采用 1.14 更新之前的方式）</value>
+  </data>
+  <data name="Xaml_71140f6d" xml:space="preserve">
+    <value>缺少自定义着色器补丁的配置文件，是否重新安装？</value>
+  </data>
+  <data name="Xaml_63fed74a" xml:space="preserve">
+    <value>未找到自定义着色器补丁配置</value>
+  </data>
+  <data name="Xaml_56f47e58" xml:space="preserve">
+    <value>使用此选项设置切换到其他栏目时，保留多少个最近使用的浏览器</value>
+  </data>
+  <data name="Xaml_bf40fa1d" xml:space="preserve">
+    <value>配合下一选项，比赛前仍会卸载它们</value>
+  </data>
+  <data name="Xaml_1d9886c1" xml:space="preserve">
+    <value>始终保留重要浏览器（例如 SRS）</value>
+  </data>
+  <data name="Xaml_3ff1e68c" xml:space="preserve">
+    <value>比赛前卸载后台浏览器</value>
+  </data>
+  <data name="Xaml_8b973229" xml:space="preserve">
+    <value>对于支持的文件存储，捕获新标签页并立即下载文件</value>
+  </data>
+  <data name="Xaml_eee06273" xml:space="preserve">
+    <value>要为所有内容类别启用或禁用自动获取，请查看“关于与更新”栏目</value>
+  </data>
+  <data name="Xaml_63bb8810" xml:space="preserve">
+    <value>自定义着色器补丁是一个专门制作的 DLL 文件，放入 AC 根目录后即可添加动态光照、24 小时昼夜循环、全新物理特性、各类优化等众多新功能。其中大部分拆分为可开关的扩展，你可以按需求进行配置。</value>
+  </data>
+  <data name="Xaml_78fce208" xml:space="preserve">
+    <value>[url="https://acstuff.club/patch/"]更多详情与功能列表[/url]</value>
+  </data>
+  <data name="Xaml_91c18963" xml:space="preserve">
+    <value>[url="/Pages/ShadersPatch/ShadersCredits.xaml"]制作人员[/url]</value>
+  </data>
+  <data name="Xaml_d09c5fd0" xml:space="preserve">
+    <value>目前无法自动安装。请[url="https://acstuff.club/patch/"]点击此处[/url]手动下载并安装补丁。</value>
+  </data>
+  <data name="Xaml_9dd3ade8" xml:space="preserve">
+    <value>• 不会覆盖 AC 原始文件；[br]• 之后随时可以正常禁用或移除补丁。</value>
+  </data>
+  <data name="Xaml_82911a59" xml:space="preserve">
+    <value>自动获取缺失的车辆和赛道配置、VAO 补丁等内容</value>
+  </data>
+  <data name="Xaml_bef50523" xml:space="preserve">
+    <value>如果内容完全由你制作，或你已获得使用许可（例如使用了在线购买的素材，或宽松许可证下的素材），请保持勾选</value>
+  </data>
+  <data name="Xaml_261702c0" xml:space="preserve">
+    <value>用距离指示器显示最近的对手</value>
+  </data>
+  <data name="Xaml_62727a03" xml:space="preserve">
+    <value>在自定义着色器补丁的各项设置之间切换</value>
+  </data>
+  <data name="Xaml_9741c965" xml:space="preserve">
+    <value>用于背对照射灯的表面所投射的阴影</value>
+  </data>
+  <data name="Xaml_0ef0c3c5" xml:space="preserve">
+    <value>用于面对照射灯的表面所投射的阴影</value>
+  </data>
+  <data name="Xaml_323ee1c1" xml:space="preserve">
+    <value>调高该值可避免从远处观看时 UV 映射边界出现瑕疵</value>
+  </data>
+  <data name="Xaml_6ddea0bb" xml:space="preserve">
+    <value>若需要高分辨率（≥4K）AO 贴图，请注意像素密度</value>
+  </data>
+  <data name="Xaml_bb6776c9" xml:space="preserve">
+    <value>由于投射的阴影很多，调高数值不会有太大变化</value>
+  </data>
+  <data name="Xaml_5db08546" xml:space="preserve">
+    <value>禁用后，CM 将以 Luminance+Alpha 8.8 格式保存 AO，体积为原来的两倍</value>
+  </data>
+  <data name="Xaml_e71031c9" xml:space="preserve">
+    <value>请仅从可信来源安装模组。</value>
+  </data>
+  <data name="Xaml_cb6f6a19" xml:space="preserve">
+    <value>同时作为通用模组安装，便于日后禁用/移除</value>
+  </data>
+  <data name="Xaml_84042a27" xml:space="preserve">
+    <value>立即启用通用模组；日后随时可以禁用</value>
+  </data>
+  <data name="Xaml_0631da74" xml:space="preserve">
+    <value>选择模式时按住 Ctrl，可为其他所有模组选择相同模式</value>
+  </data>
+  <data name="Xaml_5bd20f85" xml:space="preserve">
+    <value>在 AC 中，多个赛道布局可能共用同一批物体。若安装的是赛道更新，你可能希望更新所有模型；但如果只是一个附加布局（例如基于旧版赛道），则最好保留现有的共享模型</value>
+  </data>
+  <data name="Xaml_7de89635" xml:space="preserve">
+    <value>使用右键菜单访问已下载的文件</value>
+  </data>
 </root>

@@ -71,7 +71,7 @@
       <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="Weather" />
 
       <TextBlock Style="{StaticResource SettingsPanel.Small}">
-        <TextBlock.Text>Weather settings are unrelated to the number of enabled sessions: each session will use a randomly selected weather from these.</TextBlock.Text>
+        <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_fc9f0e1b" /></TextBlock.Text>
       </TextBlock>
 
       <ListBox mui:Draggable.Enabled="True" mui:Draggable.Destination="{x:Static t:ServerWeatherEntry.DraggableFormat}" ScrollViewer.CanContentScroll="False"

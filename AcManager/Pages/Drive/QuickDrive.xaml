@@ -124,7 +124,7 @@
                           </mui:Cell>
                         </Popup>
                         <ToggleButton Background="Transparent" BorderThickness="0" Padding="0"
-                            ToolTip="Additional racing modes have been moved here. Please pin the ones you’re using often."
+                            ToolTip="{x:Static g:AppStrings.Xaml_ddffdbbf}"
                             IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
                         <DockPanel>
                           <Path x:Name="Icon" Margin="0 1 5 0" Fill="{TemplateBinding Foreground}"
@@ -964,7 +964,7 @@
           </CheckBox>
         </DockPanel>
 
-        <Border ToolTip="This feature is experimental. If you’d experience any issues with online servers after using it, please run Steam integrity check."
+        <Border ToolTip="{x:Static g:AppStrings.Xaml_8de37bf1}"
             Visibility="{Binding QuickDriveAllowExtendedPhysics, Source={x:Static t:SettingsHolder.Drive}, Converter={StaticResource BooleanToVisibilityConverter}}">
           <DockPanel c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureFullDay}">
             <mui:ContextMenuButton DockPanel.Dock="Right" VerticalAlignment="Center">

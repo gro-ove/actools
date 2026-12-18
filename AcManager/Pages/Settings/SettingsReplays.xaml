@@ -28,7 +28,7 @@
 
       <c:MessageBlock>
         <mui:BbCodeBlock
-            Text="With file extension, you can quickly start a replay by double clicking in it Windows Explorer (and opening it with Content Manager)." />
+            Text="{x:Static g:AppStrings.Xaml_6ccad178}" />
       </c:MessageBlock>
 
       <!--<TextBlock Style="{StaticResource SettingsPanel.Heading2}" ToolTip="{x:Static g:AppStrings.Settings_Replays_ExtensionHeader_Tooltip}"
@@ -69,7 +69,7 @@
       <!-- Replays autosave -->
       <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.AcSettings_General_ReplaysAutosave}" />
 
-      <CheckBox IsChecked="{Binding Replay.Autosave}" ToolTip="Autosave replays using new AC mechanism added in 1.14 update">
+      <CheckBox IsChecked="{Binding Replay.Autosave}" ToolTip="{x:Static g:AppStrings.Xaml_344f85d3}">
         <Label Content="{x:Static g:AppStrings.Settings_Replays_AutosaveReplays}" />
       </CheckBox>
 
@@ -105,7 +105,7 @@
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Autosave replays (old approach):" />
 
         <CheckBox IsChecked="{Binding Drive.AutoSaveReplays}" ToolTip="{x:Static g:AppStrings.Settings_Replays_AutosaveReplays_Tooltip}">
-          <Label Content="Autosave replays (with approach used before 1.14 update)" />
+          <Label Content="{x:Static g:AppStrings.Xaml_004f94d9}" />
         </CheckBox>
 
         <DockPanel>

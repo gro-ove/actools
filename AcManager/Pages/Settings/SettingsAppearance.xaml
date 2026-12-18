@@ -54,7 +54,7 @@
         <CheckBox IsChecked="{Binding AppAppearanceManager.SmallFont}" set:Search.Keywords="font;text">
           <Label Content="{x:Static g:AppStrings.Settings_Appearance_SmallFont}" />
         </CheckBox>
-        <CheckBox IsChecked="{Binding AppAppearanceManager.CenterContent}" ToolTip="Improves layout in maximized state on large screens"
+        <CheckBox IsChecked="{Binding AppAppearanceManager.CenterContent}" ToolTip="{x:Static g:AppStrings.Xaml_d0315f9a}"
             mui:NewMarkService.New="True">
           <Label Content="Center content" />
         </CheckBox>
@@ -275,11 +275,11 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding AppAppearanceManager.ShowSelectionDialogToolTips}">
-          <Label Content="Show details tooltip in selection dialogs" />
+          <Label Content="{x:Static g:AppStrings.Xaml_749bfe42}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding AppAppearanceManager.ShowContentToolTips}" mui:NewMarkService.New="True">
-          <Label Content="Show details tooltip in lists in content section" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0a406446}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding AppAppearanceManager.SemiTransparentAttachedTools}" set:Search.Keywords="custom showroom">

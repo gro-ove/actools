@@ -45,9 +45,9 @@
   <c:AcObjectBase AcObject="{Binding SelectedObject}" ShowIcon="True" Icon="{Binding Car.BrandBadge}" IsNameReadOnly="True" Scrollable="False">
     <c:AcObjectBase.ToolBars>
       <ToolBar ToolBarTray.IsLocked="True" Band="0" BandIndex="0">
-        <Button Content="View in browser" Command="{Binding SelectedObject.ViewInBrowserCommand}" ToolTip="View setup’s page in the webbrowser (Ctrl+F)" />
-        <Button Content="Copy URL" Command="{Binding SelectedObject.CopyUrlCommand}" ToolTip="Copy URL to this setup to the clipboard (Ctrl+Alt+Page Up)" />
-        <Button Content="Share link" Command="{Binding ShareCommand}" ToolTip="Copy URL to quickly install this setup via Content Manager (Ctrl+Page Up)" />
+        <Button Content="View in browser" Command="{Binding SelectedObject.ViewInBrowserCommand}" ToolTip="{x:Static g:AppStrings.Xaml_30b3683d}" />
+        <Button Content="Copy URL" Command="{Binding SelectedObject.CopyUrlCommand}" ToolTip="{x:Static g:AppStrings.Xaml_327d8d66}" />
+        <Button Content="Share link" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Xaml_f5c3cb49}" />
       </ToolBar>
       <ToolBar Band="1" BandIndex="1">
         <Button Content="Install" Command="{Binding SelectedObject.InstallCommand}" ToolTip="Install setup (Ctrl+S)" />

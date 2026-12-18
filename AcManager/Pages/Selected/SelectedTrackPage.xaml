@@ -37,7 +37,7 @@
       </ToolBar>
       <ToolBar Band="0" BandIndex="0"
           Visibility="{Binding SelectedTrackConfiguration.AiLaneCandidateExists, ConverterParameter={StaticResource BooleanToVisibilityConverter}}">
-        <Button Content="Apply AI lane" ToolTip="New candidates to AI lanes found, apply? Current lanes, if any, will be moved to the Recycle Bin"
+        <Button Content="Apply AI lane" ToolTip="{x:Static g:AppStrings.Xaml_3eaea803}"
             Command="{Binding SelectedTrackConfiguration.ApplyAiLaneCandidatesCommand}" />
         <Separator />
         <Button Content="{x:Static g:AppStrings.Toolbar_CarSkins}" Command="{Binding ManageSkinsCommand}"
@@ -209,7 +209,7 @@
                     <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsLengthValue}" HeaderStringFormat="Parsed value: {0} m" />
                     <Separator />
                     <MenuItem Command="{Binding RecalculateLengthCommand}" Header="{x:Static g:AppStrings.CarSpecs_Recalculate}">
-                      <MenuItem.ToolTip>Recalculate track’s length from fast_lane.ai</MenuItem.ToolTip>
+                      <MenuItem.ToolTip><x:Static Member="g:AppStrings.Xaml_8d4f9719" /></MenuItem.ToolTip>
                     </MenuItem>
                     <Separator />
                     <MenuItem Command="{Binding FixFormatCommand}" CommandParameter="power" Header="{x:Static g:AppStrings.CarSpecs_FixFormat}" />
@@ -231,7 +231,7 @@
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
                     <MenuItem Command="{Binding RecalculateWidthCommand}" Header="{x:Static g:AppStrings.CarSpecs_Recalculate}">
-                      <MenuItem.ToolTip>Recalculate track’s width from fast_lane.ai</MenuItem.ToolTip>
+                      <MenuItem.ToolTip><x:Static Member="g:AppStrings.Xaml_f1025b3f" /></MenuItem.ToolTip>
                     </MenuItem>
                     <Separator />
                     <MenuItem Command="{Binding FixFormatCommand}" CommandParameter="torque" Header="{x:Static g:AppStrings.CarSpecs_FixFormat}" />
@@ -298,7 +298,7 @@
                     <MenuItem Header="Filter by similar driven distance" Command="{Binding Path=FilterCommand}" CommandParameter="driven" />
                     <Separator />
                     <MenuItem Header="Clear stats from this track" Command="{Binding Path=ClearStatsCommand}" />
-                    <MenuItem Header="Clear stats from this track (all layouts)" Command="{Binding Path=ClearStatsAllCommand}"
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_3a610215}" Command="{Binding Path=ClearStatsAllCommand}"
                         Visibility="{Binding SelectedObject.MultiLayoutMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
                   </ContextMenu>
                 </FrameworkElement.ContextMenu>
@@ -311,7 +311,7 @@
               <FrameworkElement.ContextMenu>
                 <ContextMenu>
                   <MenuItem Header="Clear stats from this track" Command="{Binding Path=ClearStatsCommand}" />
-                  <MenuItem Header="Clear stats from this track (all layouts)" Command="{Binding Path=ClearStatsAllCommand}"
+                  <MenuItem Header="{x:Static g:AppStrings.Xaml_3a610215}" Command="{Binding Path=ClearStatsAllCommand}"
                       Visibility="{Binding SelectedObject.MultiLayoutMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </ContextMenu>
               </FrameworkElement.ContextMenu>

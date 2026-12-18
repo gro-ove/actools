@@ -52,7 +52,7 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Online.UseCommunityRating}" set:Search.Keywords="appearance;ui" 
-            ToolTip="Experimental addition allowing users to rate servers. Subject to change. Restart the app after changing. In the future, if the concept works at all, more features (like sorting or hiding based on community score) will be added.">
+            ToolTip="{x:Static g:AppStrings.Xaml_f41e5251}">
           <Label Content="Participate in community server rating" />
         </CheckBox>
 
@@ -78,9 +78,9 @@
         <CheckBox IsChecked="{Binding Online.UseCachingServer}" IsEnabled="{Binding Online.CachingServerAvailable}" ToolTipService.ShowOnDisabled="True">
           <CheckBox.ToolTip>
             <DockPanel MaxWidth="300">
-              <TextBlock Text="Might be faster. Better to use with direct information loading to speed things up even more." TextWrapping="Wrap"
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_7d96a928}" TextWrapping="Wrap"
                   DockPanel.Dock="Top" />
-              <mui:BbCodeBlock Text="[b]Please note:[/b] you need to load regular server list at least once for this option to work." Margin="0 4 0 -8"
+              <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_d1b9cfee}" Margin="0 4 0 -8"
                   TextWrapping="Wrap"
                   Visibility="{Binding Online.CachingServerAvailable, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter='inverse'}" />
             </DockPanel>
@@ -101,7 +101,7 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Online.LoadServersWithMissingContent}">
-          <CheckBox.ToolTip>If you’re sure you won’t need any information about servers with missing content, disable this option to reduce pinging time (reload lists after changing)</CheckBox.ToolTip>
+          <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_a90297ca" /></CheckBox.ToolTip>
           <Label Content="{x:Static g:AppStrings.Settings_Online_ShowExtendedInformationIfContentIsMissing}" />
         </CheckBox>
 
@@ -112,7 +112,7 @@
 
         <c:MessageBlock CloseKey="search-hint" Margin="0 0 0 20">
           <mui:BbCodeBlock
-              Text="CM uses [url=&quot;https://cup.acstuff.club/&quot;]CUPv2 database[/url] to look for missing content. Please feel free to request an invite if you would like to register your content there as well." />
+              Text="{x:Static g:AppStrings.Xaml_ef5bea99}" />
         </c:MessageBlock>
 
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Lobby servers:" />
@@ -164,7 +164,7 @@
         <!-- Pinging -->
         <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Settings_Online_PingingHeader}" />
 
-        <CheckBox IsChecked="{Binding Online.PingingSingleSocket}" ToolTip="Might work faster, pings 25 servers at once">
+        <CheckBox IsChecked="{Binding Online.PingingSingleSocket}" ToolTip="{x:Static g:AppStrings.Xaml_c5610af6}">
           <Label Content="Ping with a single socket" />
         </CheckBox>
 
@@ -249,11 +249,11 @@
           <Label Content="Write server logs in files" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Online.ServerCopyConfigsToCfgFolder}" mui:LimitedService.Limited="True"
-            ToolTip="Might help with some plugins that could expect server configuration to be copied there">
-          <Label Content="Copy server configuration to “cfg” folder before starting" />
+            ToolTip="{x:Static g:AppStrings.Xaml_8a44188f}">
+          <Label Content="{x:Static g:AppStrings.Xaml_51055a35}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Online.ServerLogsCmFormat}" IsEnabled="{Binding Online.ServerLogsSave}" mui:LimitedService.Limited="True"
-            ToolTip="CM format means each line would also get a prefix with time and message type">
+            ToolTip="{x:Static g:AppStrings.Xaml_48cc08f1}">
           <Label Content="Use CM format for logs" />
         </CheckBox>
         <DockPanel IsEnabled="{Binding Online.ServerLogsSave}">
@@ -268,11 +268,11 @@
               DisplayMemberPath="DisplayName" IsEditable="False" mui:LimitedService.Limited="True" />
         </DockPanel>
         <CheckBox IsChecked="{Binding Online.ServerPresetsUpdateDataAutomatically}" mui:LimitedService.Limited="True">
-          <Label Content="Update server’s data automatically before starting server" />
+          <Label Content="{x:Static g:AppStrings.Xaml_1bc1b25a}" />
         </CheckBox>
         <!--<CheckBox IsChecked="{Binding Online.ServerPresetsFitInFewerTabs}" mui:LimitedService.Limited="True"
-            ToolTip="You might want to enable this option if you run Content Manager fullscreen. Also, just in case, shortcuts Alt+F1…Alt+F5 allow you to switch between those tabs quickly.">
-          <Label Content="Combine together main, assists, conditions and sessions tabs" />
+            ToolTip="{x:Static g:AppStrings.Xaml_81e0b791}">
+          <Label Content="{x:Static g:AppStrings.Xaml_0c55c215}" />
         </CheckBox>-->
       </StackPanel>
 

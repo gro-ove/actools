@@ -1113,4 +1113,49 @@
   <data name="WeatherSelection_Controller" xml:space="preserve">
     <value>控制器</value>
   </data>
+  <data name="Xaml_fcddf422" xml:space="preserve">
+    <value>对于带压力传感器刹车的新款方向盘，gamma 应设为 100%</value>
+  </data>
+  <data name="Xaml_8889c011" xml:space="preserve">
+    <value>启用此选项后，Content Manager 将调整 [mono]STEER/SCALE[/mono] 数值，确保虚拟方向盘与控制器同步。[br][br]唯一缺点：转弯半径会增大，因为虚拟方向盘无法转到超出你方向盘量程的角度。</value>
+  </data>
+  <data name="Xaml_ac436d1c" xml:space="preserve">
+    <value>自动调整行程以匹配车辆的方向盘锁止角度</value>
+  </data>
+  <data name="Xaml_99a99cec" xml:space="preserve">
+    <value>方向盘按键（辅助；需绑定键盘按键）</value>
+  </data>
+  <data name="Xaml_202297df" xml:space="preserve">
+    <value>速度快得多，但浏览器无法半透明，因此你可能需要为 SRS 使用一些自定义 CSS 来修复</value>
+  </data>
+  <data name="Xaml_2fdb92f9" xml:space="preserve">
+    <value>WinForms 模式（可能需要重启）</value>
+  </data>
+  <data name="Xaml_ebe51bc7" xml:space="preserve">
+    <value>请注意，大部分广告会被过滤掉，而 [b]广告是人们为服务器付费的来源[/b]。另一方面，这种 Chromium 到 WPF 的集成比普通 Chromium 浏览器慢好几倍，因此在某些情况下可能仍是必要的。</value>
+  </data>
+  <data name="Xaml_b6c6b797" xml:space="preserve">
+    <value>过滤第三方脚本（不推荐，可能导致部分功能异常，但在遇到性能问题时或许有帮助）</value>
+  </data>
+  <data name="Xaml_59c20c82" xml:space="preserve">
+    <value>启用 SSLR 或 SSAO 时用于平滑各分块</value>
+  </data>
+  <data name="Xaml_cbc3efc4" xml:space="preserve">
+    <value>如果你要制作超大尺寸截图，合并分块可能需要相当多的内存——例如生成 30720×17280 的图片需要 4 GB 内存。你可以在这里指定 ImageMagick 允许使用的内存上限，以及内存不足时临时文件的存放位置，以便继续处理。</value>
+  </data>
+  <data name="Xaml_39af8d86" xml:space="preserve">
+    <value>CM Workshop 目前不可用</value>
+  </data>
+  <data name="Xaml_1d271dd7" xml:space="preserve">
+    <value>此账户尚未完成注册，需要先设置密码</value>
+  </data>
+  <data name="Xaml_6a99d921" xml:space="preserve">
+    <value>要引用捕获的文本，请使用“\1”语法（数字为组号）</value>
+  </data>
+  <data name="Xaml_62468f55" xml:space="preserve">
+    <value>你本不该看到这个页面，说明出了严重错误</value>
+  </data>
+  <data name="Xaml_ee20297a" xml:space="preserve">
+    <value>应用会尝试按升序排列涂装，同时遵守筛选条件，并在需要时保持随机打乱</value>
+  </data>
 </root>

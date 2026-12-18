@@ -154,7 +154,7 @@
             <Label Content="Packed archive:" />
             <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Right" Fill="{DynamicResource Error}" Stretch="Uniform"
                 Margin="8 0 4 0" VerticalAlignment="Center" Visibility="{Binding FileIsMissing, Converter={StaticResource BooleanToVisibilityConverter}}"
-                ToolTip="File is missing! Select “Repack” from the menu on the right or select an existing archive." />
+                ToolTip="{x:Static g:AppStrings.Xaml_e831cd7c}" />
             <TextBlock Text="{Binding Size, Converter={StaticResource FileSizeConverter}}" Margin="8 0 0 0" DockPanel.Dock="Right"
                 Visibility="{Binding ShareMode, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter={x:Static local:ShareMode.Directly}}"
                 VerticalAlignment="Center" Style="{StaticResource Small}" />
@@ -185,7 +185,7 @@
             </mui:ContextMenuButton>
             <Label Content="Version required:" />
             <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Right" Fill="{DynamicResource Error}" Stretch="Uniform"
-                Margin="8 0 4 0" VerticalAlignment="Center" ToolTip="Version is different to installed content"
+                Margin="8 0 4 0" VerticalAlignment="Center" ToolTip="{x:Static g:AppStrings.Xaml_002bbd9d}"
                 Visibility="{Binding VersionsDiffer, Converter={StaticResource BooleanToVisibilityConverter}}" />
             <mui:BetterTextBox Text="{Binding Version}" Placeholder="Any" Style="{StaticResource Borderless.Small}" />
           </DockPanel>
@@ -218,7 +218,7 @@
 
           <CheckBox IsChecked="{Binding SelectedObject.ProvideDetails}">
             <Label>
-              <TextBlock Text="Provide extra details about the server, such as links to extra content, assists or description" TextWrapping="Wrap" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_9828202f}" TextWrapping="Wrap" />
             </Label>
           </CheckBox>
 
@@ -238,10 +238,10 @@
             <StackPanel mui:Switch.When="{x:Static t:ServerPresetDetailsMode.ViaNameIdentifier}" Style="{StaticResource SettingsPanel}" Margin="0">
               <c:MessageBlock Margin="0 0 0 28">
                 <mui:BbCodeBlock
-                    Text="Content Manager will add a few extra symbols to server name, and then apps on client machines will use them to get a full description. Doesn’t require any scripts to run, works everywhere. A bit less functional, but provides all the important details.[br][br]To share extra cars and track, you can provide links to download them." />
+                    Text="{x:Static g:AppStrings.Xaml_5fad5233}" />
               </c:MessageBlock>
 
-              <DockPanel ToolTip="Will be updated automatically on saving if needed">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_51387a70}">
                 <Label Content="Details ID:" />
                 <mui:BetterTextBox Text="{Binding SelectedObject.DetailsNamePiece, Mode=OneWay}" Placeholder="{x:Static t:ToolsStrings.Common_None}"
                     IsReadOnly="True" />
@@ -251,7 +251,7 @@
             <StackPanel mui:Switch.When="{x:Static t:ServerPresetDetailsMode.ViaWrapper}" Style="{StaticResource SettingsPanel}" Margin="0">
               <c:MessageBlock Margin="0 0 0 28">
                 <mui:BbCodeBlock
-                    Text="AC Server Wrapper is a small script which wraps around acServer, starts another HTTP-server next to it and provides more detailed responses. It allows clients to download missing content and control server remotely. It’s a fully open-source side-project and still heavily WIP, more information might be found [url=&quot;https://github.com/gro-ove/ac-server-wrapper&quot;]here[/url].[br][br]To share extra cars and track, you can either provide links to download or share them from the server." />
+                    Text="{x:Static g:AppStrings.Xaml_a956f722}" />
               </c:MessageBlock>
 
               <DockPanel>
@@ -265,17 +265,17 @@
           <DockPanel>
             <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.DetailsDescription}" AcceptsReturn="True" TextWrapping="Wrap"
                 Placeholder="{x:Static t:ToolsStrings.Common_None}" Height="120" DockPanel.Dock="Bottom" Margin="20 8 0 0" />
-            <Label Content="Server description (both BB-codes and emojis are allowed):" HorizontalAlignment="Left" Width="300" />
+            <Label Content="{x:Static g:AppStrings.Xaml_d0cb8bc9}" HorizontalAlignment="Left" Width="300" />
           </DockPanel>
 
           <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Downloading missing content" />
 
-          <CheckBox IsChecked="{Binding SelectedObject.DetailsDownloadPasswordOnly}" ToolTip="Do not allow to download missing content if password is invalid"
+          <CheckBox IsChecked="{Binding SelectedObject.DetailsDownloadPasswordOnly}" ToolTip="{x:Static g:AppStrings.Xaml_9799af5c}"
               Background="Transparent">
-            <Label Content="Allow downloading only with correct password" />
+            <Label Content="{x:Static g:AppStrings.Xaml_d6781d49}" />
           </CheckBox>
 
-          <DockPanel ToolTip="Set some limit if you want for clients downloading content from the server to not take all bandwidth" Background="Transparent"
+          <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_3de0a886}" Background="Transparent"
               Visibility="{Binding SelectedObject.DetailsMode, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter={x:Static t:ServerPresetDetailsMode.ViaWrapper}}">
             <mui:ValueLabel Padding="8 0 0 0" Value="{Binding SelectedObject.DisplayWrapperDownloadSpeedLimit}" Background="Transparent" Content="Speed limit" />
             <Slider Minimum="0" Maximum="1" TickPlacement="BottomRight" TickFrequency="0.1">

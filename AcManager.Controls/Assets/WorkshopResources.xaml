@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:data="clr-namespace:AcManager.Workshop.Data;assembly=AcManager.Workshop" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:c="clr-namespace:AcManager.Controls" xmlns:services="clr-namespace:AcManager.Controls.Services" xmlns:ws="http://acstuff.club/app/workshop"
     xmlns:t="http://acstuff.club/app/tools">
@@ -24,7 +24,7 @@
         <DockPanel>
           <Path Data="{StaticResource AlertIconData}" Width="16" Height="16" Fill="{DynamicResource Error}" Stretch="Uniform" DockPanel.Dock="Left"
               VerticalAlignment="Top" Margin="0 4 8 0" />
-          <TextBlock Margin="0 0 0 4" Text="CM Workshop is not available at the moment" Style="{StaticResource Heading2}" DockPanel.Dock="Top" />
+          <TextBlock Margin="0 0 0 4" Text="{x:Static c:ControlsStrings.Xaml_39af8d86}" Style="{StaticResource Heading2}" DockPanel.Dock="Top" />
           <TextBlock Text="Please, check your internet connection." Style="{StaticResource Small}" />
         </DockPanel>
         <mui:AsyncButton Command="{Binding RefreshCommand}" Content="Try again" />
@@ -62,7 +62,7 @@
 
       <mui:SpacingStackPanel x:Name="AuthorizedForm" mui:FallbackSwitch.Value="{Binding IsAccountVirtual}" Spacing="8">
         <TextBlock Text="{Binding AuthorizedAs.Username, StringFormat='{}Signed in as {0}'}" />
-        <TextBlock Text="This account is not fully registered, you need to set a password first" />
+        <TextBlock Text="{x:Static c:ControlsStrings.Xaml_1d271dd7}" />
         <mui:AsyncButton Content="Set password" Command="{Binding UpgradeUserCommand}" />
       </mui:SpacingStackPanel>
 

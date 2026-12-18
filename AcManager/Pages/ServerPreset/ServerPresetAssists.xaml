@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:AcManager.Pages.ServerPreset"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d"
-    d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}">
+    d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -28,7 +28,7 @@
         <Label Content="TC:" />
         <ComboBox ItemsSource="{x:Static local:SelectedPage.AssistStates}" SelectedItem="{Binding TractionControl}" />
       </DockPanel>
-      <CheckBox IsChecked="{Binding StabilityControl}" ToolTip="AI will help you control the car if enabled">
+      <CheckBox IsChecked="{Binding StabilityControl}" ToolTip="{x:Static g:AppStrings.Xaml_55f3ae13}">
         <Label Content="Stability control" />
       </CheckBox>
       <CheckBox IsChecked="{Binding AutoClutch}">
@@ -100,7 +100,7 @@
         </ComboBox>
       </DockPanel>
       <CheckBox IsChecked="{Binding RaceGasPenaltyDisabled}"
-          ToolTip="Flag it if you want to disable race Gas Penalty. Cuts will be registered on result JSONs.">
+          ToolTip="{x:Static g:AppStrings.Xaml_6b5e5ced}">
         <Label Content="Disable gas cut penalty" />
       </CheckBox>
     </StackPanel>

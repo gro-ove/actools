@@ -227,12 +227,12 @@
           <Label Content="{x:Static g:AppStrings.Settings_Drive_AllowDecimalValuesForTrackState}" />
         </CheckBox>
 
-        <DockPanel ToolTip="Used when selecting randomized combination (Alt+R)">
+        <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_049b82bd}">
           <Label Content="Filter for random tracks" />
           <mui:BetterTextBox Text="{Binding Drive.QuickDriveRandomizeTrackFilter}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
 
-        <DockPanel ToolTip="Used when selecting randomized combination (Alt+R)">
+        <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_049b82bd}">
           <Label Content="Filter for random cars" />
           <mui:BetterTextBox Text="{Binding Drive.QuickDriveRandomizeCarFilter}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
@@ -240,7 +240,7 @@
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Quick Drive advanced tweaks:" />
 
         <CheckBox IsChecked="{Binding Drive.QuickDriveAiLimitations}" set:Search.Keywords="quick;drive;trackday"
-            ToolTip="Very experimental feature which might be removed later">
+            ToolTip="{x:Static g:AppStrings.Xaml_4d874b10}">
           <Label>
             <DockPanel Style="{x:Null}">
               <TextBlock Text="Enable AI limitations" />
@@ -250,7 +250,7 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Drive.QuickDriveAllowCustomData}"
-            ToolTip="If found, temporary replace packed data by unpacked; for more information, go to About section and look for Custom Car Data post"
+            ToolTip="{x:Static g:AppStrings.Xaml_93c71ee7}"
             set:Search.Keywords="quick;drive;modding">
           <Label>
             <DockPanel Style="{x:Null}">
@@ -261,10 +261,10 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Drive.QuickDriveAllowExtendedPhysics}"
-            ToolTip="Please use carefully, it’s very experimental; if any issues would arrive, run Steam integrity check"
+            ToolTip="{x:Static g:AppStrings.Xaml_11110292}"
             set:Search.Keywords="quick;drive;modding">
           <Label>
-            <TextBlock Text="Allow to use patch car’s data to activate extended physics" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_b7e39d83}" />
           </Label>
         </CheckBox>
 
@@ -342,7 +342,7 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Drive.ShowCspSettingsWithShortcut}">
-          <Label Content="Show CSP settings with Ctrl+Alt+~ shortcut" />
+          <Label Content="{x:Static g:AppStrings.Xaml_9229c82c}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Drive.MonitorFramesPerSecond}" IsEnabled="{Binding Drive.WatchForSharedMemory}">

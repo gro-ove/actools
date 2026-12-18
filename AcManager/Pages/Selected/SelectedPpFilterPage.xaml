@@ -41,13 +41,13 @@
         <mui:BooleanSwitch.False>
           <c:MessageBlock CloseKey="csp-info" Margin="0 0 0 20">
             <mui:BbCodeBlock
-                Text="With [url=&quot;https://acstuff.club/patch/&quot;]Custom Shaders Patch[/url] you can create and edit filters in-game, seeing changes live." />
+                Text="{x:Static g:AppStrings.Xaml_f48a3925}" />
           </c:MessageBlock>
         </mui:BooleanSwitch.False>
         <mui:BooleanSwitch.True>
           <c:MessageBlock CloseKey="kunos-pp-filter" Margin="0 0 0 20">
             <mui:BbCodeBlock
-                Text="This is one of built-in PP-filters. Instead of editing it, please consider making a copy and editing it." />
+                Text="{x:Static g:AppStrings.Xaml_1dc85258}" />
           </c:MessageBlock>
         </mui:BooleanSwitch.True>
       </mui:BooleanSwitch>

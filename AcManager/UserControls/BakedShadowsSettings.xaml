@@ -36,12 +36,12 @@
         <Slider Minimum="0" Maximum="100" Value="{Binding Ambient, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" TickFrequency="10"
             TickPlacement="None" IsSnapToTickEnabled="False" />
       </DockPanel>
-      <DockPanel ToolTip="For shadows casted by surfaces facing away from a spotlight">
+      <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_9741c965}">
         <mui:ValueLabel Value="{Binding ShadowBiasCullFront}" DockPanel.Dock="Top" Content="Bias (first)" Postfix="%" />
         <Slider Minimum="-100" Maximum="100" Value="{Binding ShadowBiasCullFront, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}"
             TickFrequency="20" TickPlacement="None" IsSnapToTickEnabled="False" />
       </DockPanel>
-      <DockPanel ToolTip="For shadows casted by surfaces facing a spotlight">
+      <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_0ef0c3c5}">
         <mui:ValueLabel Value="{Binding ShadowBiasCullBack}" DockPanel.Dock="Top" Content="Bias (second)" Postfix="%" />
         <Slider Minimum="0" Maximum="200" Value="{Binding ShadowBiasCullBack, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}"
             TickFrequency="20" TickPlacement="None" IsSnapToTickEnabled="False" />
@@ -52,16 +52,16 @@
         <mui:ValueLabel Value="{Binding Iterations}" DockPanel.Dock="Top" Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadows_Iterations}" />
         <Slider Minimum="100" Maximum="10000" Value="{Binding Iterations}" TickFrequency="1980" TickPlacement="None" IsSnapToTickEnabled="False" />
       </DockPanel>
-      <DockPanel ToolTip="Set it to higher value to avoid artefacts on UV mapping borders while viewed from far">
+      <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_323ee1c1}">
         <mui:ValueLabel Value="{Binding Padding}" DockPanel.Dock="Top" Content="Padding" />
         <Slider Minimum="0" Maximum="10" Value="{Binding Padding}" TickFrequency="2" TickPlacement="None" IsSnapToTickEnabled="False" />
       </DockPanel>
-      <DockPanel ToolTip="Be careful with pixel density if you need a high-resolution (≥4K) AO map">
+      <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_6ddea0bb}">
         <mui:ValueLabel Value="{Binding PixelDensity}" DockPanel.Dock="Top" Content="Pixel density" />
         <Slider Minimum="1" Maximum="8" Value="{Binding PixelDensity, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" TickFrequency="1"
             TickPlacement="None" IsSnapToTickEnabled="False" />
       </DockPanel>
-      <DockPanel ToolTip="Higher values won’t change too much since there are a lot of shadows being casted">
+      <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_bb6776c9}">
         <Label Content="Shadow maps’ resolution:" DockPanel.Dock="Top" Margin="0 0 0 2" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding ShadowMapSizeSetting}" ItemsSource="{x:Static cs:DarkRendererSettings.ShadowResolutions}"
             DisplayMemberPath="DisplayName" Margin="0 0 0 4" />
@@ -72,7 +72,7 @@
       <CheckBox IsChecked="{Binding FullyTransparent}">
         <Label Content="Fully transparent" />
       </CheckBox>
-      <CheckBox IsChecked="{Binding UseDxt5}" ToolTip="If disabled, CM would save AO in Luminance+Alpha 8.8 format, which is two times heavier">
+      <CheckBox IsChecked="{Binding UseDxt5}" ToolTip="{x:Static g:AppStrings.Xaml_5db08546}">
         <Label Content="Use DXT5 compression for DDS" />
       </CheckBox>
     </mui:SpacingStackPanel>

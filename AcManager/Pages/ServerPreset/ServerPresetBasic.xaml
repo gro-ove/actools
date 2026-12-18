@@ -83,28 +83,28 @@
               </MultiBinding>
             </TextBlock.Text>
           </TextBlock>
-          <DockPanel ToolTip="Set a password if you want a private server" Margin="0 20 0 8">
+          <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_afb6f41e}" Margin="0 20 0 8">
             <Label Content="{x:Static g:AppStrings.Online_PasswordLabel}" />
             <mui:BetterTextBox Text="{Binding SelectedObject.Password}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
           </DockPanel>
           <DockPanel>
             <DockPanel.ToolTip>
-              <mui:BbCodeBlock>Use it while joining the server or enter it later with “/admin [i]password[/i]”; use “/help” to see the list of commands</mui:BbCodeBlock>
+              <mui:BbCodeBlock><x:Static Member="g:AppStrings.Xaml_161a33c1" /></mui:BbCodeBlock>
             </DockPanel.ToolTip>
             <Label Content="Admin password:" />
             <mui:BetterTextBox Text="{Binding SelectedObject.AdminPassword}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
           </DockPanel>
           <CheckBox IsChecked="{Binding SelectedObject.ShowOnLobby}"
-              ToolTip="Disable if you want for users to join directly through IP (or using LAN connection)">
+              ToolTip="{x:Static g:AppStrings.Xaml_d20f66ac}">
             <Label Content="Public server (show in the lobby)" />
           </CheckBox>
-          <CheckBox IsChecked="{Binding SelectedObject.ShowOnCmLobby}" ToolTip="Might be less crowded than the main lobby"
+          <CheckBox IsChecked="{Binding SelectedObject.ShowOnCmLobby}" ToolTip="{x:Static g:AppStrings.Xaml_9769d99e}"
               Visibility="{Binding HasCmLobbies, Source={x:Static t:ThirdPartyOnlineSourcesManager.Instance}, Converter={StaticResource BooleanToVisibilityConverter}}">
             <Label Content="CM public server (show in the CM lobby)" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SelectedObject.DisableChecksums}"
-              ToolTip="With integrity verification disabled clients will be able to modify their versions of cars and tracks and get an unfair advantage">
-            <Label Content="Disable integrity verification (not recommended)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_4561d08b}">
+            <Label Content="{x:Static g:AppStrings.Xaml_20507eeb}" />
           </CheckBox>
           <DockPanel Margin="0 20 0 8">
             <Label Content="Welcome msg file:" />
@@ -125,22 +125,22 @@
         </StackPanel>
 
         <StackPanel Grid.Column="1" Style="{StaticResource SettingsCompactPanel}">
-          <DockPanel ToolTip="Remember to open this port on your firewall">
+          <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_eb543362}">
             <Label Content="UDP port:" />
             <mui:BetterTextBox Text="{Binding SelectedObject.UdpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
                 Maximum="65535" />
           </DockPanel>
-          <DockPanel ToolTip="Remember to open this port on your firewall">
+          <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_eb543362}">
             <Label Content="TCP port:" />
             <mui:BetterTextBox Text="{Binding SelectedObject.TcpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
                 Maximum="65535" />
           </DockPanel>
-          <DockPanel ToolTip="Remember to open this port on your firewall">
+          <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_eb543362}">
             <Label Content="HTTP port:" />
             <mui:BetterTextBox Text="{Binding SelectedObject.HttpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
                 Maximum="65535" />
           </DockPanel>
-          <DockPanel ToolTip="Higher value provides better multiplayer quality, but requires a more powerful connection">
+          <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_5163a6f1}">
             <mui:ValueLabel Value="{Binding SelectedObject.SendIntervalHz}" Postfix=" Hz" Content="Packets" />
             <Slider Minimum="10" Maximum="60" Value="{Binding SelectedObject.SendIntervalHz}" TickFrequency="10" TickPlacement="BottomRight" />
           </DockPanel>
@@ -155,7 +155,7 @@
           </DockPanel>
 
           <TextBlock Text="Custom Shaders Patch:" Style="{StaticResource SettingsPanel.Heading2}" />
-          <CheckBox IsChecked="{Binding SelectedObject.CspRequired}" ToolTip="If CSP is not installed, track would be shown as not available">
+          <CheckBox IsChecked="{Binding SelectedObject.CspRequired}" ToolTip="{x:Static g:AppStrings.Xaml_ee2e176a}">
             <Label Content="Require CSP to join" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SelectedObject.CspExtendedCarsPhysics}" ToolTip="Available starting with build 2000"
@@ -191,7 +191,7 @@
           <Button Click="CspExtendedConfigClick" Content="Extra options" Margin="0 0 0 8"
               IsEnabled="{Binding SelectedObject.RequiredCspVersion, Converter={StaticResource MoreConverter}, ConverterParameter=1265}"
               ToolTipService.ShowOnDisabled="True"
-              ToolTip="Here you can define some extra options for Custom Shaders Patch, available starting with build 1266 (v0.1.69)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_7f41a37f}" />
         </StackPanel>
       </Grid>
     </StackPanel>

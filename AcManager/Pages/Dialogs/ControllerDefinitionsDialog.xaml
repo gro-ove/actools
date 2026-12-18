@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:di="clr-namespace:AcManager.Pages.Dialogs" xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d" Title="{Binding Device.DisplayName}"
     d:DataContext="{d:DesignInstance di:ControllerDefinitionsDialog+ViewModel}" MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}"
-    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MinWidth="200" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ContentMargin="0 0 0 -42">
+    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MinWidth="200" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ContentMargin="0 0 0 -42" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <DataTemplate x:Key="RecommendedNameTemplate" DataType="{x:Type di:ControllerDefinitionsDialog+RecommendedName}">
@@ -20,7 +20,7 @@
   </mui:ModernDialog.Resources>
   <mui:ModernDialog.ButtonsRowContent>
     <CheckBox VerticalAlignment="Center" IsChecked="{mui:Stored 'ControllerDefinitionsDialog.ShareNames=False'}" Background="Transparent"
-        ToolTip="Enable this option to help other CM users to get proper definitions">
+        ToolTip="{x:Static g:AppStrings.Xaml_68e059d6}">
       <Label Content="Upload labels to improve CM" Margin="0 0 8 0" />
     </CheckBox>
   </mui:ModernDialog.ButtonsRowContent>
@@ -28,7 +28,7 @@
   <DockPanel>
 
     <DockPanel Background="Transparent" Dock="Top" Margin="0 0 0 20"
-        ToolTip="It’s better to keep it short. For example, “Logitech G29” instead of “Logitech G29 Driving Force Racing Wheel USB”">
+        ToolTip="{x:Static g:AppStrings.Xaml_225e934a}">
       <Label Content="Name:" Width="80" VerticalAlignment="Center" />
       <mui:BetterTextBox Text="{Binding DeviceName}" Placeholder="{Binding DefaultDeviceName}" />
     </DockPanel>
@@ -53,7 +53,7 @@
               HorizontalAlignment="Left" />
         </DockPanel>
         <TextBlock Text="Extra symbols:" Style="{StaticResource Heading2}" Margin="0 20 0 8" DockPanel.Dock="Bottom"
-            ToolTip="Works as virtual keyboard, or you can click any button to copy a symbol" />
+            ToolTip="{x:Static g:AppStrings.Xaml_84b50d95}" />
 
         <TextBlock Text="Axis:" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <DataGrid ItemsSource="{Binding Axis}" Style="{StaticResource DataGrid.Lite}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"

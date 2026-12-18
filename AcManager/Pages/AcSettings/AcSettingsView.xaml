@@ -41,7 +41,7 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Gameplay.DownshiftProtectionNotification}">
-          <Label Content="Display downshift protection notification" />
+          <Label Content="{x:Static g:AppStrings.Xaml_4eae6349}" />
         </CheckBox>
 
         <!-- Camera -->

@@ -48,7 +48,7 @@
         <Button Content="Fix lighting for 360° panorama showroom" Command="{Binding FixLightingCommand}">
           <Button.ToolTip>
             <mui:BbCodeBlock MaxWidth="480"
-                Text="To solve lighting issues (when only half of panorama is lit by sun), CM will redirect normals up, as in Kunos showrooms.[br][br]Original version will be moved to the Recycle Bin." />
+                Text="{x:Static g:AppStrings.Xaml_5d534a95}" />
           </Button.ToolTip>
         </Button>
       </ToolBar>

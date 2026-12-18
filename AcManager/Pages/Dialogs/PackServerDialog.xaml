@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:dialogs="clr-namespace:AcManager.Pages.Dialogs" xmlns:c="http://acstuff.club/app/controls" xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d"
-    Title="{Binding Server.DisplayName, StringFormat='{}Pack {0}'}" d:DataContext="{d:DesignInstance dialogs:PackServerDialog+ViewModel}">
+    Title="{Binding Server.DisplayName, StringFormat='{}Pack {0}'}" d:DataContext="{d:DesignInstance dialogs:PackServerDialog+ViewModel}" xmlns:g="clr-namespace:AcManager">
 
   <mui:SpacingStackPanel Spacing="8" Orientation="Vertical">
     <c:PropertiesGrid VerticalSpacing="8" Columns="2" VerticalAlignment="Top" WithoutMarginForEmptyLabels="True">
@@ -20,7 +20,7 @@
 
       <CheckBox IsChecked="{Binding PackIntoSingle}" VerticalAlignment="Center" Margin="0 -2 0 2"
           IsEnabled="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static t:ServerPresetPackMode.Windows}}"
-          ToolTip="Installed and associated with .EVB-files Enigma Virtual Box is required. Only for Windows without Wrapper enabled.">
+          ToolTip="{x:Static g:AppStrings.Xaml_cbfae41e}">
         <Label>
           <DockPanel>
             <TextBlock Text="Pack into single exe-file" />

@@ -158,7 +158,7 @@
     <mui:SpacingStackPanel Spacing="4" Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 20 20 20">
       <c:UserPresetsControl x:Name="UserPresetsControl" UserPresetable="{Binding Presets}" />
       <Button Content="Combine presets to multi-desktop preset" Command="{Binding CombinePresetsCommand}"
-          ToolTip="Use it if you want to switch between several presets during the race. But keep in mind that all used apps will be enabled and loaded." />
+          ToolTip="{x:Static g:AppStrings.Xaml_76ac1098}" />
     </mui:SpacingStackPanel>
   </Grid>
 </UserControl>

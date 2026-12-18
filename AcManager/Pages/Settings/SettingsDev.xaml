@@ -1,7 +1,7 @@
 ﻿<UserControl x:Class="AcManager.Pages.Settings.SettingsDev" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:t="http://acstuff.club/app/tools"
-    xmlns:settings="clr-namespace:AcManager.Pages.Settings" mc:Ignorable="d" d:DataContext="{d:DesignInstance settings:SettingsDev+ViewModel}">
+    xmlns:settings="clr-namespace:AcManager.Pages.Settings" mc:Ignorable="d" d:DataContext="{d:DesignInstance settings:SettingsDev+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Assets/SettingsSpecific.xaml" />
   </UserControl.Resources>
@@ -9,7 +9,7 @@
     <StackPanel Style="{StaticResource SettingsPanel}">
       <DockPanel>
         <Label Content="User-entered years:" />
-        <Button Command="{Binding SendYearsCommand}" Content="Send" ToolTip="Please, help us extend database with years" />
+        <Button Command="{Binding SendYearsCommand}" Content="Send" ToolTip="{x:Static g:AppStrings.Xaml_23123dc7}" />
       </DockPanel>
 
       <DockPanel>
@@ -20,7 +20,7 @@
       <DockPanel>
         <Label Content="Sidekick databases:" />
         <Button Command="{Binding UpdateSidekickDatabaseCommand}" Content="Update both"
-            ToolTip="Update tyres and brakes information for all cars installed and enabled" />
+            ToolTip="{x:Static g:AppStrings.Xaml_169bd807}" />
       </DockPanel>
 
       <DockPanel>
@@ -29,8 +29,8 @@
       </DockPanel>
 
       <CheckBox IsChecked="{Binding RateCars, Source={x:Static t:SettingsHolder.Content}}">
-        <CheckBox.ToolTip>Might help to check quality of modded cars</CheckBox.ToolTip>
-        <Label Content="While analyzing, check some extra cars’ details" />
+        <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_0825d48d" /></CheckBox.ToolTip>
+        <Label Content="{x:Static g:AppStrings.Xaml_a3c0fdc0}" />
       </CheckBox>
     </StackPanel>
   </ScrollViewer>

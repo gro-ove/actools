@@ -75,7 +75,7 @@
 
         <c:MessageBlock set:Search.Include="False">
           <mui:BbCodeBlock>
-            <mui:BbCodeBlock.Text>If you’re making mods and want your icon to be shown there as well, please, [url=&quot;https://acstuff.club/app/#contacts&quot;]contact us[/url] or send a pull request [url=&quot;https://github.com/gro-ove/actools-data/tree/master/Origin%20Icons&quot;]here[/url].</mui:BbCodeBlock.Text>
+            <mui:BbCodeBlock.Text><x:Static Member="g:AppStrings.Xaml_feeec788" /></mui:BbCodeBlock.Text>
           </mui:BbCodeBlock>
         </c:MessageBlock>
 
@@ -199,11 +199,11 @@
         </CheckBox>
 
         <CheckBox set:Search.Keywords="display;cars;skins" IsChecked="{Binding Holder.CarSkinsUsePngPreview}">
-          <Label Content="Use “preview.png” instead of “preview.jpg” if exists" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8444cb06}" />
         </CheckBox>
 
         <CheckBox set:Search.Keywords="cars;skins" IsChecked="{Binding Holder.SkinsCacheNames}">
-          <CheckBox.ToolTip>With caching CM wouldn’t need to load skin JSON files later when it would only need a name, speeding things up. Might have side effects if you edit skins outside of CM.</CheckBox.ToolTip>
+          <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_f7f9aa45" /></CheckBox.ToolTip>
           <Label>
             <Label.Content>Cache skin names</Label.Content>
           </Label>
@@ -242,7 +242,7 @@
               <ToolTip>
                 <ToolTip.Content>
                   <TextBlock MaxWidth="400" TextWrapping="Wrap"
-                      Text="Registries are websites providing information about new versions. If you want to create your own, please let me know, and I’ll describe it in detail." />
+                      Text="{x:Static g:AppStrings.Xaml_38a68316}" />
                 </ToolTip.Content>
               </ToolTip>
             </mui:BetterTextBox.ToolTip>

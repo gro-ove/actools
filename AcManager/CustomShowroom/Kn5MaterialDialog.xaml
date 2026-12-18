@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
     xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" mc:Ignorable="d" Title="Car material"
     d:DataContext="{d:DesignInstance customShowroom:Kn5MaterialDialog+ViewModel}" Loaded="OnLoaded" Unloaded="OnUnloaded" WindowStartupLocation="CenterScreen"
-    MaxWidth="640" Topmost="False" SizeToContent="Height" Width="640">
+    MaxWidth="640" Topmost="False" SizeToContent="Height" Width="640" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -168,7 +168,7 @@
 
         <c:MessageBlock Margin="0 16 0 0" Visibility="{Binding ChangeMaterialCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}">
           <mui:BbCodeBlock
-              Text="Here, you can change only numerical values for shaders, but it should be enough to fix shaders for old cars (which are less reflective then they should). Firstly, I recommend to load some Kunos cars and same their values using presets control beneath. Then, just load saved preset for an old car you want to update and you’ll get perfect values.[br][br]By the way, those presets are compatible with [url=&quot;https://ascobash.wordpress.com/2015/07/22/kseditor/&quot;]patched KsEditor’s[/url] material library." />
+              Text="{x:Static g:AppStrings.Xaml_aec075b8}" />
         </c:MessageBlock>
       </mui:SpacingStackPanel>
     </mui:ReferenceSwitch.NonNull>
@@ -183,7 +183,7 @@
           <MenuItem Command="{Binding RenameCommand}" Header="Rename material" />
           <MenuItem Command="{Binding ForkCommand}" Header="{Binding Material.Name}" HeaderStringFormat="Fork material for mesh “{0}”"
               Visibility="{Binding Material, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}"
-              IsEnabled="{Binding IsForkAvailable}" ToolTip="Fork material to be used only for this mesh" />
+              IsEnabled="{Binding IsForkAvailable}" ToolTip="{x:Static g:AppStrings.Xaml_1c8db270}" />
         </mui:ButtonWithComboBox.MenuItems>
       </mui:ButtonWithComboBox>
     </mui:SpacingStackPanel>

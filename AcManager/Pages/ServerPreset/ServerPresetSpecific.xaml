@@ -180,7 +180,7 @@
                 </mui:BooleanSwitch>
               </DockPanel>
 
-              <DockPanel ToolTip="Repeat race with reversed grid; top X position or −1 for all valid positions">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_b5899318}">
                 <mui:ValueLabel Value="{Binding ReversedGridRacePositions}" Content="Reversed grid" HorizontalAlignment="Left" Margin="0 8 0 0" />
               </DockPanel>
 

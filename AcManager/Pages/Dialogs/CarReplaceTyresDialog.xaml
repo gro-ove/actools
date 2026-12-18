@@ -53,13 +53,13 @@
               </mui:BooleanSwitch.Value>
               <mui:SpacingStackPanel Background="{DynamicResource DarkStripeBackground}" TextBlock.Foreground="{DynamicResource DarkStripeText}">
                 <DockPanel Visibility="{Binding DifferentTyres, Converter={StaticResource BooleanToVisibilityConverter}}" Background="Transparent" Margin="4 2">
-                  <DockPanel.ToolTip>Different tyres might cause car to drive badly and unexpectedly</DockPanel.ToolTip>
+                  <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_1539dbe1" /></DockPanel.ToolTip>
                   <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                       Margin="2 2 4 0" VerticalAlignment="Center" />
                   <TextBlock Text="Different tyres" FontSize="10" />
                 </DockPanel>
                 <DockPanel Visibility="{Binding Dublicate, Converter={StaticResource BooleanToVisibilityConverter}}" Background="Transparent" Margin="4 2">
-                  <DockPanel.ToolTip>This set is exact copy of some previous one, it won’t be saved</DockPanel.ToolTip>
+                  <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_e49df22e" /></DockPanel.ToolTip>
                   <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                       Margin="2 2 4 0" VerticalAlignment="Center" />
                   <TextBlock Text="Dublicate" FontSize="10" />
@@ -240,7 +240,7 @@
                   Visibility="{Binding Source.Author, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
                 <Run>Version:</Run>
                 <Run Text="{Binding Version, Mode=OneWay}" Foreground="{DynamicResource Error}"
-                    ToolTip="Not compatible with current version, existing entries have to be removed if used" Background="Transparent">
+                    ToolTip="{x:Static g:AppStrings.Xaml_2ce5a00f}" Background="Transparent">
                   <Run.Style>
                     <Style TargetType="Run">
                       <Style.Triggers>
@@ -454,7 +454,7 @@
               <mui:SpacingStackPanel Spacing="4" Margin="0 20 0 0" DataContext="{x:Static di:CarReplaceTyresDialog.Plugins}">
                 <StackPanel Visibility="{Binding IsReady, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
                   <mui:Switch Value="{Binding ListView.Count}">
-                    <TextBlock mui:Switch.When="0" Text="FANN plugin is required to generate tyres." Style="{StaticResource Label}"
+                    <TextBlock mui:Switch.When="0" Text="{x:Static g:AppStrings.Xaml_65b35e28}" Style="{StaticResource Label}"
                         Foreground="{DynamicResource Error}" TextWrapping="Wrap" />
                     <mui:SpacingStackPanel Spacing="4">
                       <TextBlock Text="Plugin is required to generate tyres:" Style="{StaticResource Label}" Foreground="{DynamicResource Error}"

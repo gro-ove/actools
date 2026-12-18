@@ -40,7 +40,7 @@
 
     <DockPanel mui:Switch.When="{x:Static t:PatchSettingsModel+PatchMode.NoConfigs}" HorizontalAlignment="Center" VerticalAlignment="Center"
         Margin="{StaticResource ContentMarginWithPadding}" Width="480">
-      <TextBlock Text="Configs for Custom Shaders Patch are missing. Reinstall?" TextWrapping="Wrap" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_71140f6d}" TextWrapping="Wrap" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
       <mui:SpacingUniformGrid Rows="1" Columns="2" HorizontalSpacing="20">
         <Button Margin="0 8 0 0" Command="{Binding MainModel.InstallPatchCommand}" Style="{StaticResource Go.Button}">
           <DockPanel IsHitTestVisible="False">

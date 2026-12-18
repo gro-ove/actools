@@ -62,7 +62,7 @@
           <StackPanel>
             <TextBlock Style="{StaticResource Label}" Text="{x:Static g:AppStrings.AcSettings_System_ScreenshotsQuality_Title}" />
             <mui:BbCodeBlock TextWrapping="Wrap"
-                Text="Custom Shaders Patch allows you to make screenshots in PNG format and more, like adding accumulation antialiasing." />
+                Text="{x:Static g:AppStrings.Xaml_61e6e3db}" />
           </StackPanel>
         </c:MessageBlock>-->
 

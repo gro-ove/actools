@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
     xmlns:cs="clr-namespace:AcManager.CustomShowroom" mc:Ignorable="d" ShowTitle="False" ShowInTaskbar="False" LocationAndSizeKey="CmPreviewsTools.LS"
     d:DataContext="{d:DesignInstance cs:CmPreviewsTools+ViewModel}" Topmost="True" Loaded="OnLoaded" Unloaded="OnUnloaded" Width="280" SizeToContent="Manual"
-    MaxHeight="800" Height="{x:Static mui:DpiAwareWindow.UnlimitedSize}" ShowTopBlob="False">
+    MaxHeight="800" Height="{x:Static mui:DpiAwareWindow.UnlimitedSize}" ShowTopBlob="False" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -84,7 +84,7 @@
           <Path Width="16" Height="16" Stretch="Uniform" Fill="{Binding (TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
               Data="F1 M 38,33.15C 40.68,33.15 42.85,35.32 42.85,38C 42.85,40.68 40.68,42.85 38,42.85C 35.32,42.85 33.15,40.68 33.15,38C 33.15,35.32 35.32,33.15 38,33.15 Z M 38,25.08C 49.31,25.08 59,33.15 59,38C 59,42.85 49.31,50.92 38,50.92C 26.69,50.92 17,42.85 17,38C 17,33.15 26.69,25.08 38,25.08 Z M 38,29.12C 33.09,29.12 29.12,33.09 29.12,38C 29.12,42.91 33.09,46.88 38,46.88C 42.91,46.88 46.88,42.91 46.88,38C 46.88,33.09 42.91,29.12 38,29.12 Z" />
         </Button>
-        <Button Padding="4 2 4 3" ToolTip="Update selected skin (without confirmation)" Command="{Binding ApplyCommand}">
+        <Button Padding="4 2 4 3" ToolTip="{x:Static g:AppStrings.Xaml_2b4736ca}" Command="{Binding ApplyCommand}">
           <Path Width="16" Height="16" Stretch="Uniform" Fill="{Binding (TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
               Data="F1 M 20,20L 56,20L 56,56L 20,56L 20,20 Z M 24,24L 24,52L 52,52L 52,24L 24,24 Z M 31,36L 36,36L 36,31L 40,31L 40,36L 45,36L 45,40L 40,40L 40,45L 36,45L 36,40L 31,40L 31,36 Z" />
         </Button>

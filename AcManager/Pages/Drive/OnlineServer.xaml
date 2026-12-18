@@ -67,7 +67,7 @@
               IsEnabled="{Binding Entry.PasswordRequired}" StaysOpenOnClick="True" />
           <Separator />
           <MenuItem Header="Invite Steam friend…" Command="{Binding InviteSteamFriendCommand}" ToolTipService.ShowOnDisabled="True"
-              ToolTip="Please maks sure both you and your friend have Steam integration in CM settings/Integrated enabled (currently it’s in experimental stage, so it’s disabled by default)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_7241ad2f}" />
         </mui:ButtonWithComboBox>
 
         <!-- TODO -->
@@ -96,7 +96,7 @@
             Visibility="{Binding RatingAvailable, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneTime}" />
         <Button Command="{Binding RateCommand}"
             Visibility="{Binding RatingAvailable, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneTime}"
-            ToolTip="New experimental mechanism for users to rate servers. Proof-of-concept stage.">
+            ToolTip="{x:Static g:AppStrings.Xaml_7f0931ec}">
           <TextBlock Text="{Binding Entry.DisplayVotes, StringFormat='Community rating: {0}'}" />
         </Button>
       </ToolBar>
@@ -685,18 +685,12 @@
             <mui:BooleanSwitch Value="{Binding AutoJoinAnyCar}">
               <mui:BooleanSwitch.False>
                 <TextBlock TextWrapping="Wrap">
-                  <TextBlock.Text>
-                    Auto-join is active. The race will be started as soon as there is an available slot with the selected car. To cancel
-                    auto-join, leave this page or press Stop.
-                  </TextBlock.Text>
+                  <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_a21af06c" /></TextBlock.Text>
                 </TextBlock>
               </mui:BooleanSwitch.False>
               <mui:BooleanSwitch.True>
                 <TextBlock TextWrapping="Wrap">
-                  <TextBlock.Text>
-                    Auto-join is active. The race will be started as soon as there is an available slot. To cancel auto-join, leave this page or
-                    press Stop.
-                  </TextBlock.Text>
+                  <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_e510cdf8" /></TextBlock.Text>
                 </TextBlock>
               </mui:BooleanSwitch.True>
             </mui:BooleanSwitch>

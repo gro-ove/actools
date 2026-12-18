@@ -10,8 +10,8 @@
 
   <StackPanel x:Key="PluginSettings.CefSharp" Style="{StaticResource SettingsPanel}" Margin="20 8 0 0" DataContext="{x:Static t:SettingsHolder.Plugins}">
     <CheckBox IsChecked="{Binding CefWinForms}"
-        ToolTip="Much, much faster, but browser can’t be semi-transparent, so you might want to use some custom CSS for SRS to fix it">
-      <Label Content="WinForms mode (restart might be required)" />
+        ToolTip="{x:Static c:ControlsStrings.Xaml_202297df}">
+      <Label Content="{x:Static c:ControlsStrings.Xaml_2fdb92f9}" />
     </CheckBox>
 
     <CheckBox IsChecked="{Binding Cef60Fps}"
@@ -22,15 +22,15 @@
     <CheckBox IsChecked="{Binding CefFilterAds}" VerticalContentAlignment="Top">
       <CheckBox.ToolTip>
         <mui:BbCodeBlock MaxWidth="480"
-            Text="Please, keep in mind most ads will be filtered out, and [b]ads are needed so people can pay for servers[/b]. On the other hand, that Chromium-to-WPF integration is several times slower than regular Chromium-based browser, so it might be necessary in some cases."
+            Text="{x:Static c:ControlsStrings.Xaml_ebe51bc7}"
             TextWrapping="Wrap" />
       </CheckBox.ToolTip>
-      <Label Content="Filter third-party scripts (not recommended, might break some things, but might help if you’re experiencing performance issues)" />
+      <Label Content="{x:Static c:ControlsStrings.Xaml_b6c6b797}" />
     </CheckBox>
   </StackPanel>
 
   <StackPanel x:Key="PluginSettings.ImageMontage" Style="{StaticResource SettingsPanel}" Margin="20 8 0 0" DataContext="{x:Static t:SettingsHolder.Plugins}">
-    <DockPanel ToolTip="Used for smoothing pieces if SSLR or SSAO is enabled">
+    <DockPanel ToolTip="{x:Static c:ControlsStrings.Xaml_59c20c82}">
       <mui:ValueLabel Value="{Binding MontageVramCache, Converter={StaticResource FileSizeConverter}}" mui:BetterTextBox.Minimum="0" Content="VRAM cache size" />
       <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight">
         <Slider.Value>
@@ -64,7 +64,7 @@
 
     <c:MessageBlock>
       <mui:BbCodeBlock
-          Text="If you’re going to create huge screenshots, it might require quite a lot of memory to combine the piecese — for example, creating 30720×17280 image takes 4 GB of RAM. Here, you can specify how much of RAM ImageMagick is allowed to use, and, if it won’t be enough, where it should store temporary files to keep going." />
+          Text="{x:Static c:ControlsStrings.Xaml_cbc3efc4}" />
     </c:MessageBlock>
   </StackPanel>
 

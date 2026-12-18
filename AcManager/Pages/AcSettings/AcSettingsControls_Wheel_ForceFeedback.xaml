@@ -73,7 +73,7 @@
         <CheckBox IsChecked="{Binding Controls.HardwareLock}" IsEnabled="{Binding Controls.IsHardwareLockSupported}" ToolTipService.ShowOnDisabled="True">
           <CheckBox.ToolTip>
             <mui:BbCodeBlock MaxWidth="480"
-                Text="CM will try to adjust device’s steering lock, [b]experimental[/b].[br][br]If you adjusted [mono][b]STEER/SCALE[/b][/mono] in [mono][b]config.ini[/mono][/b], you might want to change it back, especially now when CM can sync virtual and real steering wheels automatically. Be ready to fix steering lock in device’s settings in case CM will fail to revert it back.[br][br]If you want to see your device added here and ready to do some testing of various pre-release builds, please, contact me, maybe there is a way." />
+                Text="{x:Static g:AppStrings.Xaml_9c414e9b}" />
           </CheckBox.ToolTip>
           <DockPanel Style="{x:Null}">
             <TextBlock Text="{Binding Controls.DisplayHardwareLockSupported, StringFormat='{}Supported controllers: {0}'}" Style="{StaticResource Small}"
@@ -92,7 +92,7 @@
                       Text="{x:Static g:AppStrings.AcSettings_Controls_Wheel_ForceFeedback_LogitechHardwareLockOptions}" />
 
                   <TextBlock Foreground="{DynamicResource Error}" TextWrapping="Wrap" Style="{StaticResource Small}" Margin="0 0 0 8"
-                      Text="Although CM uses official Logitech SDK and calls a couple of some well-documented functions, there is a small chance it might mess your steering wheel up, and you would need to spend some time fixing it back. Please, be careful." />
+                      Text="{x:Static g:AppStrings.Xaml_7eab8269}" />
 
                   <CheckBox IsChecked="{Binding UseOwnHandle}" IsEnabled="{Binding SpecifyHandle}">
                     <Label Content="Use CM’s handle instead of the one of AC" />
@@ -103,7 +103,7 @@
                   </CheckBox>
 
                   <TextBlock TextWrapping="Wrap" Style="{StaticResource Small}" Margin="0 20 0 8"
-                      Text="CM should try to detect steering wheel’s settings automatically, but if it fails, you can specify them manually:"
+                      Text="{x:Static g:AppStrings.Xaml_12dc9b24}"
                       Visibility="{Binding DetectSettingsAutomatically, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />
 
                   <DockPanel
@@ -141,7 +141,7 @@
                   <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Logitech G29 hardware lock options:" />
 
                   <TextBlock Foreground="{DynamicResource Error}" TextWrapping="Wrap" Style="{StaticResource Small}" Margin="0 0 0 8"
-                      Text="Although CM uses official Logitech SDK and calls a couple of some well-documented functions, there is a small chance it might mess your steering wheel up, and you would need to spend some time fixing it back. Please, be careful." />
+                      Text="{x:Static g:AppStrings.Xaml_7eab8269}" />
 
                   <DockPanel>
                     <Label Content="{x:Static g:AppStrings.AcSettings_Controls_Wheel_ForceFeedback_HandleMode}" Width="80" />
@@ -211,11 +211,7 @@
 
             <с:MessageBlock x:Name="LutLibraryMessage" CloseKey="lutlibrary-dll" Margin="0 0 0 8">
               <mui:BbCodeBlock>
-                <mui:BbCodeBlock.Text>
-                  Put [mono]LUTLibrary.dll[/mono] from [url="http://www.racedepartment.com/downloads/lut-generator-for-ac.9740/"]LUT
-                  Generator[/url] next to CM’s executable or to “…\AppData\Local\AcTools Content Manager\Plugins” (or just drag’n’drop it here), restart CM and
-                  it’ll be able to convert CSV-files from [url="http://racingcentral.org/wheelcheck/"]WheelCheck[/url] to LUT-files.
-                </mui:BbCodeBlock.Text>
+                <mui:BbCodeBlock.Text><x:Static Member="g:AppStrings.Xaml_1370b33d" /></mui:BbCodeBlock.Text>
               </mui:BbCodeBlock>
             </с:MessageBlock>
           </StackPanel>

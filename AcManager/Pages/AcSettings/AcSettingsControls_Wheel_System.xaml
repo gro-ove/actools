@@ -34,7 +34,7 @@
                 Visibility="{Binding SystemButton, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
             <TextBlock Style="{StaticResource Label}" TextAlignment="Left"
                 Text="{Binding WheelButton.DisplayName, Converter={StaticResource ColonConverter}, ConverterParameter=trim}" />
-            <Button Content="1" Style="{StaticResource MoreDetailsSuperscript}" ToolTip="Non-default operations, works only in Content Manager (if it works)"
+            <Button Content="1" Style="{StaticResource MoreDetailsSuperscript}" ToolTip="{x:Static g:AppStrings.Xaml_f9695331}"
                 Margin="0 4 0 0" Visibility="{Binding CustomCommand, Converter={StaticResource BooleanToVisibilityConverter}}"
                 Command="{Binding HighlightDetailsCommand, RelativeSource={RelativeSource AncestorType=acsc:AcSettingsControls_Wheel_System}}"
                 CommandParameter="DetailsFirst" />
@@ -159,7 +159,7 @@
             Command="{Binding HighlightDetailsCommand, RelativeSource={RelativeSource AncestorType=acsc:AcSettingsControls_Wheel_System}}"
             CommandParameter="DetailsFirst" />
         <mui:BbCodeBlock
-            Text="Non-default operations, so they will work only in Content Manager, or with [url=&quot;https://labs.assettocorsa.jp/downloads/addon/addshortcutkey&quot;]this Python app[/url]. Thanks to [url=&quot;https://twitter.com/Tsuka1427&quot;]Tsuka[/url] for the great help in implementation!" />
+            Text="{x:Static g:AppStrings.Xaml_eaa22c2d}" />
       </DockPanel>
     </Border>
 
@@ -193,7 +193,7 @@
           <StackPanel Style="{StaticResource SettingsPanel}" Margin="0 0 20 0">
 
             <CheckBox IsChecked="{Binding DelaySpecificSystemCommands}">
-              <Label Content="Delay race-terminating commands by half a second" />
+              <Label Content="{x:Static g:AppStrings.Xaml_1e94835b}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding ShowSystemDelays}" IsEnabled="{Binding DelaySpecificSystemCommands}">
               <Label Content="Show overlay progress while delaying" />
@@ -203,7 +203,7 @@
             </CheckBox>
 
             <c:MessageBlock CloseKey="povcontrols">
-              <mui:BbCodeBlock Text="[i]Did you know?[/i] In this section, you can use POV buttons as well." />
+              <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_11872030}" />
             </c:MessageBlock>
 
             <!--<TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Overlay-related options:" />
@@ -254,7 +254,7 @@
 
             <c:MessageBlock>
               <mui:BbCodeBlock
-                  Text="[i]Please, read me![/i] To show popups — for example, for Discord join requests — CM needs to be able to display some stuff in AC. Now, it could be done either by just showing stuff on top of AC, but [b]only if AC is not in fullscreen mode[/b]. Or, alternatively, I’ve made [url=&quot;acmanager://install?url=https%3A%2F%2Fyadi.sk%2Fd%2F4_42zhk03RtCAL&quot;]a small Python app[/url] for it. It should work, although it won’t be as nice and smooth. For example, it won’t help at all if you’ll get a join request during loading or while in pits.[br][br]If you’re developing interface apps and want to integrate this feature, please, contact me." />
+                  Text="{x:Static g:AppStrings.Xaml_b3300e89}" />
             </c:MessageBlock>-->
           </StackPanel>
 

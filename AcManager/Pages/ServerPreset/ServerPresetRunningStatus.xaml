@@ -1,8 +1,8 @@
-<UserControl x:Class="AcManager.Pages.ServerPreset.ServerPresetRunningStatus" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<UserControl x:Class="AcManager.Pages.ServerPreset.ServerPresetRunningStatus" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:AcManager.Pages.ServerPreset"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:extras="clr-namespace:AcManager.Tools.AcPlugins.Extras;assembly=AcManager.Tools"
-    xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d" d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}">
+    xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d" d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -107,7 +107,7 @@
           <mui:AsyncButton Command="{Binding Chat.SendChatCommand}" Content="Send" DockPanel.Dock="Right" Margin="4 0 0 0" />
           <mui:BetterTextBox Text="{Binding Chat.ChatText, UpdateSourceTrigger=PropertyChanged}" Placeholder="Write chat message…" TextWrapping="NoWrap"
               AcceptsReturn="True" PreviewKeyDown="OnChatTextKeyDown" PreviewKeyUp="OnChatTextKeyUp" FontSize="{DynamicResource SmallFontSize}"
-              ToolTip="Use “#CAR_ID message” or “#DRIVER_NAME message” to send a message to a single driver instead of broadcasting for all" />
+              ToolTip="{x:Static g:AppStrings.Xaml_29908714}" />
         </DockPanel>
         <ItemsControl ItemsSource="{Binding Chat.ChatMessages}" Style="{StaticResource VirtualizingItemsControl}">
           <ItemsControl.ItemTemplate>

@@ -30,12 +30,12 @@
 
       <mui:BbCodeBlock Mode="WithoutBbCodes" Text="About" DockPanel.Dock="Top" TextWrapping="Wrap" Style="{StaticResource Heading2}" />
       <mui:BbCodeBlock
-          Text="Custom Shaders Patch is specially prepared DLL file, which, when placed in AC root folder, adds new features such as dynamic lighting, 24h day, new physics features, various optimizations and a lot more. Most of it is split into extensions you can turn on and off, and configure them to fit your needs."
+          Text="{x:Static g:AppStrings.Xaml_63bb8810}"
           DockPanel.Dock="Top" Margin="0 20 0 0" TextWrapping="Wrap" />
       <WrapPanel Orientation="Horizontal" Margin="0 8 0 0">
-        <mui:BbCodeBlock Text="[url=&quot;https://acstuff.club/patch/&quot;]More details &amp; list of features[/url]" DockPanel.Dock="Top" TextWrapping="Wrap" />
+        <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_78fce208}" DockPanel.Dock="Top" TextWrapping="Wrap" />
         <Line X1=".5" Y1="3" X2=".5" Y2="12" Margin="5 0" VerticalAlignment="Center" Stroke="{DynamicResource SeparatorBackground}" />
-        <mui:BbCodeBlock Text="[url=&quot;/Pages/ShadersPatch/ShadersCredits.xaml&quot;]Credits[/url]" DockPanel.Dock="Top" TextWrapping="Wrap" />
+        <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_91c18963}" DockPanel.Dock="Top" TextWrapping="Wrap" />
       </WrapPanel>
     </DockPanel>
 
@@ -45,7 +45,7 @@
           Visibility="{Binding NothingAtAll, Converter={StaticResource BooleanToVisibilityConverter}}">
         <mui:ReferenceSwitch.Null>
           <mui:BbCodeBlock Style="{StaticResource Small}" TextWrapping="Wrap"
-              Text="Can’t install automatically at the moment. Please, [url=&quot;https://acstuff.club/patch/&quot;]click here[/url] to download and install patch manually." />
+              Text="{x:Static g:AppStrings.Xaml_d09c5fd0}" />
         </mui:ReferenceSwitch.Null>
         <mui:ReferenceSwitch.NonNull>
           <DockPanel>
@@ -62,7 +62,7 @@
             <mui:BbCodeBlock Style="{StaticResource Small}" TextWrapping="Wrap" DockPanel.Dock="Top"
                 Text="{Binding LatestRecommendedVersion.DisplayTotalSize, StringFormat='{}• Size to download: {0};'}" />
             <mui:BbCodeBlock Style="{StaticResource Small}" TextWrapping="Wrap"
-                Text="• No original AC files would be overwritten;[br]• Patch could be disabled or removed without any problems any time later." />
+                Text="{x:Static g:AppStrings.Xaml_9dd3ade8}" />
           </DockPanel>
         </mui:ReferenceSwitch.NonNull>
       </mui:ReferenceSwitch>
@@ -150,13 +150,13 @@
                 <mui:BetterComboBox IsEditable="False" ItemsSource="{Binding Periods}" SelectedItem="{Binding AutoUpdatePeriod}"
                     DisplayMemberPath="DisplayName" />
               </DockPanel>
-              <!--<CheckBox IsChecked="{Binding ShowDetailedChangelog.Value}" ToolTip="Show notification with recent changes after update">
+              <!--<CheckBox IsChecked="{Binding ShowDetailedChangelog.Value}" ToolTip="{x:Static g:AppStrings.Settings_General_ShowRecentChangesNotification_Tooltip}">
                 <Label Content="Recent changes notification" />
               </CheckBox>-->
 
               <TextBlock Text="Other options:" Style="{StaticResource SettingsPanel.Heading2}" Margin="0 40 0 8" />
               <CheckBox IsChecked="{Binding DownloadMissingData.Value}" 
-                  ToolTip="Automatically fetch missing car and track configs, VAO patches and more">
+                  ToolTip="{x:Static g:AppStrings.Xaml_82911a59}">
                 <Label Content="Automatically fetch missing data" />
               </CheckBox>
               <mui:SpacingUniformGrid Rows="1" Columns="2" HorizontalSpacing="20"

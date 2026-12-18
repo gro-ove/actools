@@ -39,12 +39,12 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Common.LowerPriorityInBackground}">
-          <Label Content="Reduce priority when Content Manager is in background" />
+          <Label Content="{x:Static g:AppStrings.Xaml_315bdd45}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Common.CheckForFaultTolerantHeap}"
-            ToolTip="If Assetto Corsa is flagged, loading times can increase drastically">
-          <Label Content="Check if Assetto Corsa is flagged to use Fault Tolerant Heap and offer to fix the issue" />
+            ToolTip="{x:Static g:AppStrings.Xaml_5aec0510}">
+          <Label Content="{x:Static g:AppStrings.Xaml_693dc08f}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Common.DeveloperMode}"

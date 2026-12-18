@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="clr-namespace:AcManager.CustomShowroom"
-    xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d">
+    xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d" xmlns:g="clr-namespace:AcManager">
   <ResourceDictionary.MergedDictionaries>
     <mui:SharedResourceDictionary Source="/CustomShowroom/LiteShowroomSettings.xaml" />
   </ResourceDictionary.MergedDictionaries>
@@ -38,10 +38,10 @@
             <Label Content="Movable" />
           </CheckBox>
           <Button Content="Reset" Command="{Binding Renderer.CarNode.ResetDriverMovementCommand}" IsEnabled="{Binding Renderer.CarNode.IsDriverMovable}" />
-          <Button Content="Save pos." Command="{Binding Renderer.CarNode.SaveDriverMovementCommand}" ToolTip="Save driver position into “steer.ksanim” file"
+          <Button Content="Save pos." Command="{Binding Renderer.CarNode.SaveDriverMovementCommand}" ToolTip="{x:Static g:AppStrings.Xaml_f646d876}"
               IsEnabled="{Binding Renderer.CarNode.IsDriverMovable}" />
           <Button Content="Save KNH" Command="{Binding Renderer.CarNode.UpdateDriverKnhCommand}"
-              ToolTip="Save driver position into “driver_base_pos.knh” file (not sure if it’s used at all by either AC or CM thought)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_e3c51b13}" />
         </mui:SpacingUniformGrid>
       </mui:BooleanSwitch>
 
@@ -185,10 +185,10 @@
         </mui:SpacingStackPanel>
       </StackPanel>
       <Button Margin="0 4 0 0" Command="{Binding UpdateDataMovedCommand}" Content="Save moved points"
-          ToolTip="Save moved suspension, flames, wings or fuel tank"
+          ToolTip="{x:Static g:AppStrings.Xaml_7eae25b9}"
           Visibility="{Binding Renderer.CarNode.DataObjectMoved, Converter={StaticResource BooleanToVisibilityConverter}}" />
       <Button Margin="0 4 0 0" Command="{Binding ResetDataMovedCommand}" Content="Reset moved points"
-          ToolTip="Reset any changes in suspension, flames, wings or fuel tank"
+          ToolTip="{x:Static g:AppStrings.Xaml_1dff1a11}"
           Visibility="{Binding Renderer.CarNode.DataObjectMoved, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
       <TextBlock Text="Wheels" Style="{StaticResource Heading2}" Margin="0 8 0 0" />
@@ -197,7 +197,7 @@
       </CheckBox>
       <mui:SpacingStackPanel Spacing="4" DataContext="{Binding Renderer.CarNode}"
           Visibility="{Binding AlignWheelsByData, Converter={StaticResource BooleanToVisibilityConverter}}"
-          ToolTip="Because alignment is far from accurate, you might want to adjust some options manually. All those parameters only affect the way car looks in Custom Showroom during this session">
+          ToolTip="{x:Static g:AppStrings.Xaml_0c6d5eca}">
         <DockPanel>
           <mui:ValueLabel
               Value="{Binding WheelsSpeedKph, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat='{}{0:F2}'}"
@@ -273,7 +273,7 @@
       </mui:SpacingStackPanel>
 
       <Button Margin="0 4 0 0" Command="{Binding UpdateKn5Command}" Content="Update model"
-          ToolTip="Save model state, such as wheels position or blurred rims on/off (experimental; current version will be moved to the Recycle Bin)"
+          ToolTip="{x:Static g:AppStrings.Xaml_ee551130}"
           Visibility="{Binding UpdateKn5Command.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
       <TextBlock Text="Sound" Style="{StaticResource Heading2}" Margin="0 8 0 0"

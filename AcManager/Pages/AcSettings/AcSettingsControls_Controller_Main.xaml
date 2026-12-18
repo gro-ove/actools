@@ -29,7 +29,7 @@
         </CheckBox>
         <c:MessageBlock c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureDualSenseSupport}">
           <mui:BbCodeBlock Style="{StaticResource Small}"
-              Text="With CSP active, use built-in Controller Tweaks app to change buttons live with DualShock or DualSense gamepads (or any other gamepads)." />
+              Text="{x:Static g:AppStrings.Xaml_b0477a99}" />
         </c:MessageBlock>
       </StackPanel>
 

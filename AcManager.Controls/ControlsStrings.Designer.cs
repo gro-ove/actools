@@ -2980,5 +2980,141 @@ namespace AcManager.Controls {
                 return ResourceManager.GetString("WebBrowser_Prompt", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With newer steering wheels with load cells for brakes, gamma should be set to 100%.
+        /// </summary>
+        public static string Xaml_fcddf422 {
+            get {
+                return ResourceManager.GetString("Xaml_fcddf422", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With this option enabled, Content Manager will adjust [mono]STEER/SCALE[/mono] value to ensure virtual steering wheel is in sync with the controller.[br][br]The only drawback: t....
+        /// </summary>
+        public static string Xaml_8889c011 {
+            get {
+                return ResourceManager.GetString("Xaml_8889c011", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-adjust scale to match car’s steer lock.
+        /// </summary>
+        public static string Xaml_ac436d1c {
+            get {
+                return ResourceManager.GetString("Xaml_ac436d1c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Steering wheel button (secondary; binded keyboard button is required).
+        /// </summary>
+        public static string Xaml_99a99cec {
+            get {
+                return ResourceManager.GetString("Xaml_99a99cec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Much, much faster, but browser can’t be semi-transparent, so you might want to use some custom CSS for SRS to fix it.
+        /// </summary>
+        public static string Xaml_202297df {
+            get {
+                return ResourceManager.GetString("Xaml_202297df", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WinForms mode (restart might be required).
+        /// </summary>
+        public static string Xaml_2fdb92f9 {
+            get {
+                return ResourceManager.GetString("Xaml_2fdb92f9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please, keep in mind most ads will be filtered out, and [b]ads are needed so people can pay for servers[/b]. On the other hand, that Chromium-to-WPF integration is several times....
+        /// </summary>
+        public static string Xaml_ebe51bc7 {
+            get {
+                return ResourceManager.GetString("Xaml_ebe51bc7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter third-party scripts (not recommended, might break some things, but might help if you’re experiencing performance issues).
+        /// </summary>
+        public static string Xaml_b6c6b797 {
+            get {
+                return ResourceManager.GetString("Xaml_b6c6b797", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Used for smoothing pieces if SSLR or SSAO is enabled.
+        /// </summary>
+        public static string Xaml_59c20c82 {
+            get {
+                return ResourceManager.GetString("Xaml_59c20c82", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you’re going to create huge screenshots, it might require quite a lot of memory to combine the piecese — for example, creating 30720×17280 image takes 4 GB of RAM. Here, you ....
+        /// </summary>
+        public static string Xaml_cbc3efc4 {
+            get {
+                return ResourceManager.GetString("Xaml_cbc3efc4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CM Workshop is not available at the moment.
+        /// </summary>
+        public static string Xaml_39af8d86 {
+            get {
+                return ResourceManager.GetString("Xaml_39af8d86", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This account is not fully registered, you need to set a password first.
+        /// </summary>
+        public static string Xaml_1d271dd7 {
+            get {
+                return ResourceManager.GetString("Xaml_1d271dd7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To refer to captured text, use “\1” syntax (number is the group number).
+        /// </summary>
+        public static string Xaml_6a99d921 {
+            get {
+                return ResourceManager.GetString("Xaml_6a99d921", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You weren’t supposed to see this, something’ve gone terribly wrong.
+        /// </summary>
+        public static string Xaml_62468f55 {
+            get {
+                return ResourceManager.GetString("Xaml_62468f55", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to App will try to arrange skins in ascending order, while respecting filter and keeping everything shuffled if needed.
+        /// </summary>
+        public static string Xaml_ee20297a {
+            get {
+                return ResourceManager.GetString("Xaml_ee20297a", resourceCulture);
+            }
+        }
+        
     }
 }

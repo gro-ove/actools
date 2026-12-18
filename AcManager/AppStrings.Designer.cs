@@ -14316,5 +14316,3264 @@ namespace AcManager {
                 return ResourceManager.GetString("Windows_MainWindow_VideoSettingsFPSCounter", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update selected skin (without confirmation).
+        /// </summary>
+        public static string Xaml_2b4736ca {
+            get {
+                return ResourceManager.GetString("Xaml_2b4736ca", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here, you can change only numerical values for shaders, but it should be enough to fix shaders for old cars (which are less reflective then they should). Firstly, I recommend to....
+        /// </summary>
+        public static string Xaml_aec075b8 {
+            get {
+                return ResourceManager.GetString("Xaml_aec075b8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fork material to be used only for this mesh.
+        /// </summary>
+        public static string Xaml_1c8db270 {
+            get {
+                return ResourceManager.GetString("Xaml_1c8db270", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fork texture to be used only in this material.
+        /// </summary>
+        public static string Xaml_75e8c185 {
+            get {
+                return ResourceManager.GetString("Xaml_75e8c185", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace texture in KN5 with something else.
+        /// </summary>
+        public static string Xaml_df591114 {
+            get {
+                return ResourceManager.GetString("Xaml_df591114", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save driver position into “steer.ksanim” file.
+        /// </summary>
+        public static string Xaml_f646d876 {
+            get {
+                return ResourceManager.GetString("Xaml_f646d876", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save driver position into “driver_base_pos.knh” file (not sure if it’s used at all by either AC or CM thought).
+        /// </summary>
+        public static string Xaml_e3c51b13 {
+            get {
+                return ResourceManager.GetString("Xaml_e3c51b13", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save moved suspension, flames, wings or fuel tank.
+        /// </summary>
+        public static string Xaml_7eae25b9 {
+            get {
+                return ResourceManager.GetString("Xaml_7eae25b9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset any changes in suspension, flames, wings or fuel tank.
+        /// </summary>
+        public static string Xaml_1dff1a11 {
+            get {
+                return ResourceManager.GetString("Xaml_1dff1a11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Because alignment is far from accurate, you might want to adjust some options manually. All those parameters only affect the way car looks in Custom Showroom during this session.
+        /// </summary>
+        public static string Xaml_0c6d5eca {
+            get {
+                return ResourceManager.GetString("Xaml_0c6d5eca", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save model state, such as wheels position or blurred rims on/off (experimental; current version will be moved to the Recycle Bin).
+        /// </summary>
+        public static string Xaml_ee551130 {
+            get {
+                return ResourceManager.GetString("Xaml_ee551130", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simplify normal map to make it work faster.
+        /// </summary>
+        public static string Xaml_d0c98c69 {
+            get {
+                return ResourceManager.GetString("Xaml_d0c98c69", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About two times slower, but looks a bit more sharp.
+        /// </summary>
+        public static string Xaml_0351a1c4 {
+            get {
+                return ResourceManager.GetString("Xaml_0351a1c4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use “.png” extension to generate previews with transparent backgrounds.
+        /// </summary>
+        public static string Xaml_abf21397 {
+            get {
+                return ResourceManager.GetString("Xaml_abf21397", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apart from being enabled with brake lights, also work with headlights, using provided multiplier.
+        /// </summary>
+        public static string Xaml_8266d797 {
+            get {
+                return ResourceManager.GetString("Xaml_8266d797", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add new extra light to the scene (Ctrl+Shift+Alt+A).
+        /// </summary>
+        public static string Xaml_064794e6 {
+            get {
+                return ResourceManager.GetString("Xaml_064794e6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Limits the pixel density to 4x while adjusting the settings. Actual previews will still render at the setting you choose..
+        /// </summary>
+        public static string Xaml_b694f934 {
+            get {
+                return ResourceManager.GetString("Xaml_b694f934", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [b]Want to get the best AA?[/b] Enable accumulation DOF and set aperture size to 0, 20–50 iterations would be more than enough. Also, with this approach, it’s better to disable ....
+        /// </summary>
+        public static string Xaml_1912c399 {
+            get {
+                return ResourceManager.GetString("Xaml_1912c399", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hold Ctrl and click somewhere to focus on that object..
+        /// </summary>
+        public static string Xaml_00bdb202 {
+            get {
+                return ResourceManager.GetString("Xaml_00bdb202", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I recommend to keep the original size (1022×575) — this way, CM will load previews faster, consume less memory, be able to keep more of them in cache and also, UI definitely won....
+        /// </summary>
+        public static string Xaml_8b44b931 {
+            get {
+                return ResourceManager.GetString("Xaml_8b44b931", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AC behaves this way, but I’m not sure if it’s acceptable for showroom.
+        /// </summary>
+        public static string Xaml_ac4c1cd0 {
+            get {
+                return ResourceManager.GetString("Xaml_ac4c1cd0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press “T” in showroom window to toggle movement mode..
+        /// </summary>
+        public static string Xaml_759263f6 {
+            get {
+                return ResourceManager.GetString("Xaml_759263f6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To assign a light to a car or showroom, simply move it to the specific list..
+        /// </summary>
+        public static string Xaml_a1849304 {
+            get {
+                return ResourceManager.GetString("Xaml_a1849304", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Try to guess lights based on entries from lights.ini and their meshes.
+        /// </summary>
+        public static string Xaml_124f1b21 {
+            get {
+                return ResourceManager.GetString("Xaml_124f1b21", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save car’s lights to “cm_lights.json” as car-specific.
+        /// </summary>
+        public static string Xaml_3090f264 {
+            get {
+                return ResourceManager.GetString("Xaml_3090f264", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload car’s lights from “cm_lights.json”.
+        /// </summary>
+        public static string Xaml_a7e84494 {
+            get {
+                return ResourceManager.GetString("Xaml_a7e84494", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save showroom’s lights to “cm_lights.json” as showroom-specific.
+        /// </summary>
+        public static string Xaml_573dc834 {
+            get {
+                return ResourceManager.GetString("Xaml_573dc834", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload showroom’s lights from “cm_lights.json”.
+        /// </summary>
+        public static string Xaml_2dd909d9 {
+            get {
+                return ResourceManager.GetString("Xaml_2dd909d9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don’t forget to save car’s and showrooms’s lights: each has its own set, so they won’t be saved with a scene preset!.
+        /// </summary>
+        public static string Xaml_bca14770 {
+            get {
+                return ResourceManager.GetString("Xaml_bca14770", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MSAA is not compatible with FXAA or SSLR yet. Please, don’t use them together (FXAA+SSLR is fine though)..
+        /// </summary>
+        public static string Xaml_46d005df {
+            get {
+                return ResourceManager.GetString("Xaml_46d005df", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Want to get the best AA? Check out acculumation DOF at Misc tab..
+        /// </summary>
+        public static string Xaml_5b252a69 {
+            get {
+                return ResourceManager.GetString("Xaml_5b252a69", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magick.NET plugin is required for Paint Shop to work..
+        /// </summary>
+        public static string Xaml_9c6f8d4d {
+            get {
+                return ResourceManager.GetString("Xaml_9c6f8d4d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required for Paint Shop to work:.
+        /// </summary>
+        public static string Xaml_8d26e682 {
+            get {
+                return ResourceManager.GetString("Xaml_8d26e682", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View detailed triangles distribution to see what you could cut for better result.
+        /// </summary>
+        public static string Xaml_b7c15dc6 {
+            get {
+                return ResourceManager.GetString("Xaml_b7c15dc6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Alt+H to hide selected mesh, Alt+Shift+H to un-hide all meshes, or Alt+Ctrl+H to hide all but selected mesh. Might help to stop some meshes from casting shadows when baking AO..
+        /// </summary>
+        public static string Xaml_6f96c5c9 {
+            get {
+                return ResourceManager.GetString("Xaml_6f96c5c9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable to improve accuracy (doesn’t affect performance).
+        /// </summary>
+        public static string Xaml_c87ff648 {
+            get {
+                return ResourceManager.GetString("Xaml_c87ff648", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generates smoother shadows, especially if iterations are few.
+        /// </summary>
+        public static string Xaml_b6c1f010 {
+            get {
+                return ResourceManager.GetString("Xaml_b6c1f010", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [b]Magick.NET plugin is not active.[/b] Please, go to Settings/Plugins and install it to make high-quality screenshots..
+        /// </summary>
+        public static string Xaml_4c78a3cc {
+            get {
+                return ResourceManager.GetString("Xaml_4c78a3cc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multiply resolution by extra two and then downsize it for smoothness.
+        /// </summary>
+        public static string Xaml_94b7cff5 {
+            get {
+                return ResourceManager.GetString("Xaml_94b7cff5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ImageMagick Montage plugin is required to make super-resolution screenshots..
+        /// </summary>
+        public static string Xaml_54676de0 {
+            get {
+                return ResourceManager.GetString("Xaml_54676de0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required to make super-resolution screenshots:.
+        /// </summary>
+        public static string Xaml_610120d6 {
+            get {
+                return ResourceManager.GetString("Xaml_610120d6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A car at the top of the list is the one being adjusted..
+        /// </summary>
+        public static string Xaml_385d008e {
+            get {
+                return ResourceManager.GetString("Xaml_385d008e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save new map.png and map.ini (original files will be moved to the Recycle Bin).
+        /// </summary>
+        public static string Xaml_6864ee6d {
+            get {
+                return ResourceManager.GetString("Xaml_6864ee6d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save new outline.png (original file will be moved to the Recycle Bin).
+        /// </summary>
+        public static string Xaml_7deb49a1 {
+            get {
+                return ResourceManager.GetString("Xaml_7deb49a1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First of all, thank you for your support!.
+        /// </summary>
+        public static string Xaml_546d8dc1 {
+            get {
+                return ResourceManager.GetString("Xaml_546d8dc1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you want to support development of Content Manager and [url="https://acstuff.club/f/t/mods"]other projects[/url] more, here is [url="https://www.patreon.com/x4fab"]a Patreon ....
+        /// </summary>
+        public static string Xaml_65e40590 {
+            get {
+                return ResourceManager.GetString("Xaml_65e40590", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [url="https://github.com/chrisraff"]chrisraff[/url], [url="https://github.com/Conor94"]Conor94[/url], [url="https://github.com/isaac-weisberg"]isaac-weisberg[/url], [url="https:....
+        /// </summary>
+        public static string Xaml_f0cf040c {
+            get {
+                return ResourceManager.GetString("Xaml_f0cf040c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AJ, Alex, Alex Kim, Alessandro Branchi, Alexandr (alexandrvob), andrewz, Artyom Korychev (corych), Byoung Chul Kim, Chris33, Christian Rask, Epistolarius, Gerard Rex, Fetzcat, H....
+        /// </summary>
+        public static string Xaml_0361d614 {
+            get {
+                return ResourceManager.GetString("Xaml_0361d614", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anton Malishev, cq.mysk, dr8008, /u/FolkSong, leBluem, lianju, MadMat, Marco Mollace, MicaLovesKPOP, Peter Boese, Scott Shaw, Topuz, Tsuka, visionaryBlender, Zkirtaem..
+        /// </summary>
+        public static string Xaml_31fef838 {
+            get {
+                return ResourceManager.GetString("Xaml_31fef838", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [url="https://twitter.com/beesandbombs"]Bees &amp; Bombs (/u/davebees)[/url], [url="https://www.reddit.com/user/blueconcepts"]/u/blueconcepts[/url], [url="https://www.reddit.com....
+        /// </summary>
+        public static string Xaml_2ce0b70e {
+            get {
+                return ResourceManager.GetString("Xaml_2ce0b70e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [url="https://www.dropbox.com"]Dropbox[/url], [url="https://www.google.com/drive/"]Google Drive[/url], [url="https://maps.google.com/"]Google Maps[/url], [url="https://icons8.co....
+        /// </summary>
+        public static string Xaml_1cb3910b {
+            get {
+                return ResourceManager.GetString("Xaml_1cb3910b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [b]Microsoft Public License (Ms-PL)[/b] [br] [br]This license governs use of the accompanying software. If you use the software, you accept this license. If you do not accept th....
+        /// </summary>
+        public static string Xaml_8a96a4fa {
+            get {
+                return ResourceManager.GetString("Xaml_8a96a4fa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content Manager will scan devices in advance to reduce waiting time when devices are needed. It shouldn’t negatively affect the performance..
+        /// </summary>
+        public static string Xaml_c9314df8 {
+            get {
+                return ResourceManager.GetString("Xaml_c9314df8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For several controllers of the same type, keep the first one.
+        /// </summary>
+        public static string Xaml_4c240e8c {
+            get {
+                return ResourceManager.GetString("Xaml_4c240e8c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some (rare) controllers might be listed twice in devices. Apparently, it’s better to keep the last one, but if AC doesn’t see them after being set in CM, change this option and ....
+        /// </summary>
+        public static string Xaml_9b28e915 {
+            get {
+                return ResourceManager.GetString("Xaml_9b28e915", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With CSP active, use built-in Controller Tweaks app to change buttons live with DualShock or DualSense gamepads (or any other gamepads)..
+        /// </summary>
+        public static string Xaml_b0477a99 {
+            get {
+                return ResourceManager.GetString("Xaml_b0477a99", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forced throttle (with Custom Shaders Patch).
+        /// </summary>
+        public static string Xaml_6cb0df35 {
+            get {
+                return ResourceManager.GetString("Xaml_6cb0df35", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assetto Corsa has something like a built-in traction control for throttle button on keyboard, and while it helps with regular racing, it might make certain things like drifting ....
+        /// </summary>
+        public static string Xaml_f127d121 {
+            get {
+                return ResourceManager.GetString("Xaml_f127d121", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CM will try to adjust device’s steering lock, [b]experimental[/b].[br][br]If you adjusted [mono][b]STEER/SCALE[/b][/mono] in [mono][b]config.ini[/mono][/b], you might want to ch....
+        /// </summary>
+        public static string Xaml_9c414e9b {
+            get {
+                return ResourceManager.GetString("Xaml_9c414e9b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Although CM uses official Logitech SDK and calls a couple of some well-documented functions, there is a small chance it might mess your steering wheel up, and you would need to ....
+        /// </summary>
+        public static string Xaml_7eab8269 {
+            get {
+                return ResourceManager.GetString("Xaml_7eab8269", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CM should try to detect steering wheel’s settings automatically, but if it fails, you can specify them manually:.
+        /// </summary>
+        public static string Xaml_12dc9b24 {
+            get {
+                return ResourceManager.GetString("Xaml_12dc9b24", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Put [mono]LUTLibrary.dll[/mono] from [url="http://www.racedepartment.com/downloads/lut-generator-for-ac.9740/"]LUT Generator[/url] next to CM’s executable or to “…\AppData\Local....
+        /// </summary>
+        public static string Xaml_1370b33d {
+            get {
+                return ResourceManager.GetString("Xaml_1370b33d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here, you can set extra input bindings for [url="https://acstuff.club/patch/"]Custom Shaders Patch[/url]..
+        /// </summary>
+        public static string Xaml_3df1c1bd {
+            get {
+                return ResourceManager.GetString("Xaml_3df1c1bd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [i]Did you know?[/i] In this section, you can use POV buttons as well..
+        /// </summary>
+        public static string Xaml_11872030 {
+            get {
+                return ResourceManager.GetString("Xaml_11872030", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Non-default operations, works only in Content Manager (if it works).
+        /// </summary>
+        public static string Xaml_f9695331 {
+            get {
+                return ResourceManager.GetString("Xaml_f9695331", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Non-default operations, so they will work only in Content Manager, or with [url="https://labs.assettocorsa.jp/downloads/addon/addshortcutkey"]this Python app[/url]. Thanks to [u....
+        /// </summary>
+        public static string Xaml_eaa22c2d {
+            get {
+                return ResourceManager.GetString("Xaml_eaa22c2d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delay race-terminating commands by half a second.
+        /// </summary>
+        public static string Xaml_1e94835b {
+            get {
+                return ResourceManager.GetString("Xaml_1e94835b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [i]Please, read me![/i] To show popups — for example, for Discord join requests — CM needs to be able to display some stuff in AC. Now, it could be done either by just showing s....
+        /// </summary>
+        public static string Xaml_b3300e89 {
+            get {
+                return ResourceManager.GetString("Xaml_b3300e89", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here are some options for some Fanatec steering wheels. Thanks to Brandon Powell for helping with them!.
+        /// </summary>
+        public static string Xaml_73096f77 {
+            get {
+                return ResourceManager.GetString("Xaml_73096f77", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Increase to make it show current gear all the time.
+        /// </summary>
+        public static string Xaml_d4726a4a {
+            get {
+                return ResourceManager.GetString("Xaml_d4726a4a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guess settings per car based on class and year.
+        /// </summary>
+        public static string Xaml_7ce60395 {
+            get {
+                return ResourceManager.GetString("Xaml_7ce60395", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autosave replays using new AC mechanism added in 1.14 update.
+        /// </summary>
+        public static string Xaml_344f85d3 {
+            get {
+                return ResourceManager.GetString("Xaml_344f85d3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use it if you want to switch between several presets during the race. But keep in mind that all used apps will be enabled and loaded..
+        /// </summary>
+        public static string Xaml_76ac1098 {
+            get {
+                return ResourceManager.GetString("Xaml_76ac1098", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sadly, scaling works only for Kunos apps. At least for now..
+        /// </summary>
+        public static string Xaml_9bc25614 {
+            get {
+                return ResourceManager.GetString("Xaml_9bc25614", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Shaders Patch allows you to make screenshots in PNG format and more, like adding accumulation antialiasing..
+        /// </summary>
+        public static string Xaml_61e6e3db {
+            get {
+                return ResourceManager.GetString("Xaml_61e6e3db", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [b]Important note:[/b] Oculus Rift might not work properly with Content Manager in AC root folder. It’s better to move it somewhere else to avoid potential issues..
+        /// </summary>
+        public static string Xaml_bdbaf70f {
+            get {
+                return ResourceManager.GetString("Xaml_bdbaf70f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smoothes out FPS, but increases input lag by about 15 ms.
+        /// </summary>
+        public static string Xaml_db83091b {
+            get {
+                return ResourceManager.GetString("Xaml_db83091b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Requires Custom Shaders Patch, available only without fullscreen mode.
+        /// </summary>
+        public static string Xaml_7ef82e32 {
+            get {
+                return ResourceManager.GetString("Xaml_7ef82e32", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If needed, backup will be saved as “acs_backup_shadows.exe”. More information in “Settings/Content Manager/Drive” section. Not recommended if you’re using Custom Shaders Patch, ....
+        /// </summary>
+        public static string Xaml_df6ed66f {
+            get {
+                return ResourceManager.GetString("Xaml_df6ed66f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If shadows are disabled, patch AC to fully disable them (global).
+        /// </summary>
+        public static string Xaml_3b15cb42 {
+            get {
+                return ResourceManager.GetString("Xaml_3b15cb42", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatically switch resolution before starting race if it’s not on the list (only if fullscreen mode is enabled).
+        /// </summary>
+        public static string Xaml_da085798 {
+            get {
+                return ResourceManager.GetString("Xaml_da085798", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Display downshift protection notification.
+        /// </summary>
+        public static string Xaml_4eae6349 {
+            get {
+                return ResourceManager.GetString("Xaml_4eae6349", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You want CM to select specific video/controls/apps presets depending on which mode you use? This is the place! All changes will be reverted automatically on the end of the race.....
+        /// </summary>
+        public static string Xaml_9d9ee318 {
+            get {
+                return ResourceManager.GetString("Xaml_9d9ee318", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If custom preset (such as Apps preset) is applied, but during the race, settings were changed, update it..
+        /// </summary>
+        public static string Xaml_da1d1172 {
+            get {
+                return ResourceManager.GetString("Xaml_da1d1172", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to BC7 plugin is required for the tool to work..
+        /// </summary>
+        public static string Xaml_b4ded127 {
+            get {
+                return ResourceManager.GetString("Xaml_b4ded127", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to BC7 format uses 1 byte per pixel to store color and alpha information. Similar to DXT5 (aka BC5), but with much better quality. Original Assetto Corsa (or ksEditor) can’t read t....
+        /// </summary>
+        public static string Xaml_b82e2205 {
+            get {
+                return ResourceManager.GetString("Xaml_b82e2205", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To use, save KN5 in ksEditor using regular RGBA8888 encoding with MIPs and then select a saved KN5 in this tool. Once model is updated, this tool will re-encode all the textures....
+        /// </summary>
+        public static string Xaml_24f3f02c {
+            get {
+                return ResourceManager.GetString("Xaml_24f3f02c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JPG, PNG and such formats will also be re-encoded. If MIPs are missing, they will be generated as well to save some loading time (AC/CSP have to generate missing MIPs on loading)..
+        /// </summary>
+        public static string Xaml_7138d0f1 {
+            get {
+                return ResourceManager.GetString("Xaml_7138d0f1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you’re not making mods, while this tool could help with loading speed and VRAM consumption, new CSP versions have an option to automatically convert textures to BC7 in backgr....
+        /// </summary>
+        public static string Xaml_2d571899 {
+            get {
+                return ResourceManager.GetString("Xaml_2d571899", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tracked conversions refresh automatically when source file changes.
+        /// </summary>
+        public static string Xaml_db510ef9 {
+            get {
+                return ResourceManager.GetString("Xaml_db510ef9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove this model from list of tracked conversions.
+        /// </summary>
+        public static string Xaml_e65e089f {
+            get {
+                return ResourceManager.GetString("Xaml_e65e089f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Textures saved in formats such as DXT1 and DXT5 are already damaged due to compression, so processing them wouldn’t make much benefit (unless they miss MIPs, so converted textur....
+        /// </summary>
+        public static string Xaml_eab61f5c {
+            get {
+                return ResourceManager.GetString("Xaml_eab61f5c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Convert all BC… textures (not recommended).
+        /// </summary>
+        public static string Xaml_563342b9 {
+            get {
+                return ResourceManager.GetString("Xaml_563342b9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Convert non-RGBA8888 textures (excluding HDR textures).
+        /// </summary>
+        public static string Xaml_ab6af941 {
+            get {
+                return ResourceManager.GetString("Xaml_ab6af941", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This option can fix issues with textures with sizes not divisible by 4, but generally speaking it would be beneficial to just save the textures correctly to begin with..
+        /// </summary>
+        public static string Xaml_8d4465ee {
+            get {
+                return ResourceManager.GetString("Xaml_8d4465ee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is a car from Kunos, please, be very careful. In fact, I wouldn’t recommend to use this tool on it at all..
+        /// </summary>
+        public static string Xaml_e233e91c {
+            get {
+                return ResourceManager.GetString("Xaml_e233e91c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When loading a new KN5 mentioned in “[MODEL_REPLACEMENT_…]” section, CSP won’t load textures if textures with the same name have already been loaded from a different KN5. Becaus....
+        /// </summary>
+        public static string Xaml_7c35b783 {
+            get {
+                return ResourceManager.GetString("Xaml_7c35b783", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you’re working on CSP configs and using those replacements, please consider running this tool before committing changes to the repo..
+        /// </summary>
+        public static string Xaml_30fbe996 {
+            get {
+                return ResourceManager.GetString("Xaml_30fbe996", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generate .ksanim to use for a wing for hiding or showing geometry configurable in car setup menu. This tool will generate an efficient animation forcing CSP to hide hidden geome....
+        /// </summary>
+        public static string Xaml_167b4d94 {
+            get {
+                return ResourceManager.GetString("Xaml_167b4d94", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optionally, add this to your car config to ensure CSP will hide things properly (should work without it as well though).
+        /// </summary>
+        public static string Xaml_c2ecf453 {
+            get {
+                return ResourceManager.GetString("Xaml_c2ecf453", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save different LOD meshes in an FBX file and select it here. Make sure pivots for each mesh are in the middle of their trunks, at the lowest point. Also, make sure to assign dif....
+        /// </summary>
+        public static string Xaml_79066cc4 {
+            get {
+                return ResourceManager.GetString("Xaml_79066cc4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is an experimental feature, more options will be added soon..
+        /// </summary>
+        public static string Xaml_792c1a18 {
+            get {
+                return ResourceManager.GetString("Xaml_792c1a18", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove this tree from list of tracked conversions.
+        /// </summary>
+        public static string Xaml_208858cf {
+            get {
+                return ResourceManager.GetString("Xaml_208858cf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Convert FBX to KN5 the usual way (with ksEditor) and then select FBX and KN5 files here and UV2 patch will be automatically generated and saved next to KN5 files with “.uv2” ext....
+        /// </summary>
+        public static string Xaml_e58d9d06 {
+            get {
+                return ResourceManager.GetString("Xaml_e58d9d06", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With UV2 patch you can use sticker layers for CSP materials such as car paint, keeping main diffuse texure with AO smaller and getting better quality and performance overall..
+        /// </summary>
+        public static string Xaml_32a57385 {
+            get {
+                return ResourceManager.GetString("Xaml_32a57385", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To adjust image scale or text size, use mouse wheel or [b]+[/b] and [b]−[/b] in movement mode..
+        /// </summary>
+        public static string Xaml_ec848e6f {
+            get {
+                return ResourceManager.GetString("Xaml_ec848e6f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can help with holes and smooth things out in general, but can also slow things down a lot, so it might make sense to disable it when figuring out better settings for priorities ....
+        /// </summary>
+        public static string Xaml_9251bda3 {
+            get {
+                return ResourceManager.GetString("Xaml_9251bda3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Before saving, you can use showroom to check LODs, compare them and pick best ones if you generated several variants. All existing files will be moved to the Recycle Bin just in....
+        /// </summary>
+        public static string Xaml_98928295 {
+            get {
+                return ResourceManager.GetString("Xaml_98928295", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You’ll be able to review all changes before saving them once LODs are generated.
+        /// </summary>
+        public static string Xaml_771fb639 {
+            get {
+                return ResourceManager.GetString("Xaml_771fb639", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View car and compare LODs in showroom (Alt+H).
+        /// </summary>
+        public static string Xaml_295328d9 {
+            get {
+                return ResourceManager.GetString("Xaml_295328d9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New LODs are generated, but not saved yet. You can use showroom to verify the geometry before saving..
+        /// </summary>
+        public static string Xaml_cd8f5788 {
+            get {
+                return ResourceManager.GetString("Xaml_cd8f5788", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FbxConverter plugin is required for LOD generator to work..
+        /// </summary>
+        public static string Xaml_68177fd5 {
+            get {
+                return ResourceManager.GetString("Xaml_68177fd5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required for LOD generator to work:.
+        /// </summary>
+        public static string Xaml_23043549 {
+            get {
+                return ResourceManager.GetString("Xaml_23043549", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn’t find the tool to use to generate LODs. Please pick it manually:.
+        /// </summary>
+        public static string Xaml_2b9cc3b0 {
+            get {
+                return ResourceManager.GetString("Xaml_2b9cc3b0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default configuration should generate something generally acceptable for some mods, but to get better results you might want to adjust some settings. For example, remove some ex....
+        /// </summary>
+        public static string Xaml_4bc8099a {
+            get {
+                return ResourceManager.GetString("Xaml_4bc8099a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings used to create current LODs are available, click to apply.
+        /// </summary>
+        public static string Xaml_ac3b7593 {
+            get {
+                return ResourceManager.GetString("Xaml_ac3b7593", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LODs generator will keep some files for caching, but remove others unless this option is active.
+        /// </summary>
+        public static string Xaml_a3759aa4 {
+            get {
+                return ResourceManager.GetString("Xaml_a3759aa4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Currently, tool configuration, as well as all the other files, are not included with presets and sharing URLs.
+        /// </summary>
+        public static string Xaml_ae04d086 {
+            get {
+                return ResourceManager.GetString("Xaml_ae04d086", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not compatible with current version, existing entries have to be removed if used.
+        /// </summary>
+        public static string Xaml_2ce5a00f {
+            get {
+                return ResourceManager.GetString("Xaml_2ce5a00f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FANN plugin is required to generate tyres..
+        /// </summary>
+        public static string Xaml_65b35e28 {
+            get {
+                return ResourceManager.GetString("Xaml_65b35e28", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Different tyres might cause car to drive badly and unexpectedly.
+        /// </summary>
+        public static string Xaml_1539dbe1 {
+            get {
+                return ResourceManager.GetString("Xaml_1539dbe1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This set is exact copy of some previous one, it won’t be saved.
+        /// </summary>
+        public static string Xaml_e49df22e {
+            get {
+                return ResourceManager.GetString("Xaml_e49df22e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asterisk (“*”) will be added to mark values as wheels’ power and torque..
+        /// </summary>
+        public static string Xaml_69855c3f {
+            get {
+                return ResourceManager.GetString("Xaml_69855c3f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable this option to help other CM users to get proper definitions.
+        /// </summary>
+        public static string Xaml_68e059d6 {
+            get {
+                return ResourceManager.GetString("Xaml_68e059d6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It’s better to keep it short. For example, “Logitech G29” instead of “Logitech G29 Driving Force Racing Wheel USB”.
+        /// </summary>
+        public static string Xaml_225e934a {
+            get {
+                return ResourceManager.GetString("Xaml_225e934a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Works as virtual keyboard, or you can click any button to copy a symbol.
+        /// </summary>
+        public static string Xaml_84b50d95 {
+            get {
+                return ResourceManager.GetString("Xaml_84b50d95", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Installed and associated with .EVB-files Enigma Virtual Box is required. Only for Windows without Wrapper enabled..
+        /// </summary>
+        public static string Xaml_cbfae41e {
+            get {
+                return ResourceManager.GetString("Xaml_cbfae41e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All servers get 50% by default. Votes shift them closer to 100% or to 0%..
+        /// </summary>
+        public static string Xaml_ea886e7b {
+            get {
+                return ResourceManager.GetString("Xaml_ea886e7b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CefSharp plugin is required for Grid Finder to work..
+        /// </summary>
+        public static string Xaml_bb550789 {
+            get {
+                return ResourceManager.GetString("Xaml_bb550789", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required for Grid Finder to work:.
+        /// </summary>
+        public static string Xaml_0af47050 {
+            get {
+                return ResourceManager.GetString("Xaml_0af47050", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Might be faster. Better to use with direct information loading to speed things up even more..
+        /// </summary>
+        public static string Xaml_7d96a928 {
+            get {
+                return ResourceManager.GetString("Xaml_7d96a928", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [b]Please note:[/b] you need to load regular server list at least once for this option to work..
+        /// </summary>
+        public static string Xaml_d1b9cfee {
+            get {
+                return ResourceManager.GetString("Xaml_d1b9cfee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Caching server helps to reduce load on main AC lobby server and speed things up, and supply data for some time in case AC lobby server would go under maintenance. And loading da....
+        /// </summary>
+        public static string Xaml_0fd74767 {
+            get {
+                return ResourceManager.GetString("Xaml_0fd74767", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch to caching server and direct loading.
+        /// </summary>
+        public static string Xaml_e1e69872 {
+            get {
+                return ResourceManager.GetString("Xaml_e1e69872", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please maks sure both you and your friend have Steam integration in CM settings/Integrated enabled (currently it’s in experimental stage, so it’s disabled by default).
+        /// </summary>
+        public static string Xaml_7241ad2f {
+            get {
+                return ResourceManager.GetString("Xaml_7241ad2f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New experimental mechanism for users to rate servers. Proof-of-concept stage..
+        /// </summary>
+        public static string Xaml_7f0931ec {
+            get {
+                return ResourceManager.GetString("Xaml_7f0931ec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-join is active. The race will be started as soon as there is an available slot with the selected car. To cancel auto-join, leave this page or press Stop..
+        /// </summary>
+        public static string Xaml_a21af06c {
+            get {
+                return ResourceManager.GetString("Xaml_a21af06c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-join is active. The race will be started as soon as there is an available slot. To cancel auto-join, leave this page or press Stop..
+        /// </summary>
+        public static string Xaml_e510cdf8 {
+            get {
+                return ResourceManager.GetString("Xaml_e510cdf8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Additional racing modes have been moved here. Please pin the ones you’re using often..
+        /// </summary>
+        public static string Xaml_ddffdbbf {
+            get {
+                return ResourceManager.GetString("Xaml_ddffdbbf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This feature is experimental. If you’d experience any issues with online servers after using it, please run Steam integrity check..
+        /// </summary>
+        public static string Xaml_8de37bf1 {
+            get {
+                return ResourceManager.GetString("Xaml_8de37bf1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You registered, but Join button doesn’t work? Fixing this bug, but for now, [url="cmd://findSrsServers"]click here[/url] and join manually..
+        /// </summary>
+        public static string Xaml_5b465c98 {
+            get {
+                return ResourceManager.GetString("Xaml_5b465c98", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CefSharp plugin is required for RaceU to work..
+        /// </summary>
+        public static string Xaml_b303f1c7 {
+            get {
+                return ResourceManager.GetString("Xaml_b303f1c7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Works with private Steam profiles, but UI module should be installed and AC launcher should be running.
+        /// </summary>
+        public static string Xaml_e12fef64 {
+            get {
+                return ResourceManager.GetString("Xaml_e12fef64", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Works with private Steam profiles, but AC Service should be used as a starter.
+        /// </summary>
+        public static string Xaml_73c27ba2 {
+            get {
+                return ResourceManager.GetString("Xaml_73c27ba2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Works only with non-private Steam profiles.
+        /// </summary>
+        public static string Xaml_046d11c8 {
+            get {
+                return ResourceManager.GetString("Xaml_046d11c8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CefSharp plugin is required for SRS to work..
+        /// </summary>
+        public static string Xaml_f2166047 {
+            get {
+                return ResourceManager.GetString("Xaml_f2166047", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you like competitive online racing, maybe you would be interested in taking [url="https://docs.google.com/forms/d/e/1FAIpQLSdEsZHa9RWyQo65Po3zBjdq-q1NE-yunm6F08WC87NC3icqlg/v....
+        /// </summary>
+        public static string Xaml_e22be902 {
+            get {
+                return ResourceManager.GetString("Xaml_e22be902", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It appears that you don’t have any championships installed. Please, go to [url="/Pages/Lists/UserChampionshipsListPage.xaml"]Content/Miscellaneuos/User Championships[/url] if yo....
+        /// </summary>
+        public static string Xaml_db85f3dc {
+            get {
+                return ResourceManager.GetString("Xaml_db85f3dc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Congratulations! You’ve completed this championship, earned {0} place and won! Press “Reset” if you want to start again..
+        /// </summary>
+        public static string Xaml_9a72e719 {
+            get {
+                return ResourceManager.GetString("Xaml_9a72e719", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You’ve completed this championship and earned {0} place. Sadly, it’s not good enough. Please, press “Reset” and try again!.
+        /// </summary>
+        public static string Xaml_d01d52e1 {
+            get {
+                return ResourceManager.GetString("Xaml_d01d52e1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CefSharp plugin is required for live service to work..
+        /// </summary>
+        public static string Xaml_11c2ac32 {
+            get {
+                return ResourceManager.GetString("Xaml_11c2ac32", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required for live service to work:.
+        /// </summary>
+        public static string Xaml_4c4c6f2c {
+            get {
+                return ResourceManager.GetString("Xaml_4c4c6f2c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CefSharp plugin is required for World Sim Series to work..
+        /// </summary>
+        public static string Xaml_4e8ae306 {
+            get {
+                return ResourceManager.GetString("Xaml_4e8ae306", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required for World Sim Series to work:.
+        /// </summary>
+        public static string Xaml_e26de1e2 {
+            get {
+                return ResourceManager.GetString("Xaml_e26de1e2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add “cm_skin_for.json” to make sure CM will know where to install this skin.
+        /// </summary>
+        public static string Xaml_a5560de0 {
+            get {
+                return ResourceManager.GetString("Xaml_a5560de0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep “cm_skin.json” with Paint Shop values if found.
+        /// </summary>
+        public static string Xaml_be940270 {
+            get {
+                return ResourceManager.GetString("Xaml_be940270", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include “skin.ini” and non-standard referenced textures.
+        /// </summary>
+        public static string Xaml_01a71ff3 {
+            get {
+                return ResourceManager.GetString("Xaml_01a71ff3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simply put all templates to “templates” directory.
+        /// </summary>
+        public static string Xaml_481c4ffc {
+            get {
+                return ResourceManager.GetString("Xaml_481c4ffc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search brand name in the middle of cars’ names.
+        /// </summary>
+        public static string Xaml_76959db0 {
+            get {
+                return ResourceManager.GetString("Xaml_76959db0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Put brand name to the begin of car’s name.
+        /// </summary>
+        public static string Xaml_e04c4e9c {
+            get {
+                return ResourceManager.GetString("Xaml_e04c4e9c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ensure brand is in the beginning of car’s name.
+        /// </summary>
+        public static string Xaml_7d349193 {
+            get {
+                return ResourceManager.GetString("Xaml_7d349193", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update all values (keep in mind that algorithm is not very accurate).
+        /// </summary>
+        public static string Xaml_b1f0a88e {
+            get {
+                return ResourceManager.GetString("Xaml_b1f0a88e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If “data.acd” already exists, with this option active it’ll be recycled and replaced. Without it, car will be skipped..
+        /// </summary>
+        public static string Xaml_06a83571 {
+            get {
+                return ResourceManager.GetString("Xaml_06a83571", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only if size or last modification date is different.
+        /// </summary>
+        public static string Xaml_8044c971 {
+            get {
+                return ResourceManager.GetString("Xaml_8044c971", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This page allows you to manage mods in JSGME way. All JSGME-related warnings are still actual. Also, it’s not integrated with other parts of CM, so, please, use it carefully. If....
+        /// </summary>
+        public static string Xaml_4600f99f {
+            get {
+                return ResourceManager.GetString("Xaml_4600f99f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content Manager collects GUID-name associations with its online server plugin.
+        /// </summary>
+        public static string Xaml_bda83053 {
+            get {
+                return ResourceManager.GetString("Xaml_bda83053", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Converts textures in a KN5 file into efficient DDS BC7 format..
+        /// </summary>
+        public static string Xaml_2bdbf207 {
+            get {
+                return ResourceManager.GetString("Xaml_2bdbf207", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generates efficient wing .ksanim for toggling nodes in car setup menu..
+        /// </summary>
+        public static string Xaml_dc617939 {
+            get {
+                return ResourceManager.GetString("Xaml_dc617939", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Convert FBX with tree meshes into a tree model to use with CSP 0.1.79..
+        /// </summary>
+        public static string Xaml_8ef38cde {
+            get {
+                return ResourceManager.GetString("Xaml_8ef38cde", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds secondary set of texture coordinates from FBX to an existing KN5 file. With CSP, it can be used for stickers..
+        /// </summary>
+        public static string Xaml_83947709 {
+            get {
+                return ResourceManager.GetString("Xaml_83947709", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removes unnecessary textures from KN5s used in “extension/config” configs altering cars and tracks..
+        /// </summary>
+        public static string Xaml_9b38120d {
+            get {
+                return ResourceManager.GetString("Xaml_9b38120d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Would you like to specify which cars should be scanned using filter?.
+        /// </summary>
+        public static string Xaml_503c18b2 {
+            get {
+                return ResourceManager.GetString("Xaml_503c18b2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix and upgrade some aspects of installed cars to match new AC standards. Data and resources will be checked..
+        /// </summary>
+        public static string Xaml_7f66ac1b {
+            get {
+                return ResourceManager.GetString("Xaml_7f66ac1b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix and upgrade some aspects of installed cars to match new AC standards. Only data will be checked, much faster..
+        /// </summary>
+        public static string Xaml_711d4542 {
+            get {
+                return ResourceManager.GetString("Xaml_711d4542", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mark cars and previews you want to update and set Content Manager to work..
+        /// </summary>
+        public static string Xaml_aa4452dc {
+            get {
+                return ResourceManager.GetString("Xaml_aa4452dc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compress textures and models to save disk space and decrease loading time..
+        /// </summary>
+        public static string Xaml_4a23b01c {
+            get {
+                return ResourceManager.GetString("Xaml_4a23b01c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find updates for some of installed content in one click..
+        /// </summary>
+        public static string Xaml_1cdd09ee {
+            get {
+                return ResourceManager.GetString("Xaml_1cdd09ee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allows to install track skins for users without CM.
+        /// </summary>
+        public static string Xaml_4b96beb2 {
+            get {
+                return ResourceManager.GetString("Xaml_4b96beb2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export lap times from other enabled sources.
+        /// </summary>
+        public static string Xaml_02072b39 {
+            get {
+                return ResourceManager.GetString("Xaml_02072b39", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy a link to this webpage for CM to install.
+        /// </summary>
+        public static string Xaml_a332fb36 {
+            get {
+                return ResourceManager.GetString("Xaml_a332fb36", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CefSharp plugin is required for downloads to work..
+        /// </summary>
+        public static string Xaml_37f0ad4f {
+            get {
+                return ResourceManager.GetString("Xaml_37f0ad4f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required for downloads to work (don’t forget to restart CM after installing it if you’re already here):.
+        /// </summary>
+        public static string Xaml_858ec5f1 {
+            get {
+                return ResourceManager.GetString("Xaml_858ec5f1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here, you can download and install mods directly. You already have CefSharp plugin installed, now you need to add some websites..
+        /// </summary>
+        public static string Xaml_df67d4b2 {
+            get {
+                return ResourceManager.GetString("Xaml_df67d4b2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CM can set you the list of some websites to start with, just select what websites would you prefer to see:.
+        /// </summary>
+        public static string Xaml_0ccf571f {
+            get {
+                return ResourceManager.GetString("Xaml_0ccf571f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here, you can download and install mods directly. For the whole thing to work, you need to have CefSharp plugin installed, you can install it in Settings/Plugins..
+        /// </summary>
+        public static string Xaml_9ec0f18b {
+            get {
+                return ResourceManager.GetString("Xaml_9ec0f18b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here, you can download and install mods directly. For the whole thing to work, you need to have CefSharp plugin installed:.
+        /// </summary>
+        public static string Xaml_351e0100 {
+            get {
+                return ResourceManager.GetString("Xaml_351e0100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you would want to see your website on the list of quickly added, please [url="https://acstuff.club/app/#contacts"]contact me[/url]..
+        /// </summary>
+        public static string Xaml_de62511e {
+            get {
+                return ResourceManager.GetString("Xaml_de62511e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For supported file storages, capture downloads and redirect.
+        /// </summary>
+        public static string Xaml_f65909bc {
+            get {
+                return ResourceManager.GetString("Xaml_f65909bc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to List of supported storages includes Google Drive, Dropbox, OneDrive, Mega, Yandex.Disk, MediaFire, AdFly..
+        /// </summary>
+        public static string Xaml_e92ae7ee {
+            get {
+                return ResourceManager.GetString("Xaml_e92ae7ee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load rules suggested by community automatically:.
+        /// </summary>
+        public static string Xaml_66e1e9df {
+            get {
+                return ResourceManager.GetString("Xaml_66e1e9df", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When you’re adding a new website, CM will set an auto-download rule automatically if somebody already shared it.
+        /// </summary>
+        public static string Xaml_c0e6fadd {
+            get {
+                return ResourceManager.GetString("Xaml_c0e6fadd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use suggested website name and icon as well.
+        /// </summary>
+        public static string Xaml_bd7ea9fd {
+            get {
+                return ResourceManager.GetString("Xaml_bd7ea9fd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When downloading a file from an unknown website, CM will check shared rules to see if there is anything helpful to use temporarily.
+        /// </summary>
+        public static string Xaml_534491d8 {
+            get {
+                return ResourceManager.GetString("Xaml_534491d8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download files from website using browser.
+        /// </summary>
+        public static string Xaml_95f9aca7 {
+            get {
+                return ResourceManager.GetString("Xaml_95f9aca7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download files instead of opening new tabs in any section.
+        /// </summary>
+        public static string Xaml_e9027335 {
+            get {
+                return ResourceManager.GetString("Xaml_e9027335", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To set that rule easily, just start a download (for example, by pasting link to a file into CM via Ctrl+V) and go from there. Or, you can find some ready-to-use rules [url="http....
+        /// </summary>
+        public static string Xaml_47fc2881 {
+            get {
+                return ResourceManager.GetString("Xaml_47fc2881", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plugin is required for downloads to work:.
+        /// </summary>
+        public static string Xaml_40f404e1 {
+            get {
+                return ResourceManager.GetString("Xaml_40f404e1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow websites with content ported from other games such as Forza.
+        /// </summary>
+        public static string Xaml_d2ec8c0c {
+            get {
+                return ResourceManager.GetString("Xaml_d2ec8c0c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entries are missing. Recalculation might help..
+        /// </summary>
+        public static string Xaml_c37db702 {
+            get {
+                return ResourceManager.GetString("Xaml_c37db702", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press Recalculate button if numbers will get weird..
+        /// </summary>
+        public static string Xaml_e2f79f57 {
+            get {
+                return ResourceManager.GetString("Xaml_e2f79f57", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Car class (such as “race” or “street”) in lowercase.
+        /// </summary>
+        public static string Xaml_f378421d {
+            get {
+                return ResourceManager.GetString("Xaml_f378421d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check for some common issues and fix them immediately (Alt+A).
+        /// </summary>
+        public static string Xaml_be9d202d {
+            get {
+                return ResourceManager.GetString("Xaml_be9d202d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace sets of tyres by some tyres from Kunos (Alt+T).
+        /// </summary>
+        public static string Xaml_92124e2b {
+            get {
+                return ResourceManager.GetString("Xaml_92124e2b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With [url="https://acstuff.club/patch/"]Custom Shaders Patch[/url] you can create and edit filters in-game, seeing changes live..
+        /// </summary>
+        public static string Xaml_f48a3925 {
+            get {
+                return ResourceManager.GetString("Xaml_f48a3925", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is one of built-in PP-filters. Instead of editing it, please consider making a copy and editing it..
+        /// </summary>
+        public static string Xaml_1dc85258 {
+            get {
+                return ResourceManager.GetString("Xaml_1dc85258", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can add lines like “# app window: Window Name” to your code to help CM figure out their names.
+        /// </summary>
+        public static string Xaml_38c0d4bc {
+            get {
+                return ResourceManager.GetString("Xaml_38c0d4bc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View setup’s page in the webbrowser (Ctrl+F).
+        /// </summary>
+        public static string Xaml_30b3683d {
+            get {
+                return ResourceManager.GetString("Xaml_30b3683d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy URL to this setup to the clipboard (Ctrl+Alt+Page Up).
+        /// </summary>
+        public static string Xaml_327d8d66 {
+            get {
+                return ResourceManager.GetString("Xaml_327d8d66", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy URL to quickly install this setup via Content Manager (Ctrl+Page Up).
+        /// </summary>
+        public static string Xaml_f5c3cb49 {
+            get {
+                return ResourceManager.GetString("Xaml_f5c3cb49", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This replay was saved automatically and it will be overwritten soon. Move it from “Autosave” category to keep it..
+        /// </summary>
+        public static string Xaml_a3d21172 {
+            get {
+                return ResourceManager.GetString("Xaml_a3d21172", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Because of night mode being in development and all that, if you want to run a replay of a night race saved without extended information, you would need to remind CM and AC what ....
+        /// </summary>
+        public static string Xaml_c6a30682 {
+            get {
+                return ResourceManager.GetString("Xaml_c6a30682", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To solve lighting issues (when only half of panorama is lit by sun), CM will redirect normals up, as in Kunos showrooms.[br][br]Original version will be moved to the Recycle Bin..
+        /// </summary>
+        public static string Xaml_5d534a95 {
+            get {
+                return ResourceManager.GetString("Xaml_5d534a95", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New candidates to AI lanes found, apply? Current lanes, if any, will be moved to the Recycle Bin.
+        /// </summary>
+        public static string Xaml_3eaea803 {
+            get {
+                return ResourceManager.GetString("Xaml_3eaea803", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear stats from this track (all layouts).
+        /// </summary>
+        public static string Xaml_3a610215 {
+            get {
+                return ResourceManager.GetString("Xaml_3a610215", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recalculate track’s length from fast_lane.ai.
+        /// </summary>
+        public static string Xaml_8d4f9719 {
+            get {
+                return ResourceManager.GetString("Xaml_8d4f9719", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recalculate track’s width from fast_lane.ai.
+        /// </summary>
+        public static string Xaml_f1025b3f {
+            get {
+                return ResourceManager.GetString("Xaml_f1025b3f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To win, you need to get at this place in the final ranking table.
+        /// </summary>
+        public static string Xaml_558c5c9d {
+            get {
+                return ResourceManager.GetString("Xaml_558c5c9d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can't apply change: competion is in process. Please, restart championship to get an updated grid..
+        /// </summary>
+        public static string Xaml_fa851f32 {
+            get {
+                return ResourceManager.GetString("Xaml_fa851f32", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set offset and size for cropped square version of preview.
+        /// </summary>
+        public static string Xaml_73c058d3 {
+            get {
+                return ResourceManager.GetString("Xaml_73c058d3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t modify: competion is in process. Please, reset championship progress to get an updated grid..
+        /// </summary>
+        public static string Xaml_5b791920 {
+            get {
+                return ResourceManager.GetString("Xaml_5b791920", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preferable temperature diapason in Celsius, example: “10-15,17-20,22”.
+        /// </summary>
+        public static string Xaml_6a1bce76 {
+            get {
+                return ResourceManager.GetString("Xaml_6a1bce76", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preferable time diapason in 24-hour format, example: “10:30-11:00,11:30-15:25”.
+        /// </summary>
+        public static string Xaml_b50cfe47 {
+            get {
+                return ResourceManager.GetString("Xaml_b50cfe47", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run a new server using this preset (Ctrl+G).
+        /// </summary>
+        public static string Xaml_5893eea8 {
+            get {
+                return ResourceManager.GetString("Xaml_5893eea8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart server using this preset (Ctrl+Shift+G).
+        /// </summary>
+        public static string Xaml_c953b8db {
+            get {
+                return ResourceManager.GetString("Xaml_c953b8db", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove object to Recycle Bin (Ctrl+Delete).
+        /// </summary>
+        public static string Xaml_6fb9eec8 {
+            get {
+                return ResourceManager.GetString("Xaml_6fb9eec8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unused files from content subfolder will be moved to the Recycle Bin.
+        /// </summary>
+        public static string Xaml_2e16f170 {
+            get {
+                return ResourceManager.GetString("Xaml_2e16f170", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This isn’t a car selected for this server.
+        /// </summary>
+        public static string Xaml_163225f2 {
+            get {
+                return ResourceManager.GetString("Xaml_163225f2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checked setup is the one applied by default..
+        /// </summary>
+        public static string Xaml_08d5510c {
+            get {
+                return ResourceManager.GetString("Xaml_08d5510c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This section doesn’t affect actual AC server, it only allows you to quickly upload all necessary files (including executable) to a remote server via FTP..
+        /// </summary>
+        public static string Xaml_f6e9339f {
+            get {
+                return ResourceManager.GetString("Xaml_f6e9339f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Using CM as server plugin allows to track server state, use dynamic weather conditions and connect several other plugins at once. With this option active server plugin parameter....
+        /// </summary>
+        public static string Xaml_7fda465c {
+            get {
+                return ResourceManager.GetString("Xaml_7fda465c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overrides regular condition settings, needs CSP installed on client sides. By default only syncs weather type and transition, but if server is set to require CSP build 1643 or a....
+        /// </summary>
+        public static string Xaml_c91e347a {
+            get {
+                return ResourceManager.GetString("Xaml_c91e347a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If set to “Live”, starting time will be set to match real life time taking timezones into account, with an optional offset.
+        /// </summary>
+        public static string Xaml_c7102bdd {
+            get {
+                return ResourceManager.GetString("Xaml_c7102bdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use it if real life time doesn’t quite fit your schedule.
+        /// </summary>
+        public static string Xaml_f886459a {
+            get {
+                return ResourceManager.GetString("Xaml_f886459a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time multiplier; if mode is set to “Live” and multiplier is 1, time will always match real life time.
+        /// </summary>
+        public static string Xaml_63fa1657 {
+            get {
+                return ResourceManager.GetString("Xaml_63fa1657", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If set to “Real”, weather will be synced with real one thanks to OpenWeatherMap service.
+        /// </summary>
+        public static string Xaml_8c96d74f {
+            get {
+                return ResourceManager.GetString("Xaml_8c96d74f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delay between randomized weather changes (actual delay will be from 50% to 150% of this value chosen randomly).
+        /// </summary>
+        public static string Xaml_8b3bae2a {
+            get {
+                return ResourceManager.GetString("Xaml_8b3bae2a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Makes weather changes smoother and less dynamic, preventing something like switching from clear weather to fully overcast in a single step.
+        /// </summary>
+        public static string Xaml_6f749a93 {
+            get {
+                return ResourceManager.GetString("Xaml_6f749a93", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How much of accumulated grip increase is transferred to a next session.
+        /// </summary>
+        public static string Xaml_dddf3aff {
+            get {
+                return ResourceManager.GetString("Xaml_dddf3aff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Increase to make rain-related changes slower, decrease to make them faster.
+        /// </summary>
+        public static string Xaml_c2a843c6 {
+            get {
+                return ResourceManager.GetString("Xaml_c2a843c6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time for track to get wet (without puddles) when rain starts; actual value may vary depending on rain intensity.
+        /// </summary>
+        public static string Xaml_13b2cadd {
+            get {
+                return ResourceManager.GetString("Xaml_13b2cadd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time for track to dry out (keeping puddles) when rain stops; actual value may vary depending on weather type and temperature.
+        /// </summary>
+        public static string Xaml_6e51539a {
+            get {
+                return ResourceManager.GetString("Xaml_6e51539a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time for track to accumulate puddles reaching rain intensity; actual value may vary depending on rain intensity.
+        /// </summary>
+        public static string Xaml_63527cbc {
+            get {
+                return ResourceManager.GetString("Xaml_63527cbc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time for puddles to dry out when rain stops; actual value may vary depending on weather type and temperature.
+        /// </summary>
+        public static string Xaml_302cff4f {
+            get {
+                return ResourceManager.GetString("Xaml_302cff4f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI will help you control the car if enabled.
+        /// </summary>
+        public static string Xaml_55f3ae13 {
+            get {
+                return ResourceManager.GetString("Xaml_55f3ae13", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Flag it if you want to disable race Gas Penalty. Cuts will be registered on result JSONs..
+        /// </summary>
+        public static string Xaml_6b5e5ced {
+            get {
+                return ResourceManager.GetString("Xaml_6b5e5ced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set a password if you want a private server.
+        /// </summary>
+        public static string Xaml_afb6f41e {
+            get {
+                return ResourceManager.GetString("Xaml_afb6f41e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disable if you want for users to join directly through IP (or using LAN connection).
+        /// </summary>
+        public static string Xaml_d20f66ac {
+            get {
+                return ResourceManager.GetString("Xaml_d20f66ac", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Might be less crowded than the main lobby.
+        /// </summary>
+        public static string Xaml_9769d99e {
+            get {
+                return ResourceManager.GetString("Xaml_9769d99e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With integrity verification disabled clients will be able to modify their versions of cars and tracks and get an unfair advantage.
+        /// </summary>
+        public static string Xaml_4561d08b {
+            get {
+                return ResourceManager.GetString("Xaml_4561d08b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disable integrity verification (not recommended).
+        /// </summary>
+        public static string Xaml_20507eeb {
+            get {
+                return ResourceManager.GetString("Xaml_20507eeb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remember to open this port on your firewall.
+        /// </summary>
+        public static string Xaml_eb543362 {
+            get {
+                return ResourceManager.GetString("Xaml_eb543362", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Higher value provides better multiplayer quality, but requires a more powerful connection.
+        /// </summary>
+        public static string Xaml_5163a6f1 {
+            get {
+                return ResourceManager.GetString("Xaml_5163a6f1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If CSP is not installed, track would be shown as not available.
+        /// </summary>
+        public static string Xaml_ee2e176a {
+            get {
+                return ResourceManager.GetString("Xaml_ee2e176a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here you can define some extra options for Custom Shaders Patch, available starting with build 1266 (v0.1.69).
+        /// </summary>
+        public static string Xaml_7f41a37f {
+            get {
+                return ResourceManager.GetString("Xaml_7f41a37f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use it while joining the server or enter it later with “/admin [i]password[/i]”; use “/help” to see the list of commands.
+        /// </summary>
+        public static string Xaml_161a33c1 {
+            get {
+                return ResourceManager.GetString("Xaml_161a33c1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weather settings are unrelated to the number of enabled sessions: each session will use a randomly selected weather from these..
+        /// </summary>
+        public static string Xaml_fc9f0e1b {
+            get {
+                return ResourceManager.GetString("Xaml_fc9f0e1b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File is missing! Select “Repack” from the menu on the right or select an existing archive..
+        /// </summary>
+        public static string Xaml_e831cd7c {
+            get {
+                return ResourceManager.GetString("Xaml_e831cd7c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version is different to installed content.
+        /// </summary>
+        public static string Xaml_002bbd9d {
+            get {
+                return ResourceManager.GetString("Xaml_002bbd9d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Provide extra details about the server, such as links to extra content, assists or description.
+        /// </summary>
+        public static string Xaml_9828202f {
+            get {
+                return ResourceManager.GetString("Xaml_9828202f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content Manager will add a few extra symbols to server name, and then apps on client machines will use them to get a full description. Doesn’t require any scripts to run, works ....
+        /// </summary>
+        public static string Xaml_5fad5233 {
+            get {
+                return ResourceManager.GetString("Xaml_5fad5233", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Will be updated automatically on saving if needed.
+        /// </summary>
+        public static string Xaml_51387a70 {
+            get {
+                return ResourceManager.GetString("Xaml_51387a70", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AC Server Wrapper is a small script which wraps around acServer, starts another HTTP-server next to it and provides more detailed responses. It allows clients to download missin....
+        /// </summary>
+        public static string Xaml_a956f722 {
+            get {
+                return ResourceManager.GetString("Xaml_a956f722", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server description (both BB-codes and emojis are allowed):.
+        /// </summary>
+        public static string Xaml_d0cb8bc9 {
+            get {
+                return ResourceManager.GetString("Xaml_d0cb8bc9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not allow to download missing content if password is invalid.
+        /// </summary>
+        public static string Xaml_9799af5c {
+            get {
+                return ResourceManager.GetString("Xaml_9799af5c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow downloading only with correct password.
+        /// </summary>
+        public static string Xaml_d6781d49 {
+            get {
+                return ResourceManager.GetString("Xaml_d6781d49", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set some limit if you want for clients downloading content from the server to not take all bandwidth.
+        /// </summary>
+        public static string Xaml_3de0a886 {
+            get {
+                return ResourceManager.GetString("Xaml_3de0a886", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To load stored entry, simply drag’n’drop it to the table. Hold Shift while dragging to force add a new entry instead of loading params to existing one. Same with cars..
+        /// </summary>
+        public static string Xaml_ad112f19 {
+            get {
+                return ResourceManager.GetString("Xaml_ad112f19", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some colums are hidden. Make window wider to see them..
+        /// </summary>
+        public static string Xaml_9f2f3350 {
+            get {
+                return ResourceManager.GetString("Xaml_9f2f3350", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Flag it if you want to limit the server to the entrylist GUID players and ignore password.
+        /// </summary>
+        public static string Xaml_df670345 {
+            get {
+                return ResourceManager.GetString("Xaml_df670345", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Without packed data, anybody can change the way their car drives.[br][br][b]Warning![/b] Don’t forget to share packed data with clients, otherwise they won’t be able to join..
+        /// </summary>
+        public static string Xaml_7709670f {
+            get {
+                return ResourceManager.GetString("Xaml_7709670f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Requires to list allowed destination points in server CSP config.
+        /// </summary>
+        public static string Xaml_7a26cd0f {
+            get {
+                return ResourceManager.GetString("Xaml_7a26cd0f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Using CM as server plugin allows to track server state and connect several other plugins at once.
+        /// </summary>
+        public static string Xaml_1aa36a0e {
+            get {
+                return ResourceManager.GetString("Xaml_1aa36a0e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use “#CAR_ID message” or “#DRIVER_NAME message” to send a message to a single driver instead of broadcasting for all.
+        /// </summary>
+        public static string Xaml_29908714 {
+            get {
+                return ResourceManager.GetString("Xaml_29908714", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat race with reversed grid; top X position or −1 for all valid positions.
+        /// </summary>
+        public static string Xaml_b5899318 {
+            get {
+                return ResourceManager.GetString("Xaml_b5899318", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Improves layout in maximized state on large screens.
+        /// </summary>
+        public static string Xaml_d0315f9a {
+            get {
+                return ResourceManager.GetString("Xaml_d0315f9a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show details tooltip in selection dialogs.
+        /// </summary>
+        public static string Xaml_749bfe42 {
+            get {
+                return ResourceManager.GetString("Xaml_749bfe42", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show details tooltip in lists in content section.
+        /// </summary>
+        public static string Xaml_0a406446 {
+            get {
+                return ResourceManager.GetString("Xaml_0a406446", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use “preview.png” instead of “preview.jpg” if exists.
+        /// </summary>
+        public static string Xaml_8444cb06 {
+            get {
+                return ResourceManager.GetString("Xaml_8444cb06", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registries are websites providing information about new versions. If you want to create your own, please let me know, and I’ll describe it in detail..
+        /// </summary>
+        public static string Xaml_38a68316 {
+            get {
+                return ResourceManager.GetString("Xaml_38a68316", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you’re making mods and want your icon to be shown there as well, please, [url=&amp;quot;https://acstuff.club/app/#contacts&amp;quot;]contact us[/url] or send a pull request [....
+        /// </summary>
+        public static string Xaml_feeec788 {
+            get {
+                return ResourceManager.GetString("Xaml_feeec788", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With caching CM wouldn’t need to load skin JSON files later when it would only need a name, speeding things up. Might have side effects if you edit skins outside of CM..
+        /// </summary>
+        public static string Xaml_f7f9aa45 {
+            get {
+                return ResourceManager.GetString("Xaml_f7f9aa45", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Such as double-click on car’s skin icon in Content/Cars.
+        /// </summary>
+        public static string Xaml_6543832b {
+            get {
+                return ResourceManager.GetString("Xaml_6543832b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Showroom works faster and has some additional features, such as reflections (both ground and SSLR aka local reflections), smooth shadows (using PCSS technique) or an opti....
+        /// </summary>
+        public static string Xaml_a4db5cbb {
+            get {
+                return ResourceManager.GetString("Xaml_a4db5cbb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It’s rendering is way less accurate and it doesn’t support skinned meshes, but maybe you still need it for whatever reason?.
+        /// </summary>
+        public static string Xaml_01b6ce43 {
+            get {
+                return ResourceManager.GetString("Xaml_01b6ce43", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In the previous version, there was the Fancy showroom, but we’ve got rid of it. Speaking as it is, it wasn’t fancy, and could barely be called “showroom”, especially comparing t....
+        /// </summary>
+        public static string Xaml_105d11cd {
+            get {
+                return ResourceManager.GetString("Xaml_105d11cd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 🐱 This 😛 is 👩‍👩‍👦‍👦 just 😼 a 🤖 text 🌵 with 🐟 a 🍳 bunch 🚔 of 🚘 those 🚦 modern 🙆🏾 smilies 👮🏿 thanks 🚴🏻 to ⁉ Twemoji 🇱🇦🇭🇹🇫🇮 pack 🍷.
+        /// </summary>
+        public static string Xaml_2ebff36b {
+            get {
+                return ResourceManager.GetString("Xaml_2ebff36b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please, help us extend database with years.
+        /// </summary>
+        public static string Xaml_23123dc7 {
+            get {
+                return ResourceManager.GetString("Xaml_23123dc7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update tyres and brakes information for all cars installed and enabled.
+        /// </summary>
+        public static string Xaml_169bd807 {
+            get {
+                return ResourceManager.GetString("Xaml_169bd807", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to While analyzing, check some extra cars’ details.
+        /// </summary>
+        public static string Xaml_a3c0fdc0 {
+            get {
+                return ResourceManager.GetString("Xaml_a3c0fdc0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Might help to check quality of modded cars.
+        /// </summary>
+        public static string Xaml_0825d48d {
+            get {
+                return ResourceManager.GetString("Xaml_0825d48d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Used when selecting randomized combination (Alt+R).
+        /// </summary>
+        public static string Xaml_049b82bd {
+            get {
+                return ResourceManager.GetString("Xaml_049b82bd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Very experimental feature which might be removed later.
+        /// </summary>
+        public static string Xaml_4d874b10 {
+            get {
+                return ResourceManager.GetString("Xaml_4d874b10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If found, temporary replace packed data by unpacked; for more information, go to About section and look for Custom Car Data post.
+        /// </summary>
+        public static string Xaml_93c71ee7 {
+            get {
+                return ResourceManager.GetString("Xaml_93c71ee7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please use carefully, it’s very experimental; if any issues would arrive, run Steam integrity check.
+        /// </summary>
+        public static string Xaml_11110292 {
+            get {
+                return ResourceManager.GetString("Xaml_11110292", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow to use patch car’s data to activate extended physics.
+        /// </summary>
+        public static string Xaml_b7e39d83 {
+            get {
+                return ResourceManager.GetString("Xaml_b7e39d83", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show CSP settings with Ctrl+Alt+~ shortcut.
+        /// </summary>
+        public static string Xaml_9229c82c {
+            get {
+                return ResourceManager.GetString("Xaml_9229c82c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reduce priority when Content Manager is in background.
+        /// </summary>
+        public static string Xaml_315bdd45 {
+            get {
+                return ResourceManager.GetString("Xaml_315bdd45", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If Assetto Corsa is flagged, loading times can increase drastically.
+        /// </summary>
+        public static string Xaml_5aec0510 {
+            get {
+                return ResourceManager.GetString("Xaml_5aec0510", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check if Assetto Corsa is flagged to use Fault Tolerant Heap and offer to fix the issue.
+        /// </summary>
+        public static string Xaml_693dc08f {
+            get {
+                return ResourceManager.GetString("Xaml_693dc08f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The only possible issue here is that in some cases, if you change file from mod folder or placed modded file, the other one will change as well.
+        /// </summary>
+        public static string Xaml_2f028edb {
+            get {
+                return ResourceManager.GetString("Xaml_2f028edb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use hard links to save disk space (recommended).
+        /// </summary>
+        public static string Xaml_5eb68d7f {
+            get {
+                return ResourceManager.GetString("Xaml_5eb68d7f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selected directory is located on a different drive! Hard links won’t work, which will cause whole process of enabling and disabling mods marginally slower and will lead to wasti....
+        /// </summary>
+        public static string Xaml_3dc8251a {
+            get {
+                return ResourceManager.GetString("Xaml_3dc8251a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With full integration, Steam will open Content Manager when you’re starting Assetto Corsa, or when you get an invite to a race and Content Manager is closed.
+        /// </summary>
+        public static string Xaml_d04488c1 {
+            get {
+                return ResourceManager.GetString("Xaml_d04488c1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Steam overlay in Content Manager, count is as Assetto Corsa running, send and accept invites for online races.
+        /// </summary>
+        public static string Xaml_14b433ee {
+            get {
+                return ResourceManager.GetString("Xaml_14b433ee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect to Steam API at launch (restart required).
+        /// </summary>
+        public static string Xaml_06849451 {
+            get {
+                return ResourceManager.GetString("Xaml_06849451", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To disable full integration, move Content Manager somewhere else and rename “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”.
+        /// </summary>
+        public static string Xaml_9f8df5f7 {
+            get {
+                return ResourceManager.GetString("Xaml_9f8df5f7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is a rumour you might get banned on RSR for setting the temperature lower than 10 °C; with this option enabled, if you have RSR app enabled, CM will automatically raise te....
+        /// </summary>
+        public static string Xaml_8e09d3db {
+            get {
+                return ResourceManager.GetString("Xaml_8e09d3db", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Limit lower temperature by 10 °C to avoid being banned on RSR.
+        /// </summary>
+        public static string Xaml_ef0eb8b4 {
+            get {
+                return ResourceManager.GetString("Xaml_ef0eb8b4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Collect race combinations for quick testing and training.
+        /// </summary>
+        public static string Xaml_aa579723 {
+            get {
+                return ResourceManager.GetString("Xaml_aa579723", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extend Sidekick’s tyres information if needed.
+        /// </summary>
+        public static string Xaml_3cadf911 {
+            get {
+                return ResourceManager.GetString("Xaml_3cadf911", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update entries for Kunos cars if different.
+        /// </summary>
+        public static string Xaml_8b4b60e4 {
+            get {
+                return ResourceManager.GetString("Xaml_8b4b60e4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By default, CM will only update values for selected car before the race.
+        /// </summary>
+        public static string Xaml_f4a75ea2 {
+            get {
+                return ResourceManager.GetString("Xaml_f4a75ea2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import driven distance from Sidekick app if bigger.
+        /// </summary>
+        public static string Xaml_afb6a6c0 {
+            get {
+                return ResourceManager.GetString("Xaml_afb6a6c0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export driven distance to Sidekick app if bigger.
+        /// </summary>
+        public static string Xaml_0f541934 {
+            get {
+                return ResourceManager.GetString("Xaml_0f541934", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extend RaceEssentials’s tyres information if needed.
+        /// </summary>
+        public static string Xaml_56270d95 {
+            get {
+                return ResourceManager.GetString("Xaml_56270d95", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import driven distance from Odometer app if bigger.
+        /// </summary>
+        public static string Xaml_35934ae9 {
+            get {
+                return ResourceManager.GetString("Xaml_35934ae9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export driven distance to Odometer app if bigger.
+        /// </summary>
+        public static string Xaml_b11d84de {
+            get {
+                return ResourceManager.GetString("Xaml_b11d84de", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please, keep in mind that Odometer calculates distance made by wheels, while CM stores the distance car moved in space. If you want to remove imported values, simply uncheck “Im....
+        /// </summary>
+        public static string Xaml_2db3dd16 {
+            get {
+                return ResourceManager.GetString("Xaml_2db3dd16", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How long RHM will be running after the race (to avoid restarting it over and over).
+        /// </summary>
+        public static string Xaml_a7405856 {
+            get {
+                return ResourceManager.GetString("Xaml_a7405856", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can use Custom Shaders Patch to reduce G-forces for cars going slower than 6 km/h. There is an option for it in General settings..
+        /// </summary>
+        public static string Xaml_409e9482 {
+            get {
+                return ResourceManager.GetString("Xaml_409e9482", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Experimental addition allowing users to rate servers. Subject to change. Restart the app after changing. In the future, if the concept works at all, more features (like sorting ....
+        /// </summary>
+        public static string Xaml_f41e5251 {
+            get {
+                return ResourceManager.GetString("Xaml_f41e5251", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CM uses [url="https://cup.acstuff.club/"]CUPv2 database[/url] to look for missing content. Please feel free to request an invite if you would like to register your content there....
+        /// </summary>
+        public static string Xaml_ef5bea99 {
+            get {
+                return ResourceManager.GetString("Xaml_ef5bea99", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Might work faster, pings 25 servers at once.
+        /// </summary>
+        public static string Xaml_c5610af6 {
+            get {
+                return ResourceManager.GetString("Xaml_c5610af6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Might help with some plugins that could expect server configuration to be copied there.
+        /// </summary>
+        public static string Xaml_8a44188f {
+            get {
+                return ResourceManager.GetString("Xaml_8a44188f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy server configuration to “cfg” folder before starting.
+        /// </summary>
+        public static string Xaml_51055a35 {
+            get {
+                return ResourceManager.GetString("Xaml_51055a35", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CM format means each line would also get a prefix with time and message type.
+        /// </summary>
+        public static string Xaml_48cc08f1 {
+            get {
+                return ResourceManager.GetString("Xaml_48cc08f1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update server’s data automatically before starting server.
+        /// </summary>
+        public static string Xaml_1bc1b25a {
+            get {
+                return ResourceManager.GetString("Xaml_1bc1b25a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You might want to enable this option if you run Content Manager fullscreen. Also, just in case, shortcuts Alt+F1…Alt+F5 allow you to switch between those tabs quickly..
+        /// </summary>
+        public static string Xaml_81e0b791 {
+            get {
+                return ResourceManager.GetString("Xaml_81e0b791", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Combine together main, assists, conditions and sessions tabs.
+        /// </summary>
+        public static string Xaml_0c55c215 {
+            get {
+                return ResourceManager.GetString("Xaml_0c55c215", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you’re sure you won’t need any information about servers with missing content, disable this option to reduce pinging time (reload lists after changing).
+        /// </summary>
+        public static string Xaml_a90297ca {
+            get {
+                return ResourceManager.GetString("Xaml_a90297ca", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use right mouse button to toggle quick switches too.
+        /// </summary>
+        public static string Xaml_c6a6d1bd {
+            get {
+                return ResourceManager.GetString("Xaml_c6a6d1bd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With file extension, you can quickly start a replay by double clicking in it Windows Explorer (and opening it with Content Manager)..
+        /// </summary>
+        public static string Xaml_6ccad178 {
+            get {
+                return ResourceManager.GetString("Xaml_6ccad178", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autosave replays (with approach used before 1.14 update).
+        /// </summary>
+        public static string Xaml_004f94d9 {
+            get {
+                return ResourceManager.GetString("Xaml_004f94d9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configs for Custom Shaders Patch are missing. Reinstall?.
+        /// </summary>
+        public static string Xaml_71140f6d {
+            get {
+                return ResourceManager.GetString("Xaml_71140f6d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Custom Shaders Patch configs were found.
+        /// </summary>
+        public static string Xaml_63fed74a {
+            get {
+                return ResourceManager.GetString("Xaml_63fed74a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use this option to set how many recently used browsers should be kept alive when you switch to a different section.
+        /// </summary>
+        public static string Xaml_56f47e58 {
+            get {
+                return ResourceManager.GetString("Xaml_56f47e58", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With the next option, they’ll still be unloaded before the race.
+        /// </summary>
+        public static string Xaml_bf40fa1d {
+            get {
+                return ResourceManager.GetString("Xaml_bf40fa1d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always keep important browsers alive, such as SRS one.
+        /// </summary>
+        public static string Xaml_1d9886c1 {
+            get {
+                return ResourceManager.GetString("Xaml_1d9886c1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Before the race, unload browsers in background.
+        /// </summary>
+        public static string Xaml_3ff1e68c {
+            get {
+                return ResourceManager.GetString("Xaml_3ff1e68c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For supported file storages, capture new tabs and download file immediately.
+        /// </summary>
+        public static string Xaml_8b973229 {
+            get {
+                return ResourceManager.GetString("Xaml_8b973229", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To enable or disable automatic fetching for all categories of content, check “About &amp; Updates” section.
+        /// </summary>
+        public static string Xaml_eee06273 {
+            get {
+                return ResourceManager.GetString("Xaml_eee06273", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Shaders Patch is specially prepared DLL file, which, when placed in AC root folder, adds new features such as dynamic lighting, 24h day, new physics features, various opt....
+        /// </summary>
+        public static string Xaml_63bb8810 {
+            get {
+                return ResourceManager.GetString("Xaml_63bb8810", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [url="https://acstuff.club/patch/"]More details &amp; list of features[/url].
+        /// </summary>
+        public static string Xaml_78fce208 {
+            get {
+                return ResourceManager.GetString("Xaml_78fce208", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [url="/Pages/ShadersPatch/ShadersCredits.xaml"]Credits[/url].
+        /// </summary>
+        public static string Xaml_91c18963 {
+            get {
+                return ResourceManager.GetString("Xaml_91c18963", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t install automatically at the moment. Please, [url="https://acstuff.club/patch/"]click here[/url] to download and install patch manually..
+        /// </summary>
+        public static string Xaml_d09c5fd0 {
+            get {
+                return ResourceManager.GetString("Xaml_d09c5fd0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to • No original AC files would be overwritten;[br]• Patch could be disabled or removed without any problems any time later..
+        /// </summary>
+        public static string Xaml_9dd3ade8 {
+            get {
+                return ResourceManager.GetString("Xaml_9dd3ade8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatically fetch missing car and track configs, VAO patches and more.
+        /// </summary>
+        public static string Xaml_82911a59 {
+            get {
+                return ResourceManager.GetString("Xaml_82911a59", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep it checked if either whole thing was made by you, or you have permission to use it (for example, if it uses assets you bought online, or assets with permissive license).
+        /// </summary>
+        public static string Xaml_bef50523 {
+            get {
+                return ResourceManager.GetString("Xaml_bef50523", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show nearest opponents with proximity indicator.
+        /// </summary>
+        public static string Xaml_261702c0 {
+            get {
+                return ResourceManager.GetString("Xaml_261702c0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch between settings of Custom Shaders Patch.
+        /// </summary>
+        public static string Xaml_62727a03 {
+            get {
+                return ResourceManager.GetString("Xaml_62727a03", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For shadows casted by surfaces facing away from a spotlight.
+        /// </summary>
+        public static string Xaml_9741c965 {
+            get {
+                return ResourceManager.GetString("Xaml_9741c965", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For shadows casted by surfaces facing a spotlight.
+        /// </summary>
+        public static string Xaml_0ef0c3c5 {
+            get {
+                return ResourceManager.GetString("Xaml_0ef0c3c5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set it to higher value to avoid artefacts on UV mapping borders while viewed from far.
+        /// </summary>
+        public static string Xaml_323ee1c1 {
+            get {
+                return ResourceManager.GetString("Xaml_323ee1c1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Be careful with pixel density if you need a high-resolution (≥4K) AO map.
+        /// </summary>
+        public static string Xaml_6ddea0bb {
+            get {
+                return ResourceManager.GetString("Xaml_6ddea0bb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Higher values won’t change too much since there are a lot of shadows being casted.
+        /// </summary>
+        public static string Xaml_bb6776c9 {
+            get {
+                return ResourceManager.GetString("Xaml_bb6776c9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If disabled, CM would save AO in Luminance+Alpha 8.8 format, which is two times heavier.
+        /// </summary>
+        public static string Xaml_5db08546 {
+            get {
+                return ResourceManager.GetString("Xaml_5db08546", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please install mods from trusted sources only..
+        /// </summary>
+        public static string Xaml_e71031c9 {
+            get {
+                return ResourceManager.GetString("Xaml_e71031c9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install as a generic mod as well, allowing to disable/remove it later.
+        /// </summary>
+        public static string Xaml_cb6f6a19 {
+            get {
+                return ResourceManager.GetString("Xaml_cb6f6a19", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable generic mod immediately; you can always disable it later.
+        /// </summary>
+        public static string Xaml_84042a27 {
+            get {
+                return ResourceManager.GetString("Xaml_84042a27", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hold Ctrl when selecting a mode to select similar one for all the other mods.
+        /// </summary>
+        public static string Xaml_0631da74 {
+            get {
+                return ResourceManager.GetString("Xaml_0631da74", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With AC, several track layouts might use the same objects. If you install an update for the track, you might want it to update all models, but if it’s just an additional layout,....
+        /// </summary>
+        public static string Xaml_5bd20f85 {
+            get {
+                return ResourceManager.GetString("Xaml_5bd20f85", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use context menu to access downloaded file.
+        /// </summary>
+        public static string Xaml_7de89635 {
+            get {
+                return ResourceManager.GetString("Xaml_7de89635", resourceCulture);
+            }
+        }
+        
     }
 }

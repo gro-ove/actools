@@ -241,7 +241,7 @@
               <StackPanel>
                 <TextBlock Style="{StaticResource Label}" Foreground="{DynamicResource Error}" Text="{x:Static t:ToolsStrings.Common_Warning}" />
                 <TextBlock TextWrapping="Wrap" Margin="0 4 0 0"
-                    Text="This replay was saved automatically and it will be overwritten soon. Move it from “Autosave” category to keep it." />
+                    Text="{x:Static g:AppStrings.Xaml_a3d21172}" />
                 <Button Command="{Binding KeepReplayCommand}" Content="Keep replay" Visibility="{Binding KeepReplayCommand}" Margin="0 8 0 0" />
               </StackPanel>
             </mui:BooleanSwitch.True>
@@ -253,7 +253,7 @@
         <DockPanel>
           <TextBlock Style="{StaticResource Label}" Text="Set playback time manually" Margin="0 0 0 4" DockPanel.Dock="Top" />
           <TextBlock Margin="0 0 0 4" DockPanel.Dock="Top"
-              Text="Because of night mode being in development and all that, if you want to run a replay of a night race saved without extended information, you would need to remind CM and AC what time it took place in." />
+              Text="{x:Static g:AppStrings.Xaml_c6a30682}" />
           <mui:ValueLabel Value="{Binding DisplayTime}" mui:BetterTextBox.Mode="Time" Margin="0 0 20 0" Content="{x:Static g:AppStrings.Drive_Time}" />
           <Slider Value="{Binding TimeSliderMapper.MappedValue}" Margin="0 0 0 4" TickFrequency="3600" TickPlacement="BottomRight" IsSnapToTickEnabled="False"
               Minimum="0" Maximum="{Binding TimeSliderMapper.Size}" SmallChange="900" LargeChange="1800" />

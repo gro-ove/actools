@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
     xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" xmlns:uc="clr-namespace:AcManager.UserControls" mc:Ignorable="d" Title="Car texture"
     d:DataContext="{d:DesignInstance customShowroom:Kn5TextureDialog+ViewModel}" Loaded="OnLoaded" Unloaded="OnUnloaded" WindowStartupLocation="CenterScreen"
-    MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" Topmost="False">
+    MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" Topmost="False" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -97,12 +97,12 @@
 
       <mui:ButtonWithComboBox Content="Replace" Command="{Binding ReplaceCommand}"
           Visibility="{Binding ReplaceCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}">
-        <mui:ButtonWithComboBox.ButtonToolTip>Replace texture in KN5 with something else</mui:ButtonWithComboBox.ButtonToolTip>
+        <mui:ButtonWithComboBox.ButtonToolTip><x:Static Member="g:AppStrings.Xaml_df591114" /></mui:ButtonWithComboBox.ButtonToolTip>
         <mui:ButtonWithComboBox.MenuItems>
           <MenuItem Command="{Binding RenameCommand}" Header="Rename texture" />
           <MenuItem Command="{Binding ForkCommand}"
               Visibility="{Binding Material, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}"
-              IsEnabled="{Binding IsForkAvailable}" ToolTip="Fork texture to be used only in this material" Header="{Binding Material.Name}">
+              IsEnabled="{Binding IsForkAvailable}" ToolTip="{x:Static g:AppStrings.Xaml_75e8c185}" Header="{Binding Material.Name}">
             <MenuItem.HeaderStringFormat>Fork texture for material “{0}”</MenuItem.HeaderStringFormat>
           </MenuItem>
           <MenuItem Command="{Binding ChangeTextureCommand}"

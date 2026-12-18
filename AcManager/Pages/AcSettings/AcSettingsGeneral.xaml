@@ -83,7 +83,7 @@
       <!-- Replays autosave -->
       <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.AcSettings_General_ReplaysAutosave}" />
 
-      <CheckBox IsChecked="{Binding Replay.Autosave}" ToolTip="Autosave replays using new AC mechanism added in 1.14 update">
+      <CheckBox IsChecked="{Binding Replay.Autosave}" ToolTip="{x:Static g:AppStrings.Xaml_344f85d3}">
         <Label Content="{x:Static g:AppStrings.Settings_Replays_AutosaveReplays}" />
       </CheckBox>
 

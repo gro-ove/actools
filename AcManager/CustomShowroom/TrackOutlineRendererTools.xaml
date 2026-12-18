@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
     xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" mc:Ignorable="d" LocationAndSizeKey="TrackOutlineRenderer.LS"
     d:DataContext="{d:DesignInstance customShowroom:TrackOutlineRendererTools+ViewModel}" Topmost="True" Width="250" SizeToContent="Height"
-    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" Title="Track’s Outline">
+    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" Title="Track’s Outline" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -119,7 +119,7 @@
       </DockPanel>
     </StackPanel>
 
-    <Button Margin="0 8 0 0" Content="Save outline" ToolTip="Save new outline.png (original file will be moved to the Recycle Bin)"
+    <Button Margin="0 8 0 0" Content="Save outline" ToolTip="{x:Static g:AppStrings.Xaml_7deb49a1}"
         Command="{Binding SaveCommand}" />
   </StackPanel>
 </mui:ModernDialog>

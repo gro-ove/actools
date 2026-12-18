@@ -20,7 +20,7 @@
             <Label Content="Encrypt data" />
           </CheckBox>
           <CheckBox IsChecked="{Binding IncludeTemplates}">
-            <Label Content="Include “templates” directory" ToolTip="Simply put all templates to “templates” directory" />
+            <Label Content="Include “templates” directory" ToolTip="{x:Static g:AppStrings.Xaml_481c4ffc}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding PackSeparately}">
             <Label Content="Pack separately" />
@@ -42,13 +42,13 @@
             <Label Content="Search brand name in tags" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SearchInTheMiddle}">
-            <Label Content="Search brand name in the middle of cars’ names" />
+            <Label Content="{x:Static g:AppStrings.Xaml_76959db0}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding UpdateName}">
-            <Label Content="Put brand name to the begin of car’s name" />
+            <Label Content="{x:Static g:AppStrings.Xaml_e04c4e9c}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding FixNamesWithoutBrands}">
-            <Label Content="Ensure brand is in the beginning of car’s name" />
+            <Label Content="{x:Static g:AppStrings.Xaml_7d349193}" />
           </CheckBox>
           <!--<CheckBox IsChecked="{Binding SortTags}">
             <Label Content="Sort tags" />
@@ -89,7 +89,7 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <CheckBox IsChecked="{Binding UpdateAll}">
-          <Label Content="Update all values (keep in mind that algorithm is not very accurate)" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b1f0a88e}" />
         </CheckBox>
       </mui:SpacingStackPanel>
     </DataTemplate>
@@ -100,7 +100,7 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <CheckBox IsChecked="{Binding OverrideExisting.Value}">
-          <Label Content="Override existing “data.acd”" ToolTip="If “data.acd” already exists, with this option active it’ll be recycled and replaced. Without it, car will be skipped." />
+          <Label Content="Override existing “data.acd”" ToolTip="{x:Static g:AppStrings.Xaml_06a83571}" />
         </CheckBox>
       </mui:SpacingStackPanel>
     </DataTemplate>
@@ -122,7 +122,7 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <CheckBox IsChecked="{Binding DifferentOnly}">
-          <Label Content="Only if size or last modification date is different" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8044c971}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding PreferHardlinks}">
           <Label>

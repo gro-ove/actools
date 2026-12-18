@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" mc:Ignorable="d" LocationAndSizeKey="TrackMapRenderer.LS"
-    d:DataContext="{d:DesignInstance customShowroom:TrackMapRendererTools+ViewModel}" Topmost="True" Width="250" SizeToContent="Height">
+    d:DataContext="{d:DesignInstance customShowroom:TrackMapRendererTools+ViewModel}" Topmost="True" Width="250" SizeToContent="Height" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Title>Track’s Map</mui:ModernDialog.Title>
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
@@ -145,7 +145,7 @@
           TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
     </DockPanel>
 
-    <Button Margin="0 8 0 0" Content="Save map" ToolTip="Save new map.png and map.ini (original files will be moved to the Recycle Bin)"
+    <Button Margin="0 8 0 0" Content="Save map" ToolTip="{x:Static g:AppStrings.Xaml_6864ee6d}"
         Command="{Binding SaveCommand}" />
   </StackPanel>
 </mui:ModernDialog>

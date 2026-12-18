@@ -41,7 +41,7 @@
 
   <mui:ModernToggleButton x:Key="WidgetProximityIndicator" IsChecked="{Binding IsEnabled, Source={x:Static t:AcSettingsHolder.ProximityIndicator}}"
       Content="{x:Static c:ControlsStrings.QuickSwitches_Nearest}" IconData="{StaticResource ProximityIndicatiorIconData}"
-      ToolTip="Show nearest opponents with proximity indicator" />
+      ToolTip="{x:Static g:AppStrings.Xaml_261702c0}" />
   <mui:ModernToggleButton x:Key="WidgetFullscreen" IsChecked="{Binding Fullscreen, Source={x:Static t:AcSettingsHolder.Video}}"
       Content="{x:Static c:ControlsStrings.QuickSwitches_Fullscreen}" IconData="{StaticResource ExpandIconData}"
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_Fullscreen_Tooltip}" />
@@ -100,7 +100,7 @@
       SelectedItem="{Binding PostProcessingFilterObject, Source={x:Static t:AcSettingsHolder.Video}}" IconData="{StaticResource PpFilterIconData}"
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_PpFilters_Tooltip}" DisplayMemberPath="DisplayName" />
   <c:ShadersPatchPresetsControl x:Key="WidgetShadersPatchPresets"
-      IconData="{StaticResource BulbIconData}" ToolTip="Switch between settings of Custom Shaders Patch" />
+      IconData="{StaticResource BulbIconData}" ToolTip="{x:Static g:AppStrings.Xaml_62727a03}" />
 
   <!-- Sliders -->
   <c:QuickSwitchSlider x:Key="WidgetExposure" DataContext="{x:Static t:AcSettingsHolder.Exposure}" Maximum="200" Minimum="0" Value="{Binding Value}"

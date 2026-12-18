@@ -156,7 +156,7 @@
                 </mui:BooleanSwitch.True>
                 <mui:BooleanSwitch.False>
                   <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.ChampionshipRankingGoal}" Placeholder="1" Mode="Integer"
-                      Minimum="1" Maximum="{Binding SelectedObject.Drivers.Count}" ToolTip="To win, you need to get at this place in the final ranking table" />
+                      Minimum="1" Maximum="{Binding SelectedObject.Drivers.Count}" ToolTip="{x:Static g:AppStrings.Xaml_558c5c9d}" />
                 </mui:BooleanSwitch.False>
               </mui:BooleanSwitch>
               <mui:LabeledToggleButton IsChecked="{Binding SelectedObject.ChampionshipPointsGoalType}"
@@ -461,7 +461,7 @@
                                         <DockPanel
                                                 IsEnabled="{Binding RaceGridViewModel.AiLevelArrangeRandom, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠1'}">
                                             <Label Content="AI arrange order:"
-                                                    ToolTip="Set to Ascending if you want smartest bot to start in the end of starting grid" />
+                                                    ToolTip="{x:Static g:AppStrings.Drive_AiArrangeOrder_Tooltip}" />
                                             <mui:LabeledToggleButton LabelChecked="Ascending" LabelUnchecked="Descending"
                                                     IsChecked="{Binding RaceGridViewModel.AiLevelArrangeReverse}" />
                                         </DockPanel>
@@ -493,7 +493,7 @@
           <!--<DockPanel Visibility="{Binding SelectedObject.IsStarted, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}"
                                 Stretch="Uniform" x:Name="ErrorIcon" Margin="0 0 8 0" VerticalAlignment="Center" />
-                        <TextBlock Text="Can't apply change: competion is in process. Please, restart championship to get an updated grid."
+                        <TextBlock Text="{x:Static g:AppStrings.Xaml_fa851f32}"
                                 VerticalAlignment="Center" TextWrapping="Wrap" />
                     </DockPanel>-->
 
@@ -553,7 +553,7 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_UpdatePreview}" Command="{Binding UpdatePreviewDirectCommand}">
           <Button.ToolTip>Update championship’s preview (Ctrl+P)</Button.ToolTip>
         </Button>
-        <Button Content="Set crop params" Command="{Binding SetCropParamsCommand}" ToolTip="Set offset and size for cropped square version of preview" />
+        <Button Content="Set crop params" Command="{Binding SetCropParamsCommand}" ToolTip="{x:Static g:AppStrings.Xaml_73c058d3}" />
       </ToolBar>
       <ToolBar Band="1" BandIndex="1"
           Visibility="{Binding SelectedSource, Source={x:Reference Tab}, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='Rounds'}"
@@ -585,7 +585,7 @@
           <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
               Margin="0 0 8 0" VerticalAlignment="Center" />
           <TextBlock VerticalAlignment="Center" TextWrapping="Wrap">
-            <TextBlock.Text>Can’t modify: competion is in process. Please, reset championship progress to get an updated grid.</TextBlock.Text>
+            <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_5b791920" /></TextBlock.Text>
           </TextBlock>
         </DockPanel>
       </Border>

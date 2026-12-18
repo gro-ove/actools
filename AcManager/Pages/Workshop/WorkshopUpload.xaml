@@ -1,4 +1,4 @@
-<mui:ModernDialog x:Class="AcManager.Pages.Workshop.WorkshopUpload" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<mui:ModernDialog x:Class="AcManager.Pages.Workshop.WorkshopUpload" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:w="clr-namespace:AcManager.Pages.Workshop" xmlns:ws="http://acstuff.club/app/workshop"
@@ -6,7 +6,7 @@
     xmlns:validators="clr-namespace:AcManager.Tools.WorkshopPublishTools.Validators" mc:Ignorable="d" MinWidth="600" Width="800" Height="720"
     MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" SizeToContent="Manual"
     ResizeMode="CanResizeWithGrip" LocationAndSizeKey="WorkshopUpload.LS" d:DataContext="{d:DesignInstance w:WorkshopUpload+ViewModel}"
-    Title="Upload to CM Workshop">
+    Title="Upload to CM Workshop" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -100,7 +100,7 @@
               <CheckBox IsChecked="{Binding IsOriginalWork}" Background="Transparent">
                 <CheckBox.ToolTip>
                   <TextBlock MaxWidth="400" TextWrapping="Wrap"
-                      Text="Keep it checked if either whole thing was made by you, or you have permission to use it (for example, if it uses assets you bought online, or assets with permissive license)" />
+                      Text="{x:Static g:AppStrings.Xaml_bef50523}" />
                 </CheckBox.ToolTip>
                 <Label Content="This is a scratch made work" />
               </CheckBox>

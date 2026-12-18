@@ -91,7 +91,7 @@
     <DockPanel x:Name="SavedDriversPanel" DockPanel.Dock="Right" Width="200" Margin="20 0 0 0">
       <DockPanel DockPanel.Dock="Bottom" Margin="0 8 0 8">
         <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap" MaxWidth="200" HorizontalAlignment="Left"
-            Text="To load stored entry, simply drag’n’drop it to the table. Hold Shift while dragging to force add a new entry instead of loading params to existing one. Same with cars." />
+            Text="{x:Static g:AppStrings.Xaml_ad112f19}" />
       </DockPanel>
 
       <TextBlock Style="{StaticResource Heading2}" Margin="0 0 0 4" Text="Known drivers:" DockPanel.Dock="Top" />
@@ -125,13 +125,13 @@
       </ListBox>
     </DockPanel>
     <DockPanel x:Name="SomethingMightBeHiddenPanel" DockPanel.Dock="Bottom" Margin="0 8 0 8">
-      <TextBlock Text="Some colums are hidden. Make window wider to see them." Style="{StaticResource Small}" TextWrapping="Wrap" MaxWidth="200"
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_9f2f3350}" Style="{StaticResource Small}" TextWrapping="Wrap" MaxWidth="200"
           HorizontalAlignment="Left" />
     </DockPanel>
 
     <StackPanel Style="{StaticResource SettingsPanel}" DockPanel.Dock="Top" Margin="0 0 20 4">
       <CheckBox IsChecked="{Binding SelectedObject.PickupModeLockedEntryList}" IsEnabled="{Binding SelectedObject.IsPickupModeAvailable}">
-        <Label Content="Locked entry list in pickup mode" ToolTip="Flag it if you want to limit the server to the entrylist GUID players and ignore password" />
+        <Label Content="Locked entry list in pickup mode" ToolTip="{x:Static g:AppStrings.Xaml_df670345}" />
       </CheckBox>
     </StackPanel>
 
@@ -236,7 +236,7 @@
                         FallbackValue={x:Static Visibility.Collapsed}}">
                   <Button.ToolTip>
                     <mui:BbCodeBlock
-                        Text="Without packed data, anybody can change the way their car drives.[br][br][b]Warning![/b] Don’t forget to share packed data with clients, otherwise they won’t be able to join." />
+                        Text="{x:Static g:AppStrings.Xaml_7709670f}" />
                   </Button.ToolTip>
                   <DockPanel>
                     <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
@@ -269,7 +269,7 @@
                     <MenuItem Header="Allow to change color in pits" IsCheckable="True" StaysOpenOnClick="True"
                         IsChecked="{Binding CspOptions.AllowColorChange}" />
                     <MenuItem Header="Allow teleporting" IsCheckable="True" StaysOpenOnClick="True" IsChecked="{Binding CspOptions.AllowTeleporting}"
-                        ToolTip="Requires to list allowed destination points in server CSP config" />
+                        ToolTip="{x:Static g:AppStrings.Xaml_7a26cd0f}" />
                     <!--<MenuItem Header="Allow immediate repair" IsCheckable="True" StaysOpenOnClick="True" IsChecked="{Binding CspOptions.AllowImmediateRepair}" />
                     <MenuItem Header="Allow immediate refuel" IsCheckable="True" StaysOpenOnClick="True" IsChecked="{Binding CspOptions.AllowImmediateRefuel}" />-->
                     <Separator />

@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:t="http://acstuff.club/app/tools" xmlns:c="http://acstuff.club/app/controls"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:l="clr-namespace:AcManager.Pages.Drive" mc:Ignorable="d"
-    Value="{Binding Value, Source={x:Static t:SteamIdHelper.Instance}}" d:DataContext="{d:DesignInstance l:Srs2+ViewModel}">
+    Value="{Binding Value, Source={x:Static t:SteamIdHelper.Instance}}" d:DataContext="{d:DesignInstance l:Srs2+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <mui:ReferenceSwitch.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -61,7 +61,7 @@
             <DockPanel Width="320">
               <c:MessageBlock DockPanel.Dock="Bottom" Margin="20 12 20 20">
                 <mui:BbCodeBlock
-                    Text="You registered, but Join button doesn’t work? Fixing this bug, but for now, [url=&quot;cmd://findSrsServers&quot;]click here[/url] and join manually." />
+                    Text="{x:Static g:AppStrings.Xaml_5b465c98}" />
               </c:MessageBlock>
               <mui:Switch Value="{Binding RaceCombinations.Count}">
                 <TextBlock mui:Switch.When="0" Text="No combinations are detected" Style="{StaticResource Heading2}" Margin="20 20" />
@@ -81,7 +81,7 @@
           <mui:Switch Value="{Binding ListView.Count}" DataContext="{Binding Source={x:Static l:Srs2.Requirement}}">
             <DockPanel mui:Switch.When="0">
               <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-              <TextBlock Text="CefSharp plugin is required for SRS to work." TextWrapping="Wrap" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_f2166047}" TextWrapping="Wrap" />
             </DockPanel>
             <mui:SpacingStackPanel Spacing="4">
               <DockPanel mui:Switch.When="0">

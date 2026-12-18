@@ -37,13 +37,13 @@
 
           <StackPanel>
             <DockPanel>
-              <DockPanel.ToolTip>Preferable temperature diapason in Celsius, example: “10-15,17-20,22”</DockPanel.ToolTip>
+              <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_6a1bce76" /></DockPanel.ToolTip>
               <Label Content="Temperature diapason:" />
               <mui:BetterTextBox Text="{Binding SelectedObject.TemperatureDiapason}" Placeholder="?" />
             </DockPanel>
 
             <DockPanel>
-              <DockPanel.ToolTip>Preferable time diapason in 24-hour format, example: “10:30-11:00,11:30-15:25”</DockPanel.ToolTip>
+              <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_b50cfe47" /></DockPanel.ToolTip>
               <Label Content="Time diapason:" />
               <mui:BetterTextBox Text="{Binding SelectedObject.TimeDiapason}" Placeholder="?" />
             </DockPanel>

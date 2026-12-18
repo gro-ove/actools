@@ -4,7 +4,7 @@
     xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     mc:Ignorable="d" Loaded="OnLoaded" Unloaded="OnUnloaded" Margin="{StaticResource ContentMargin}"
     d:DataContext="{d:DesignInstance li:CarSkinsListPage+ViewModel}" ItemsSource="{Binding MainList}"
-    SaveScrollKey="{Binding SelectedCar.Id, StringFormat='{}CarSkinsListPage.Scroll:{0}'}">
+    SaveScrollKey="{Binding SelectedCar.Id, StringFormat='{}CarSkinsListPage.Scroll:{0}'}" xmlns:g="clr-namespace:AcManager">
   <c:AcListPage.Resources>
     <DataTemplate x:Key="Batch.UpdateLivery" DataType="{x:Type li:CarSkinsListPage+BatchAction_UpdateLivery}">
       <DataTemplate.Resources>
@@ -37,16 +37,16 @@
         </DockPanel>-->
         <mui:SpacingUniformGrid Columns="2" VerticalSpacing="4" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding CmForFlag}">
-            <Label Content="Add “cm_skin_for.json” to make sure CM will know where to install this skin" />
+            <Label Content="{x:Static g:AppStrings.Xaml_a5560de0}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding CmPaintShopValues}">
-            <Label Content="Keep “cm_skin.json” with Paint Shop values if found" />
+            <Label Content="{x:Static g:AppStrings.Xaml_be940270}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding PackSeparately}">
             <Label Content="Pack separately" />
           </CheckBox>
           <CheckBox IsChecked="{Binding PackWithSkinIni}">
-            <Label Content="Include “skin.ini” and non-standard referenced textures" />
+            <Label Content="{x:Static g:AppStrings.Xaml_01a71ff3}" />
           </CheckBox>
           <!--<CheckBox IsChecked="{Binding SortTags}">
             <Label Content="Sort tags" />

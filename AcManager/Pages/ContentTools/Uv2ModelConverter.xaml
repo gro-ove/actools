@@ -1,4 +1,4 @@
-<tools:ContentTool x:Class="AcManager.Pages.ContentTools.Uv2ModelConverter" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<tools:ContentTool x:Class="AcManager.Pages.ContentTools.Uv2ModelConverter" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:tools="clr-namespace:AcManager.Pages.ContentTools"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI"
@@ -37,18 +37,18 @@
   <DockPanel mui:Switch.When="{x:Static tools:Stage.Ready}">
     <mui:SpacingStackPanel Spacing="8" DockPanel.Dock="Top" Margin="0 0 0 20">
       <TextBlock TextWrapping="Wrap"
-          Text="Convert FBX to KN5 the usual way (with ksEditor) and then select FBX and KN5 files here and UV2 patch will be automatically generated and saved next to KN5 files with “.uv2” extension. If your original FBX file has meshes with more than two UV sets, multiple UV2 patches will be generated: you can move them in skin folder (make sure to change extension to regular “.uv2”) and thus use alternative UV2 mapping for a certain skin." />
-      <TextBlock TextWrapping="Wrap" Text="With UV2 patch you can use sticker layers for CSP materials such as car paint, keeping main diffuse texure with AO smaller and getting better quality and performance overall." />
+          Text="{x:Static g:AppStrings.Xaml_e58d9d06}" />
+      <TextBlock TextWrapping="Wrap" Text="{x:Static g:AppStrings.Xaml_32a57385}" />
     </mui:SpacingStackPanel>
     <Button DockPanel.Dock="Bottom" Content="Pack UV2" Command="{Binding ConvertCommand}"></Button>
     <ItemsControl ItemsSource="{Binding KnownEntries}" Style="{StaticResource VirtualizingItemsControl}">
       <ItemsControl.ItemTemplate>
         <DataTemplate>
           <DockPanel Margin="0 0 0 8">
-            <Button DockPanel.Dock="Right" Command="{Binding ForgetCommand}" Content="Forget" ToolTip="Remove this model from list of tracked conversions"
+            <Button DockPanel.Dock="Right" Command="{Binding ForgetCommand}" Content="Forget" ToolTip="{x:Static g:AppStrings.Xaml_e65e089f}"
                 VerticalAlignment="Center" Margin="8 0 0 0" />
             <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}" Content="Refresh"
-                ToolTip="Tracked conversions refresh automatically when source file changes" VerticalAlignment="Center" Margin="8 0 0 0" />
+                ToolTip="{x:Static g:AppStrings.Xaml_db510ef9}" VerticalAlignment="Center" Margin="8 0 0 0" />
             <mui:FallbackSwitch Width="10" Height="10" Margin="0 0 8 0" VerticalAlignment="Center" DockPanel.Dock="Left">
               <Path Data="{StaticResource AlertIconData}" Width="10" Height="10" VerticalAlignment="Center" Fill="{DynamicResource Error}" Stretch="Uniform"
                   mui:FallbackSwitch.Value="{Binding LastError}" mui:FallbackSwitch.WhenNot="{x:Null}" />

@@ -128,7 +128,7 @@
 
           <c:MessageBlock Margin="0 0 0 0">
             <mui:BbCodeBlock Mode="Simple"
-                Text="This page allows you to manage mods in JSGME way. All JSGME-related warnings are still actual. Also, it’s not integrated with other parts of CM, so, please, use it carefully. If needed, there are some settings in [url=&quot;/Pages/Settings/SettingsGenericMods.xaml|_top&quot;]Settings/Generic Mods[/url]."
+                Text="{x:Static app:AppStrings.Xaml_4600f99f}"
                 Style="{StaticResource Small}" />
           </c:MessageBlock>
         </mui:SpacingStackPanel>

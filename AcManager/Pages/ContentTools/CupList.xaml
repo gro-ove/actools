@@ -112,7 +112,7 @@
           <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
               Margin="2 2 4 0" VerticalAlignment="Center" />
           <TextBlock Foreground="{DynamicResource Error}" TextWrapping="Wrap" Style="{StaticResource Small}">
-            <TextBlock.Text>This is a car from Kunos, please, be very careful. In fact, I wouldn’t recommend to use this tool on it at all.</TextBlock.Text>
+            <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_e233e91c" /></TextBlock.Text>
           </TextBlock>
         </DockPanel>
 

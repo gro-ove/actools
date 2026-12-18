@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:l="clr-namespace:AcManager.Pages.Miscellaneous"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls" xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d"
-    d:DataContext="{d:DesignInstance l:ModsWebBrowser+ListViewModel}" mui:InputBindingBehavior.PropagateToWindow="True">
+    d:DataContext="{d:DesignInstance l:ModsWebBrowser+ListViewModel}" mui:InputBindingBehavior.PropagateToWindow="True" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -30,7 +30,7 @@
           </Border>
           <Border x:Name="SharePiece" Background="{DynamicResource Accent}">
             <Button Command="{Binding ShareLinkCommand}" Content="Share a link" FontSize="{DynamicResource SmallFontSize}" Padding="8 1 8 2"
-                ToolTip="Copy a link to this webpage for CM to install" />
+                ToolTip="{x:Static g:AppStrings.Xaml_a332fb36}" />
           </Border>
         </mui:SpacingUniformGrid>
         <DataTemplate.Triggers>
@@ -54,12 +54,12 @@
                 Margin="20 0 20 0">
               <DockPanel mui:Switch.When="0">
                 <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-                <TextBlock Text="CefSharp plugin is required for downloads to work." TextWrapping="Wrap" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_37f0ad4f}" TextWrapping="Wrap" />
               </DockPanel>
               <mui:SpacingStackPanel Spacing="4">
                 <DockPanel mui:Switch.When="0">
                   <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-                  <TextBlock Text="Plugin is required for downloads to work (don’t forget to restart CM after installing it if you’re already here):"
+                  <TextBlock Text="{x:Static g:AppStrings.Xaml_858ec5f1}"
                       TextWrapping="Wrap" />
                 </DockPanel>
                 <ItemsControl ItemsSource="{Binding ListView}" ItemTemplate="{StaticResource PluginItemTemplate.NoOptions}" Margin="0 8 0 -12" />
@@ -97,15 +97,15 @@
                 <mui:BooleanSwitch.True>
                   <mui:SpacingStackPanel Spacing="4">
                     <mui:BbCodeBlock
-                        Text="Here, you can download and install mods directly. You already have CefSharp plugin installed, now you need to add some websites." />
+                        Text="{x:Static g:AppStrings.Xaml_df67d4b2}" />
 
                     <mui:BbCodeBlock Margin="0 16 0 0" Style="{StaticResource Heading2}" Text="Quick start" />
-                    <mui:BbCodeBlock Text="CM can set you the list of some websites to start with, just select what websites would you prefer to see:" />
+                    <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_0ccf571f}" />
                     <CheckBox IsChecked="{Binding AddRecommendedDrifting.Value}">
                       <Label>Allow websites with nothing but drifting</Label>
                     </CheckBox>
                     <CheckBox IsChecked="{Binding AddRecommendedPorts.Value}">
-                      <Label>Allow websites with content ported from other games such as Forza</Label>
+                      <Label><x:Static Member="g:AppStrings.Xaml_d2ec8c0c" /></Label>
                     </CheckBox>
                     <!--<CheckBox IsChecked="{Binding AddRecommendedPaid.Value}">
                     <Label>Allow websites with paid only content</Label>
@@ -146,11 +146,11 @@
                   <mui:Switch Value="{Binding ListView.Count}" DataContext="{Binding Source={x:Static l:ModsWebBrowser+ListViewModel.Requirement}}">
                     <DockPanel mui:Switch.When="0">
                       <mui:BbCodeBlock
-                          Text="Here, you can download and install mods directly. For the whole thing to work, you need to have CefSharp plugin installed, you can install it in Settings/Plugins." />
+                          Text="{x:Static g:AppStrings.Xaml_9ec0f18b}" />
                     </DockPanel>
                     <mui:SpacingStackPanel Spacing="4">
                       <mui:BbCodeBlock
-                          Text="Here, you can download and install mods directly. For the whole thing to work, you need to have CefSharp plugin installed:" />
+                          Text="{x:Static g:AppStrings.Xaml_351e0100}" />
                       <ItemsControl ItemsSource="{Binding ListView}" ItemTemplate="{StaticResource PluginItemTemplate.NoOptions}" Margin="0 8 0 -12" />
                     </mui:SpacingStackPanel>
                   </mui:Switch>
@@ -160,7 +160,7 @@
             </DockPanel>
 
             <mui:BbCodeBlock VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="20"
-                Text="If you would want to see your website on the list of quickly added, please [url=&quot;https://acstuff.club/app/#contacts&quot;]contact me[/url]."
+                Text="{x:Static g:AppStrings.Xaml_de62511e}"
                 Style="{StaticResource BbCodeBlock.Small}" />
           </mui:Cell>
 
@@ -236,21 +236,21 @@
                     IsOpen="{Binding IsChecked, ElementName=SettingsButton, Mode=TwoWay}" Padding="16 12 16 16">
                   <mui:SpacingStackPanel Spacing="8">
                     <CheckBox IsChecked="{Binding CaptureViaFileStorageLoaders, Source={x:Static t:SettingsHolder.WebBlocks}}" Margin="0 0 0 12">
-                      <Label Content="For supported file storages, capture downloads and redirect"
-                          ToolTip="List of supported storages includes Google Drive, Dropbox, OneDrive, Mega, Yandex.Disk, MediaFire, AdFly." />
+                      <Label Content="{x:Static g:AppStrings.Xaml_f65909bc}"
+                          ToolTip="{x:Static g:AppStrings.Xaml_e92ae7ee}" />
                     </CheckBox>
-                    <TextBlock Text="Load rules suggested by community automatically:" Style="{StaticResource Heading2}" />
+                    <TextBlock Text="{x:Static g:AppStrings.Xaml_66e1e9df}" Style="{StaticResource Heading2}" />
                     <CheckBox IsChecked="{Binding ModsAutoLoadRuleForNew, Source={x:Static t:SettingsHolder.WebBlocks}}">
                       <Label Content="For newly added websites"
-                          ToolTip="When you’re adding a new website, CM will set an auto-download rule automatically if somebody already shared it" />
+                          ToolTip="{x:Static g:AppStrings.Xaml_c0e6fadd}" />
                     </CheckBox>
                     <CheckBox IsEnabled="{Binding ModsAutoLoadRuleForNew, Source={x:Static t:SettingsHolder.WebBlocks}}"
                         IsChecked="{Binding ModsAutoLoadExtraForNew, Source={x:Static t:SettingsHolder.WebBlocks}}" Margin="20 0 0 0">
-                      <Label Content="Load extra parameters as well" ToolTip="Use suggested website name and icon as well" />
+                      <Label Content="Load extra parameters as well" ToolTip="{x:Static g:AppStrings.Xaml_bd7ea9fd}" />
                     </CheckBox>
                     <CheckBox IsChecked="{Binding ModsAutoLoadRuleForUnknown, Source={x:Static t:SettingsHolder.WebBlocks}}">
                       <Label Content="For loading, if website is unknown"
-                          ToolTip="When downloading a file from an unknown website, CM will check shared rules to see if there is anything helpful to use temporarily" />
+                          ToolTip="{x:Static g:AppStrings.Xaml_534491d8}" />
                     </CheckBox>
                   </mui:SpacingStackPanel>
                 </c:ModernPopup>
@@ -301,10 +301,10 @@
                   <mui:BooleanSwitch.True>
                     <StackPanel Margin="0" Style="{StaticResource SettingsPanel}">
                       <CheckBox IsChecked="{Binding CaptureDownloads}">
-                        <Label Content="Download files from website using browser" />
+                        <Label Content="{x:Static g:AppStrings.Xaml_95f9aca7}" />
                       </CheckBox>
                       <CheckBox IsChecked="{Binding CaptureRedirects}">
-                        <Label Content="Download files instead of opening new tabs in any section" />
+                        <Label Content="{x:Static g:AppStrings.Xaml_e9027335}" />
                       </CheckBox>
                       <DockPanel IsEnabled="{Binding CaptureDownloads}">
                         <Label>
@@ -325,7 +325,7 @@
                       </DockPanel>
                       <c:MessageBlock Margin="0 0 0 8" IsEnabled="{Binding CaptureDownloads}">
                         <mui:BbCodeBlock LinkNavigator="{Binding}"
-                            Text="To set that rule easily, just start a download (for example, by pasting link to a file into CM via Ctrl+V) and go from there. Or, you can find some ready-to-use rules [url=&quot;https://acstuff.club/f/d/24-content-manager-rules-for-clicking-download-buttons-automatically&quot;]here[/url]. Also, click [url=&quot;cmd://shareSettings?format=link&quot;]here[/url] if you want to share your settings as a link, or [url=&quot;cmd://shareSettings?format=markdown&quot;]here[/url] if you want to share them in that thread and help other users." />
+                            Text="{x:Static g:AppStrings.Xaml_47fc2881}" />
                       </c:MessageBlock>
                     </StackPanel>
                   </mui:BooleanSwitch.True>
@@ -334,12 +334,12 @@
                         Margin="20 0 0 0">
                       <DockPanel mui:Switch.When="0">
                         <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-                        <TextBlock Text="CefSharp plugin is required for downloads to work." TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Static g:AppStrings.Xaml_37f0ad4f}" TextWrapping="Wrap" />
                       </DockPanel>
                       <mui:SpacingStackPanel Spacing="4">
                         <DockPanel mui:Switch.When="0">
                           <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-                          <TextBlock Text="Plugin is required for downloads to work:" TextWrapping="Wrap" />
+                          <TextBlock Text="{x:Static g:AppStrings.Xaml_40f404e1}" TextWrapping="Wrap" />
                         </DockPanel>
                         <ItemsControl ItemsSource="{Binding ListView}" ItemTemplate="{StaticResource PluginItemTemplate.NoOptions}" Margin="0 8 0 -12" />
                       </mui:SpacingStackPanel>

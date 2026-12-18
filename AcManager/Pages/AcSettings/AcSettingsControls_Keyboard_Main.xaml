@@ -48,16 +48,10 @@
       </StackPanel>
 
       <StackPanel Style="{StaticResource SettingsPanel}" c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureKeyboardForcedThrottle}">
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Forced throttle (with Custom Shaders Patch)" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_6cb0df35}" />
         <c:MessageBlock>
           <mui:BbCodeBlock Style="{StaticResource Small}"
-              Text="Assetto Corsa has something like a built-in traction control for throttle button on keyboard, and while it helps with regular racing, it might make certain things like drifting rather difficult. You can see it with pedals app.
-[br]
-[br]Custom Shaders Patch adds an option to override that traction control and get full throttle, in two ways:
-[br]• Forcing modifier: button you can press while holding main Throttle button to get full throttle;
-[br]• Forced throttle: alternative to Throttle button, acting the same, but with full throttle (one way to use it is to bind “↑” to it).
-[br]
-[br]Lag up/down allows to smooth out full throttle, with lag value of 1 it won’t change at all." />
+              Text="{x:Static g:AppStrings.Xaml_f127d121}" />
         </c:MessageBlock>
         <CheckBox IsChecked="{Binding Controls.KeyboardPatchThrottleOverride}">
           <Label Content="Enable forced throttle" />

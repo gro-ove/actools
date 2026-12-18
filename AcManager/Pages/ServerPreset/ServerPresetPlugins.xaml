@@ -1,8 +1,8 @@
-<UserControl x:Class="AcManager.Pages.ServerPreset.ServerPresetPlugins" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<UserControl x:Class="AcManager.Pages.ServerPreset.ServerPresetPlugins" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:AcManager.Pages.ServerPreset"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d"
-    d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}" Background="Transparent">
+    d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}" Background="Transparent" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -17,7 +17,7 @@
     <StackPanel Style="{StaticResource SettingsCompactPanel}">
 
       <CheckBox IsChecked="{Binding SelectedObject.UseCmPlugin}"
-          ToolTip="Using CM as server plugin allows to track server state and connect several other plugins at once">
+          ToolTip="{x:Static g:AppStrings.Xaml_1aa36a0e}">
         <Label Content="Use Content Manager as server plugin" />
       </CheckBox>
 

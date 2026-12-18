@@ -4,7 +4,7 @@
     xmlns:forward="clr-namespace:AcTools.Render.Forward;assembly=AcTools.Render"
     xmlns:lights="clr-namespace:AcTools.Render.Kn5SpecificForwardDark.Lights;assembly=AcTools.Render" xmlns:cs="clr-namespace:AcManager.CustomShowroom"
     xmlns:system="clr-namespace:System;assembly=mscorlib"
-    xmlns:materials="clr-namespace:AcTools.Render.Kn5SpecificForwardDark.Materials;assembly=AcTools.Render" mc:Ignorable="d">
+    xmlns:materials="clr-namespace:AcTools.Render.Kn5SpecificForwardDark.Materials;assembly=AcTools.Render" mc:Ignorable="d" xmlns:g="clr-namespace:AcManager">
   <ResourceDictionary.MergedDictionaries>
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Assets/IconData.xaml" />
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Themes/UserPresetsControl.xaml" />
@@ -61,19 +61,16 @@
       </Grid>
 
       <CheckBox IsChecked="{Binding SoftwareDownsize}">
-        <Label Content="Software downsize" ToolTip="About two times slower, but looks a bit more sharp" />
+        <Label Content="Software downsize" ToolTip="{x:Static g:AppStrings.Xaml_0351a1c4}" />
       </CheckBox>
 
       <c:MessageBlock CloseKey="cm-previews-size">
         <mui:BbCodeBlock Style="{StaticResource Small}">
-          <mui:BbCodeBlock.Text>
-            I recommend to keep the original size (1022×575) — this way, CM will load previews faster, consume less memory, be able to
-            keep more of them in cache and also, UI definitely won’t go off.
-          </mui:BbCodeBlock.Text>
+          <mui:BbCodeBlock.Text><x:Static Member="g:AppStrings.Xaml_8b44b931" /></mui:BbCodeBlock.Text>
         </mui:BbCodeBlock>
       </c:MessageBlock>
 
-      <DockPanel Style="{StaticResource DockPanel}" ToolTip="Use “.png” extension to generate previews with transparent backgrounds">
+      <DockPanel Style="{StaticResource DockPanel}" ToolTip="{x:Static g:AppStrings.Xaml_abf21397}">
         <Label Content="File name:" />
         <mui:HistoricalTextBox Text="{Binding FileName}" Placeholder="preview.jpg" SaveKey="_customPreviewNames">
           <mui:HistoricalTextBox.DefaultItems>
@@ -367,7 +364,7 @@
 
         <CheckBox IsChecked="{Binding Renderer.ReflectionCubemapAtCamera}">
           <Label Content="Reflections at camera position">
-            <Label.ToolTip>AC behaves this way, but I’m not sure if it’s acceptable for showroom</Label.ToolTip>
+            <Label.ToolTip><x:Static Member="g:AppStrings.Xaml_ac4c1cd0" /></Label.ToolTip>
           </Label>
         </CheckBox>
 
@@ -545,7 +542,7 @@
                 <mui:BetterTextBox Text="{Binding AttachedTo}" Placeholder="None" />
               </DockPanel>
               <DockPanel Visibility="{Binding ActAsBrakeLight, Converter={StaticResource BooleanToVisibilityConverter}}"
-                  ToolTip="Apart from being enabled with brake lights, also work with headlights, using provided multiplier">
+                  ToolTip="{x:Static g:AppStrings.Xaml_8266d797}">
                 <mui:ValueLabel Value="{Binding AsHeadlightMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
                     mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="As headlights" Postfix="%" />
                 <Slider Minimum="0" Maximum="100" Value="{Binding AsHeadlightMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
@@ -784,11 +781,11 @@
 
       <c:MessageBlock CloseKey="t-for-movement">
         <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          <TextBlock.Text>Press “T” in showroom window to toggle movement mode.</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_759263f6" /></TextBlock.Text>
         </TextBlock>
       </c:MessageBlock>
 
-      <Button Content="Add new light" Command="{Binding AddLightCommand}" ToolTip="Add new extra light to the scene (Ctrl+Shift+Alt+A)" />
+      <Button Content="Add new light" Command="{Binding AddLightCommand}" ToolTip="{x:Static g:AppStrings.Xaml_064794e6}" />
 
       <TextBlock Style="{StaticResource Heading2}" Margin="0 20 0 0">
         <TextBlock.Text>Car’s lights:</TextBlock.Text>
@@ -798,29 +795,26 @@
 
       <c:MessageBlock CloseKey="move-lights-between-lists">
         <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          <TextBlock.Text>To assign a light to a car or showroom, simply move it to the specific list.</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_a1849304" /></TextBlock.Text>
         </TextBlock>
       </c:MessageBlock>
 
       <c:MessageBlock CloseKey="dont-forget-to-save-car-lights">
-        <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          Don’t forget to save car’s and showrooms’s lights: each has its own set, so they won’t be
-          saved with a scene preset!
-        </TextBlock>
+        <TextBlock  Style="{StaticResource Small}" TextWrapping="Wrap" Text="{x:Static g:AppStrings.Xaml_bca14770}" />
       </c:MessageBlock>
 
       <CheckBox IsChecked="{Binding TryToGuessCarLights}" IsEnabled="{Binding Renderer.EnableShadows}">
-        <CheckBox.ToolTip>Try to guess lights based on entries from lights.ini and their meshes</CheckBox.ToolTip>
+        <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_124f1b21" /></CheckBox.ToolTip>
         <Label Content="Guess lights" />
       </CheckBox>
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <Button Command="{Binding SaveCarLightsCommand}">
-          <Button.ToolTip>Save car’s lights to “cm_lights.json” as car-specific</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_3090f264" /></Button.ToolTip>
           <Button.Content>Save</Button.Content>
         </Button>
         <Button Command="{Binding LoadCarLightsCommand}">
-          <Button.ToolTip>Reload car’s lights from “cm_lights.json”</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_a7e84494" /></Button.ToolTip>
           <Button.Content>Reset</Button.Content>
         </Button>
       </mui:SpacingUniformGrid>
@@ -833,11 +827,11 @@
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <Button Command="{Binding SaveShowroomLightsCommand}">
-          <Button.ToolTip>Save showroom’s lights to “cm_lights.json” as showroom-specific</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_573dc834" /></Button.ToolTip>
           <Button.Content>Save</Button.Content>
         </Button>
         <Button Command="{Binding LoadShowroomLightsCommand}">
-          <Button.ToolTip>Reload showroom’s lights from “cm_lights.json”</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_2dd909d9" /></Button.ToolTip>
           <Button.Content>Reset</Button.Content>
         </Button>
       </mui:SpacingUniformGrid>
@@ -878,11 +872,11 @@
 
       <c:MessageBlock CloseKey="t-for-movement">
         <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          <TextBlock.Text>Press “T” in showroom window to toggle movement mode.</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_759263f6" /></TextBlock.Text>
         </TextBlock>
       </c:MessageBlock>
 
-      <Button Content="Add new light" Command="{Binding AddLightCommand}" ToolTip="Add new extra light to the scene (Ctrl+Shift+Alt+A)" />
+      <Button Content="Add new light" Command="{Binding AddLightCommand}" ToolTip="{x:Static g:AppStrings.Xaml_064794e6}" />
 
       <CheckBox IsChecked="{Binding Renderer.LoadCarLights}" Margin="0 20 0 0">
         <TextBlock Style="{StaticResource Heading2}">
@@ -897,29 +891,26 @@
 
         <c:MessageBlock CloseKey="move-lights-between-lists">
           <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-            <TextBlock.Text>To assign a light to a car or showroom, simply move it to the specific list.</TextBlock.Text>
+            <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_a1849304" /></TextBlock.Text>
           </TextBlock>
         </c:MessageBlock>
 
         <c:MessageBlock CloseKey="dont-forget-to-save-car-lights">
-          <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-            Don’t forget to save car’s and showrooms’s lights: each has its own set, so they won’t be
-            saved with a scene preset!
-          </TextBlock>
+          <TextBlock  Style="{StaticResource Small}" TextWrapping="Wrap" Text="{x:Static g:AppStrings.Xaml_bca14770}" />
         </c:MessageBlock>
 
         <CheckBox IsChecked="{Binding TryToGuessCarLights}" IsEnabled="{Binding Renderer.EnableShadows}">
-          <CheckBox.ToolTip>Try to guess lights based on entries from lights.ini and their meshes</CheckBox.ToolTip>
+          <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_124f1b21" /></CheckBox.ToolTip>
           <Label Content="Guess lights" />
         </CheckBox>
 
         <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
           <Button Command="{Binding SaveCarLightsCommand}">
-            <Button.ToolTip>Save car’s lights to “cm_lights.json” as car-specific</Button.ToolTip>
+            <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_3090f264" /></Button.ToolTip>
             <Button.Content>Save</Button.Content>
           </Button>
           <Button Command="{Binding LoadCarLightsCommand}">
-            <Button.ToolTip>Reload car’s lights from “cm_lights.json”</Button.ToolTip>
+            <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_a7e84494" /></Button.ToolTip>
             <Button.Content>Reset</Button.Content>
           </Button>
         </mui:SpacingUniformGrid>
@@ -937,11 +928,11 @@
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <Button Command="{Binding SaveShowroomLightsCommand}">
-          <Button.ToolTip>Save showroom’s lights to “cm_lights.json” as showroom-specific</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_573dc834" /></Button.ToolTip>
           <Button.Content>Save</Button.Content>
         </Button>
         <Button Command="{Binding LoadShowroomLightsCommand}">
-          <Button.ToolTip>Reload showroom’s lights from “cm_lights.json”</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_2dd909d9" /></Button.ToolTip>
           <Button.Content>Reset</Button.Content>
         </Button>
       </mui:SpacingUniformGrid>
@@ -969,11 +960,11 @@
       </CheckBox>
 
       <c:MessageBlock>
-        <TextBlock TextWrapping="Wrap" Style="{StaticResource Small}">MSAA is not compatible with FXAA or SSLR yet. Please, don’t use them together (FXAA+SSLR is fine though).</TextBlock>
+        <TextBlock  TextWrapping="Wrap" Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_46d005df}" />
       </c:MessageBlock>
 
       <c:MessageBlock CloseKey="aa-check-out-misc-tab">
-        <TextBlock TextWrapping="Wrap" Style="{StaticResource Small}">Want to get the best AA? Check out acculumation DOF at Misc tab.</TextBlock>
+        <TextBlock  TextWrapping="Wrap" Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_5b252a69}" />
       </c:MessageBlock>
 
       <!--<CheckBox IsChecked="{Binding Renderer.UseSmaa}" IsEnabled="{Binding Renderer.IsSmaaAvailable}">
@@ -1059,7 +1050,7 @@
 
       <CheckBox IsChecked="{Binding HighQualityPreview, Converter={StaticResource InvertBooleanConverter}}">
         <Label Content="Limit pixel density in editing mode"
-            ToolTip="Limits the pixel density to 4x while adjusting the settings. Actual previews will still render at the setting you choose." />
+            ToolTip="{x:Static g:AppStrings.Xaml_b694f934}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UseFxaa}">
@@ -1325,11 +1316,11 @@
 
       <c:MessageBlock>
         <mui:BbCodeBlock LinkNavigator="{Binding}" Style="{StaticResource Small}"
-            Text="[b]Want to get the best AA?[/b] Enable accumulation DOF and set aperture size to 0, 20–50 iterations would be more than enough. Also, with this approach, it’s better to disable MSAA, FXAA and increased pixel density at all.[br][br]To enable it quickly, click [url=&quot;cmd://setAccumulationAa&quot;]here[/url]." />
+            Text="{x:Static g:AppStrings.Xaml_1912c399}" />
       </c:MessageBlock>
 
       <c:MessageBlock CloseKey="autofocus-note">
-        <mui:BbCodeBlock LinkNavigator="{Binding}" Style="{StaticResource Small}" Text="Hold Ctrl and click somewhere to focus on that object." />
+        <mui:BbCodeBlock LinkNavigator="{Binding}" Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_00bdb202}" />
       </c:MessageBlock>
 
       <Button Content="Reset" Margin="0 20 0 0" Command="{Binding ResetExtraCommand}" />

@@ -106,12 +106,12 @@
               Content="{x:Static g:AppStrings.SpecialEvents_SyncProgress}" />
           <mui:SpacingStackPanel Spacing="4" Orientation="Horizontal">
             <Button Command="{Binding SyncronizeProgressUsingModuleCommand}"
-                ToolTip="Works with private Steam profiles, but UI module should be installed and AC launcher should be running"
+                ToolTip="{x:Static g:AppStrings.Xaml_e12fef64}"
                 Content="{x:Static g:AppStrings.SpecialEvents_SyncProgress}" />
             <Button Command="{Binding SyncronizeProgressUsingSidePassageCommand}"
-                ToolTip="Works with private Steam profiles, but AC Service should be used as a starter"
+                ToolTip="{x:Static g:AppStrings.Xaml_73c27ba2}"
                 Content="{x:Static g:AppStrings.SpecialEvents_SyncProgress}" />
-            <Button Command="{Binding SyncronizeProgressCommand}" ToolTip="Works only with non-private Steam profiles"
+            <Button Command="{Binding SyncronizeProgressCommand}" ToolTip="{x:Static g:AppStrings.Xaml_046d11c8}"
                 Content="{x:Static g:AppStrings.SpecialEvents_SyncProgress}" />
           </mui:SpacingStackPanel>
         </mui:Switch>

@@ -64,7 +64,7 @@
                       Visibility="{Binding DeleteCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}" />
                   <TextBlock Text="{Binding DisplayName}" DockPanel.Dock="Top" Margin="0 0 0 2" />
                   <Path Data="{StaticResource AlertIconData}" Width="10" Height="10" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
-                      Margin="0 0 4 0" VerticalAlignment="Center" ToolTip="This isn’t a car selected for this server"
+                      Margin="0 0 4 0" VerticalAlignment="Center" ToolTip="{x:Static g:AppStrings.Xaml_163225f2}"
                       Visibility="{Binding IsValidCar, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />
                   <TextBlock Text="{Binding CarDisplayName}" Style="{StaticResource Small}" />
                 </DockPanel>
@@ -81,7 +81,7 @@
           </DockPanel>
         </Button>
         <c:MessageBlock CloseKey="servercheckedsetupinfo">
-          <TextBlock Text="Checked setup is the one applied by default." />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_08d5510c}" />
         </c:MessageBlock>
 
         <TextBlock Text="Web link:" Style="{StaticResource SettingsPanel.Heading2}" />
@@ -92,7 +92,7 @@
         <TextBlock Text="FTP data:" Style="{StaticResource SettingsPanel.Heading2}" />
         <c:MessageBlock Margin="0 0 0 8">
           <mui:BbCodeBlock
-              Text="This section doesn’t affect actual AC server, it only allows you to quickly upload all necessary files (including executable) to a remote server via FTP." />
+              Text="{x:Static g:AppStrings.Xaml_f6e9339f}" />
         </c:MessageBlock>
         <DockPanel>
           <Label Content="Host:" />
@@ -153,8 +153,7 @@
         <CheckBox IsChecked="{Binding SelectedObject.UseCmPlugin}">
           <CheckBox.ToolTip>
             <TextBlock MaxWidth="400" TextWrapping="Wrap"
-                Text="Using CM as server plugin allows to track server state, use dynamic weather conditions and connect several other plugins at once. With this option active server plugin
-              parameters become parameters for CM plugin. To connect extra plugins, add new address and port combinations in CM plugin settings." />
+                Text="{x:Static g:AppStrings.Xaml_7fda465c}" />
           </CheckBox.ToolTip>
           <Label Content="Use Content Manager as server plugin" />
         </CheckBox>
@@ -202,13 +201,13 @@
               Visibility="{Binding CmPluginLiveConditions, Converter={StaticResource BooleanToVisibilityConverter}}">
             <c:MessageBlock Margin="0 0 0 8">
               <TextBlock TextWrapping="Wrap"
-                  Text="Overrides regular condition settings, needs CSP installed on client sides. By default only syncs weather type and transition, but if server is set to require CSP build 1643 or above, physics conditions will be synced as well." />
+                  Text="{x:Static g:AppStrings.Xaml_c91e347a}" />
             </c:MessageBlock>
 
             <TextBlock Text="Time:" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
             <StackPanel Margin="12 0 0 0" DataContext="{Binding CmPluginLiveConditionsParams}">
 
-              <DockPanel ToolTip="If set to “Live”, starting time will be set to match real life time taking timezones into account, with an optional offset">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_c7102bdd}">
                 <Label Content="Mode:" />
                 <mui:LabeledToggleButton LabelChecked="Fixed time" LabelUnchecked="Live time" IsChecked="{Binding UseFixedStartingTime}" />
               </DockPanel>
@@ -225,14 +224,14 @@
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseFixedStartingTime, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
-                  ToolTip="Use it if real life time doesn’t quite fit your schedule">
+                  ToolTip="{x:Static g:AppStrings.Xaml_f886459a}">
                 <mui:ValueLabel Value="{Binding TimeOffsetHours}" Content="Offset"
                     Postfix="{Binding TimeOffsetHours, Converter={StaticResource PluralizingConverter}, ConverterParameter={x:Static g:AppStrings.Common_SliderPostfix_Hours}}" />
                 <Slider Minimum="-24" Maximum="24" TickFrequency="12" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding TimeOffsetHours, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
               </DockPanel>
 
-              <DockPanel ToolTip="Time multiplier; if mode is set to “Live” and multiplier is 1, time will always match real life time">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_63fa1657}">
                 <mui:ValueLabel Value="{Binding TimeMultiplier}" Postfix="×" Content="{x:Static g:AppStrings.Drive_TimeMultiplerLabel}" />
                 <Slider Minimum="0" Maximum="1" TickFrequency="0.2" TickPlacement="None" IsSnapToTickEnabled="False">
                   <Slider.Value>
@@ -250,13 +249,13 @@
             <TextBlock Text="Weather:" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
             <StackPanel Margin="12 0 0 0" DataContext="{Binding CmPluginLiveConditionsParams}">
 
-              <DockPanel ToolTip="If set to “Real”, weather will be synced with real one thanks to OpenWeatherMap service">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_8c96d74f}">
                 <Label Content="Mode:" />
                 <mui:LabeledToggleButton LabelChecked="Real conditions" LabelUnchecked="Randomized" IsChecked="{Binding UseRealConditions}" />
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseRealConditions, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
-                  ToolTip="Delay between randomized weather changes (actual delay will be from 50% to 150% of this value chosen randomly)">
+                  ToolTip="{x:Static g:AppStrings.Xaml_8b3bae2a}">
                 <mui:ValueLabel Value="{Binding WeatherTypeChangePeriod, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Change period"
                     Postfix=" min" />
                 <Slider Minimum="2" Maximum="120" TickFrequency="11.8" TickPlacement="BottomRight" Margin="0 0 0 -2"
@@ -265,7 +264,7 @@
 
               <CheckBox IsChecked="{Binding WeatherTypeChangeToNeighboursOnly}"
                   Visibility="{Binding UseRealConditions, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
-                  ToolTip="Makes weather changes smoother and less dynamic, preventing something like switching from clear weather to fully overcast in a single step">
+                  ToolTip="{x:Static g:AppStrings.Xaml_6f749a93}">
                 <Label Content="Only change to weather of a similar type" />
               </CheckBox>
 
@@ -318,7 +317,7 @@
                     Value="{Binding TrackGripIncreasePerLap, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
               </DockPanel>
 
-              <DockPanel ToolTip="How much of accumulated grip increase is transferred to a next session">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_dddf3aff}">
                 <mui:ValueLabel Value="{Binding TrackGripTransfer}" Content="Grip transfer" Postfix="%" />
                 <Slider Minimum="0" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding TrackGripTransfer, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
@@ -329,7 +328,7 @@
             <TextBlock Text="Rain transition:" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
             <StackPanel Margin="12 0 0 0" DataContext="{Binding CmPluginLiveConditionsParams}">
 
-              <DockPanel ToolTip="Increase to make rain-related changes slower, decrease to make them faster">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_c2a843c6}">
                 <mui:ValueLabel Value="{Binding RainTimeMultiplier, Converter={StaticResource PercentageConverter}}" Content="Overall multiplier" Postfix="%" />
                 <Slider Minimum="0" Maximum="2" TickFrequency="0.2" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding RainTimeMultiplier, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
@@ -341,7 +340,7 @@
                 </Expander.Header>
                 <StackPanel Margin="16 12 0 0">
 
-                  <DockPanel ToolTip="Time for track to get wet (without puddles) when rain starts; actual value may vary depending on rain intensity">
+                  <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_13b2cadd}">
                     <mui:ValueLabel Value="{Binding RainWetnessIncreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Wetness increase"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="10" TickFrequency="6" TickPlacement="BottomRight" Margin="0 0 0 -2"
@@ -349,21 +348,21 @@
                   </DockPanel>
 
                   <DockPanel
-                      ToolTip="Time for track to dry out (keeping puddles) when rain stops; actual value may vary depending on weather type and temperature">
+                      ToolTip="{x:Static g:AppStrings.Xaml_6e51539a}">
                     <mui:ValueLabel Value="{Binding RainWetnessDecreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Wetness decrease"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="60" TickFrequency="6" TickPlacement="BottomRight" Margin="0 0 0 -2"
                         Value="{Binding RainWetnessDecreaseMinutes, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
                   </DockPanel>
 
-                  <DockPanel ToolTip="Time for track to accumulate puddles reaching rain intensity; actual value may vary depending on rain intensity">
+                  <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_63527cbc}">
                     <mui:ValueLabel Value="{Binding RainWaterIncreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Water increase"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="60" TickFrequency="6" TickPlacement="BottomRight" Margin="0 0 0 -2"
                         Value="{Binding RainWaterIncreaseMinutes, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
                   </DockPanel>
 
-                  <DockPanel ToolTip="Time for puddles to dry out when rain stops; actual value may vary depending on weather type and temperature">
+                  <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_302cff4f}">
                     <mui:ValueLabel Value="{Binding RainWaterDecreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Water decrease"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="300" TickFrequency="30" TickPlacement="BottomRight" Margin="0 0 0 -2"

@@ -1127,4 +1127,49 @@ Depth mode: [b]{4}[/b]</value>
   <data name="WeatherSelection_Controller" xml:space="preserve">
       <value>Controllers</value>
   </data>
+  <data name="Xaml_fcddf422" xml:space="preserve">
+      <value>With newer steering wheels with load cells for brakes, gamma should be set to 100%</value>
+  </data>
+  <data name="Xaml_8889c011" xml:space="preserve">
+      <value>With this option enabled, Content Manager will adjust [mono]STEER/SCALE[/mono] value to ensure virtual steering wheel is in sync with the controller.[br][br]The only drawback: turning radius will increase, since you won’t be able to put virtual steering wheel to angles beyond your steering wheel’s capacity.</value>
+  </data>
+  <data name="Xaml_ac436d1c" xml:space="preserve">
+      <value>Auto-adjust scale to match car’s steer lock</value>
+  </data>
+  <data name="Xaml_99a99cec" xml:space="preserve">
+      <value>Steering wheel button (secondary; binded keyboard button is required)</value>
+  </data>
+  <data name="Xaml_202297df" xml:space="preserve">
+      <value>Much, much faster, but browser can’t be semi-transparent, so you might want to use some custom CSS for SRS to fix it</value>
+  </data>
+  <data name="Xaml_2fdb92f9" xml:space="preserve">
+      <value>WinForms mode (restart might be required)</value>
+  </data>
+  <data name="Xaml_ebe51bc7" xml:space="preserve">
+      <value>Please, keep in mind most ads will be filtered out, and [b]ads are needed so people can pay for servers[/b]. On the other hand, that Chromium-to-WPF integration is several times slower than regular Chromium-based browser, so it might be necessary in some cases.</value>
+  </data>
+  <data name="Xaml_b6c6b797" xml:space="preserve">
+      <value>Filter third-party scripts (not recommended, might break some things, but might help if you’re experiencing performance issues)</value>
+  </data>
+  <data name="Xaml_59c20c82" xml:space="preserve">
+      <value>Used for smoothing pieces if SSLR or SSAO is enabled</value>
+  </data>
+  <data name="Xaml_cbc3efc4" xml:space="preserve">
+      <value>If you’re going to create huge screenshots, it might require quite a lot of memory to combine the piecese — for example, creating 30720×17280 image takes 4 GB of RAM. Here, you can specify how much of RAM ImageMagick is allowed to use, and, if it won’t be enough, where it should store temporary files to keep going.</value>
+  </data>
+  <data name="Xaml_39af8d86" xml:space="preserve">
+      <value>CM Workshop is not available at the moment</value>
+  </data>
+  <data name="Xaml_1d271dd7" xml:space="preserve">
+      <value>This account is not fully registered, you need to set a password first</value>
+  </data>
+  <data name="Xaml_6a99d921" xml:space="preserve">
+      <value>To refer to captured text, use “\1” syntax (number is the group number)</value>
+  </data>
+  <data name="Xaml_62468f55" xml:space="preserve">
+      <value>You weren’t supposed to see this, something’ve gone terribly wrong</value>
+  </data>
+  <data name="Xaml_ee20297a" xml:space="preserve">
+      <value>App will try to arrange skins in ascending order, while respecting filter and keeping everything shuffled if needed</value>
+  </data>
 </root>

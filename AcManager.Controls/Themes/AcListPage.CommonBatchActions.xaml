@@ -41,7 +41,7 @@
         <CheckBox IsChecked="{Binding IgnoreCase}">
           <Label Content="Ignore case" />
         </CheckBox>
-        <CheckBox IsChecked="{Binding UseRegularExpression}" ToolTip="To refer to captured text, use “\1” syntax (number is the group number)">
+        <CheckBox IsChecked="{Binding UseRegularExpression}" ToolTip="{x:Static ac:ControlsStrings.Xaml_6a99d921}">
           <Label Content="Use regular expression" />
         </CheckBox>
       </mui:SpacingUniformGrid>

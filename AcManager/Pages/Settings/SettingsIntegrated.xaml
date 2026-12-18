@@ -22,17 +22,17 @@
           <Button Visibility="{Binding SteamRestartRequired, Converter={StaticResource BooleanToVisibilityConverter}}"
               Command="{Binding RestartCommand}" Content="{x:Static g:AppStrings.Common_Restart}" Margin="0 -2" />
           <Button Visibility="{Binding SteamRestartRequired, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
-              ToolTip="With full integration, Steam will open Content Manager when you’re starting Assetto Corsa, or when you get an invite to a race and Content Manager is closed"
+              ToolTip="{x:Static g:AppStrings.Xaml_d04488c1}"
               Command="{Binding FullIntegrationCommand}" Content="Full integration"  Margin="0 -2" />
           <CheckBox IsChecked="{Binding Integrated.SteamIntegration}" Margin="0"
-              ToolTip="Use Steam overlay in Content Manager, count is as Assetto Corsa running, send and accept invites for online races">
-            <Label Content="Connect to Steam API at launch (restart required)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_14b433ee}">
+            <Label Content="{x:Static g:AppStrings.Xaml_06849451}" />
           </CheckBox>
         </DockPanel>
         <DockPanel Visibility="{Binding IsSteamFullyIntegrated, Converter={StaticResource BooleanToVisibilityConverter}}">
           <CheckBox IsChecked="True" IsEnabled="False" Margin="0" ToolTipService.ShowOnDisabled="True"
-              ToolTip="To disable full integration, move Content Manager somewhere else and rename “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”">
-            <Label Content="Connect to Steam API at launch (restart required)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_9f8df5f7}">
+            <Label Content="{x:Static g:AppStrings.Xaml_06849451}" />
           </CheckBox>
         </DockPanel>
 
@@ -49,8 +49,8 @@
         <TextBlock Text="RSR:" Style="{StaticResource SettingsPanel.Heading2}" />
 
         <CheckBox IsChecked="{Binding Integrated.RsrLimitTemperature}"
-            ToolTip="There is a rumour you might get banned on RSR for setting the temperature lower than 10 °C; with this option enabled, if you have RSR app enabled, CM will automatically raise temperature if needed up to 10 °C to avoid getting banned">
-          <Label Content="Limit lower temperature by 10 °C to avoid being banned on RSR" />
+            ToolTip="{x:Static g:AppStrings.Xaml_8e09d3db}">
+          <Label Content="{x:Static g:AppStrings.Xaml_ef0eb8b4}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Live.RsrEnabled}">
@@ -86,7 +86,7 @@
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Live.SrsCollectCombinations}">
-            <Label Content="Collect race combinations for quick testing and training" />
+            <Label Content="{x:Static g:AppStrings.Xaml_aa579723}" />
           </CheckBox>
 
           <!--<CheckBox IsChecked="{Binding Live.SrsAutoMode}" ToolTip="{x:Static g:AppStrings.Settings_Live_SrsJoinFromOnline_Tooltip}">
@@ -160,32 +160,32 @@
         <!-- Sidekick -->
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Sidekick:" />
         <CheckBox IsChecked="{Binding Drive.SidekickIntegration}">
-          <Label Content="Extend Sidekick’s tyres information if needed" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3cadf911}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.SidekickUpdateExistingKunos}">
-          <Label Content="Update entries for Kunos cars if different" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8b4b60e4}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.SidekickUpdateExistingMods}">
           <Label Content="Update entries for mods if different" />
         </CheckBox>
         <DockPanel>
-          <Button Content="Import all distances now" ToolTip="By default, CM will only update values for selected car before the race" Margin="8 -4 0 -4"
+          <Button Content="Import all distances now" ToolTip="{x:Static g:AppStrings.Xaml_f4a75ea2}" Margin="8 -4 0 -4"
               Command="{Binding ImportSidekickOdometerCommand}" />
           <CheckBox IsChecked="{Binding Drive.SidekickOdometerImportValues}">
-            <Label Content="Import driven distance from Sidekick app if bigger" />
+            <Label Content="{x:Static g:AppStrings.Xaml_afb6a6c0}" />
           </CheckBox>
         </DockPanel>
         <CheckBox IsChecked="{Binding Drive.SidekickOdometerExportValues}">
-          <Label Content="Export driven distance to Sidekick app if bigger" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0f541934}" />
         </CheckBox>
 
         <!-- Race Essentials -->
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Race Essentials:" />
         <CheckBox IsChecked="{Binding Drive.RaceEssentialsIntegration}">
-          <Label Content="Extend RaceEssentials’s tyres information if needed" />
+          <Label Content="{x:Static g:AppStrings.Xaml_56270d95}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.RaceEssentialsUpdateExistingKunos}">
-          <Label Content="Update entries for Kunos cars if different" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8b4b60e4}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.RaceEssentialsUpdateExistingMods}">
           <Label Content="Update entries for mods if different" />
@@ -194,18 +194,18 @@
         <!-- Odometer by Stereo -->
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Odometer by Stereo:" />
         <DockPanel>
-          <Button Content="Import all distances now" ToolTip="By default, CM will only update values for selected car before the race" Margin="8 -4 0 -4"
+          <Button Content="Import all distances now" ToolTip="{x:Static g:AppStrings.Xaml_f4a75ea2}" Margin="8 -4 0 -4"
               Command="{Binding ImportStereoOdometerCommand}" />
           <CheckBox IsChecked="{Binding Drive.StereoOdometerImportValues}">
-            <Label Content="Import driven distance from Odometer app if bigger" />
+            <Label Content="{x:Static g:AppStrings.Xaml_35934ae9}" />
           </CheckBox>
         </DockPanel>
         <CheckBox IsChecked="{Binding Drive.StereoOdometerExportValues}">
-          <Label Content="Export driven distance to Odometer app if bigger" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b11d84de}" />
         </CheckBox>
         <c:MessageBlock>
           <mui:BbCodeBlock
-              Text="Please, keep in mind that Odometer calculates distance made by wheels, while CM stores the distance car moved in space. If you want to remove imported values, simply uncheck “Import driven distance …” checkbox and use “Recalculate” button in stats section." />
+              Text="{x:Static g:AppStrings.Xaml_2db3dd16}" />
         </c:MessageBlock>
 
         <!-- Real Head Motion -->
@@ -231,7 +231,7 @@
           <mui:BetterTextBox Text="{Binding Drive.RhmSettingsLocation}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
 
-        <DockPanel ToolTip="How long RHM will be running after the race (to avoid restarting it over and over)" set:Search.Keywords="real head motion;rhm">
+        <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_a7405856}" set:Search.Keywords="real head motion;rhm">
           <Label Content="Keep alive for:" />
           <mui:BetterComboBox IsEditable="False" ItemsSource="{Binding Drive.RhmKeepAlivePeriods}" SelectedItem="{Binding Drive.RhmKeepAlivePeriod}"
               DisplayMemberPath="DisplayName" />
@@ -269,7 +269,7 @@
 
         <c:MessageBlock Margin="0 0 0 8" c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureSharedMemoryReduceGForcesWhenSlow}">
           <mui:BbCodeBlock
-              Text="You can use Custom Shaders Patch to reduce G-forces for cars going slower than 6 km/h. There is an option for it in General settings." />
+              Text="{x:Static g:AppStrings.Xaml_409e9482}" />
         </c:MessageBlock>
 
       </StackPanel>

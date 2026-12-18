@@ -43,7 +43,7 @@
       <ProgressBar Height="4" Minimum="0" Maximum="1" Value="0" IsIndeterminate="True" Margin="0 0 20 20" />
 
       <!--controls test-->
-      <mui:BbCodeBlock Style="{StaticResource Heading1}">🐱 This 😛 is 👩‍👩‍👦‍👦 just 😼 a 🤖 text 🌵 with 🐟 a 🍳 bunch 🚔 of 🚘 those 🚦 modern 🙆🏾 smilies 👮🏿 thanks 🚴🏻 to ⁉ Twemoji 🇱🇦🇭🇹🇫🇮 pack 🍷</mui:BbCodeBlock>
+      <mui:BbCodeBlock Style="{StaticResource Heading1}"><x:Static Member="g:AppStrings.Xaml_2ebff36b" /></mui:BbCodeBlock>
       <mui:BbCodeBlock Style="{StaticResource Heading1}">More: 🧚🏿‍♂️🧚🏿‍♀️🧑🏼🧒🏼👨🏼‍🍳👩🏼‍🍳👩‍👩‍👦‍👦💑👆🏾</mui:BbCodeBlock>
 
       <StackPanel Margin="0 20 20 0">

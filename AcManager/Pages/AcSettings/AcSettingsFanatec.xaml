@@ -15,7 +15,7 @@
   <ScrollViewer mui:SaveScroll.Key="AcSettingsFanatec">
     <DockPanel>
       <c:MessageBlock DockPanel.Dock="Top" Margin="0 0 0 20" CloseKey="fanatecInfo">
-        <mui:BbCodeBlock Text="Here are some options for some Fanatec steering wheels. Thanks to Brandon Powell for helping with them!" />
+        <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_73096f77}" />
       </c:MessageBlock>
 
       <mui:SpacingUniformGrid x:Name="Grid" Columns="1" HorizontalSpacing="20" VerticalStackMode="True">
@@ -32,7 +32,7 @@
             <mui:ValueLabel Value="{Binding Fanatec.DisplayGearMaxTime}" mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="Always"
                 mui:BetterTextBox.ModeLabelValue="10"
                 Postfix="{Binding Fanatec.DisplayGearMaxTime, Converter={StaticResource PostfixLabelConverter}, ConverterParameter={x:Static c:ControlsStrings.Common_SecondsPostfix}}"
-                ToolTip="Increase to make it show current gear all the time" Content="Show current gear" />
+                ToolTip="{x:Static g:AppStrings.Xaml_d4726a4a}" Content="Show current gear" />
             <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight">
               <Slider.Value>
                 <Binding Path="Fanatec.GearMaxTime">
@@ -51,7 +51,7 @@
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Fanatec.GuessPerCar}">
-            <Label Content="Guess settings per car based on class and year" />
+            <Label Content="{x:Static g:AppStrings.Xaml_7ce60395}" />
           </CheckBox>
         </StackPanel>
       </mui:SpacingUniformGrid>

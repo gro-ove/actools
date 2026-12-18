@@ -101,7 +101,7 @@
         <Label Content="{x:Static g:AppStrings.AcSettings_System_DeveloperApps}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding SaveDevAppsInAppsPresets, Source={x:Static t:SettingsHolder.Drive}}">
-        <Label Content="Keep developer apps flag with apps presets" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Python_KeepDeveloperAppsFlagWithAppsPresets}" />
       </CheckBox>
     </StackPanel>
 
@@ -118,7 +118,7 @@
         </DockPanel>
         <c:MessageBlock CloseKey="only-ac-apps" Margin="0 8 0 0">
           <TextBlock>
-            <TextBlock.Text>Sadly, scaling works only for Kunos apps. At least for now.</TextBlock.Text>
+            <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_9bc25614" /></TextBlock.Text>
           </TextBlock>
         </c:MessageBlock>
       </mui:SpacingStackPanel>
@@ -353,7 +353,7 @@
         Margin="0 20 20 20">
       <c:UserPresetsControl x:Name="UserPresetsControl" UserPresetable="{Binding Presets}" />
       <Button Content="Combine presets to multi-desktop preset" Command="{Binding CombinePresetsCommand}"
-          ToolTip="Use it if you want to switch between several presets during the race. But keep in mind that all used apps will be enabled and loaded." />
+          ToolTip="{x:Static g:AppStrings.Xaml_76ac1098}" />
     </mui:SpacingStackPanel>
   </Grid>
 </UserControl>
