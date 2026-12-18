@@ -966,4 +966,151 @@
   <data name="Common_Rating" xml:space="preserve">
     <value>评分：</value>
   </data>
+  <data name="AcObject_ErrorsHeader" xml:space="preserve">
+    <value>{错误}:</value>
+  </data>
+  <data name="CustomShowroom_Stats_MaterialLabel" xml:space="preserve">
+    <value>材质:</value>
+  </data>
+  <data name="AcObject_UrlLabel" xml:space="preserve">
+    <value>URL:</value>
+  </data>
+  <data name="Common_CelsiusFormat" xml:space="preserve">
+    <value>{0:F0} °C</value>
+  </data>
+  <data name="TableHeader_Ai" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="TableHeader_X" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="TableHeader_Y" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="Online_Item_MissingTrackInformation" xml:space="preserve">
+    <value>无信息</value>
+  </data>
+  <data name="Online_Source_Favourite" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="Online_Source_Hidden" xml:space="preserve">
+    <value>已隐藏</value>
+  </data>
+  <data name="Online_Source_RecentlyUsed" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
+  <data name="Online_Source_Lan" xml:space="preserve">
+    <value>局域网</value>
+  </data>
+  <data name="Online_PingTooltip_Format" xml:space="preserve">
+    <value>延迟: {0}</value>
+  </data>
+  <data name="Online_PingTooltip_Missing" xml:space="preserve">
+    <value>尚未检测</value>
+  </data>
+  <data name="Online_Item_ActualServerName" xml:space="preserve">
+    <value>实际名称: {0}</value>
+  </data>
+  <data name="Online_Item_UnavailableServer" xml:space="preserve">
+    <value>服务器不可用</value>
+  </data>
+  <data name="Online_Item_Booked_Tooltip" xml:space="preserve">
+    <value>已为你预留了位置</value>
+  </data>
+  <data name="Online_Item_Friend_Tooltip" xml:space="preserve">
+    <value>你的好友在这里</value>
+  </data>
+  <data name="Online_Item_CspForcedOff_Tooltip" xml:space="preserve">
+    <value>此服务器不支持 Custom Shaders Patch</value>
+  </data>
+  <data name="Online_Item_CspForcedOn_Tooltip" xml:space="preserve">
+    <value>此服务器必须使用 Custom Shaders Patch</value>
+  </data>
+  <data name="SelectDialog_RatingTitle" xml:space="preserve">
+    <value>{0} 星</value>
+  </data>
+  <data name="RaceResults_TrackIsMissing" xml:space="preserve">
+    <value>赛道缺失</value>
+  </data>
+  <data name="Plugin_ObsoleteMessage" xml:space="preserve">
+    <value>该插件已过时，无法在当前版本的 CM 中正常工作。</value>
+  </data>
+  <data name="ContentList_CreateNewItem_Tooltip" xml:space="preserve">
+    <value>新建一个（Ctrl+Shift+N）</value>
+  </data>
+  <data name="ContentList_CreateNewItem" xml:space="preserve">
+    <value>新建一个</value>
+  </data>
+  <data name="ContentList_NothingToDisplay" xml:space="preserve">
+    <value>没有可显示的内容</value>
+  </data>
+  <data name="CustomShowroom_Stats_MaterialsLabel" xml:space="preserve">
+    <value>材质数:</value>
+  </data>
+  <data name="GameDialog_SavedReplayAs" xml:space="preserve">
+    <value>已保存为“{0}”</value>
+  </data>
+  <data name="GameDialog_SuggestedReplayName" xml:space="preserve">
+    <value>建议回放名称: “{0}”</value>
+  </data>
+  <data name="GameDialog_SaveReplayAs" xml:space="preserve">
+    <value>回放另存为:</value>
+  </data>
+  <data name="GameDialog_ReplayName" xml:space="preserve">
+    <value>回放名称</value>
+  </data>
+  <data name="GameDialog_ReplayNameSuggested" xml:space="preserve">
+    <value>回放名称: </value>
+  </data>
+  <data name="GameDialog_ShareReplay" xml:space="preserve">
+    <value>分享回放</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults" xml:space="preserve">
+    <value>• 平均帧率: [b]{0:F1}[/b]（[b]{1:F3}[/b] 毫秒）;
+• 最低帧率: {2};
+• 采样数: [b]{3}[/b];
+• 测试时长: [b]{4}[/b]。</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults_Samples" xml:space="preserve">
+    <value>{0} 个采样</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults_MinFps" xml:space="preserve">
+    <value>[b]{0:F1}[/b]（[b]{1:F3}[/b] 毫秒）</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults_Na" xml:space="preserve">
+    <value>[b]N/A[/b]</value>
+  </data>
+  <data name="Settings_Drive_SharedMemory" xml:space="preserve">
+    <value>AC 共享内存:</value>
+  </data>
+  <data name="Settings_Drive_SessionFormat" xml:space="preserve">
+    <value> {场比赛}</value>
+  </data>
+  <data name="Settings_Drive_FixControllersOrder" xml:space="preserve">
+    <value>比赛开始前自动检查并修正控制器顺序</value>
+  </data>
+  <data name="Settings_Drive_RhmKeepAlive" xml:space="preserve">
+    <value>保持运行:</value>
+  </data>
+  <data name="Settings_Drive_RhmKeepAlive_ToolTip" xml:space="preserve">
+    <value>比赛结束后 RHM 继续运行的时长（避免反复重启）</value>
+  </data>
+  <data name="Settings_Drive_CMLaunch" xml:space="preserve">
+    <value>CM 启动事件命令:</value>
+  </data>
+  <data name="AcSettings_System_OrbitMode" xml:space="preserve">
+    <value>F5 镜头的环绕模式</value>
+  </data>
+  <data name="Weather_Group_ByType" xml:space="preserve">
+    <value>按类型</value>
+  </data>
+  <data name="WeatherSelection_Category_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="WeatherSelection_Label_Dynamic" xml:space="preserve">
+    <value>动态:</value>
+  </data>
+  <data name="WeatherSelection_Controller" xml:space="preserve">
+    <value>控制器</value>
+  </data>
 </root>

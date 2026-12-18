@@ -1210,7 +1210,7 @@
     <value>新增车辆 {0}</value>
   </data>
   <data name="ContentInstallation_CarSkinNew" xml:space="preserve">
-    <value>新增涂装 {0}</value>
+    <value>为 {1} 新增涂装 {0}</value>
   </data>
   <data name="ContentInstallation_TrackNew" xml:space="preserve">
     <value>新增赛道 {0}</value>
@@ -1228,7 +1228,7 @@
     <value>车辆 {0} 新版本</value>
   </data>
   <data name="ContentInstallation_CarSkinExisting" xml:space="preserve">
-    <value>涂装 {0} 新版本</value>
+    <value>为 {1} 更新涂装 {0}</value>
   </data>
   <data name="ContentInstallation_TrackExisting" xml:space="preserve">
     <value>赛道 {0} 新版本</value>
@@ -1744,5 +1744,119 @@
   </data>
   <data name="Units_WHP" xml:space="preserve">
     <value>轮上马力</value>
+  </data>
+  <data name="AcSettings_ScreenshotFormat_Jpeg" xml:space="preserve">
+    <value>JPEG</value>
+  </data>
+  <data name="AcSettings_ResolutionFormat" xml:space="preserve">
+    <value>{0}×{1}, {2} Hz</value>
+  </data>
+  <data name="AcSettings_CameraMode_OculusRift" xml:space="preserve">
+    <value>Oculus Rift</value>
+  </data>
+  <data name="Settings_Starter_StarterPlus" xml:space="preserve">
+    <value>Starter+</value>
+  </data>
+  <data name="SearchEngine_DuckDuckGo" xml:space="preserve">
+    <value>DuckDuckGo</value>
+  </data>
+  <data name="SearchEngine_Yandex" xml:space="preserve">
+    <value>Yandex</value>
+  </data>
+  <data name="Uploader_GoogleDrive" xml:space="preserve">
+    <value>Google Drive</value>
+  </data>
+  <data name="Common_KN5" xml:space="preserve">
+    <value>KN5</value>
+  </data>
+  <data name="Common_LodKN5" xml:space="preserve">
+    <value>LOD KN5</value>
+  </data>
+  <data name="Assists_AbsLabel" xml:space="preserve">
+    <value>ABS:</value>
+  </data>
+  <data name="Units_RPM" xml:space="preserve">
+    <value>RPM</value>
+  </data>
+  <data name="Common_DistanceLarge_Format" xml:space="preserve">
+    <value>{0:F1} 公里</value>
+  </data>
+  <data name="Common_FeetPerSecondPostfix" xml:space="preserve">
+    <value> 英尺/秒</value>
+  </data>
+  <data name="Common_MetersPerSecondPostfix" xml:space="preserve">
+    <value> m/s</value>
+  </data>
+  <data name="Common_Unit_Hz" xml:space="preserve">
+    <value> Hz</value>
+  </data>
+  <data name="Common_CmPreset" xml:space="preserve">
+    <value>CM 预设</value>
+  </data>
+  <data name="Shared_Results" xml:space="preserve">
+    <value>成绩</value>
+  </data>
+  <data name="Shared_CspSettings" xml:space="preserve">
+    <value>Custom Shaders Patch 设置</value>
+  </data>
+  <data name="Shared_AmbientShadowsPreset" xml:space="preserve">
+    <value>环境阴影预设</value>
+  </data>
+  <data name="Shared_BakedShadowsPreset" xml:space="preserve">
+    <value>烘焙阴影预设</value>
+  </data>
+  <data name="Shared_CarLodsGenerationPreset" xml:space="preserve">
+    <value>车辆 LOD 生成预设</value>
+  </data>
+  <data name="Shared_InGameAppsPreset" xml:space="preserve">
+    <value>游戏内应用预设</value>
+  </data>
+  <data name="Shared_PackServerPreset" xml:space="preserve">
+    <value>服务器打包预设</value>
+  </data>
+  <data name="Shared_AcPreviewsPreset" xml:space="preserve">
+    <value>AC 预览图预设</value>
+  </data>
+  <data name="Shared_AcShowroomPreset" xml:space="preserve">
+    <value>AC 展厅预设</value>
+  </data>
+  <data name="Shared_TyresGenerationExamplesPreset" xml:space="preserve">
+    <value>轮胎生成示例预设</value>
+  </data>
+  <data name="Shared_TyresGenerationParamsPreset" xml:space="preserve">
+    <value>轮胎生成参数预设</value>
+  </data>
+  <data name="OnlineSource_Loading_Fallback" xml:space="preserve">
+    <value>回退到服务器 #{0}</value>
+  </data>
+  <data name="OnlineSource_Loading_FinalStep" xml:space="preserve">
+    <value>正在加载赛道…</value>
+  </data>
+  <data name="SpecialEvent_StarterWarning" xml:space="preserve">
+    <value>你正在使用 {0} Starter。它将无法获得 Steam 成就，进度也就不会保存。确定要继续吗？</value>
+  </data>
+  <data name="SpecialEvent_StarterWarning_Solution" xml:space="preserve">
+    <value>切换到官方 Starter</value>
+  </data>
+  <data name="AcSettings_CameraMode_OpenVr" xml:space="preserve">
+    <value>OpenVR</value>
+  </data>
+  <data name="ServerEntry_PasswordIsWrong" xml:space="preserve">
+    <value>密码错误</value>
+  </data>
+  <data name="ServerEntry_PasswordIsRequired" xml:space="preserve">
+    <value>需要密码</value>
+  </data>
+  <data name="ContentInstallationParams_SyncingVersions" xml:space="preserve">
+    <value>正在同步版本…</value>
+  </data>
+  <data name="Settings_Drive_SessionClass_Online" xml:space="preserve">
+    <value>线上</value>
+  </data>
+  <data name="Settings_Drive_SessionClass_Live" xml:space="preserve">
+    <value>实时（SRS、World Sim Series 等）</value>
+  </data>
+  <data name="Settings_Drive_SessionClass_NewModes" xml:space="preserve">
+    <value>新模式（由 CSP 添加）</value>
   </data>
 </root>

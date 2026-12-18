@@ -178,7 +178,7 @@
     <value>是</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>新版本 {0} 已经可以安装</value>
+    <value>更新到 [b]{0}[/b] 版本</value>
   </data>
   <data name="ImagesFilter" xml:space="preserve">
     <value>图像文件|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif|所有文件 (*.*)|*.*</value>
@@ -367,7 +367,7 @@
     <value>放大</value>
   </data>
   <data name="LocalizationHelper_ReadableSize_GB" xml:space="preserve">
-    <value>BG</value>
+    <value>GB</value>
   </data>
   <data name="FiltersLinkAll" xml:space="preserve">
     <value>所有</value>
@@ -606,4 +606,31 @@
   <data name="Reload" xml:space="preserve">
     <value>刷新</value>
   <alternative>重新载入</alternative></data>
+  <data name="LocalizationHelper_ReadableSize_EB" xml:space="preserve">
+    <value>EB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_B" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Progress_Short" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="MessageDialog_DontAskAgain" xml:space="preserve">
+    <value>不再询问</value>
+  </data>
+  <data name="MessageDialog_DontShowAgain" xml:space="preserve">
+    <value>不再显示</value>
+  </data>
 </root>
