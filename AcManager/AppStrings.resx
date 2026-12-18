@@ -10453,4 +10453,311 @@ Content Manager [url="/Pages/About/License.xaml|_top"]License[/url].</value>
     <data name="Code_8353fb57" xml:space="preserve">
         <value>Report update as broken</value>
     </data>
+    <data name="Code_2031179b" xml:space="preserve">
+        <value>App moved from AC root folder, now Oculus Rift should work better</value>
+    </data>
+    <data name="Code_932e6c3c" xml:space="preserve">
+        <value>New location is “{0}”, {1}. Please don’t forget to recreate any shortcuts you might have created.</value>
+    </data>
+    <data name="Code_795e6c5a" xml:space="preserve">
+        <value>Can’t parse option value: “{0}”</value>
+    </data>
+    <data name="Code_7cb1c56a" xml:space="preserve">
+        <value>Unknown postfix: {0}</value>
+    </data>
+    <data name="Code_5f26020f" xml:space="preserve">
+        <value>Can’t fully load the preset: showroom “{0}” is missing</value>
+    </data>
+    <data name="Code_4c93de37" xml:space="preserve">
+        <value>Can’t check {0}</value>
+    </data>
+    <data name="Code_cf782ad0" xml:space="preserve">
+        <value>Potential {0} detected:
+{1}.
+
+Resulting LODs quality gets noticeably better if mesh roles are taken into account. For example, interior meshes can be optimized much further without major visual impact, while car paint meshes need to remain more detailed. {2}
+
+Would you like to continue as is?</value>
+    </data>
+    <data name="Code_79d67223" xml:space="preserve">
+        <value>Existing tyres are v{0}, when this pair is v{1}. To add it, app has to remove current tyres first. Are you sure?</value>
+    </data>
+    <data name="Code_d01b3a2a" xml:space="preserve">
+        <value>Compatibility level with this car: {0} ({1}).
+
+{2}.
+
+Are you sure you want to continue?</value>
+    </data>
+    <data name="Code_dbb609f6" xml:space="preserve">
+        <value>Symbol “{0}” is copied to the clipboard</value>
+    </data>
+    <data name="Code_356d2e1e" xml:space="preserve">
+        <value>Delete Tag “{0}”</value>
+    </data>
+    <data name="Code_80fd8890" xml:space="preserve">
+        <value>Remove List “{0}”</value>
+    </data>
+    <data name="Code_e7e1bb45" xml:space="preserve">
+        <value>Failed to find mode “{0}”</value>
+    </data>
+    <data name="Code_3fa2af55" xml:space="preserve">
+        <value>Can’t load settings for {0}: {1}</value>
+    </data>
+    <data name="Code_6ffef92b" xml:space="preserve">
+        <value>Most likely, track won’t work with selected mode: {0}. Are you sure you want to continue?</value>
+    </data>
+    <data name="Code_3fbf1d5c" xml:space="preserve">
+        <value>• “{0}” has already been altered by the “{1}” mod;</value>
+    </data>
+    <data name="Code_401864eb" xml:space="preserve">
+        <value>Most likely, sound is not from {0}, but instead it’s based on Kunos sample soundbank and its author forgot to change GUIDs before compiling it. Usually it’s not a problem, but in a race with two different cars having same GUIDs, one of them will use sound of another one.
+
+If you’re the author, please, consider [url="https://www.youtube.com/watch?v=BdKsHBn8wh4"]fixing it[/url].</value>
+    </data>
+    <data name="Code_5218f8f1" xml:space="preserve">
+        <value>Setup “{0}” doesn’t have car specified. Please, re-save it to fix that.</value>
+    </data>
+    <data name="Code_93de616c" xml:space="preserve">
+        <value>Car with ID {0} is missing</value>
+    </data>
+    <data name="Code_cca441f8" xml:space="preserve">
+        <value>Are you sure to remove {0}?</value>
+    </data>
+    <data name="Code_1481ee64" xml:space="preserve">
+        <value>Are you sure you want to remove {0}?</value>
+    </data>
+    <data name="Code_8c39becd" xml:space="preserve">
+        <value>Details for {0} contain scripts which will have access to your data on those websites. Do you trust the source? You can verify scripts later in Content/Browser section.</value>
+    </data>
+    <data name="Code_a1f4f0a7" xml:space="preserve">
+        <value>Added {0}</value>
+    </data>
+    <data name="Code_a98dcfb2" xml:space="preserve">
+        <value>Do you want to add “{0}” to the list of CUP registeries? Content Manager will use it to check and download latest updates for installed mods.</value>
+    </data>
+    <data name="Code_dbd4afa3" xml:space="preserve">
+        <value>Do you want to add “{0}” as a new live service? When used, it would get access to your Steam ID and list of installed content.</value>
+    </data>
+    <data name="Code_1f92abb9" xml:space="preserve">
+        <value>Do you want to add “{0}” as a new online lobby server?</value>
+    </data>
+    <data name="Code_a44a929f" xml:space="preserve">
+        <value>Do you want to install v{0} of Custom Shaders Patch?</value>
+    </data>
+    <data name="Code_f5c4b0c3" xml:space="preserve">
+        <value>CSP has been updated to v{0}</value>
+    </data>
+    <data name="Code_1fe7eca9" xml:space="preserve">
+        <value>Do you want to install a preview build v{0} of Custom Shaders Patch?</value>
+    </data>
+    <data name="Code_c480264d" xml:space="preserve">
+        <value>Switch back</value>
+    </data>
+    <data name="Code_4196b39b" xml:space="preserve">
+        <value>failed to remove original file</value>
+    </data>
+    <data name="Code_d740265b" xml:space="preserve">
+        <value>original file removed</value>
+    </data>
+    <data name="Code_e3664831" xml:space="preserve">
+        <value>Content Manager is moved</value>
+    </data>
+    <data name="Code_107b20f3" xml:space="preserve">
+        <value>View new location</value>
+    </data>
+    <data name="Code_445c82d5" xml:space="preserve">
+        <value>Performance issue detected</value>
+    </data>
+    <data name="Code_18d82255" xml:space="preserve">
+        <value>Assetto Corsa performance is negatively affected by FTH. Content Manager can try to fix it.</value>
+    </data>
+    <data name="Code_ab7c4b0a" xml:space="preserve">
+        <value>Try to fix the issue</value>
+    </data>
+    <data name="Code_ad46ca1f" xml:space="preserve">
+        <value>This build can’t work with encrypted ACD-files</value>
+    </data>
+    <data name="Code_c0b1f793" xml:space="preserve">
+        <value>Fatal Error (1)</value>
+    </data>
+    <data name="Code_bef2d92e" xml:space="preserve">
+        <value>Fatal Error (2)</value>
+    </data>
+    <data name="Code_8a638e15" xml:space="preserve">
+        <value>Seems like SlimDX has failed to initialize. Usually, it could be due to Visual Studio 2015 32-bit component</value>
+    </data>
+    <data name="Code_9259f1b3" xml:space="preserve">
+        <value>missing or being damaged. Do you want to open the webpage for you to download the package from and install manually? Just</value>
+    </data>
+    <data name="Code_ff908d0f" xml:space="preserve">
+        <value>Fatal Error</value>
+    </data>
+    <data name="Code_9639fcc8" xml:space="preserve">
+        <value>Fatal Error (3)</value>
+    </data>
+    <data name="Code_abe87859" xml:space="preserve">
+        <value>It appears that .NET 4.5.2 is not installed. Would you like to download it first?</value>
+    </data>
+    <data name="Code_7f2f6a15" xml:space="preserve">
+        <value>Error</value>
+    </data>
+    <data name="Code_6020babd" xml:space="preserve">
+        <value>Maybe you can find it online?</value>
+    </data>
+    <data name="Code_98bf9df5" xml:space="preserve">
+        <value>Search for showroom</value>
+    </data>
+    <data name="Code_3577c603" xml:space="preserve">
+        <value>Some values are changed. Are you sure you want to dismiss changes?</value>
+    </data>
+    <data name="Code_12ac93c0" xml:space="preserve">
+        <value>Some values are changed</value>
+    </data>
+    <data name="Code_38268291" xml:space="preserve">
+        <value>All moved points will be reset to values set in data, and all changes will be lost. Are you sure?</value>
+    </data>
+    <data name="Code_6bd8bd0f" xml:space="preserve">
+        <value>Reset changes?</value>
+    </data>
+    <data name="Code_94706597" xml:space="preserve">
+        <value>Change values</value>
+    </data>
+    <data name="Code_32fd8be1" xml:space="preserve">
+        <value>KN5 filename is not set</value>
+    </data>
+    <data name="Code_f90061b4" xml:space="preserve">
+        <value>To save time and memory, new previews will be applied immediately. Current ones, if exist, will be moved to the Recycle Bin. Continue?</value>
+    </data>
+    <data name="Code_da8e8743" xml:space="preserve">
+        <value>Failed to check KN5 for a cleanup</value>
+    </data>
+    <data name="Code_f08311f5" xml:space="preserve">
+        <value>Failed to optimize inserting KN5</value>
+    </data>
+    <data name="Code_6f951ee1" xml:space="preserve">
+        <value>Your Steam ID is not in the list? In that case, Content Manager would need to replace official launcher. There are other benefits to this as well: races will launch faster and more reliably, Content Manager will be able to check challenges progress more directly, it would get Steam overlay. Or, you could always get the original launcher back by simply renaming “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”.[br][br]So, replace it now?</value>
+    </data>
+    <data name="Code_eca8ea36" xml:space="preserve">
+        <value>Fix Steam ID</value>
+    </data>
+    <data name="Code_bc69a78f" xml:space="preserve">
+        <value>No app windows found. You can add lines like “# app window: Window Name” to your code to help CM figure out their names.</value>
+    </data>
+    <data name="Code_baaa264c" xml:space="preserve">
+        <value>No app windows found</value>
+    </data>
+    <data name="Code_7e897331" xml:space="preserve">
+        <value>Can’t load previous values</value>
+    </data>
+    <data name="Code_f3239c42" xml:space="preserve">
+        <value>Are you sure you want to abandon generated models?</value>
+    </data>
+    <data name="Code_167da1ce" xml:space="preserve">
+        <value>Are you sure you want to terminate generation?</value>
+    </data>
+    <data name="Code_5b3f1e9a" xml:space="preserve">
+        <value>LOD generator needs to save updated “lods.ini” to apply changes, but doing so will cause online integrity check to fail for this car. Should it continue? Select “No” and updated file instead will be saved in data folder for manual replacement.</value>
+    </data>
+    <data name="Code_0c5fca22" xml:space="preserve">
+        <value>You’re about to modify car’s data</value>
+    </data>
+    <data name="Code_36271ac7" xml:space="preserve">
+        <value>Versions differ</value>
+    </data>
+    <data name="Code_0e738348" xml:space="preserve">
+        <value>Copied to clipboard</value>
+    </data>
+    <data name="Code_29d4a102" xml:space="preserve">
+        <value>Oculus Rift might not work properly with Content Manager is in AC root folder. It’s better to move it to avoid potential issues.</value>
+    </data>
+    <data name="Code_0d7a0813" xml:space="preserve">
+        <value>Move it now</value>
+    </data>
+    <data name="Code_98f55db5" xml:space="preserve">
+        <value>Ignore</value>
+    </data>
+    <data name="Code_882d4d0d" xml:space="preserve">
+        <value>Failed to refresh comments</value>
+    </data>
+    <data name="Code_10fb85a3" xml:space="preserve">
+        <value>Can’t re-save model</value>
+    </data>
+    <data name="Code_e0516f07" xml:space="preserve">
+        <value>Failed to save blacklist</value>
+    </data>
+    <data name="Code_4146c6ab" xml:space="preserve">
+        <value>Download triggered:</value>
+    </data>
+    <data name="Code_677b3afd" xml:space="preserve">
+        <value>Download wasn’t triggered. Please, make sure the download button doesn’t redirect to a unknown website.</value>
+    </data>
+    <data name="Code_0cacf0f6" xml:space="preserve">
+        <value>Change Steam ID</value>
+    </data>
+    <data name="Code_8d990261" xml:space="preserve">
+        <value>With full integration, Content Manager will replace original launcher. Don’t worry, if needed, original launcher can still be accessed from Content Manager using a link in the top right corner. To revert it back, just move Content Manager somewhere else and rename “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”, or run Steam integrity check.</value>
+    </data>
+    <data name="Code_6792f8f4" xml:space="preserve">
+        <value>Switch to full integration?</value>
+    </data>
+    <data name="Code_ed3ce98e" xml:space="preserve">
+        <value>Remove service</value>
+    </data>
+    <data name="Code_06022117" xml:space="preserve">
+        <value>Remove lobby</value>
+    </data>
+    <data name="Code_87611398" xml:space="preserve">
+        <value>Some servers are running</value>
+    </data>
+    <data name="Code_b2b83382" xml:space="preserve">
+        <value>If you’ll close app, installation will be terminated. Are you sure?</value>
+    </data>
+    <data name="Code_7239663e" xml:space="preserve">
+        <value>Something is being installed</value>
+    </data>
+    <data name="Code_df6184a2" xml:space="preserve">
+        <value>Details with scripts</value>
+    </data>
+    <data name="Code_20f23f96" xml:space="preserve">
+        <value>New live service</value>
+    </data>
+    <data name="Code_df67b66c" xml:space="preserve">
+        <value>New online lobby server</value>
+    </data>
+    <data name="Code_e6540d15" xml:space="preserve">
+        <value>CSP Installation</value>
+    </data>
+    <data name="Code_06b897b0" xml:space="preserve">
+        <value>Make sure your Steam DLLs are not altered.</value>
+    </data>
+    <data name="Code_fd15765e" xml:space="preserve">
+        <value>Why would you need it anyway? Just open Custom Previews settings, locate camera the way you want and update one or all previews.</value>
+    </data>
+    <data name="Code_78cc69d8" xml:space="preserve">
+        <value>Failed to load tyres machine</value>
+    </data>
+    <data name="Code_ca59a95c" xml:space="preserve">
+        <value>If you’ll close app, running servers will be stopped as well. Are you sure?</value>
+    </data>
+    <data name="Code_2306579b" xml:space="preserve">
+        <value>
+
+Enabling {0} may have adverse effects. Are you sure you want to enable this mod?</value>
+    </data>
+    <data name="Code_39f7b080" xml:space="preserve">
+        <value>Conflict</value>
+    </data>
+    <data name="Code_4ee5b7b6" xml:space="preserve">
+        <value>Generator tries to guess those roles automatically, but some cars are made differently, so you might want to help it by specifying filters manually.</value>
+    </data>
+    <data name="Code_a7301bba" xml:space="preserve">
+        <value>Yes, ignore and continue</value>
+    </data>
+    <data name="Code_bbbf95d5" xml:space="preserve">
+        <value>No, go back</value>
+    </data>
+    <data name="Code_42570914" xml:space="preserve">
+        <value>FbxConverter is not available</value>
+    </data>
 </root>

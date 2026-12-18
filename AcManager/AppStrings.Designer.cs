@@ -30688,5 +30688,887 @@ namespace AcManager {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to App moved from AC root folder, now Oculus Rift should work better.
+        /// </summary>
+        public static string Code_2031179b {
+            get {
+                return ResourceManager.GetString("Code_2031179b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New location is “{0}”, {1}. Please don’t forget to recreate any shortcuts you might have created..
+        /// </summary>
+        public static string Code_932e6c3c {
+            get {
+                return ResourceManager.GetString("Code_932e6c3c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t parse option value: “{0}”.
+        /// </summary>
+        public static string Code_795e6c5a {
+            get {
+                return ResourceManager.GetString("Code_795e6c5a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown postfix: {0}.
+        /// </summary>
+        public static string Code_7cb1c56a {
+            get {
+                return ResourceManager.GetString("Code_7cb1c56a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t fully load the preset: showroom “{0}” is missing.
+        /// </summary>
+        public static string Code_5f26020f {
+            get {
+                return ResourceManager.GetString("Code_5f26020f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t check {0}.
+        /// </summary>
+        public static string Code_4c93de37 {
+            get {
+                return ResourceManager.GetString("Code_4c93de37", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potential {0} detected:  {1}.    Resulting LODs quality gets noticeably better if mesh roles are taken into account. For example, interior meshes can be optimized much further w....
+        /// </summary>
+        public static string Code_cf782ad0 {
+            get {
+                return ResourceManager.GetString("Code_cf782ad0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existing tyres are v{0}, when this pair is v{1}. To add it, app has to remove current tyres first. Are you sure?.
+        /// </summary>
+        public static string Code_79d67223 {
+            get {
+                return ResourceManager.GetString("Code_79d67223", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compatibility level with this car: {0} ({1}).  {2}.  Are you sure you want to continue?.
+        /// </summary>
+        public static string Code_d01b3a2a {
+            get {
+                return ResourceManager.GetString("Code_d01b3a2a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Symbol “{0}” is copied to the clipboard.
+        /// </summary>
+        public static string Code_dbb609f6 {
+            get {
+                return ResourceManager.GetString("Code_dbb609f6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Tag “{0}”.
+        /// </summary>
+        public static string Code_356d2e1e {
+            get {
+                return ResourceManager.GetString("Code_356d2e1e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove List “{0}”.
+        /// </summary>
+        public static string Code_80fd8890 {
+            get {
+                return ResourceManager.GetString("Code_80fd8890", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to find mode “{0}”.
+        /// </summary>
+        public static string Code_e7e1bb45 {
+            get {
+                return ResourceManager.GetString("Code_e7e1bb45", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t load settings for {0}: {1}.
+        /// </summary>
+        public static string Code_3fa2af55 {
+            get {
+                return ResourceManager.GetString("Code_3fa2af55", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Most likely, track won’t work with selected mode: {0}. Are you sure you want to continue?.
+        /// </summary>
+        public static string Code_6ffef92b {
+            get {
+                return ResourceManager.GetString("Code_6ffef92b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to • “{0}” has already been altered by the “{1}” mod;.
+        /// </summary>
+        public static string Code_3fbf1d5c {
+            get {
+                return ResourceManager.GetString("Code_3fbf1d5c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Most likely, sound is not from {0}, but instead it’s based on Kunos sample soundbank and its author forgot to change GUIDs before compiling it. Usually it’s not a problem, but i....
+        /// </summary>
+        public static string Code_401864eb {
+            get {
+                return ResourceManager.GetString("Code_401864eb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Setup “{0}” doesn’t have car specified. Please, re-save it to fix that..
+        /// </summary>
+        public static string Code_5218f8f1 {
+            get {
+                return ResourceManager.GetString("Code_5218f8f1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Car with ID {0} is missing.
+        /// </summary>
+        public static string Code_93de616c {
+            get {
+                return ResourceManager.GetString("Code_93de616c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure to remove {0}?.
+        /// </summary>
+        public static string Code_cca441f8 {
+            get {
+                return ResourceManager.GetString("Code_cca441f8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to remove {0}?.
+        /// </summary>
+        public static string Code_1481ee64 {
+            get {
+                return ResourceManager.GetString("Code_1481ee64", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Details for {0} contain scripts which will have access to your data on those websites. Do you trust the source? You can verify scripts later in Content/Browser section..
+        /// </summary>
+        public static string Code_8c39becd {
+            get {
+                return ResourceManager.GetString("Code_8c39becd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added {0}.
+        /// </summary>
+        public static string Code_a1f4f0a7 {
+            get {
+                return ResourceManager.GetString("Code_a1f4f0a7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do you want to add “{0}” to the list of CUP registeries? Content Manager will use it to check and download latest updates for installed mods..
+        /// </summary>
+        public static string Code_a98dcfb2 {
+            get {
+                return ResourceManager.GetString("Code_a98dcfb2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do you want to add “{0}” as a new live service? When used, it would get access to your Steam ID and list of installed content..
+        /// </summary>
+        public static string Code_dbd4afa3 {
+            get {
+                return ResourceManager.GetString("Code_dbd4afa3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do you want to add “{0}” as a new online lobby server?.
+        /// </summary>
+        public static string Code_1f92abb9 {
+            get {
+                return ResourceManager.GetString("Code_1f92abb9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do you want to install v{0} of Custom Shaders Patch?.
+        /// </summary>
+        public static string Code_a44a929f {
+            get {
+                return ResourceManager.GetString("Code_a44a929f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CSP has been updated to v{0}.
+        /// </summary>
+        public static string Code_f5c4b0c3 {
+            get {
+                return ResourceManager.GetString("Code_f5c4b0c3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do you want to install a preview build v{0} of Custom Shaders Patch?.
+        /// </summary>
+        public static string Code_1fe7eca9 {
+            get {
+                return ResourceManager.GetString("Code_1fe7eca9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch back.
+        /// </summary>
+        public static string Code_c480264d {
+            get {
+                return ResourceManager.GetString("Code_c480264d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to failed to remove original file.
+        /// </summary>
+        public static string Code_4196b39b {
+            get {
+                return ResourceManager.GetString("Code_4196b39b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to original file removed.
+        /// </summary>
+        public static string Code_d740265b {
+            get {
+                return ResourceManager.GetString("Code_d740265b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content Manager is moved.
+        /// </summary>
+        public static string Code_e3664831 {
+            get {
+                return ResourceManager.GetString("Code_e3664831", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View new location.
+        /// </summary>
+        public static string Code_107b20f3 {
+            get {
+                return ResourceManager.GetString("Code_107b20f3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Performance issue detected.
+        /// </summary>
+        public static string Code_445c82d5 {
+            get {
+                return ResourceManager.GetString("Code_445c82d5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assetto Corsa performance is negatively affected by FTH. Content Manager can try to fix it..
+        /// </summary>
+        public static string Code_18d82255 {
+            get {
+                return ResourceManager.GetString("Code_18d82255", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Try to fix the issue.
+        /// </summary>
+        public static string Code_ab7c4b0a {
+            get {
+                return ResourceManager.GetString("Code_ab7c4b0a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This build can’t work with encrypted ACD-files.
+        /// </summary>
+        public static string Code_ad46ca1f {
+            get {
+                return ResourceManager.GetString("Code_ad46ca1f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fatal Error (1).
+        /// </summary>
+        public static string Code_c0b1f793 {
+            get {
+                return ResourceManager.GetString("Code_c0b1f793", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fatal Error (2).
+        /// </summary>
+        public static string Code_bef2d92e {
+            get {
+                return ResourceManager.GetString("Code_bef2d92e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Seems like SlimDX has failed to initialize. Usually, it could be due to Visual Studio 2015 32-bit component.
+        /// </summary>
+        public static string Code_8a638e15 {
+            get {
+                return ResourceManager.GetString("Code_8a638e15", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to missing or being damaged. Do you want to open the webpage for you to download the package from and install manually? Just.
+        /// </summary>
+        public static string Code_9259f1b3 {
+            get {
+                return ResourceManager.GetString("Code_9259f1b3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fatal Error.
+        /// </summary>
+        public static string Code_ff908d0f {
+            get {
+                return ResourceManager.GetString("Code_ff908d0f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fatal Error (3).
+        /// </summary>
+        public static string Code_9639fcc8 {
+            get {
+                return ResourceManager.GetString("Code_9639fcc8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It appears that .NET 4.5.2 is not installed. Would you like to download it first?.
+        /// </summary>
+        public static string Code_abe87859 {
+            get {
+                return ResourceManager.GetString("Code_abe87859", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string Code_7f2f6a15 {
+            get {
+                return ResourceManager.GetString("Code_7f2f6a15", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maybe you can find it online?.
+        /// </summary>
+        public static string Code_6020babd {
+            get {
+                return ResourceManager.GetString("Code_6020babd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search for showroom.
+        /// </summary>
+        public static string Code_98bf9df5 {
+            get {
+                return ResourceManager.GetString("Code_98bf9df5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some values are changed. Are you sure you want to dismiss changes?.
+        /// </summary>
+        public static string Code_3577c603 {
+            get {
+                return ResourceManager.GetString("Code_3577c603", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some values are changed.
+        /// </summary>
+        public static string Code_12ac93c0 {
+            get {
+                return ResourceManager.GetString("Code_12ac93c0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All moved points will be reset to values set in data, and all changes will be lost. Are you sure?.
+        /// </summary>
+        public static string Code_38268291 {
+            get {
+                return ResourceManager.GetString("Code_38268291", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset changes?.
+        /// </summary>
+        public static string Code_6bd8bd0f {
+            get {
+                return ResourceManager.GetString("Code_6bd8bd0f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change values.
+        /// </summary>
+        public static string Code_94706597 {
+            get {
+                return ResourceManager.GetString("Code_94706597", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KN5 filename is not set.
+        /// </summary>
+        public static string Code_32fd8be1 {
+            get {
+                return ResourceManager.GetString("Code_32fd8be1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To save time and memory, new previews will be applied immediately. Current ones, if exist, will be moved to the Recycle Bin. Continue?.
+        /// </summary>
+        public static string Code_f90061b4 {
+            get {
+                return ResourceManager.GetString("Code_f90061b4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to check KN5 for a cleanup.
+        /// </summary>
+        public static string Code_da8e8743 {
+            get {
+                return ResourceManager.GetString("Code_da8e8743", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to optimize inserting KN5.
+        /// </summary>
+        public static string Code_f08311f5 {
+            get {
+                return ResourceManager.GetString("Code_f08311f5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your Steam ID is not in the list? In that case, Content Manager would need to replace official launcher. There are other benefits to this as well: races will launch faster and m....
+        /// </summary>
+        public static string Code_6f951ee1 {
+            get {
+                return ResourceManager.GetString("Code_6f951ee1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix Steam ID.
+        /// </summary>
+        public static string Code_eca8ea36 {
+            get {
+                return ResourceManager.GetString("Code_eca8ea36", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No app windows found. You can add lines like “# app window: Window Name” to your code to help CM figure out their names..
+        /// </summary>
+        public static string Code_bc69a78f {
+            get {
+                return ResourceManager.GetString("Code_bc69a78f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No app windows found.
+        /// </summary>
+        public static string Code_baaa264c {
+            get {
+                return ResourceManager.GetString("Code_baaa264c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t load previous values.
+        /// </summary>
+        public static string Code_7e897331 {
+            get {
+                return ResourceManager.GetString("Code_7e897331", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to abandon generated models?.
+        /// </summary>
+        public static string Code_f3239c42 {
+            get {
+                return ResourceManager.GetString("Code_f3239c42", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to terminate generation?.
+        /// </summary>
+        public static string Code_167da1ce {
+            get {
+                return ResourceManager.GetString("Code_167da1ce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LOD generator needs to save updated “lods.ini” to apply changes, but doing so will cause online integrity check to fail for this car. Should it continue? Select “No” and updated....
+        /// </summary>
+        public static string Code_5b3f1e9a {
+            get {
+                return ResourceManager.GetString("Code_5b3f1e9a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You’re about to modify car’s data.
+        /// </summary>
+        public static string Code_0c5fca22 {
+            get {
+                return ResourceManager.GetString("Code_0c5fca22", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Versions differ.
+        /// </summary>
+        public static string Code_36271ac7 {
+            get {
+                return ResourceManager.GetString("Code_36271ac7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copied to clipboard.
+        /// </summary>
+        public static string Code_0e738348 {
+            get {
+                return ResourceManager.GetString("Code_0e738348", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Oculus Rift might not work properly with Content Manager is in AC root folder. It’s better to move it to avoid potential issues..
+        /// </summary>
+        public static string Code_29d4a102 {
+            get {
+                return ResourceManager.GetString("Code_29d4a102", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move it now.
+        /// </summary>
+        public static string Code_0d7a0813 {
+            get {
+                return ResourceManager.GetString("Code_0d7a0813", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore.
+        /// </summary>
+        public static string Code_98f55db5 {
+            get {
+                return ResourceManager.GetString("Code_98f55db5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to refresh comments.
+        /// </summary>
+        public static string Code_882d4d0d {
+            get {
+                return ResourceManager.GetString("Code_882d4d0d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t re-save model.
+        /// </summary>
+        public static string Code_10fb85a3 {
+            get {
+                return ResourceManager.GetString("Code_10fb85a3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to save blacklist.
+        /// </summary>
+        public static string Code_e0516f07 {
+            get {
+                return ResourceManager.GetString("Code_e0516f07", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download triggered:.
+        /// </summary>
+        public static string Code_4146c6ab {
+            get {
+                return ResourceManager.GetString("Code_4146c6ab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download wasn’t triggered. Please, make sure the download button doesn’t redirect to a unknown website..
+        /// </summary>
+        public static string Code_677b3afd {
+            get {
+                return ResourceManager.GetString("Code_677b3afd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change Steam ID.
+        /// </summary>
+        public static string Code_0cacf0f6 {
+            get {
+                return ResourceManager.GetString("Code_0cacf0f6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With full integration, Content Manager will replace original launcher. Don’t worry, if needed, original launcher can still be accessed from Content Manager using a link in the t....
+        /// </summary>
+        public static string Code_8d990261 {
+            get {
+                return ResourceManager.GetString("Code_8d990261", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch to full integration?.
+        /// </summary>
+        public static string Code_6792f8f4 {
+            get {
+                return ResourceManager.GetString("Code_6792f8f4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove service.
+        /// </summary>
+        public static string Code_ed3ce98e {
+            get {
+                return ResourceManager.GetString("Code_ed3ce98e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove lobby.
+        /// </summary>
+        public static string Code_06022117 {
+            get {
+                return ResourceManager.GetString("Code_06022117", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some servers are running.
+        /// </summary>
+        public static string Code_87611398 {
+            get {
+                return ResourceManager.GetString("Code_87611398", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you’ll close app, installation will be terminated. Are you sure?.
+        /// </summary>
+        public static string Code_b2b83382 {
+            get {
+                return ResourceManager.GetString("Code_b2b83382", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something is being installed.
+        /// </summary>
+        public static string Code_7239663e {
+            get {
+                return ResourceManager.GetString("Code_7239663e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Details with scripts.
+        /// </summary>
+        public static string Code_df6184a2 {
+            get {
+                return ResourceManager.GetString("Code_df6184a2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New live service.
+        /// </summary>
+        public static string Code_20f23f96 {
+            get {
+                return ResourceManager.GetString("Code_20f23f96", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New online lobby server.
+        /// </summary>
+        public static string Code_df67b66c {
+            get {
+                return ResourceManager.GetString("Code_df67b66c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CSP Installation.
+        /// </summary>
+        public static string Code_e6540d15 {
+            get {
+                return ResourceManager.GetString("Code_e6540d15", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make sure your Steam DLLs are not altered..
+        /// </summary>
+        public static string Code_06b897b0 {
+            get {
+                return ResourceManager.GetString("Code_06b897b0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Why would you need it anyway? Just open Custom Previews settings, locate camera the way you want and update one or all previews..
+        /// </summary>
+        public static string Code_fd15765e {
+            get {
+                return ResourceManager.GetString("Code_fd15765e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to load tyres machine.
+        /// </summary>
+        public static string Code_78cc69d8 {
+            get {
+                return ResourceManager.GetString("Code_78cc69d8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you’ll close app, running servers will be stopped as well. Are you sure?.
+        /// </summary>
+        public static string Code_ca59a95c {
+            get {
+                return ResourceManager.GetString("Code_ca59a95c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to   Enabling {0} may have adverse effects. Are you sure you want to enable this mod?.
+        /// </summary>
+        public static string Code_2306579b {
+            get {
+                return ResourceManager.GetString("Code_2306579b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Conflict.
+        /// </summary>
+        public static string Code_39f7b080 {
+            get {
+                return ResourceManager.GetString("Code_39f7b080", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generator tries to guess those roles automatically, but some cars are made differently, so you might want to help it by specifying filters manually..
+        /// </summary>
+        public static string Code_4ee5b7b6 {
+            get {
+                return ResourceManager.GetString("Code_4ee5b7b6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yes, ignore and continue.
+        /// </summary>
+        public static string Code_a7301bba {
+            get {
+                return ResourceManager.GetString("Code_a7301bba", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No, go back.
+        /// </summary>
+        public static string Code_bbbf95d5 {
+            get {
+                return ResourceManager.GetString("Code_bbbf95d5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FbxConverter is not available.
+        /// </summary>
+        public static string Code_42570914 {
+            get {
+                return ResourceManager.GetString("Code_42570914", resourceCulture);
+            }
+        }
+        
     }
 }

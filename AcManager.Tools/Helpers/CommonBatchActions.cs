@@ -445,7 +445,7 @@ namespace AcManager.Tools.Helpers {
                                     using (var output = File.Create(FileUtils.EnsureUnique(thisFilename))) {
                                         var index = i;
                                         AcCommonObject.Pack(new[] { obj }, output, GetParams(),
-                                                new Progress<string>(x => waiting.Report(new AsyncProgressEntry($"Packing: {x}…", index, objs.Count))),
+                                                new Progress<string>(x => waiting.Report(new AsyncProgressEntry(string.Format(ToolsStrings.Code_70159657, x), index, objs.Count))),
                                                 waiting.CancellationToken);
                                     }
 
@@ -464,7 +464,7 @@ namespace AcManager.Tools.Helpers {
                             await Task.Run(() => {
                                 using (var output = File.Create(filename)) {
                                     AcCommonObject.Pack(objs, output, GetParams(),
-                                            new Progress<string>(x => waiting.Report(AsyncProgressEntry.FromStringIndetermitate($"Packing: {x}…"))),
+                                            new Progress<string>(x => waiting.Report(AsyncProgressEntry.FromStringIndetermitate(string.Format(ToolsStrings.Code_70159657, x)))),
                                             waiting.CancellationToken);
                                 }
 

@@ -124,7 +124,7 @@ namespace AcManager.Tools.Data {
                 await InstallOrThrowAsync(force, progress, cancellation);
             } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
                 Logging.Error(e);
-                NonfatalError.NotifyBackground($"Can’t load piece of patch data “{Id}”", e);
+                NonfatalError.NotifyBackground(string.Format(ToolsStrings.Code_e5bdd414, Id), e);
             }
         }
 
@@ -138,7 +138,7 @@ namespace AcManager.Tools.Data {
             cancellation.ThrowIfCancellationRequested();
 
             if (data == null) {
-                throw new InformativeException($"Can’t load piece of patch data “{Id}”");
+                throw new InformativeException(string.Format(ToolsStrings.Code_e5bdd414, Id));
             }
 
 
@@ -361,12 +361,12 @@ namespace AcManager.Tools.Data {
         private void ShowUnavailableMessage() {
             var list = View.SourceCollection.OfType<PatchDataEntry>().Where(x => !x.IsAvailable).NonNull().ToList();
             if (list.Count == 0) {
-                MessageDialog.Show($"Good news: you have everything installed, all {View.Count} entries.", $"{Title} - Unavailable entries",
+                MessageDialog.Show(string.Format(ToolsStrings.Code_927bb26b, View.Count), string.Format(ToolsStrings.Code_a134f495, Title),
                         MessageDialogButton.OK);
                 return;
             }
 
-            MessageDialog.Show($"{list.OrderBy(x => x.Id).Select(x => $" • [mono]{x.Id}[/mono]").JoinToString(";\n")}.",
+            MessageDialog.Show(string.Format(ToolsStrings.Code_861fa111, list.OrderBy(x => x.Id).Select(x => $" • [mono]{x.Id}[/mono]").JoinToString(";\n")),
                     "Not available",
                     MessageDialogButton.OK);
         }

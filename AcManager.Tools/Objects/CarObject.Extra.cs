@@ -156,7 +156,7 @@ namespace AcManager.Tools.Objects {
                     }
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground($"Can’t set texture “{textureName}”", e);
+                NonfatalError.NotifyBackground(string.Format(ToolsStrings.Code_7f6dcbd4, textureName), e);
             }
         }
 
@@ -194,7 +194,7 @@ namespace AcManager.Tools.Objects {
                 try {
                     RunCmTexturesJson(d, texturesContext);
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t prepare car textures", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_b69f0f29, e);
                 }
             }
 
@@ -204,7 +204,7 @@ namespace AcManager.Tools.Objects {
                     RunCmTexturesScript(s, data, texturesContext,
                             (textureName, textureData) => SaveExtraCmTexture(textureName, () => textureData));
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t run car textures script", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_a30c87fb, e);
                 }
             }
         }

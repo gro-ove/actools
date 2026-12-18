@@ -1411,8 +1411,8 @@ window.$KEY = outline.stop.bind(outline);
                 void DisplayResult(bool triggered) {
                     if (c?.IsCancellationRequested == true) return;
                     ModernDialog.ShowMessage(triggered && _testMessage != null
-                            ? "Download triggered:\n" + _testMessage
-                            : "Download wasn’t triggered. Please, make sure the download button doesn’t redirect to a unknown website.",
+                            ? AppStrings.Code_4146c6ab + _testMessage
+                            : AppStrings.Code_677b3afd,
                             AppStrings.Common_Test, MessageBoxButton.OK);
                 }
             }, c => !string.IsNullOrWhiteSpace(_finder.Model.Value)).ListenOn(_finder.Model, nameof(_finder.Model.Value)));

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -265,7 +265,7 @@ namespace AcManager.Tools.Managers.Online {
             var typeLocalized = car ? ToolsStrings.AdditionalContent_Car : ToolsStrings.AdditionalContent_Track;
 
             var searchUrl = $"cmd://findMissing/{(car ? "car" : "track")}?param={id}";
-            var searchLink = string.Format(@"[url={0}][ico={1}]Look for missing {2} online[/ico][/url]", BbCodeBlock.EncodeAttribute(searchUrl),
+            var searchLink = string.Format(ToolsStrings.Code_6e93e3be, BbCodeBlock.EncodeAttribute(searchUrl),
                     BbCodeBlock.EncodeAttribute(searchIcon), typeLocalized);
 
             var version = car ? GetRequiredCarVersion(id) : GetRequiredTrackVersion();
@@ -278,8 +278,8 @@ namespace AcManager.Tools.Managers.Online {
 
             var downloadUrl = $"cmd://downloadMissing/{(car ? "car" : "track")}?param={(string.IsNullOrWhiteSpace(version) ? id : $@"{id}|{version}")}";
             var downloadLink = foundState == IndexDirectDownloader.ContentState.Limited
-                    ? $@"[url={BbCodeBlock.EncodeAttribute(downloadUrl)}][ico={BbCodeBlock.EncodeAttribute(webIcon)}]Missing {typeLocalized} is found; click to open its webpage[/ico][/url]"
-                    : $@"[url={BbCodeBlock.EncodeAttribute(downloadUrl)}][ico={BbCodeBlock.EncodeAttribute(linkIcon)}]Missing {typeLocalized} is found; click to download[/ico][/url]";
+                    ? string.Format(ToolsStrings.Code_1e2f014e, BbCodeBlock.EncodeAttribute(downloadUrl), BbCodeBlock.EncodeAttribute(webIcon), typeLocalized)
+                    : string.Format(ToolsStrings.Code_44eb31aa, BbCodeBlock.EncodeAttribute(downloadUrl), BbCodeBlock.EncodeAttribute(linkIcon), typeLocalized);
             return $@"“{BbCodeBlock.Encode(id)}” \[{searchLink}, {downloadLink}]";
         }
 

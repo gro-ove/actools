@@ -132,8 +132,8 @@ namespace AcManager.Pages.Settings {
             private DelegateCommand _deleteSelectedUserLobbyCommand;
 
             public DelegateCommand DeleteSelectedUserLobbyCommand => _deleteSelectedUserLobbyCommand ?? (_deleteSelectedUserLobbyCommand = new DelegateCommand(() => {
-                if (ModernDialog.ShowMessage($"Are you sure to remove {SelectedUserLobby.DisplayName}?",
-                        "Remove lobby", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                if (ModernDialog.ShowMessage(string.Format(AppStrings.Code_cca441f8, SelectedUserLobby.DisplayName),
+                        AppStrings.Code_06022117, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                     return;
                 }
                 SelectedUserLobby.Dispose();

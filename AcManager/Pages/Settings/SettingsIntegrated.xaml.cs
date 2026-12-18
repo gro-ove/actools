@@ -131,8 +131,8 @@ namespace AcManager.Pages.Settings {
 
             public DelegateCommand FullIntegrationCommand => _switchToSteamStarterCommand ?? (_switchToSteamStarterCommand = new DelegateCommand(() => {
                 if (ModernDialog.ShowMessage(
-                    "With full integration, Content Manager will replace original launcher. Don’t worry, if needed, original launcher can still be accessed from Content Manager using a link in the top right corner. To revert it back, just move Content Manager somewhere else and rename “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”, or run Steam integrity check.",
-                    "Switch to full integration?", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                    AppStrings.Code_8d990261,
+                    AppStrings.Code_6792f8f4, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                 try {
                     var acLauncher = AcPaths.GetAcLauncherFilename(AcRootDirectory.Instance.RequireValue);
                     if (File.Exists(acLauncher)) {

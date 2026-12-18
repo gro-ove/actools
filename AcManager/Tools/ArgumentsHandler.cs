@@ -126,7 +126,7 @@ namespace AcManager.Tools {
                 list = new[] { await SteamStarter.GetLobbyInviteUrlAsync(list[1]) }.Where(x => !string.IsNullOrEmpty(x)).ToList();
                 if (list.Count == 0) {
                     NonfatalError.Notify(AppStrings.Code_0aa72568,
-                            "Make sure your Steam DLLs are not altered.");
+                            AppStrings.Code_06b897b0);
                 }
             }
 

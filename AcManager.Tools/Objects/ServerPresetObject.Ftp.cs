@@ -55,8 +55,8 @@ namespace AcManager.Tools.Objects {
                     var createdDirectories = new List<string> { ftpDirectory };
                     var temporaryDirectory = FilesStorage.Instance.GetTemporaryDirectory("Server FTP Upload");
 
-                    if (FtpClearBeforeUpload && ModernDialog.ShowMessage($"Are you sure to clear existing files from {FtpHost}/{ftpDirectory}?",
-                            "Clear existing files", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                    if (FtpClearBeforeUpload && ModernDialog.ShowMessage(string.Format(ToolsStrings.Code_935b5459, FtpHost, ftpDirectory),
+                            ToolsStrings.Code_8128f218, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                         return;
                     }
 

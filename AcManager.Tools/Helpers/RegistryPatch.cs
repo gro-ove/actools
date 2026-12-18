@@ -72,8 +72,8 @@ namespace AcManager.Tools.Helpers {
         public async Task<bool> ApplyAsync(string title, string message, string fileName = "Changes.reg") {
             var response = ActionExtension.InvokeInMainThread(() => MessageDialog.Show(message, title,
                     new MessageDialogButton(MessageBoxButton.YesNoCancel, MessageBoxResult.Yes) {
-                        [MessageBoxResult.Yes] = "Apply changes automatically",
-                        [MessageBoxResult.No] = "Prepare .reg-file only"
+                        [MessageBoxResult.Yes] = ToolsStrings.Code_4ca1082b,
+                        [MessageBoxResult.No] = ToolsStrings.Code_866cbdca
                     }));
 
             if (response == MessageBoxResult.Cancel) {

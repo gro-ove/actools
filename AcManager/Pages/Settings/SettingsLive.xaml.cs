@@ -45,8 +45,8 @@ namespace AcManager.Pages.Settings {
 
             public DelegateCommand DeleteSelectedServiceCommand => _deleteSelectedServiceCommand ?? (_deleteSelectedServiceCommand
                     = new DelegateCommand(() => {
-                        if (ModernDialog.ShowMessage($"Are you sure to remove {SelectedLiveService.DisplayName}?",
-                                "Remove service", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                        if (ModernDialog.ShowMessage(string.Format(AppStrings.Code_cca441f8, SelectedLiveService.DisplayName),
+                                AppStrings.Code_ed3ce98e, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                             return;
                         }
                         Live.UserEntries = Live.UserEntries.ApartFrom(SelectedLiveService).ToList();

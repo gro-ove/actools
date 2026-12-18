@@ -1768,5 +1768,77 @@ namespace FirstFloor.ModernUI {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to App tried to open: “{0}”.
+        /// </summary>
+        public static string Code_60b894ba {
+            get {
+                return ResourceManager.GetString("Code_60b894ba", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string Code_7f2f6a15 {
+            get {
+                return ResourceManager.GetString("Code_7f2f6a15", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t use Open File Dialog properly.
+        /// </summary>
+        public static string Code_7e7fd37f {
+            get {
+                return ResourceManager.GetString("Code_7e7fd37f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t use Save File Dialog properly.
+        /// </summary>
+        public static string Code_34b01384 {
+            get {
+                return ResourceManager.GetString("Code_34b01384", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t copy text.
+        /// </summary>
+        public static string Code_07d2c599 {
+            get {
+                return ResourceManager.GetString("Code_07d2c599", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No access to clipboard..
+        /// </summary>
+        public static string Code_b3ceb17a {
+            get {
+                return ResourceManager.GetString("Code_b3ceb17a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Looks like you don’t have .NET 4.5.2 installed. Would you like to install it?.
+        /// </summary>
+        public static string Code_33cbfd39 {
+            get {
+                return ResourceManager.GetString("Code_33cbfd39", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t create shortcut.
+        /// </summary>
+        public static string Code_e8327a33 {
+            get {
+                return ResourceManager.GetString("Code_e8327a33", resourceCulture);
+            }
+        }
+        
     }
 }

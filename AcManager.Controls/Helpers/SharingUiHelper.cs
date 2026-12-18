@@ -131,8 +131,8 @@ namespace AcManager.Controls.Helpers {
                 };
 
                 var response = MessageDialog.Show(copied
-                        ? $"Link has been copied to the clipboard:[br]{link}"
-                        : $"Here is the link:[br]{link}", type, buttons);
+                        ? string.Format(ControlsStrings.Code_db0ad285, link)
+                        : string.Format(ControlsStrings.Code_0e7851b2, link), type, buttons);
 
                 if (response == MessageBoxResult.OK || response == MessageBoxResult.Yes) {
                     ClipboardHelper.SetText(link);

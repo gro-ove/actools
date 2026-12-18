@@ -380,7 +380,7 @@ namespace FirstFloor.ModernUI.Win32 {
             } catch (KeyNotFoundException e) {
                 throw new ArgumentException(UiStrings.UnknownOS, e);
             } catch (MissingMethodException) {
-                if (MessageBox.Show("Looks like you don’t have .NET 4.5.2 installed. Would you like to install it?", "Error",
+                if (MessageBox.Show(UiStrings.Code_33cbfd39, UiStrings.Code_7f2f6a15,
                         MessageBoxButton.YesNo, MessageBoxImage.Asterisk) == MessageBoxResult.Yes) {
                     Process.Start("http://www.microsoft.com/en-us/download/details.aspx?id=42642");
                 }

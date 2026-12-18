@@ -134,7 +134,7 @@ namespace AcManager.Tools.Profile {
                             }
 
                             Toast.Show(ToolsStrings.Code_b19119f9,
-                                    fixedCount > 0 ? PluralizingConverter.PluralizeExt(fixedCount, "{0} error") + " fixed" : "No errors found");
+                                    fixedCount > 0 ? PluralizingConverter.PluralizeExt(fixedCount, "{0} error") + " fixed" : ToolsStrings.Code_6ea59846);
                         } catch (Exception e) {
                             NonfatalError.Notify(ToolsStrings.Code_08d6b6ba, e);
                         }
@@ -314,7 +314,7 @@ namespace AcManager.Tools.Profile {
         public async Task RemoveEntryAsync(LapTimeEntry entry) {
             if (EnabledSources.Any(x => x.ReadOnly)) {
                 NonfatalError.Notify(ToolsStrings.Code_bc4667b3,
-                        $"Please, disable {EnabledSources.Where(x => x.ReadOnly).Select(x => x.DisplayName).JoinToReadableString()}.", solutions: new[] {
+                        string.Format(ToolsStrings.Code_2f846988, EnabledSources.Where(x => x.ReadOnly).Select(x => x.DisplayName).JoinToReadableString()), solutions: new[] {
                             new NonfatalErrorSolution(ToolsStrings.Code_4580cde7, token => {
                                 foreach (var source in EnabledSources) {
                                     source.IsEnabled = false;
@@ -329,7 +329,7 @@ namespace AcManager.Tools.Profile {
 
             var car = CarsManager.Instance.GetById(entry.CarId)?.DisplayName ?? entry.CarId;
             var track = TracksManager.Instance.GetLayoutByKunosId(entry.TrackId)?.LayoutName ?? entry.TrackId;
-            if (ModernDialog.ShowMessage($"Are you sure you want to remove {car} on {track} lap time?", ToolsStrings.Code_4ee06cdf,
+            if (ModernDialog.ShowMessage(string.Format(ToolsStrings.Code_2c426a04, car, track), ToolsStrings.Code_4ee06cdf,
                     MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
 
             try {

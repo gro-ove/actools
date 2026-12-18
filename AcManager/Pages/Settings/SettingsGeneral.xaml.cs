@@ -101,7 +101,7 @@ namespace AcManager.Pages.Settings {
             public DelegateCommand ChangeSteamIdCommand => _changeSteamIdCommand ?? (_changeSteamIdCommand = new DelegateCommand(() => {
                 if (SteamStarter.IsInitialized) return;
                 if (ModernDialog.ShowMessage(AppStrings.Code_0b8c36e0,
-                        "Change Steam ID", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+                        AppStrings.Code_0cacf0f6, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
                 if (new AcRootDirectorySelector(false, true).ShowDialog() == true) {
                     WindowsHelper.RestartCurrentApplication();
                 }

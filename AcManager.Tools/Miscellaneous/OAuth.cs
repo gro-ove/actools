@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -285,7 +285,7 @@ namespace AcManager.Tools.Miscellaneous {
                 context.Response.StatusCode = statusCode;
                 context.Response.ContentType = "text/html; charset=utf-8";
                 var buffer = Encoding.UTF8.GetBytes(string.Format("<html><head><title>{0}</title></head><body><h1>{0}</h1><hr><pre>{1}</pre></body></html>",
-                        "Unexpected Error", ex));
+                        ToolsStrings.Code_d17c2e74, ex));
                 context.Response.OutputStream.Write(buffer, 0, buffer.Length);
                 return true;
             }

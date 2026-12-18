@@ -75,7 +75,7 @@ namespace AcManager.CustomShowroom {
 
         protected override void OnClosingOverride(CancelEventArgs e) {
             if (_dispose != null && Model.IsChanged && ShowMessage(
-                    "Some values are changed. Are you sure you want to dismiss changes?", "Some values are changed", MessageBoxButton.YesNo) !=
+                    AppStrings.Code_3577c603, AppStrings.Code_12ac93c0, MessageBoxButton.YesNo) !=
                     MessageBoxResult.Yes) {
                 e.Cancel = true;
                 return;

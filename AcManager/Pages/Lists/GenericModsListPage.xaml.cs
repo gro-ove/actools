@@ -165,11 +165,11 @@ namespace AcManager.Pages.Lists {
 
                     var conflicts = await _enabler.CheckConflictsAsync(mod);
                     if (conflicts.Length > 0 && ModernDialog.ShowMessage(
-                            conflicts.Select(x => $@"• “{Path.GetFileName(x.RelativeName)}” has already been altered by the “{x.ModName}” mod;")
+                            conflicts.Select(x => string.Format(AppStrings.Code_3fbf1d5c, Path.GetFileName(x.RelativeName), x.ModName))
                                     .JoinToString("\n").ToSentence
                                     ()
-                                    + $"\n\nEnabling {BbCodeBlock.Encode(mod.DisplayName)} may have adverse effects. Are you sure you want to enable this mod?",
-                            "Conflict", MessageBoxButton.YesNo, "genericMods.conflict") != MessageBoxResult.Yes) {
+                                    + "\n\n" + string.Format(AppStrings.Code_2306579b, BbCodeBlock.Encode(mod.DisplayName)),
+                            AppStrings.Code_39f7b080, MessageBoxButton.YesNo, "genericMods.conflict") != MessageBoxResult.Yes) {
                         return;
                     }
 

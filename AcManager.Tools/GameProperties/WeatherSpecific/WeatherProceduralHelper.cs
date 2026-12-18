@@ -43,9 +43,9 @@ namespace AcManager.Tools.GameProperties.WeatherSpecific {
                     }
                 }
             } catch (ScriptRuntimeException e) {
-                NonfatalError.NotifyBackground("Can’t run weather script", $"Exception at {e.DecoratedMessage}.", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_f5e3b62f, string.Format(ToolsStrings.Code_f23f9f9a, e.DecoratedMessage), e);
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t run weather script", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_f5e3b62f, e);
             } finally {
                 Environment.CurrentDirectory = directory;
             }
@@ -207,7 +207,7 @@ namespace AcManager.Tools.GameProperties.WeatherSpecific {
 
             var state = LuaHelper.GetExtended();
             if (state == null) {
-                NonfatalError.NotifyBackground("Can’t run weather script", "Lua interpreter failed to initialize.");
+                NonfatalError.NotifyBackground(ToolsStrings.Code_f5e3b62f, ToolsStrings.Code_c8645965);
                 return;
             }
 

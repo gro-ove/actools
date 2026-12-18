@@ -690,4 +690,28 @@
   <data name="Xaml_d519446f" xml:space="preserve">
     <value>错误：{0}</value>
   </data>
+  <data name="Code_60b894ba" xml:space="preserve">
+    <value>应用试图打开：“{0}”</value>
+  </data>
+  <data name="Code_7f2f6a15" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Code_7e7fd37f" xml:space="preserve">
+    <value>无法正常使用“打开文件”对话框</value>
+  </data>
+  <data name="Code_34b01384" xml:space="preserve">
+    <value>无法正常使用“保存文件”对话框</value>
+  </data>
+  <data name="Code_07d2c599" xml:space="preserve">
+    <value>无法复制文本</value>
+  </data>
+  <data name="Code_b3ceb17a" xml:space="preserve">
+    <value>没有访问剪贴板的权限。</value>
+  </data>
+  <data name="Code_33cbfd39" xml:space="preserve">
+    <value>看起来你没有安装 .NET 4.5.2。要现在安装吗？</value>
+  </data>
+  <data name="Code_e8327a33" xml:space="preserve">
+    <value>无法创建快捷方式</value>
+  </data>
 </root>

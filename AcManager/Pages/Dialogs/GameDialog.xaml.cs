@@ -275,10 +275,10 @@ namespace AcManager.Pages.Dialogs {
                             && MainExecutingFile.Name != @"AssettoCorsa.exe"
                             && new IniFile(AcPaths.GetCfgVideoFilename())["CAMERA"].GetNonEmpty("MODE") == "OCULUS"
                             && MessageDialog.Show(
-                                    "Oculus Rift might not work properly with Content Manager is in AC root folder. It’s better to move it to avoid potential issues.",
+                                    AppStrings.Code_29d4a102,
                                     AppStrings.Code_e2c5bdfa, new MessageDialogButton {
-                                        [MessageBoxResult.Yes] = "Move it now",
-                                        [MessageBoxResult.No] = "Ignore"
+                                        [MessageBoxResult.Yes] = AppStrings.Code_0d7a0813,
+                                        [MessageBoxResult.No] = AppStrings.Code_98f55db5
                                     }, "oculusRiftWarningMessage") == MessageBoxResult.Yes) {
                         try {
                             var newLocation = FilesStorage.Instance.GetFilename(MainExecutingFile.Name);

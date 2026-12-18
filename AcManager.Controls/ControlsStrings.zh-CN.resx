@@ -1620,4 +1620,22 @@
   <data name="Xaml_8d5f268f" xml:space="preserve">
     <value>未设置名称</value>
   </data>
+  <data name="Code_db0ad285" xml:space="preserve">
+    <value>链接已复制到剪贴板：[br]{0}</value>
+  </data>
+  <data name="Code_0e7851b2" xml:space="preserve">
+    <value>链接在这里：[br]{0}</value>
+  </data>
+  <data name="Code_755c477c" xml:space="preserve">
+    <value>无法从“{0}”添加模式</value>
+  </data>
+  <data name="Code_1153b488" xml:space="preserve">
+    <value>无法设置 JS 桥</value>
+  </data>
+  <data name="Code_e388e2a2" xml:space="preserve">
+    <value>无法初始化浏览器引擎</value>
+  </data>
+  <data name="Code_1eda87eb" xml:space="preserve">
+    <value>无法播放文件。请确保 Windows Media Player 可用并且已安装{0}所需的编解码器{1}，或者改用 VLC 插件。</value>
+  </data>
 </root>

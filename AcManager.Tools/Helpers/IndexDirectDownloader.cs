@@ -116,7 +116,7 @@ namespace AcManager.Tools.Helpers {
                         new CupClient.CupKey(type, id));
                 if (entry != null) {
                     if (version != null && entry.Version != version) {
-                        throw new InformativeException($"Can’t download {displayType} “{id}”",
+                        throw new InformativeException(string.Format(ToolsStrings.Code_a937a77c, displayType, id),
                                 $"Not the required version: indexed is {entry.Version}, while required is {version}.");
                     }
 
@@ -132,10 +132,10 @@ namespace AcManager.Tools.Helpers {
                         });
                     }
                 } else {
-                    throw new InformativeException($"Can’t download {displayType} “{id}”", "Attempt to find a description failed.");
+                    throw new InformativeException(string.Format(ToolsStrings.Code_a937a77c, displayType, id), "Attempt to find a description failed.");
                 }
             } catch (Exception e) {
-                NonfatalError.Notify($"Can’t download {displayType} “{id}”", e);
+                NonfatalError.Notify(string.Format(ToolsStrings.Code_a937a77c, displayType, id), e);
             }
         }
 

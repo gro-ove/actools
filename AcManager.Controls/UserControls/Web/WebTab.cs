@@ -63,7 +63,7 @@ namespace AcManager.Controls.UserControls.Web {
             try {
                 _something.GetElement(null, preferTransparentBackground);
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t initialize browser engine", e);
+                NonfatalError.NotifyBackground(ControlsStrings.Code_e388e2a2, e);
                 _broken = true;
                 _exception = e;
                 return;

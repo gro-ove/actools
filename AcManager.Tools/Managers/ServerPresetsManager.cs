@@ -182,7 +182,7 @@ namespace AcManager.Tools.Managers {
                 var preset = (ServerPresetObject)wrapper.Value;
                 if (preset.IsRunning) {
                     if (ModernDialog.ShowMessage(ToolsStrings.Code_3b3814d3,
-                            "Server is already running", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                            ToolsStrings.Code_67727262, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                         preset.StopServer();
                     } else {
                         throw new Exception("Can’t do that while server is running");

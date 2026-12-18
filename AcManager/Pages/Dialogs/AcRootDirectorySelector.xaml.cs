@@ -218,8 +218,8 @@ namespace AcManager.Pages.Dialogs {
                     }
 
                     if (OptionUseCustomSteamIdApproach && ShowMessage(
-                            "Your Steam ID is not in the list? In that case, Content Manager would need to replace official launcher. There are other benefits to this as well: races will launch faster and more reliably, Content Manager will be able to check challenges progress more directly, it would get Steam overlay. Or, you could always get the original launcher back by simply renaming “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”.[br][br]So, replace it now?",
-                            "Fix Steam ID", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                            AppStrings.Code_6f951ee1,
+                            AppStrings.Code_eca8ea36, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                         try {
                             var acLauncher = AcPaths.GetAcLauncherFilename(acRoot);
                             if (File.Exists(acLauncher)) {

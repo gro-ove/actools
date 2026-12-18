@@ -154,7 +154,7 @@ namespace AcManager.Tools.Helpers {
             try {
                 Proxy = string.IsNullOrWhiteSpace(proxy) ? null : new WebProxy(proxy);
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t set proxy", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_1a2a2d45, e);
             }
 
             return new ActionAsDisposable(() => Proxy = oldValue);

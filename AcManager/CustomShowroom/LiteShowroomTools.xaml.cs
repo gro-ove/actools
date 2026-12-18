@@ -1039,8 +1039,8 @@ namespace AcManager.CustomShowroom {
 
             public DelegateCommand ResetDataMovedCommand => _resetDataMovedCommand ?? (_resetDataMovedCommand = new DelegateCommand(() => {
                 if (ModernDialog.ShowMessage(
-                        "All moved points will be reset to values set in data, and all changes will be lost. Are you sure?",
-                        "Reset changes?", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+                        AppStrings.Code_38268291,
+                        AppStrings.Code_6bd8bd0f, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
                 Renderer?.CarNode?.ResetMovedDataObjects();
             }));
 
@@ -1198,7 +1198,7 @@ namespace AcManager.CustomShowroom {
                 }
 
                 ShowMessage(sb.ToString(), material.Name, d => new[] {
-                    d.CreateCloseDialogButton("Change values", false, false, MessageBoxResult.OK, ChangeMaterialCommand)
+                    d.CreateCloseDialogButton(AppStrings.Code_94706597, false, false, MessageBoxResult.OK, ChangeMaterialCommand)
                 });
             }, () => Renderer?.SelectedMaterial != null && Renderer?.GetKn5(Renderer.SelectedObject)?.IsEditable == true));
 

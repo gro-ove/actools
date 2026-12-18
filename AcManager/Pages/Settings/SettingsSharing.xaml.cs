@@ -44,7 +44,7 @@ namespace AcManager.Pages.Settings {
                         new MenuItem {
                             Header = AppStrings.Code_73eee8a5,
                             Command = new AsyncCommand(async () => {
-                                if (ModernDialog.ShowMessage($"Are you sure you want to remove {value.Id}?", AppStrings.Code_a136569e, MessageBoxButton.YesNo)
+                                if (ModernDialog.ShowMessage(string.Format(AppStrings.Code_1481ee64, value.Id), AppStrings.Code_a136569e, MessageBoxButton.YesNo)
                                         == MessageBoxResult.Yes) {
                                     try {
                                         using (WaitingDialog.Create(AppStrings.Code_579d7e74)) {

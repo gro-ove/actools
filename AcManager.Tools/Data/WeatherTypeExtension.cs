@@ -104,7 +104,7 @@ namespace AcManager.Tools.Data {
                 currentFootprint = footprint;
                 return candidates.RandomElementOrDefault();
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t find weather", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_ceef0d4d, e);
                 return null;
             }
         }

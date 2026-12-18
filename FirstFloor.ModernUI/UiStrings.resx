@@ -737,4 +737,28 @@
   <data name="Xaml_d519446f" xml:space="preserve">
       <value>Errors: {0}</value>
   </data>
+  <data name="Code_60b894ba" xml:space="preserve">
+      <value>App tried to open: “{0}”</value>
+  </data>
+  <data name="Code_7f2f6a15" xml:space="preserve">
+      <value>Error</value>
+  </data>
+  <data name="Code_7e7fd37f" xml:space="preserve">
+      <value>Can’t use Open File Dialog properly</value>
+  </data>
+  <data name="Code_34b01384" xml:space="preserve">
+      <value>Can’t use Save File Dialog properly</value>
+  </data>
+  <data name="Code_07d2c599" xml:space="preserve">
+      <value>Can’t copy text</value>
+  </data>
+  <data name="Code_b3ceb17a" xml:space="preserve">
+      <value>No access to clipboard.</value>
+  </data>
+  <data name="Code_33cbfd39" xml:space="preserve">
+      <value>Looks like you don’t have .NET 4.5.2 installed. Would you like to install it?</value>
+  </data>
+  <data name="Code_e8327a33" xml:space="preserve">
+      <value>Can’t create shortcut</value>
+  </data>
 </root>

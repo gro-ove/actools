@@ -77,10 +77,10 @@ namespace AcManager.Tools.Helpers {
         private static async Task ResetService() {
             var secondResponse = ActionExtension.InvokeInMainThread(() => MessageDialog.Show(
                     "Would you like to reset FTH system to make sure changes are applied? Otherwise, you would need to restart Windows.[br][br]It’ll need to run this command:[br][mono]Rundll32.exe fthsvc.dll,FthSysprepSpecialize[/mono][br][br]Or, Content Manager can simply prepare a .bat-file for you to inspect and run manually. [url=\"https://docs.microsoft.com/en-us/windows/win32/win7appqual/fault-tolerant-heap\"]Learn more[/url].",
-                    "One more thing",
+                    ToolsStrings.Code_bccf97ab,
                     new MessageDialogButton(MessageBoxButton.YesNo, MessageBoxResult.Yes) {
-                        [MessageBoxResult.Yes] = "Reset automatically",
-                        [MessageBoxResult.No] = "Prepare a .bat-file only"
+                        [MessageBoxResult.Yes] = ToolsStrings.Code_b4bfd650,
+                        [MessageBoxResult.No] = ToolsStrings.Code_a9fd37dd
                     }));
             if (secondResponse == MessageBoxResult.Cancel) return;
 

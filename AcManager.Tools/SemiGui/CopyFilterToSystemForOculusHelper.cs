@@ -28,7 +28,7 @@ namespace AcManager.Tools.SemiGui {
                     File.Move(backup, destination);
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t restore PP-filter after Oculus", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_81173305, e);
             }
         }
 
@@ -54,7 +54,7 @@ namespace AcManager.Tools.SemiGui {
 
                 FileUtils.HardLinkOrCopy(source, destination);
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t set PP-filter for Oculus", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_b6d5b6ba, e);
             }
 
             return this;

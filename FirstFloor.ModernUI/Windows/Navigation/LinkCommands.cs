@@ -19,7 +19,7 @@ namespace FirstFloor.ModernUI.Windows.Navigation {
                     try {
                         Process.Start(s);
                     } catch (Exception) {
-                        NonfatalError.Notify(UiStrings.Code_705d9609, $"App tried to open: “{s}”");
+                        NonfatalError.Notify(UiStrings.Code_705d9609, string.Format(UiStrings.Code_60b894ba, s));
                     }
                     return;
                 }

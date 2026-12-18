@@ -317,7 +317,7 @@ namespace AcManager.Tools.AcObjectsNew {
                                 $"{Id}-{(this as IAcObjectVersionInformation)?.Version ?? "0"}-{DateTime.Now.ToUnixTimestamp()}.zip");
                         using (var output = File.Create(destination)) {
                             Pack(output, packerParams,
-                                    new Progress<string>(x => progress?.Report(AsyncProgressEntry.FromStringIndetermitate($"Packing: {x}…"))),
+                                    new Progress<string>(x => progress?.Report(AsyncProgressEntry.FromStringIndetermitate(string.Format(ToolsStrings.Code_70159657, x)))),
                                     cancellation, customPacker);
                         }
 

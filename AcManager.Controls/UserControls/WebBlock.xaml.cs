@@ -226,7 +226,7 @@ namespace AcManager.Controls.UserControls {
                 try {
                     _setJsBridgeCallback?.Invoke(tab.GetJsBridge(_jsBridgeFactory));
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t set JS bridge", e);
+                    NonfatalError.NotifyBackground(ControlsStrings.Code_1153b488, e);
                 }
             }
 
@@ -354,7 +354,7 @@ namespace AcManager.Controls.UserControls {
                     t.NonNull().ForEach(setJsBridgeCallback);
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t set JS bridge", e);
+                NonfatalError.NotifyBackground(ControlsStrings.Code_1153b488, e);
             }
         }
 

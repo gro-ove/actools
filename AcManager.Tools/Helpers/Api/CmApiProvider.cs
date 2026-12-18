@@ -435,18 +435,18 @@ namespace AcManager.Tools.Helpers.Api {
                     if (s != null) {
                         var o = JObject.Parse(s);
                         if (o["error"] != null) {
-                            NonfatalError.NotifyBackground($"Can’t share online data: {o["error"].ToString().ToSentenceMember()}",
+                            NonfatalError.NotifyBackground(string.Format(ToolsStrings.Code_f800047e, o["error"].ToString().ToSentenceMember()),
                                     o["details"]?.ToString().ToSentence());
                             return null;
                         }
                     }
-                    NonfatalError.NotifyBackground($"Can’t share online data: {h.StatusDescription.ToLower()}", e);
+                    NonfatalError.NotifyBackground(string.Format(ToolsStrings.Code_f800047e, h.StatusDescription.ToLower()), e);
                 } catch (Exception ex) {
                     Logging.Warning(ex);
-                    NonfatalError.NotifyBackground("Can’t share online data", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_b927bfc4, e);
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t share online data", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_b927bfc4, e);
             }
             return null;
         }

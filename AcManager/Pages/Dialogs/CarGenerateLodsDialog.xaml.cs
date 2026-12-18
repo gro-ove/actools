@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -109,8 +109,8 @@ namespace AcManager.Pages.Dialogs {
             if (_closingGracefully) return;
             e.Cancel = e.Cancel
                     || (Model.GenerateCommand.IsInProcess || Model.HasDataToSave) && ShowMessage(Model.HasDataToSave
-                            ? "Are you sure you want to abandon generated models?"
-                            : "Are you sure you want to terminate generation?",
+                            ? AppStrings.Code_f3239c42
+                            : AppStrings.Code_167da1ce,
                             ControlsStrings.Common_AreYouSure, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
         }
 
@@ -1140,23 +1140,18 @@ namespace AcManager.Pages.Dialogs {
                     Kn5.FbxConverterLocation = PluginsManager.Instance.GetPluginFilename(KnownPlugins.FbxConverter, "FbxConverter.exe");
                     var selectedTool = _toolDetails;
                     if (!File.Exists(Kn5.FbxConverterLocation) && selectedTool.UseFbx) {
-                        throw new Exception("FbxConverter is not available");
+                        throw new Exception(AppStrings.Code_42570914);
                     }
 
                     if (Car.AcdData != null && !_warningShownOnce) {
                         var issues = await Task.Run(() => CollectPotentialIssues().ToList());
                         if (issues.Count > 0) {
-                            if (MessageDialog.Show($@"Potential {PluralizingConverter.Pluralize(issues.Count, "issue")} detected:
-{issues.Select(x => $"• {x}").JoinToString(";\n")}.
-
-Resulting LODs quality gets noticeably better if mesh roles are taken into account. For example, interior meshes can be optimized much further without major visual impact, while car paint meshes need to remain more detailed. {(UserDefinedValues
+                            if (MessageDialog.Show(string.Format(AppStrings.Code_cf782ad0, PluralizingConverter.Pluralize(issues.Count, "issue"), issues.Select(x => $"• {x}").JoinToString(";\n"), (UserDefinedValues
         .All(x => x.Value == null)
-        ? "Generator tries to guess those roles automatically, but some cars are made differently, so you might want to help it by specifying filters manually."
-        : "")}
-
-Would you like to continue as is?", AppStrings.Code_e9c45563, new MessageDialogButton {
-    [MessageBoxResult.Yes] = "Yes, ignore and continue",
-    [MessageBoxResult.No] = "No, go back"
+        ? AppStrings.Code_4ee5b7b6
+        : "")), AppStrings.Code_e9c45563, new MessageDialogButton {
+    [MessageBoxResult.Yes] = AppStrings.Code_a7301bba,
+    [MessageBoxResult.No] = AppStrings.Code_bbbf95d5
 }, "carLodGeneratorWarning") != MessageBoxResult.Yes) {
                                 return;
                             }
@@ -1269,8 +1264,8 @@ Would you like to continue as is?", AppStrings.Code_e9c45563, new MessageDialogB
 
             private static bool Warn(CarObject car) {
                 if (ShowMessage(
-                        "LOD generator needs to save updated “lods.ini” to apply changes, but doing so will cause online integrity check to fail for this car. Should it continue? Select “No” and updated file instead will be saved in data folder for manual replacement.",
-                        "You’re about to modify car’s data", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
+                        AppStrings.Code_5b3f1e9a,
+                        AppStrings.Code_0c5fca22, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
                 DataUpdateWarning.BackupData(car);
                 return true;
             }

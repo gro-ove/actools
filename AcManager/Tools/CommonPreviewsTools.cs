@@ -49,7 +49,7 @@ namespace AcManager.Tools {
                         return CmPreviewsFormWrapper.Run(list, presetFilename);
                     case UpdatePreviewMode.StartManual:
                         NonfatalError.Notify(AppStrings.Code_cab1840d,
-                                "Why would you need it anyway? Just open Custom Previews settings, locate camera the way you want and update one or all previews.");
+                                AppStrings.Code_fd15765e);
                         return Task.FromResult<IReadOnlyList<UpdatePreviewError>>(null);
                     default:
                         return CmPreviewsTools.UpdatePreviewAsync(list, presetFilename);

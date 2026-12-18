@@ -79,9 +79,7 @@ namespace AcManager.Tools.Managers.Directories {
 
             if (sameIds != null) {
                 NonfatalError.Notify(ToolsStrings.Code_b9fbbb04,
-                        $@"Content Manager handles all sorts of content by their file/directory names. And, because disabled content is being moved to a separate folder (with “-off”-suffix), sometimes several entries might share the same names. This might cause CM to work very wrongly.
-
-So, please, open “{disabledDirectory}” and either remove or rename {sameIds.Select(x => $"“{x}”").JoinToReadableString()}. Then, restart CM.");
+                        string.Format(ToolsStrings.Code_966d138e, disabledDirectory, sameIds.Select(x => $"“{x}”").JoinToReadableString()));
             }
         }
 

@@ -334,8 +334,8 @@ namespace AcManager.Tools {
         private static async Task<ArgumentHandleResult> ProcessImportWebsite(string[] data) {
             var result = await ModsWebBrowser.ImportWebsitesAsync(data, names => {
                 return Task.FromResult(ModernDialog.ShowMessage(
-                        $"Details for {names.Select(x => $"“{x}”").JoinToReadableString()} contain scripts which will have access to your data on those websites. Do you trust the source? You can verify scripts later in Content/Browser section.",
-                        "Details with scripts", MessageBoxButton.YesNo) == MessageBoxResult.Yes);
+                        string.Format(AppStrings.Code_8c39becd, names.Select(x => $"“{x}”").JoinToReadableString()),
+                        AppStrings.Code_df6184a2, MessageBoxButton.YesNo) == MessageBoxResult.Yes);
             }).ConfigureAwait(false);
             switch (result) {
                 case null:
@@ -347,7 +347,7 @@ namespace AcManager.Tools {
                     Toast.Show(AppStrings.Code_434eb26f, AppStrings.Code_f6d4b990);
                     return ArgumentHandleResult.Successful;
                 default:
-                    Toast.Show(AppStrings.Code_434eb26f, $"Added {PluralizingConverter.PluralizeExt(result.Value, @"{0} website")}");
+                    Toast.Show(AppStrings.Code_434eb26f, string.Format(AppStrings.Code_a1f4f0a7, PluralizingConverter.PluralizeExt(result.Value, @"{0} website")));
                     return ArgumentHandleResult.Successful;
             }
         }
@@ -361,8 +361,8 @@ namespace AcManager.Tools {
             }
 
             if (ModernDialog.ShowMessage(
-                    $"Do you want to add “{url}” to the list of CUP registeries? Content Manager will use it to check and download latest updates for installed mods.",
-                    "New CUP registry", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                    string.Format(AppStrings.Code_a98dcfb2, url),
+                    AppStrings.Code_6236135e, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                 SettingsHolder.Content.CupRegistriesList = SettingsHolder.Content.CupRegistriesList.Append(url);
                 Toast.Show(AppStrings.Code_6236135e, AppStrings.Code_3b6a1ca7);
                 return ArgumentHandleResult.Successful;
@@ -380,8 +380,8 @@ namespace AcManager.Tools {
             }
 
             if (ModernDialog.ShowMessage(
-                    $"Do you want to add “{url}” as a new live service? When used, it would get access to your Steam ID and list of installed content.",
-                    "New live service", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                    string.Format(AppStrings.Code_dbd4afa3, url),
+                    AppStrings.Code_20f23f96, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                 SettingsHolder.Live.UserEntries =
                         SettingsHolder.Live.UserEntries.Append(new SettingsHolder.LiveSettings.LiveServiceEntry(url, name, color)).ToList();
                 Toast.Show(AppStrings.Code_41420cc0, AppStrings.Code_69e06906);
@@ -401,8 +401,8 @@ namespace AcManager.Tools {
             }
 
             if (ModernDialog.ShowMessage(
-                    $"Do you want to add “{url}” as a new online lobby server?",
-                    "New online lobby server", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                    string.Format(AppStrings.Code_1f92abb9, url),
+                    AppStrings.Code_df67b66c, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                 ThirdPartyOnlineSourcesManager.Instance.List.Add(new ThirdPartyOnlineSource(false, url, name) {
                     Description = description,
                     Flags = flags
@@ -417,8 +417,8 @@ namespace AcManager.Tools {
 
         private static async Task<ArgumentHandleResult> ProcessCspInstall(string versionString) {
             if (ModernDialog.ShowMessage(
-                    $"Do you want to install v{versionString} of Custom Shaders Patch?",
-                    "CSP Installation", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                    string.Format(AppStrings.Code_a44a929f, versionString),
+                    AppStrings.Code_e6540d15, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                 return ArgumentHandleResult.Failed;
             }
             
@@ -454,7 +454,7 @@ namespace AcManager.Tools {
                     }
                 }
                 
-                Toast.Show(AppStrings.Code_7b32acb6, $"CSP has been updated to v{versionString}");
+                Toast.Show(AppStrings.Code_7b32acb6, string.Format(AppStrings.Code_f5c4b0c3, versionString));
             }
             return ArgumentHandleResult.Successful;
         }
@@ -468,8 +468,8 @@ namespace AcManager.Tools {
                 throw new Exception("This URL is not supported");
             }
             if (ModernDialog.ShowMessage(
-                    $"Do you want to install a preview build v{version} of Custom Shaders Patch?",
-                    "CSP Installation", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                    string.Format(AppStrings.Code_1fe7eca9, version),
+                    AppStrings.Code_e6540d15, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                 return ArgumentHandleResult.Failed;
             }
             using (var waiting = new WaitingDialog(AppStrings.Code_1895d980)) {
@@ -492,7 +492,7 @@ namespace AcManager.Tools {
                     }
                 }
                 
-                Toast.Show(AppStrings.Code_7b32acb6, $"CSP has been updated to v{version}");
+                Toast.Show(AppStrings.Code_7b32acb6, string.Format(AppStrings.Code_f5c4b0c3, version));
             }
             return ArgumentHandleResult.Successful;
         }

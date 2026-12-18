@@ -448,7 +448,7 @@ namespace AcManager.Tools.Objects {
                     WelcomeMessageChanged = false;
                     WelcomeMessageMissing = false;
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t save welcome message file", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_d0eb63e3, e);
                 }
             }
         }, () => _welcomeMessageChanged));

@@ -39,7 +39,7 @@ namespace AcManager.Tools.GameProperties {
             } catch (Exception e) {
                 // this exception should be catched here so original clouds folder still
                 // will be restored even when copying a new one has been failed
-                NonfatalError.NotifyBackground("Can’t replace directory", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_dac4170d, e);
             }
 
             return true;
@@ -77,7 +77,7 @@ namespace AcManager.Tools.GameProperties {
                     }
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t restore original directory after replacing it with a temporary one", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_09883b35, e);
             }
 
             return false;

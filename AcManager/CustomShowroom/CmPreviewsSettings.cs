@@ -236,9 +236,9 @@ namespace AcManager.CustomShowroom {
                 return null;
             } finally {
                 if (toWarnWith != null) {
-                    NonfatalError.NotifyBackground("Can’t load preset", toWarnWith);
+                    NonfatalError.NotifyBackground(AppStrings.Code_f1528b19, toWarnWith);
                 } else if (warningMessage != null) {
-                    NonfatalError.NotifyBackground("Can’t load preset", warningMessage);
+                    NonfatalError.NotifyBackground(AppStrings.Code_f1528b19, warningMessage);
                 }
             }
         }

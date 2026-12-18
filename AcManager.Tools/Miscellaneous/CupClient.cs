@@ -105,7 +105,7 @@ namespace AcManager.Tools.Miscellaneous {
                 try {
                     await LoadList(registry.ApartFromLast(@"/"));
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t check registry for content updates", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_ab7d1ad3, e);
                 }
             }
         }
@@ -214,7 +214,7 @@ namespace AcManager.Tools.Miscellaneous {
                 data.IsExtendedLoaded = true;
                 LoadCupEntryAsync(data.SourceRegistry, key).ContinueWith(r => {
                     if (r.IsFaulted) {
-                        NonfatalError.NotifyBackground("Failed to load CUP entry", r.Exception);
+                        NonfatalError.NotifyBackground(ToolsStrings.Code_f7562a34, r.Exception);
                     }
                 });
             }
@@ -234,7 +234,7 @@ namespace AcManager.Tools.Miscellaneous {
                         return Tuple.Create(ret, fileName);
                     }
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t download an update", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_3599164b, e);
                     return null;
                 }
             }, registry, type, id);
@@ -266,7 +266,7 @@ namespace AcManager.Tools.Miscellaneous {
                         return true;
                     }
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t report an update", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_1da06ee6, e);
                     return false;
                 }
             }, type, id);

@@ -4502,5 +4502,59 @@ namespace AcManager.Controls {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Link has been copied to the clipboard:[br]{0}.
+        /// </summary>
+        public static string Code_db0ad285 {
+            get {
+                return ResourceManager.GetString("Code_db0ad285", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here is the link:[br]{0}.
+        /// </summary>
+        public static string Code_0e7851b2 {
+            get {
+                return ResourceManager.GetString("Code_0e7851b2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t add modes from “{0}”.
+        /// </summary>
+        public static string Code_755c477c {
+            get {
+                return ResourceManager.GetString("Code_755c477c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t set JS bridge.
+        /// </summary>
+        public static string Code_1153b488 {
+            get {
+                return ResourceManager.GetString("Code_1153b488", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t initialize browser engine.
+        /// </summary>
+        public static string Code_e388e2a2 {
+            get {
+                return ResourceManager.GetString("Code_e388e2a2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t play file. Make sure Windows Media Player is available and {0}required codec is installed{1}, or enable VLC plugin instead..
+        /// </summary>
+        public static string Code_1eda87eb {
+            get {
+                return ResourceManager.GetString("Code_1eda87eb", resourceCulture);
+            }
+        }
+        
     }
 }

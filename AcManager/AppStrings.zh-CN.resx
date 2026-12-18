@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -10420,5 +10420,312 @@
   </data>
   <data name="Code_8353fb57" xml:space="preserve">
     <value>报告更新已损坏</value>
+  </data>
+  <data name="Code_2031179b" xml:space="preserve">
+    <value>已把应用移出 AC 根文件夹，现在 Oculus Rift 应该能正常工作了</value>
+  </data>
+  <data name="Code_932e6c3c" xml:space="preserve">
+    <value>新位置是“{0}”，{1}。请别忘了重新创建你之前创建过的快捷方式。</value>
+  </data>
+  <data name="Code_795e6c5a" xml:space="preserve">
+    <value>无法解析选项值：“{0}”</value>
+  </data>
+  <data name="Code_7cb1c56a" xml:space="preserve">
+    <value>未知后缀：{0}</value>
+  </data>
+  <data name="Code_5f26020f" xml:space="preserve">
+    <value>无法完整加载预设：缺少展厅“{0}”</value>
+  </data>
+  <data name="Code_4c93de37" xml:space="preserve">
+    <value>无法检查 {0}</value>
+  </data>
+  <data name="Code_cf782ad0" xml:space="preserve">
+    <value>检测到潜在的{0}：
+{1}。
+
+如果能考虑网格的角色，生成的 LOD 质量会明显更好。比如，内饰网格可以大幅优化而几乎不影响观感，而车漆网格则需要保留更多细节。{2}
+
+要就这样继续吗？</value>
+  </data>
+  <data name="Code_79d67223" xml:space="preserve">
+    <value>现有轮胎是 v{0}，而这对轮胎是 v{1}。要添加它，应用必须先移除当前轮胎。你确定吗？</value>
+  </data>
+  <data name="Code_d01b3a2a" xml:space="preserve">
+    <value>与这辆车的兼容性等级：{0}（{1}）。
+
+{2}。
+
+你确定要继续吗？</value>
+  </data>
+  <data name="Code_dbb609f6" xml:space="preserve">
+    <value>符号“{0}”已复制到剪贴板</value>
+  </data>
+  <data name="Code_356d2e1e" xml:space="preserve">
+    <value>删除标签“{0}”</value>
+  </data>
+  <data name="Code_80fd8890" xml:space="preserve">
+    <value>移除列表“{0}”</value>
+  </data>
+  <data name="Code_e7e1bb45" xml:space="preserve">
+    <value>找不到模式“{0}”</value>
+  </data>
+  <data name="Code_3fa2af55" xml:space="preserve">
+    <value>无法加载 {0} 的设置：{1}</value>
+  </data>
+  <data name="Code_6ffef92b" xml:space="preserve">
+    <value>所选模式很可能不适用于当前赛道：{0}。你确定要继续吗？</value>
+  </data>
+  <data name="Code_3fbf1d5c" xml:space="preserve">
+    <value>• “{0}”已被“{1}”mod 改动过；</value>
+  </data>
+  <data name="Code_401864eb" xml:space="preserve">
+    <value>声音很可能不是来自 {0}，而是基于 Kunos 的示例 soundbank，其作者在编译前忘了改 GUID。通常这不是问题，但在两辆不同车拥有相同 GUID 的比赛中，其中一辆会用到另一辆的声音。
+
+如果你是作者，请考虑[url="https://www.youtube.com/watch?v=BdKsHBn8wh4"]修复它[/url]。</value>
+  </data>
+  <data name="Code_5218f8f1" xml:space="preserve">
+    <value>调校“{0}”没有指定车辆。请重新保存它以修复此问题。</value>
+  </data>
+  <data name="Code_93de616c" xml:space="preserve">
+    <value>缺少 ID 为 {0} 的车辆</value>
+  </data>
+  <data name="Code_cca441f8" xml:space="preserve">
+    <value>你确定要移除 {0} 吗？</value>
+  </data>
+  <data name="Code_1481ee64" xml:space="preserve">
+    <value>你确定要移除 {0} 吗？</value>
+  </data>
+  <data name="Code_8c39becd" xml:space="preserve">
+    <value>{0} 的详情包含脚本，这些脚本将能访问你在这些网站上的数据。你信任这个来源吗？稍后可以在“内容/浏览器”部分验证脚本。</value>
+  </data>
+  <data name="Code_a1f4f0a7" xml:space="preserve">
+    <value>已添加 {0}</value>
+  </data>
+  <data name="Code_a98dcfb2" xml:space="preserve">
+    <value>要把“{0}”添加到 CUP 注册表列表吗？Content Manager 会用它在已安装的 mod 有新版本时检查并下载最新更新。</value>
+  </data>
+  <data name="Code_dbd4afa3" xml:space="preserve">
+    <value>要把“{0}”添加为新的实时服务吗？使用时，它将能访问你的 Steam ID 和已安装内容列表。</value>
+  </data>
+  <data name="Code_1f92abb9" xml:space="preserve">
+    <value>要把“{0}”添加为新的在线大厅服务器吗？</value>
+  </data>
+  <data name="Code_a44a929f" xml:space="preserve">
+    <value>要安装 Custom Shaders Patch v{0} 吗？</value>
+  </data>
+  <data name="Code_f5c4b0c3" xml:space="preserve">
+    <value>CSP 已更新到 v{0}</value>
+  </data>
+  <data name="Code_1fe7eca9" xml:space="preserve">
+    <value>要安装 Custom Shaders Patch 的预览版 v{0} 吗？</value>
+  </data>
+  <data name="Code_c480264d" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Code_4196b39b" xml:space="preserve">
+    <value>原文件移除失败</value>
+  </data>
+  <data name="Code_d740265b" xml:space="preserve">
+    <value>原文件已移除</value>
+  </data>
+  <data name="Code_e3664831" xml:space="preserve">
+    <value>Content Manager 已移动</value>
+  </data>
+  <data name="Code_107b20f3" xml:space="preserve">
+    <value>查看新位置</value>
+  </data>
+  <data name="Code_445c82d5" xml:space="preserve">
+    <value>检测到性能问题</value>
+  </data>
+  <data name="Code_18d82255" xml:space="preserve">
+    <value>Assetto Corsa 的性能正受 FTH 影响而变差。Content Manager 可以尝试修复。</value>
+  </data>
+  <data name="Code_ab7c4b0a" xml:space="preserve">
+    <value>尝试修复问题</value>
+  </data>
+  <data name="Code_ad46ca1f" xml:space="preserve">
+    <value>此版本无法处理加密的 ACD 文件</value>
+  </data>
+  <data name="Code_c0b1f793" xml:space="preserve">
+    <value>致命错误 (1)</value>
+  </data>
+  <data name="Code_bef2d92e" xml:space="preserve">
+    <value>致命错误 (2)</value>
+  </data>
+  <data name="Code_8a638e15" xml:space="preserve">
+    <value>SlimDX 初始化失败。通常是因为 Visual Studio 2015 的 32 位组件缺失或损坏。</value>
+  </data>
+  <data name="Code_9259f1b3" xml:space="preserve">
+    <value>要为你打开下载页面，以便下载并手动安装该组件吗？</value>
+  </data>
+  <data name="Code_ff908d0f" xml:space="preserve">
+    <value>致命错误</value>
+  </data>
+  <data name="Code_9639fcc8" xml:space="preserve">
+    <value>致命错误 (3)</value>
+  </data>
+  <data name="Code_abe87859" xml:space="preserve">
+    <value>看起来你还没有安装 .NET 4.5.2。要先去下载吗？</value>
+  </data>
+  <data name="Code_7f2f6a15" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Code_6020babd" xml:space="preserve">
+    <value>也许你可以在网上找到它？</value>
+  </data>
+  <data name="Code_98bf9df5" xml:space="preserve">
+    <value>搜索展厅</value>
+  </data>
+  <data name="Code_3577c603" xml:space="preserve">
+    <value>有些数值已被修改。你确定要放弃这些修改吗？</value>
+  </data>
+  <data name="Code_12ac93c0" xml:space="preserve">
+    <value>有些数值已被修改</value>
+  </data>
+  <data name="Code_38268291" xml:space="preserve">
+    <value>所有移动过的点都会被重置为数据里的值，所有修改都会丢失。你确定吗？</value>
+  </data>
+  <data name="Code_6bd8bd0f" xml:space="preserve">
+    <value>重置修改？</value>
+  </data>
+  <data name="Code_94706597" xml:space="preserve">
+    <value>修改数值</value>
+  </data>
+  <data name="Code_32fd8be1" xml:space="preserve">
+    <value>未设置 KN5 文件名</value>
+  </data>
+  <data name="Code_f90061b4" xml:space="preserve">
+    <value>为节省时间和内存，新的预览图会立即应用。现有的预览图（如果有）会被移到回收站。继续吗？</value>
+  </data>
+  <data name="Code_da8e8743" xml:space="preserve">
+    <value>检查 KN5 是否需要清理失败</value>
+  </data>
+  <data name="Code_f08311f5" xml:space="preserve">
+    <value>优化插入 KN5 失败</value>
+  </data>
+  <data name="Code_6f951ee1" xml:space="preserve">
+    <value>你的 Steam ID 不在列表里？那样的话，Content Manager 需要替换官方启动器。这样做还有别的好处：比赛启动会更快更可靠，Content Manager 能更直接地检查挑战进度，还能获得 Steam 叠加界面。或者，你随时可以把“AssettoCorsa_original.exe”重命名回“AssettoCorsa.exe”来恢复原启动器。[br][br]那么，现在要替换吗？</value>
+  </data>
+  <data name="Code_eca8ea36" xml:space="preserve">
+    <value>修复 Steam ID</value>
+  </data>
+  <data name="Code_bc69a78f" xml:space="preserve">
+    <value>没有找到应用窗口。你可以在代码里加入类似“# app window: Window Name”的行，帮助 CM 识别它们的名字。</value>
+  </data>
+  <data name="Code_baaa264c" xml:space="preserve">
+    <value>没有找到应用窗口</value>
+  </data>
+  <data name="Code_7e897331" xml:space="preserve">
+    <value>无法加载之前的值</value>
+  </data>
+  <data name="Code_f3239c42" xml:space="preserve">
+    <value>你确定要放弃已生成的模型吗？</value>
+  </data>
+  <data name="Code_167da1ce" xml:space="preserve">
+    <value>你确定要终止生成吗？</value>
+  </data>
+  <data name="Code_5b3f1e9a" xml:space="preserve">
+    <value>LOD 生成器需要保存更新后的“lods.ini”才能应用更改，但这样做会导致这辆车的在线完整性检查失败。要继续吗？选择“否”的话，更新后的文件会保存到 data 文件夹里供你手动替换。</value>
+  </data>
+  <data name="Code_0c5fca22" xml:space="preserve">
+    <value>你即将修改车辆的数据</value>
+  </data>
+  <data name="Code_36271ac7" xml:space="preserve">
+    <value>版本不一致</value>
+  </data>
+  <data name="Code_0e738348" xml:space="preserve">
+    <value>已复制到剪贴板</value>
+  </data>
+  <data name="Code_29d4a102" xml:space="preserve">
+    <value>Content Manager 放在 AC 根文件夹里时，Oculus Rift 可能无法正常工作。最好把它移走以避免潜在问题。</value>
+  </data>
+  <data name="Code_0d7a0813" xml:space="preserve">
+    <value>现在就移动</value>
+  </data>
+  <data name="Code_98f55db5" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="Code_882d4d0d" xml:space="preserve">
+    <value>刷新评论失败</value>
+  </data>
+  <data name="Code_10fb85a3" xml:space="preserve">
+    <value>无法重新保存模型</value>
+  </data>
+  <data name="Code_e0516f07" xml:space="preserve">
+    <value>保存黑名单失败</value>
+  </data>
+  <data name="Code_4146c6ab" xml:space="preserve">
+    <value>已触发下载：</value>
+  </data>
+  <data name="Code_677b3afd" xml:space="preserve">
+    <value>下载未被触发。请确认下载按钮没有跳转到未知网站。</value>
+  </data>
+  <data name="Code_0cacf0f6" xml:space="preserve">
+    <value>更改 Steam ID</value>
+  </data>
+  <data name="Code_8d990261" xml:space="preserve">
+    <value>使用完全集成后，Content Manager 会替换官方启动器。别担心，需要时仍然可以从 Content Manager 右上角的链接访问原启动器。想恢复的话，把 Content Manager 移到别处，再把“AssettoCorsa_original.exe”重命名回“AssettoCorsa.exe”，或者运行 Steam 的完整性检查即可。</value>
+  </data>
+  <data name="Code_6792f8f4" xml:space="preserve">
+    <value>切换到完全集成？</value>
+  </data>
+  <data name="Code_ed3ce98e" xml:space="preserve">
+    <value>移除服务</value>
+  </data>
+  <data name="Code_06022117" xml:space="preserve">
+    <value>移除大厅</value>
+  </data>
+  <data name="Code_87611398" xml:space="preserve">
+    <value>有服务器正在运行</value>
+  </data>
+  <data name="Code_b2b83382" xml:space="preserve">
+    <value>如果关闭应用，安装会被终止。你确定吗？</value>
+  </data>
+  <data name="Code_7239663e" xml:space="preserve">
+    <value>有东西正在安装</value>
+  </data>
+  <data name="Code_df6184a2" xml:space="preserve">
+    <value>带脚本的详情</value>
+  </data>
+  <data name="Code_20f23f96" xml:space="preserve">
+    <value>新的实时服务</value>
+  </data>
+  <data name="Code_df67b66c" xml:space="preserve">
+    <value>新的在线大厅服务器</value>
+  </data>
+  <data name="Code_e6540d15" xml:space="preserve">
+    <value>CSP 安装</value>
+  </data>
+  <data name="Code_06b897b0" xml:space="preserve">
+    <value>请确保你的 Steam DLL 没有被改动。</value>
+  </data>
+  <data name="Code_fd15765e" xml:space="preserve">
+    <value>何必呢？直接打开“自定义预览”设置，把镜头调到你想要的位置，然后更新一张或全部预览图就行了。</value>
+  </data>
+  <data name="Code_78cc69d8" xml:space="preserve">
+    <value>加载轮胎机失败</value>
+  </data>
+  <data name="Code_ca59a95c" xml:space="preserve">
+    <value>如果关闭应用，正在运行的服务器也会一并停止。你确定吗？</value>
+  </data>
+  <data name="Code_2306579b" xml:space="preserve">
+    <value>
+
+启用 {0} 可能会带来负面影响。你确定要启用这个 mod 吗？</value>
+  </data>
+  <data name="Code_39f7b080" xml:space="preserve">
+    <value>冲突</value>
+  </data>
+  <data name="Code_4ee5b7b6" xml:space="preserve">
+    <value>生成器会尝试自动猜测这些角色，但有些车做得不一样，所以你可能需要手动指定过滤器来帮它一把。</value>
+  </data>
+  <data name="Code_a7301bba" xml:space="preserve">
+    <value>是，忽略并继续</value>
+  </data>
+  <data name="Code_bbbf95d5" xml:space="preserve">
+    <value>否，返回</value>
+  </data>
+  <data name="Code_42570914" xml:space="preserve">
+    <value>FbxConverter 不可用</value>
   </data>
 </root>

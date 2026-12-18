@@ -127,7 +127,7 @@ namespace AcManager.Pages.Dialogs {
             private DelegateCommand _removeCommand;
 
             public DelegateCommand DeleteCommand => _removeCommand ?? (_removeCommand = new DelegateCommand(() => {
-                if (ShowMessage(AppStrings.Code_af7a4232, $"Delete Tag “{Tag.DisplayName}”",
+                if (ShowMessage(AppStrings.Code_af7a4232, string.Format(AppStrings.Code_356d2e1e, Tag.DisplayName),
                         MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                     _model.Remove(Tag);
                 }

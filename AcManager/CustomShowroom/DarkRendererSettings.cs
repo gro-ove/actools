@@ -488,9 +488,9 @@ namespace AcManager.CustomShowroom {
                         Showroom = null;
                     }
 
-                    NonfatalError.Notify($"Can’t fully load the preset: showroom “{showroomId}” is missing",
-                            "Maybe you can find it online?", solutions: new[] {
-                                new NonfatalErrorSolution("Search for showroom", token => {
+                    NonfatalError.Notify(string.Format(AppStrings.Code_5f26020f, showroomId),
+                            AppStrings.Code_6020babd, solutions: new[] {
+                                new NonfatalErrorSolution(AppStrings.Code_98bf9df5, token => {
                                     WindowsHelper.ViewInBrowser(SettingsHolder.Content.MissingContentSearch.GetUri(showroomId,
                                             SettingsHolder.MissingContentType.Showroom));
                                     return Task.Delay(0);

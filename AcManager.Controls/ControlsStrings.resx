@@ -1634,4 +1634,22 @@ Depth mode: [b]{4}[/b]</value>
   <data name="Xaml_8d5f268f" xml:space="preserve">
       <value>Name is not set</value>
   </data>
+  <data name="Code_db0ad285" xml:space="preserve">
+      <value>Link has been copied to the clipboard:[br]{0}</value>
+  </data>
+  <data name="Code_0e7851b2" xml:space="preserve">
+      <value>Here is the link:[br]{0}</value>
+  </data>
+  <data name="Code_755c477c" xml:space="preserve">
+      <value>Can’t add modes from “{0}”</value>
+  </data>
+  <data name="Code_1153b488" xml:space="preserve">
+      <value>Can’t set JS bridge</value>
+  </data>
+  <data name="Code_e388e2a2" xml:space="preserve">
+      <value>Can’t initialize browser engine</value>
+  </data>
+  <data name="Code_1eda87eb" xml:space="preserve">
+      <value>Can’t play file. Make sure Windows Media Player is available and {0}required codec is installed{1}, or enable VLC plugin instead.</value>
+  </data>
 </root>

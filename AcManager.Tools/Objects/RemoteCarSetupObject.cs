@@ -121,7 +121,7 @@ namespace AcManager.Tools.Objects {
                     d ?? (Track?.Id ?? _information.TrackKunosId ?? CarSetupObject.GenericDirectory), _information.FileName));
             FileUtils.EnsureFileDirectoryExists(filename);
             File.WriteAllText(filename, _loadedData);
-            Toast.Show(ToolsStrings.Code_cc71c233, $"Setup {DisplayName} downloaded and installed");
+            Toast.Show(ToolsStrings.Code_cc71c233, string.Format(ToolsStrings.Code_5955a677, DisplayName));
         }));
     }
 }

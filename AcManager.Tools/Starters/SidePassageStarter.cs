@@ -82,9 +82,9 @@ namespace AcManager.Tools.Starters {
                 }
 
                 if (updateRequired) {
-                    Toast.Show(ToolsStrings.Code_97e8d8b6, $"New version: {Version}");
+                    Toast.Show(ToolsStrings.Code_97e8d8b6, string.Format(ToolsStrings.Code_aff12e06, Version));
                 } else {
-                    Toast.Show(ToolsStrings.Code_c215536f, $"Original launcher renamed as “{Path.GetFileName(LauncherOriginalFilename)}”");
+                    Toast.Show(ToolsStrings.Code_c215536f, string.Format(ToolsStrings.Code_f072019d, Path.GetFileName(LauncherOriginalFilename)));
                 }
             } catch (Exception e) {
                 if (updateRequired) {

@@ -220,8 +220,8 @@ namespace AcManager.Tools.Miscellaneous {
 
         public DelegateCommand UpdateManuallyCommand => _updateManuallyCommand ?? (_updateManuallyCommand = new DelegateCommand(() => {
             if (ModernDialog.ShowMessage(
-                    "Now, CM will open a folder, in which you’ll have to delete CM’s file and replace it with the file with “.update” in its name.",
-                    "Manual update", MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
+                    ToolsStrings.Code_bfdf6f18,
+                    ToolsStrings.Code_38cafffe, MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
 
             WindowsHelper.ViewFile(MainExecutingFile.Location);
             Environment.Exit(0);

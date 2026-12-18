@@ -155,7 +155,7 @@ namespace AcManager.Tools.Managers.Plugins {
                 var loaded = await CmApiProvider.GetStringAsync("plugins/list");
                 return loaded == null ? null : JsonConvert.DeserializeObject<PluginEntry[]>(loaded).Where(x => x.IsAllRight);
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t download plugins list", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_9bf81c1b, e);
                 return null;
             }
         }

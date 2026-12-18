@@ -508,7 +508,7 @@ namespace AcManager.Pages.ServerPreset {
                             setup = ServerPresetObject.SetupItem.Create(filename, false);
                         }
                         if (setup == null) {
-                            MessageDialog.Show($"Setup “{Path.GetFileName(filename)}” doesn’t have car specified. Please, re-save it to fix that.");
+                            MessageDialog.Show(string.Format(AppStrings.Code_5218f8f1, Path.GetFileName(filename)));
                             return;
                         }
                     }

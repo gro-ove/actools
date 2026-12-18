@@ -2381,4 +2381,248 @@ Would you like to pack it before starting the server? But don’t forget to shar
   <data name="ControlsSettings_ForcedThrottle" xml:space="preserve">
       <value>Forced throttle</value>
   </data>
+  <data name="Code_1293c7b2" xml:space="preserve">
+      <value>Failed to save {0}: {1}</value>
+  </data>
+  <data name="Code_e5bdd414" xml:space="preserve">
+      <value>Can’t load piece of patch data “{0}”</value>
+  </data>
+  <data name="Code_927bb26b" xml:space="preserve">
+      <value>Good news: you have everything installed, all {0} entries.</value>
+  </data>
+  <data name="Code_a134f495" xml:space="preserve">
+      <value>{0} - Unavailable entries</value>
+  </data>
+  <data name="Code_861fa111" xml:space="preserve">
+      <value>{0}.</value>
+  </data>
+  <data name="Code_1981b191" xml:space="preserve">
+      <value>Changelog for {0}</value>
+  </data>
+  <data name="Code_f23f9f9a" xml:space="preserve">
+      <value>Exception at {0}.</value>
+  </data>
+  <data name="Code_70159657" xml:space="preserve">
+      <value>Packing: {0}…</value>
+  </data>
+  <data name="Code_a937a77c" xml:space="preserve">
+      <value>Can’t download {0} “{1}”</value>
+  </data>
+  <data name="Code_80741406" xml:space="preserve">
+      <value>You can try to [url={0}]download[/url] and install it manually. Don’t forget to restart CM after it was installed.</value>
+  </data>
+  <data name="Code_60b894ba" xml:space="preserve">
+      <value>App tried to open: “{0}”</value>
+  </data>
+  <data name="Code_f800047e" xml:space="preserve">
+      <value>Can’t share online data: {0}</value>
+  </data>
+  <data name="Code_e520f97b" xml:space="preserve">
+      <value>Can’t load {0} preset</value>
+  </data>
+  <data name="Code_08a68c92" xml:space="preserve">
+      <value>File “{0}” is missing.</value>
+  </data>
+  <data name="Code_966d138e" xml:space="preserve">
+      <value>Content Manager handles all sorts of content by their file/directory names. And, because disabled content is being moved to a separate folder (with “-off”-suffix), sometimes several entries might share the same names. This might cause CM to work very wrongly.
+
+So, please, open “{0}” and either remove or rename {1}. Then, restart CM.</value>
+  </data>
+  <data name="Code_7f6dcbd4" xml:space="preserve">
+      <value>Can’t set texture “{0}”</value>
+  </data>
+  <data name="Code_5955a677" xml:space="preserve">
+      <value>Setup {0} downloaded and installed</value>
+  </data>
+  <data name="Code_935b5459" xml:space="preserve">
+      <value>Are you sure to clear existing files from {0}/{1}?</value>
+  </data>
+  <data name="Code_1ca6dc0d" xml:space="preserve">
+      <value>Selected ports are already taken by {0}. Kill those processes and try again?</value>
+  </data>
+  <data name="Code_2f846988" xml:space="preserve">
+      <value>Please, disable {0}.</value>
+  </data>
+  <data name="Code_2c426a04" xml:space="preserve">
+      <value>Are you sure you want to remove {0} on {1} lap time?</value>
+  </data>
+  <data name="Code_5902d5a1" xml:space="preserve">
+      <value>Don’t forget to allow port’s usage with something like “netsh http add urlacl url="http://+:{0}/" user=everyone”.</value>
+  </data>
+  <data name="Code_7dbd46b7" xml:space="preserve">
+      <value>Use “netsh” to allow usage of port {0}</value>
+  </data>
+  <data name="Code_c62f0dc3" xml:space="preserve">
+      <value>Are you sure you want to kick {0}?</value>
+  </data>
+  <data name="Code_dc65e998" xml:space="preserve">
+      <value>Are you sure you want to ban {0}?</value>
+  </data>
+  <data name="Code_aff12e06" xml:space="preserve">
+      <value>New version: {0}</value>
+  </data>
+  <data name="Code_f072019d" xml:space="preserve">
+      <value>Original launcher renamed as “{0}”</value>
+  </data>
+  <data name="Code_0c5fca22" xml:space="preserve">
+      <value>You’re about to modify car’s data</value>
+  </data>
+  <data name="Code_b776feed" xml:space="preserve">
+      <value>Can’t use 7-Zip to unpack</value>
+  </data>
+  <data name="Code_5e893c66" xml:space="preserve">
+      <value>Can’t load list of patch versions</value>
+  </data>
+  <data name="Code_ceef0d4d" xml:space="preserve">
+      <value>Can’t find weather</value>
+  </data>
+  <data name="Code_81034369" xml:space="preserve">
+      <value>Can’t patch AC to disable shadows</value>
+  </data>
+  <data name="Code_3ebb7cdf" xml:space="preserve">
+      <value>Can’t revert AC to its original state</value>
+  </data>
+  <data name="Code_c054aa13" xml:space="preserve">
+      <value>Failed to apply hardware lock</value>
+  </data>
+  <data name="Code_a97e5655" xml:space="preserve">
+      <value>Can’t remove events hook</value>
+  </data>
+  <data name="Code_dac4170d" xml:space="preserve">
+      <value>Can’t replace directory</value>
+  </data>
+  <data name="Code_09883b35" xml:space="preserve">
+      <value>Can’t restore original directory after replacing it with a temporary one</value>
+  </data>
+  <data name="Code_f5e3b62f" xml:space="preserve">
+      <value>Can’t run weather script</value>
+  </data>
+  <data name="Code_c8645965" xml:space="preserve">
+      <value>Lua interpreter failed to initialize.</value>
+  </data>
+  <data name="Code_1a2a2d45" xml:space="preserve">
+      <value>Can’t set proxy</value>
+  </data>
+  <data name="Code_bccf97ab" xml:space="preserve">
+      <value>One more thing</value>
+  </data>
+  <data name="Code_b4bfd650" xml:space="preserve">
+      <value>Reset automatically</value>
+  </data>
+  <data name="Code_a9fd37dd" xml:space="preserve">
+      <value>Prepare a .bat-file only</value>
+  </data>
+  <data name="Code_4ca1082b" xml:space="preserve">
+      <value>Apply changes automatically</value>
+  </data>
+  <data name="Code_866cbdca" xml:space="preserve">
+      <value>Prepare .reg-file only</value>
+  </data>
+  <data name="Code_216159f7" xml:space="preserve">
+      <value>Can’t get Steam ID from its config</value>
+  </data>
+  <data name="Code_61b531dd" xml:space="preserve">
+      <value>Maybe it’s damaged? Or, possibly, some system libraries are missing.</value>
+  </data>
+  <data name="Code_bb518a9e" xml:space="preserve">
+      <value>Visual C++ Redistributable might be missing or damaged. Would you like to install the package prepared specially for CM?</value>
+  </data>
+  <data name="Code_0388ee8f" xml:space="preserve">
+      <value>Download and install</value>
+  </data>
+  <data name="Code_097903ec" xml:space="preserve">
+      <value>Open destination folder</value>
+  </data>
+  <data name="Code_2aaa75ff" xml:space="preserve">
+      <value>Assetto Corsa library acVideoModes.dll refuses to work properly.</value>
+  </data>
+  <data name="Code_8795a2cb" xml:space="preserve">
+      <value>Can’t ensure used resolution is valid</value>
+  </data>
+  <data name="Code_b927bfc4" xml:space="preserve">
+      <value>Can’t share online data</value>
+  </data>
+  <data name="Code_08168e53" xml:space="preserve">
+      <value>Can’t update preset</value>
+  </data>
+  <data name="Code_67727262" xml:space="preserve">
+      <value>Server is already running</value>
+  </data>
+  <data name="Code_9bf81c1b" xml:space="preserve">
+      <value>Can’t download plugins list</value>
+  </data>
+  <data name="Code_bfdf6f18" xml:space="preserve">
+      <value>Now, CM will open a folder, in which you’ll have to delete CM’s file and replace it with the file with “.update” in its name.</value>
+  </data>
+  <data name="Code_38cafffe" xml:space="preserve">
+      <value>Manual update</value>
+  </data>
+  <data name="Code_ab7d1ad3" xml:space="preserve">
+      <value>Can’t check registry for content updates</value>
+  </data>
+  <data name="Code_f7562a34" xml:space="preserve">
+      <value>Failed to load CUP entry</value>
+  </data>
+  <data name="Code_3599164b" xml:space="preserve">
+      <value>Can’t download an update</value>
+  </data>
+  <data name="Code_1da06ee6" xml:space="preserve">
+      <value>Can’t report an update</value>
+  </data>
+  <data name="Code_a30c87fb" xml:space="preserve">
+      <value>Can’t run car textures script</value>
+  </data>
+  <data name="Code_b69f0f29" xml:space="preserve">
+      <value>Can’t prepare car textures</value>
+  </data>
+  <data name="Code_73007c84" xml:space="preserve">
+      <value>Can’t load font’s icon</value>
+  </data>
+  <data name="Code_8128f218" xml:space="preserve">
+      <value>Clear existing files</value>
+  </data>
+  <data name="Code_d0eb63e3" xml:space="preserve">
+      <value>Can’t save welcome message file</value>
+  </data>
+  <data name="Code_98468dcb" xml:space="preserve">
+      <value>• Make sure you have a public IP address (some ISPs sell it as an extra option);</value>
+  </data>
+  <data name="Code_6ea59846" xml:space="preserve">
+      <value>No errors found</value>
+  </data>
+  <data name="Code_7df0f9c0" xml:space="preserve">
+      <value>Can’t start web server</value>
+  </data>
+  <data name="Code_81173305" xml:space="preserve">
+      <value>Can’t restore PP-filter after Oculus</value>
+  </data>
+  <data name="Code_b6d5b6ba" xml:space="preserve">
+      <value>Can’t set PP-filter for Oculus</value>
+  </data>
+  <data name="Code_5f221e0f" xml:space="preserve">
+      <value>Failed to initialize Steam. Make sure Steam is running, or change the starter in Drive settings to something else.</value>
+  </data>
+  <data name="Code_5e8841c6" xml:space="preserve">
+      <value>Steam in not responding</value>
+  </data>
+  <data name="Code_fc4fb3e8" xml:space="preserve">
+      <value>Are you sure you want to move {0} to the Recycle Bin?</value>
+  </data>
+  <data name="Code_d33daa99" xml:space="preserve">
+      <value>• Radius: {0};
+• Rim radius: {1};
+• Width: {2}</value>
+  </data>
+  <data name="Code_6e93e3be" xml:space="preserve">
+      <value>[url={0}][ico={1}]Look for missing {2} online[/ico][/url]</value>
+  </data>
+  <data name="Code_1e2f014e" xml:space="preserve">
+      <value>[url={0}][ico={1}]Missing {2} is found; click to open its webpage[/ico][/url]</value>
+  </data>
+  <data name="Code_44eb31aa" xml:space="preserve">
+      <value>[url={0}][ico={1}]Missing {2} is found; click to download[/ico][/url]</value>
+  </data>
+  <data name="Code_d17c2e74" xml:space="preserve">
+      <value>Unexpected Error</value>
+  </data>
 </root>

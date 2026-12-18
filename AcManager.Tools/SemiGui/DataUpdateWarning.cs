@@ -16,14 +16,14 @@ namespace AcManager.Tools.SemiGui {
 
         public static bool Warn(CarObject car) {
             if (ModernDialog.ShowMessage(ToolsStrings.Code_41f140b2,
-                    "You’re about to modify car’s data", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
+                    ToolsStrings.Code_0c5fca22, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
             BackupData(car);
             return true;
         }
 
         public static bool Warn(IEnumerable<CarObject> cars) {
             if (ModernDialog.ShowMessage(ToolsStrings.Code_41f140b2,
-                    "You’re about to modify car’s data", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
+                    ToolsStrings.Code_0c5fca22, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
             foreach (var car in cars) {
                 BackupData(car);
             }

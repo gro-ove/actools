@@ -99,7 +99,7 @@ namespace AcManager.CustomShowroom {
                 using (WaitingDialog.Create(AppStrings.Code_6b9aee9b)) {
                     renderer = aiLaneFilename == null ?
                             modelsFilename == null ?
-                                    new TrackMapPreparationRenderer(await Task.Run(() => Kn5.FromFile(kn5Filename ?? throw new Exception("KN5 filename is not set")))) :
+                                    new TrackMapPreparationRenderer(await Task.Run(() => Kn5.FromFile(kn5Filename ?? throw new Exception(AppStrings.Code_32fd8be1)))) :
                                     new TrackMapPreparationRenderer(await Task.Run(() => TrackComplexModelDescription.CreateLoaded(modelsFilename))) :
                             new TrackMapPreparationRenderer(await Task.Run(() => AiSpline.FromFile(aiLaneFilename)),
                                     await Task.Run(() => {

@@ -154,7 +154,7 @@ namespace AcManager.Pages.Dialogs {
                     var data = await CmorProvider.GetAsync($"rate/{serverId}", false);
                     ApplyFreshData(data);
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Failed to refresh comments", e);
+                    NonfatalError.NotifyBackground(AppStrings.Code_882d4d0d, e);
                 } finally {
                     Loading = false;
                 }

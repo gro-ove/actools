@@ -109,7 +109,7 @@ namespace AcManager.Tools.Objects {
             try {
                 _iconBitmap = (await GetFontObjectBitmapAsync())?.GetIcon();
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t load font’s icon", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_73007c84, e);
             }
             OnPropertyChanged(nameof(IconBitmap));
         }

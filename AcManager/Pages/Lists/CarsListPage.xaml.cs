@@ -513,7 +513,7 @@ namespace AcManager.Pages.Lists {
                     var kn5 = Kn5.FromFile(AcPaths.GetMainCarFilename(obj.Location, obj.AcdData, false) ?? throw new Exception());
                     kn5.SaveRecyclingOriginal(kn5.OriginalFilename);
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t re-save model", e);
+                    NonfatalError.NotifyBackground(AppStrings.Code_10fb85a3, e);
                 }
             }
         }

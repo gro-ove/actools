@@ -1033,7 +1033,7 @@ namespace AcManager.Tools.ContentInstallation {
                     Logging.Write("7-Zip plugin is available");
                     return SevenZipContentInstallator.Create(filename, installationParams, cancellation);
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t use 7-Zip to unpack", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_b776feed, e);
                 }
             }
 
