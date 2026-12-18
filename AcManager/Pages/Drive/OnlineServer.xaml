@@ -192,7 +192,7 @@
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
             Visibility="{Binding Ping, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" Background="Transparent">
           <StackPanel.ToolTip>
-            <ToolTip Content="{Binding FrequencyHz}" ContentStringFormat="{}Frequency: {0} Hz"
+            <ToolTip Content="{Binding FrequencyHz}" ContentStringFormat="{x:Static g:AppStrings.Xaml_0927632a}"
                 Visibility="{Binding FrequencyHz, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=≠0}" />
           </StackPanel.ToolTip>
           <TextBlock Text="{Binding Ping, TargetNullValue='?'}" Style="{StaticResource Small}" />
@@ -253,21 +253,21 @@
                       </MenuItem>
                     </ContextMenu>
                   </c:PropertiesGrid.ContextMenu>
-                  <mui:TimePassedBlock c:PropertiesGrid.Label="Last joined:" From="{Binding LastConnected}" />
-                  <mui:TimePassedBlock c:PropertiesGrid.Label="Counting stats from:" From="{Binding CountingStatsFrom}"
+                  <mui:TimePassedBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_e47011e2}" From="{Binding LastConnected}" />
+                  <mui:TimePassedBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_45c63319}" From="{Binding CountingStatsFrom}"
                       Visibility="{Binding CountingStatsFrom, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
-                  <TextBlock c:PropertiesGrid.Label="Sessions:" Text="{Binding Stats.SessionsCount}"
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Online_SessionsLabel}" Text="{Binding Stats.SessionsCount}"
                       Visibility="{Binding Stats.SessionsCount, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}" />
-                  <TextBlock c:PropertiesGrid.Label="Total driven:"
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_338823e7}"
                       Text="{Binding Stats.DistanceKm, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.DistanceFormat}}"
                       Visibility="{Binding Stats.DistanceKm, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}" />
-                  <TextBlock c:PropertiesGrid.Label="Max speed:"
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.CarSpecs_MaxSpeedLabel}"
                       Text="{Binding Stats.MaxSpeed, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}"
                       Visibility="{Binding Stats.MaxSpeed, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}" />
-                  <TextBlock c:PropertiesGrid.Label="Avg speed:"
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_7fda206e}"
                       Text="{Binding Stats.AverageSpeed, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}"
                       Visibility="{Binding Stats.MaxSpeed, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}" />
-                  <TextBlock c:PropertiesGrid.Label="Crashes:" Text="{Binding Stats.TotalCrashes}"
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_a478ed71}" Text="{Binding Stats.TotalCrashes}"
                       Visibility="{Binding Stats.TotalCrashes, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}" />
                 </c:PropertiesGrid>
               </mui:ReferenceSwitch.NonNull>
@@ -490,7 +490,7 @@
                   <TextBlock Text="{Binding Country}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
                 <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Online_ClientsLabel}" Text="{Binding DisplayClients}" />
-                <TextBlock c:PropertiesGrid.Label="CSP features" Text="{Binding DisplayCspFeatures}" TextTrimming="CharacterEllipsis"
+                <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_d6442816}" Text="{Binding DisplayCspFeatures}" TextTrimming="CharacterEllipsis"
                     Visibility="{Binding DisplayCspFeatures, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
                   <TextBlock.ToolTip>
                     <ItemsControl ItemsSource="{Binding CspFeaturesList}">
@@ -510,31 +510,31 @@
               <!-- Conditions -->
               <StackPanel Visibility="{Binding ExtendedMode, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0 20 0 0">
                 <c:PropertiesGrid Columns="2">
-                  <mui:BbCodeBlock Mode="WithoutBbCodes" c:PropertiesGrid.Label="Weather:" Text="{Binding WeatherDisplayName}">
+                  <mui:BbCodeBlock Mode="WithoutBbCodes" c:PropertiesGrid.Label="{x:Static g:AppStrings.AcObject_WeatherLabel}" Text="{Binding WeatherDisplayName}">
                     <FrameworkElement.ToolTip>
                       <ToolTip Visibility="{Binding WeatherObject, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
                         <mui:BetterImage Filename="{Binding WeatherObject.PreviewImage}" MaxWidth="400" />
                       </ToolTip>
                     </FrameworkElement.ToolTip>
                   </mui:BbCodeBlock>
-                  <TextBlock c:PropertiesGrid.Label="Contacts:" ToolTip="{x:Static g:AppStrings.Drive_OnlineServer_MaximumOfContacts_Tooltip}"
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_95c191e1}" ToolTip="{x:Static g:AppStrings.Drive_OnlineServer_MaximumOfContacts_Tooltip}"
                       Text="{Binding MaxContactsPerKm, StringFormat='{}{0:F1} per km', TargetNullValue='not limited'}" Background="Transparent" />
-                  <c:TemperatureBlock c:PropertiesGrid.Label="Ambient:" Text="{Binding AmbientTemperature, TargetNullValue='?'}" Background="Transparent" />
-                  <TextBlock c:PropertiesGrid.Label="Wind:" Background="Transparent">
+                  <c:TemperatureBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_f5ca27d1}" Text="{Binding AmbientTemperature, TargetNullValue='?'}" Background="Transparent" />
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_aa561d4e}" Background="Transparent">
                     <TextBlock.Text>
-                      <MultiBinding StringFormat="{}{0:F0} km/h ({1})">
+                      <MultiBinding StringFormat="{x:Static g:AppStrings.Xaml_512316f6}">
                         <Binding Path="WindSpeed" FallbackValue="?" TargetNullValue="?" />
                         <Binding Path="DisplayWindDirection" FallbackValue="?" TargetNullValue="?" />
                       </MultiBinding>
                     </TextBlock.Text>
                   </TextBlock>
-                  <c:TemperatureBlock c:PropertiesGrid.Label="Road:" Text="{Binding RoadTemperature, TargetNullValue='?'}" Background="Transparent" />
+                  <c:TemperatureBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_b1d5f8d0}" Text="{Binding RoadTemperature, TargetNullValue='?'}" Background="Transparent" />
                   <!-- TODO: Buggy resharper -->
                   <!-- ReSharper disable once Xaml.BindingWithContextNotResolved -->
-                  <TextBlock c:PropertiesGrid.Label="Grip:" Text="{Binding Grip, StringFormat='{}{0:F1}%'}" Background="Transparent"
+                  <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_4576be44}" Text="{Binding Grip, StringFormat='{}{0:F1}%'}" Background="Transparent"
                       Visibility="{Binding Grip.HasValue, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <TextBlock.ToolTip>
-                      <ToolTip Content="{Binding GripTransfer}" ContentStringFormat="{}Grip transfer: {0:F1}%" />
+                      <ToolTip Content="{Binding GripTransfer}" ContentStringFormat="{x:Static g:AppStrings.Xaml_a792c50a}" />
                     </TextBlock.ToolTip>
                   </TextBlock>
                 </c:PropertiesGrid>
@@ -605,7 +605,7 @@
                         <mui:BbCodeBlock Mode="WithoutBbCodes" DockPanel.Dock="Bottom" Text="{Binding Car.DisplayName}" Style="{StaticResource Small}"
                             TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Placeholder="{Binding CarId}" />
 
-                        <mui:BbCodeBlock x:Name="DriverName" Text="{Binding Name}" Mode="WithoutBbCodes" Placeholder="Empty slot"
+                        <mui:BbCodeBlock x:Name="DriverName" Text="{Binding Name}" Mode="WithoutBbCodes" Placeholder="{x:Static g:AppStrings.Xaml_f85306ef}"
                             TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" DockPanel.Dock="Left" />
                         <ItemsControl ItemsSource="{Binding Tags}" Height="16" Margin="4 1 0 -1">
                           <ItemsControl.ItemTemplate>

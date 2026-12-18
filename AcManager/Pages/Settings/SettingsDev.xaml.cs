@@ -50,7 +50,7 @@ namespace AcManager.Pages.Settings {
             private AsyncCommand _prepareTrackParamsCommand;
 
             public AsyncCommand PrepareTrackParamsCommand => _prepareTrackParamsCommand ?? (_prepareTrackParamsCommand = new AsyncCommand(async () => {
-                using (var w = new WaitingDialog("Generating config…")) {
+                using (var w = new WaitingDialog(AppStrings.Code_10f1bb57)) {
                     var cancellation = w.CancellationToken;
 
                     w.Report("Loading tracks…");
@@ -106,7 +106,7 @@ namespace AcManager.Pages.Settings {
 
             public AsyncCommand UpdateSidekickDatabaseCommand
                 => _updateSidekickDatabaseCommand ?? (_updateSidekickDatabaseCommand = new AsyncCommand(async () => {
-                    using (var w = new WaitingDialog("Updating…")) {
+                    using (var w = new WaitingDialog(AppStrings.Code_3ab0d731)) {
                         var cancellation = w.CancellationToken;
 
                         w.Report("Loading cars…");

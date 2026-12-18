@@ -18,8 +18,8 @@ using FirstFloor.ModernUI.Presentation;
 namespace AcManager.Tools {
     public class ContextMenusProvider : IContextMenusProvider {
         public void SetCarObjectMenu(ContextMenu menu, CarObject car, CarSkinObject skin) {
-            menu.AddItem("Manage setups", () => CarSetupsListPage.Open(car))
-                    .AddItem("Manage skins", () => CarSkinsListPage.Open(car))
+            menu.AddItem(AppStrings.QuickDrive_ManageSetups_Tooltip, () => CarSetupsListPage.Open(car))
+                    .AddItem(AppStrings.Code_6f6ffd79, () => CarSkinsListPage.Open(car))
                     .AddSeparator();
             CarBlock.OnShowroomContextMenu(menu, car, skin);
 
@@ -52,10 +52,10 @@ namespace AcManager.Tools {
             menu.AddSeparator();
 
             if (!QuickDrive.IsActive()) {
-                menu.AddItem("Open car in Quick Drive", () => QuickDrive.Show(car, skin?.Id));
+                menu.AddItem(AppStrings.Code_db0c43eb, () => QuickDrive.Show(car, skin?.Id));
             }
 
-            menu.AddItem("Open car in Content tab", () => CarsListPage.Show(car, skin?.Id))
+            menu.AddItem(AppStrings.Code_e1219097, () => CarsListPage.Show(car, skin?.Id))
                     .AddItem(AppStrings.Toolbar_Folder, car.ViewInExplorer);
         }
 
@@ -83,7 +83,7 @@ namespace AcManager.Tools {
                 menu.AddSeparator();
             }
 
-            menu.AddItem("Manage skins", () => TrackSkinsListPage.Open(track.MainTrackObject));
+            menu.AddItem(AppStrings.Code_6f6ffd79, () => TrackSkinsListPage.Open(track.MainTrackObject));
 
             menu.AddSeparator();
 
@@ -114,10 +114,10 @@ namespace AcManager.Tools {
             menu.AddSeparator();
 
             if (!QuickDrive.IsActive()) {
-                menu.AddItem("Open track in Quick Drive", () => QuickDrive.Show(track: track));
+                menu.AddItem(AppStrings.Code_9d432e85, () => QuickDrive.Show(track: track));
             }
 
-            menu.AddItem("Open track in Content tab", () => TracksListPage.Show(track), isEnabled: InternalUtils.IsAllRight)
+            menu.AddItem(AppStrings.Code_0159bda2, () => TracksListPage.Show(track), isEnabled: InternalUtils.IsAllRight)
                     .AddItem(AppStrings.Toolbar_Folder, track.ViewInExplorer);
         }
 
@@ -135,30 +135,30 @@ namespace AcManager.Tools {
             if (client == null || information == null) return;
 
             if (information.IsToUpdateManually) {
-                menu.AddItem("Download and install update", new AsyncCommand(() =>
+                menu.AddItem(AppStrings.Code_6cf8845e, new AsyncCommand(() =>
                         client.InstallUpdateAsync(obj.CupContentType, obj.Id)),
                         iconData: (Geometry)Icons["UpdateIconData"]);
-                menu.AddItem("Download update",
+                menu.AddItem(AppStrings.Code_870d57b0,
                         new AsyncCommand(async () => { WindowsHelper.ViewInBrowser((await client.GetUpdateUrlAsync(obj.CupContentType, obj.Id))?.Item1); }));
                 menu.AddSeparator();
             } else {
-                menu.AddItem("Get update", new AsyncCommand(async () => {
+                menu.AddItem(AppStrings.Code_34cc2955, new AsyncCommand(async () => {
                     WindowsHelper.ViewInBrowser((await client.GetUpdateUrlAsync(obj.CupContentType, obj.Id))?.Item1
                             ?? obj.CupUpdateInformation?.InformationUrl);
                 }));
                 menu.AddSeparator();
             }
 
-            menu.AddItem("View information", () => new CupInformationDialog(obj).ShowDialog());
+            menu.AddItem(AppStrings.Code_5a60e018, () => new CupInformationDialog(obj).ShowDialog());
 
             if (!string.IsNullOrWhiteSpace(information.InformationUrl)) {
-                menu.AddItem("Open information page", () => { WindowsHelper.ViewInBrowser(information.InformationUrl); });
+                menu.AddItem(AppStrings.Code_47e7d2b9, () => { WindowsHelper.ViewInBrowser(information.InformationUrl); });
             }
 
             menu.AddSeparator()
-                    .AddItem("Ignore update", () => client.IgnoreUpdate(obj.CupContentType, obj.Id))
-                    .AddItem("Ignore all updates", () => client.IgnoreAllUpdates(obj.CupContentType, obj.Id))
-                    .AddItem("Report update as broken", new AsyncCommand(() => client.ReportUpdateAsync(obj.CupContentType, obj.Id)));
+                    .AddItem(AppStrings.Code_9f8f8f2a, () => client.IgnoreUpdate(obj.CupContentType, obj.Id))
+                    .AddItem(AppStrings.Code_b4fb9ad8, () => client.IgnoreAllUpdates(obj.CupContentType, obj.Id))
+                    .AddItem(AppStrings.Code_8353fb57, new AsyncCommand(() => client.ReportUpdateAsync(obj.CupContentType, obj.Id)));
         }
     }
 }

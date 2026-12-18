@@ -73,7 +73,7 @@
         <DockPanel.ToolTip>
           <TextBlock DataContext="{Binding Renderer.CarNode.CurrentLodInformation}">
             <TextBlock.Text>
-              <MultiBinding StringFormat="{}Visible from {0:F0} m to {1:F0} m ({2})">
+              <MultiBinding StringFormat="{x:Static g:AppStrings.Xaml_a8260758}">
                 <Binding Path="In" />
                 <Binding Path="Out" />
                 <Binding Path="FileName" />

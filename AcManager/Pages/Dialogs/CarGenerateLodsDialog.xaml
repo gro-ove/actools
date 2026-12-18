@@ -229,7 +229,7 @@
                   </DockPanel.ToolTip>
                   <!--<DockPanel.ContextMenu>
                     <ContextMenu>
-                      <MenuItem Header="{Binding CacheLimit, Converter={StaticResource FileSizeConverter}}" HeaderStringFormat="{}Cache size limit: {0}"
+                      <MenuItem Header="{Binding CacheLimit, Converter={StaticResource FileSizeConverter}}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_1f4eaa65}"
                           StaysOpenOnClick="True" />
                       <MenuItem Header="{x:Static g:AppStrings.Xaml_95b00e38}" Command="{Binding ChangeCacheLimitCommand}" />
                     </ContextMenu>

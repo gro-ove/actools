@@ -1506,4 +1506,118 @@
   <data name="Code_ddf72ba6" xml:space="preserve">
     <value>或者，按住 Ctrl 或 Shift 后再点击列表中的第二项</value>
   </data>
+  <data name="Xaml_f85306ef" xml:space="preserve">
+    <value>空槽位</value>
+  </data>
+  <data name="Xaml_b5b7f6b7" xml:space="preserve">
+    <value>车手：</value>
+  </data>
+  <data name="Xaml_45362135" xml:space="preserve">
+    <value>车队：</value>
+  </data>
+  <data name="Xaml_73089985" xml:space="preserve">
+    <value>车号：</value>
+  </data>
+  <data name="Xaml_179578fe" xml:space="preserve">
+    <value>时间：</value>
+  </data>
+  <data name="Xaml_322444d3" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="Xaml_18ddacb6" xml:space="preserve">
+    <value>系数：</value>
+  </data>
+  <data name="Xaml_9aca4f67" xml:space="preserve">
+    <value>温度：</value>
+  </data>
+  <data name="Xaml_93039e60" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="Xaml_8e093bc4" xml:space="preserve">
+    <value>已安装版本：</value>
+  </data>
+  <data name="Xaml_3159fe42" xml:space="preserve">
+    <value>空</value>
+  </data>
+  <data name="Xaml_b3eeb716" xml:space="preserve">
+    <value>撰写评论…</value>
+  </data>
+  <data name="Xaml_84c29015" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Xaml_63ea79cb" xml:space="preserve">
+    <value>发布于：</value>
+  </data>
+  <data name="Xaml_702cad2f" xml:space="preserve">
+    <value>更新于：</value>
+  </data>
+  <data name="Xaml_1ecc73c8" xml:space="preserve">
+    <value>更新说明：</value>
+  </data>
+  <data name="Xaml_3b081a28" xml:space="preserve">
+    <value>涂装：</value>
+  </data>
+  <data name="Xaml_0bbe5c82" xml:space="preserve">
+    <value>调校：</value>
+  </data>
+  <data name="Xaml_b7f6d94f" xml:space="preserve">
+    <value>下载量：</value>
+  </data>
+  <data name="Xaml_b5114c3b" xml:space="preserve">
+    <value>收藏数：</value>
+  </data>
+  <data name="Xaml_c3f104d1" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Xaml_2726c8f1" xml:space="preserve">
+    <value>优先干净安装：</value>
+  </data>
+  <data name="Xaml_e1be34d7" xml:space="preserve">
+    <value>作者：</value>
+  </data>
+  <data name="Xaml_3028ef5d" xml:space="preserve">
+    <value>更多信息见：</value>
+  </data>
+  <data name="Xaml_6eef6648" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Xaml_e3c008bf" xml:space="preserve">
+    <value>难度：</value>
+  </data>
+  <data name="Xaml_9c3befe7" xml:space="preserve">
+    <value>备注：</value>
+  </data>
+  <data name="Xaml_338823e7" xml:space="preserve">
+    <value>总驾驶：</value>
+  </data>
+  <data name="Xaml_d3a36bca" xml:space="preserve">
+    <value>达到极速：</value>
+  </data>
+  <data name="Xaml_734f8b6d" xml:space="preserve">
+    <value>转向锁角：</value>
+  </data>
+  <data name="Xaml_c614ba7c" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Xaml_9c6f2744" xml:space="preserve">
+    <value>你的配重：</value>
+  </data>
+  <data name="Xaml_36589254" xml:space="preserve">
+    <value>你的限流器：</value>
+  </data>
+  <data name="Xaml_1f647f3d" xml:space="preserve">
+    <value>随机涂装筛选：</value>
+  </data>
+  <data name="Xaml_0d01e2e8" xml:space="preserve">
+    <value>电子邮箱</value>
+  </data>
+  <data name="Xaml_8be3c943" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Xaml_4e5a2893" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Xaml_8d5f268f" xml:space="preserve">
+    <value>未设置名称</value>
+  </data>
 </root>

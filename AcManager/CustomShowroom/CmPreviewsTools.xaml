@@ -53,12 +53,12 @@
         </ControlTemplate>
       </mui:ModernTab.LinksListBoxTemplate>
       <mui:ModernTab.Links>
-        <mui:Link DisplayName="Size" Key="Size" />
-        <mui:Link DisplayName="Camera" Key="Camera" />
-        <mui:Link DisplayName="Car" Key="Car" />
-        <mui:Link DisplayName="Quality" Key="Quality" />
-        <mui:Link DisplayName="Scene" Key="Scene" />
-        <mui:Link DisplayName="Lights" Key="Lights" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.ContentTools_FilesCompressor_Original}" Key="Size" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_4da9c9af}" Key="Camera" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_bc47a3dc}" Key="Car" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_a60f2c73}" Key="Quality" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_33446003}" Key="Scene" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_646a059a}" Key="Lights" />
         <mui:Link DisplayName="HDR" Key="Hdr" />
         <mui:Link DisplayName="…" Key="Extra" />
       </mui:ModernTab.Links>

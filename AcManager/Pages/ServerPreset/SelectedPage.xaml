@@ -33,7 +33,7 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="{x:Static g:AppStrings.Xaml_614f6ee3}" />
         <Separator />
         <!--<Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Xaml_cb055a40}" IsEnabled="False" />-->
-        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_152a5035}" ButtonToolTip="Pack a new package for quick launching on a remote machine (Ctrl+P)"
+        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_152a5035}" ButtonToolTip="{x:Static g:AppStrings.Xaml_923a9f2b}"
             Command="{Binding PackCommand}" PreviewMouseDown="OnPackServerButtonMouseDown">
           <!--<MenuItem Header="{x:Static g:AppStrings.Xaml_8dd0bc14}" ToolTip="{x:Static g:AppStrings.Xaml_bdd684aa}" Command="{Binding PackCommand}" CommandParameter="linux" />-->
           <MenuItem Header="{x:Static c:ControlsStrings.Common_Options}" ToolTip="{x:Static g:AppStrings.Toolbar_ShowroomOptions_Tooltip}"
@@ -113,17 +113,17 @@
           </ControlTemplate>
         </mui:ModernTab.LinksListBoxTemplate>
         <mui:ModernTab.Links>
-          <mui:Link x:Name="RunningLogLink" DisplayName="Log" Source="{StaticResource RunningLogUri}" />
-          <mui:Link x:Name="RunningStatusLink" DisplayName="Status" Source="{StaticResource RunningStatusUri}" />
-          <mui:Link x:Name="MainBasicLink" DisplayName="Main" Source="/Pages/ServerPreset/ServerPresetBasic.xaml" />
-          <!--<mui:Link x:Name="MainCombinedLink" DisplayName="Main" Source="/Pages/ServerPreset/ServerPresetCombined.xaml" />-->
-          <mui:Link DisplayName="Entry list" Source="{StaticResource EntryListUri}" />
-          <mui:Link x:Name="AssistsLink" DisplayName="Rules" Source="/Pages/ServerPreset/ServerPresetAssists.xaml" />
-          <mui:Link x:Name="ConditionsLink" DisplayName="Conditions" Source="/Pages/ServerPreset/ServerPresetConditions.xaml" />
-          <mui:Link x:Name="SessionsLink" DisplayName="Sessions" Source="/Pages/ServerPreset/ServerPresetSessions.xaml" />
-          <mui:Link DisplayName="Advanced" Source="{StaticResource AdvancedUri}" />
-          <!--<mui:Link DisplayName="Plugins" Source="{StaticResource PluginsUri}" />-->
-          <mui:Link DisplayName="Details" Source="{StaticResource DetailsUri}" />
+          <mui:Link x:Name="RunningLogLink" DisplayName="{x:Static g:AppStrings.Xaml_8bf95ea3}" Source="{StaticResource RunningLogUri}" />
+          <mui:Link x:Name="RunningStatusLink" DisplayName="{x:Static g:AppStrings.Xaml_bae7d5be}" Source="{StaticResource RunningStatusUri}" />
+          <mui:Link x:Name="MainBasicLink" DisplayName="{x:Static g:AppStrings.Xaml_62bce942}" Source="/Pages/ServerPreset/ServerPresetBasic.xaml" />
+          <!--<mui:Link x:Name="MainCombinedLink" DisplayName="{x:Static g:AppStrings.Xaml_62bce942}" Source="/Pages/ServerPreset/ServerPresetCombined.xaml" />-->
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_ba065215}" Source="{StaticResource EntryListUri}" />
+          <mui:Link x:Name="AssistsLink" DisplayName="{x:Static g:AppStrings.Xaml_bb11a8e3}" Source="/Pages/ServerPreset/ServerPresetAssists.xaml" />
+          <mui:Link x:Name="ConditionsLink" DisplayName="{x:Static g:AppStrings.Xaml_5506eb61}" Source="/Pages/ServerPreset/ServerPresetConditions.xaml" />
+          <mui:Link x:Name="SessionsLink" DisplayName="{x:Static g:AppStrings.PlayerStats_Sessions}" Source="/Pages/ServerPreset/ServerPresetSessions.xaml" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_4d064726}" Source="{StaticResource AdvancedUri}" />
+          <!--<mui:Link DisplayName="{x:Static g:AppStrings.Settings_Plugins}" Source="{StaticResource PluginsUri}" />-->
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_dc3decbb}" Source="{StaticResource DetailsUri}" />
         </mui:ModernTab.Links>
       </mui:ModernTab>
 

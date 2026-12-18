@@ -34,7 +34,7 @@
                 DockPanel.Dock="Bottom" Margin="0 4 0 0" ScrollViewer.VerticalScrollBarVisibility="Disabled">
               <ListBox.ItemTemplate>
                 <DataTemplate>
-                  <mui:PlaceholderTextBlock Text="{Binding DisplayName}" Placeholder="Empty" />
+                  <mui:PlaceholderTextBlock Text="{Binding DisplayName}" Placeholder="{x:Static g:AppStrings.Online_FilterEmpty_Short}" />
                 </DataTemplate>
               </ListBox.ItemTemplate>
             </ListBox>

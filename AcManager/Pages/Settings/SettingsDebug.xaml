@@ -242,7 +242,7 @@
 
         <DockPanel>
           <Label Content="{x:Static g:AppStrings.Xaml_8ec4a68c}" Width="200" DockPanel.Dock="Left" />
-          <mui:LabeledToggleButton x:Name="ToggleButton" LabelChecked="State: on" LabelUnchecked="State: off" HorizontalAlignment="Left" />
+          <mui:LabeledToggleButton x:Name="ToggleButton" LabelChecked="{x:Static g:AppStrings.Xaml_aa4f4c23}" LabelUnchecked="{x:Static g:AppStrings.Xaml_8f26b594}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <!--<mui:SpacingStackPanel Spacing="4" Height="80" Background="Black">
@@ -272,18 +272,18 @@
 
         <DockPanel>
           <Label Content="{x:Static g:AppStrings.Xaml_8ec4a68c}" Width="200" DockPanel.Dock="Left" />
-          <mui:LabeledToggleButton x:Name="SecondaryButton" LabelChecked="State: On" LabelUnchecked="State: Off" HorizontalAlignment="Left"
+          <mui:LabeledToggleButton x:Name="SecondaryButton" LabelChecked="{x:Static g:AppStrings.Xaml_08d82a22}" LabelUnchecked="{x:Static g:AppStrings.Xaml_a15c8b48}" HorizontalAlignment="Left"
               HighlightChecked="True" />
         </DockPanel>
 
         <DockPanel>
           <Label Content="{x:Static g:AppStrings.Xaml_8ec4a68c}" Width="200" DockPanel.Dock="Left" />
-          <mui:LabeledToggleButton LabelChecked="State: On" LabelUnchecked="State: Off" HorizontalAlignment="Left" IsChecked="True" />
+          <mui:LabeledToggleButton LabelChecked="{x:Static g:AppStrings.Xaml_08d82a22}" LabelUnchecked="{x:Static g:AppStrings.Xaml_a15c8b48}" HorizontalAlignment="Left" IsChecked="True" />
         </DockPanel>
 
         <DockPanel>
           <Label Content="{x:Static g:AppStrings.Xaml_fe4f2d6e}" Width="200" DockPanel.Dock="Left" />
-          <mui:LabeledToggleButton LabelChecked="State: On" LabelUnchecked="State: Off" HorizontalAlignment="Stretch" />
+          <mui:LabeledToggleButton LabelChecked="{x:Static g:AppStrings.Xaml_08d82a22}" LabelUnchecked="{x:Static g:AppStrings.Xaml_a15c8b48}" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>

@@ -90,7 +90,7 @@
 
         <StackPanel Margin="20 8">
           <c:PropertiesGrid Columns="1" HorizontalSpacing="4" VerticalSpacing="4" Margin="0 8 0 0" LabelPadding="0 1 0 0" LabelWidth="160">
-            <mui:BooleanSwitch c:PropertiesGrid.Label="Install in one click:" Value="{Binding CupUpdateInformation.IsToUpdateManually}">
+            <mui:BooleanSwitch c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_b9b9293f}" Value="{Binding CupUpdateInformation.IsToUpdateManually}">
               <mui:BooleanSwitch.True>
                 <TextBlock Foreground="{DynamicResource Error}" Text="{x:Static mui:UiStrings.No}" FontWeight="Bold" />
               </mui:BooleanSwitch.True>
@@ -98,12 +98,12 @@
                 <TextBlock Foreground="{DynamicResource Go}" Text="{x:Static mui:UiStrings.Yes}" FontWeight="Bold" />
               </mui:BooleanSwitch.False>
             </mui:BooleanSwitch>
-            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="New version:" Text="{Binding CupUpdateInformation.Version}" Placeholder="Not set" />
-            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Installed version:" Text="{Binding Version}" Placeholder="Not set" />
+            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_131d1b1c}" Text="{Binding CupUpdateInformation.Version}" Placeholder="{x:Static g:AppStrings.Xaml_93039e60}" />
+            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_8e093bc4}" Text="{Binding Version}" Placeholder="{x:Static g:AppStrings.Xaml_93039e60}" />
           </c:PropertiesGrid>
           <DockPanel Margin="0 4 0 0">
             <Label Content="{x:Static g:AppStrings.Xaml_0e5d0292}" Margin="0 1 0 0" Width="160" VerticalAlignment="Top" />
-            <mui:PlaceholderTextBlock Text="{Binding CupUpdateInformation.Changelog}" Placeholder="Not set" MaxHeight="60" />
+            <mui:PlaceholderTextBlock Text="{Binding CupUpdateInformation.Changelog}" Placeholder="{x:Static g:AppStrings.Xaml_93039e60}" MaxHeight="60" />
           </DockPanel>
         </StackPanel>
 

@@ -734,4 +734,7 @@
   <data name="Code_705d9609" xml:space="preserve">
       <value>Can’t open link</value>
   </data>
+  <data name="Xaml_d519446f" xml:space="preserve">
+      <value>Errors: {0}</value>
+  </data>
 </root>

@@ -13,8 +13,8 @@
       <!-- ReSharper disable Xaml.BindingWithContextNotResolved -->
       <mui:SpacingUniformGrid x:Key="UploaderCredentials.MegaUploader" HorizontalSpacing="4" Rows="1" d:DataContext="{d:DesignInstance h:MegaUploader}"
           DataContext="{Binding SelectedUploader}">
-        <mui:BetterTextBox Text="{Binding UserEmail}" Placeholder="E-mail" />
-        <mui:ProperPasswordBox Password="{Binding UserPassword}" Placeholder="Password" />
+        <mui:BetterTextBox Text="{Binding UserEmail}" Placeholder="{x:Static g:ControlsStrings.Xaml_0d01e2e8}" />
+        <mui:ProperPasswordBox Password="{Binding UserPassword}" Placeholder="{x:Static g:ControlsStrings.Xaml_8be3c943}" />
       </mui:SpacingUniformGrid>
 
       <mui:SpacingUniformGrid x:Key="UploaderSettings.DropboxUploader" HorizontalSpacing="4" Rows="1" d:DataContext="{d:DesignInstance h:DropboxUploader}"

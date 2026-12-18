@@ -396,7 +396,7 @@ namespace AcManager.Tools.Helpers.Tyres {
 
         [ItemCanBeNull]
         public static async Task<List<TyresEntry>> GetList(string filter) {
-            using (var waiting = new WaitingDialog("Getting a list of tyres…")) {
+            using (var waiting = new WaitingDialog(ToolsStrings.Code_4e976230)) {
                 return await GetList(filter, waiting, waiting.CancellationToken);
             }
         }

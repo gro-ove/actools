@@ -199,7 +199,7 @@ namespace AcManager.CustomShowroom {
             private void Initialize() {
                 _finished = false;
 
-                _waiting = _progress != null ? null : new WaitingDialog { CancellationText = "Stop" };
+                _waiting = _progress != null ? null : new WaitingDialog { CancellationText = AppStrings.Drive_OnlineServer_Stop };
                 progressReport = _progress ?? _waiting;
                 if (_progress == null) {
                     _cancellationToken = _waiting?.CancellationToken ?? default(CancellationToken);

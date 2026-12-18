@@ -314,7 +314,7 @@
                                 CommandParameter="/Pages/About/ImportantTipsPage.xaml?Key=autoClickdownloadButtons" />
                           </DockPanel>
                         </Label>
-                        <mui:BetterComboBox Text="{Binding AutoDownloadRule, UpdateSourceTrigger=PropertyChanged}" Placeholder="None"
+                        <mui:BetterComboBox Text="{Binding AutoDownloadRule, UpdateSourceTrigger=PropertyChanged}" Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}"
                             ItemsSource="{Binding RuleSuggestions.Value}" TextWrapping="Wrap" AcceptsReturn="True" Height="80"
                             FontSize="{DynamicResource SmallFontSize}" />
                       </DockPanel>

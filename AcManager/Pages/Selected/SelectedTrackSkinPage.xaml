@@ -69,8 +69,8 @@
       <mui:TagsList ItemsSource="{Binding SelectedObject.Categories}" SuggestionsSource="{x:Static t:SuggestionLists.TrackSkinCategoriesListView}" />
 
       <c:PropertiesGrid Columns="2" Margin="0 8 0 8">
-        <mui:BetterTextBox c:PropertiesGrid.Label="Priority:" Text="{Binding SelectedObject.Priority, TargetNullValue=''}" Mode="Integer"
-            Style="{StaticResource Borderless}" Placeholder="Normal" />
+        <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.AcObject_PriorityLabel}" Text="{Binding SelectedObject.Priority, TargetNullValue=''}" Mode="Integer"
+            Style="{StaticResource Borderless}" Placeholder="{x:Static g:AppStrings.Xaml_45e118d0}" />
 
         <mui:Cell ToolTip="{x:Static c:ControlsStrings.AcObject_Author_Tooltip}" mui:ContextMenuAdvancement.PropagateToChildren="True">
           <c:PropertiesGrid.Label>
@@ -93,7 +93,7 @@
 
       <TextBlock Text="{x:Static g:AppStrings.TrackStateEditor_Description}" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
       <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap" Height="200"
-          Placeholder="None" />
+          Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
     </StackPanel>
   </ac:AcObjectBase>
 </sel:SelectedAcJsonObjectPage>

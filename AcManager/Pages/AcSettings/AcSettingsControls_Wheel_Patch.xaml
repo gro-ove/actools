@@ -89,7 +89,7 @@
 
           <DockPanel Grid.Column="4">
             <mui:LabeledToggleButton IsChecked="{Binding HoldMode}" Visibility="{Binding CanBeHeld, Converter={StaticResource BooleanToVisibilityConverter}}"
-                Margin="4 0 0 0" DockPanel.Dock="Right" LabelChecked="Hold" LabelUnchecked="Toggle" Width="80">
+                Margin="4 0 0 0" DockPanel.Dock="Right" LabelChecked="{x:Static g:AppStrings.Xaml_3bd32832}" LabelUnchecked="{x:Static g:AppStrings.Xaml_d5e14b06}" Width="80">
               <mui:LabeledToggleButton.ToolTip>
                 <TextBlock
                     Text="{Binding WheelButton.DisplayName, Converter={StaticResource ToSentenceMemberConverter}, StringFormat='{}With hold mode, {0} will be active while button is held down'}" />

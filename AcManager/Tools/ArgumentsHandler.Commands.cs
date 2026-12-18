@@ -344,10 +344,10 @@ namespace AcManager.Tools {
                     Toast.Show(AppStrings.Code_bf215b88, data.Length == 1 ? AppStrings.Code_10f356b0 : AppStrings.Code_f2c02e33);
                     return ArgumentHandleResult.Successful;
                 case 1:
-                    Toast.Show("Imported", AppStrings.Code_f6d4b990);
+                    Toast.Show(AppStrings.Code_434eb26f, AppStrings.Code_f6d4b990);
                     return ArgumentHandleResult.Successful;
                 default:
-                    Toast.Show("Imported", $"Added {PluralizingConverter.PluralizeExt(result.Value, @"{0} website")}");
+                    Toast.Show(AppStrings.Code_434eb26f, $"Added {PluralizingConverter.PluralizeExt(result.Value, @"{0} website")}");
                     return ArgumentHandleResult.Successful;
             }
         }
@@ -422,7 +422,7 @@ namespace AcManager.Tools {
                 return ArgumentHandleResult.Failed;
             }
             
-            using (var waiting = new WaitingDialog("Installing CSP…")) {
+            using (var waiting = new WaitingDialog(AppStrings.Code_54acd1e0)) {
                 var versions = await PatchVersionInfo.GetPatchManifestAsync(null, waiting.CancellationToken);
                 if (waiting.CancellationToken.IsCancellationRequested) return ArgumentHandleResult.Failed;
 
@@ -472,7 +472,7 @@ namespace AcManager.Tools {
                     "CSP Installation", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                 return ArgumentHandleResult.Failed;
             }
-            using (var waiting = new WaitingDialog("Installing CSP preview…")) {
+            using (var waiting = new WaitingDialog(AppStrings.Code_1895d980)) {
                 PatchVersionInfo.RegisterPreviewBuild(build, version, url);
                 var versions = await PatchVersionInfo.GetPatchManifestAsync(null, waiting.CancellationToken);
                 if (waiting.CancellationToken.IsCancellationRequested) return ArgumentHandleResult.Failed;

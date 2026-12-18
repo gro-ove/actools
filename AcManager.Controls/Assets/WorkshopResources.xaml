@@ -40,7 +40,7 @@
           </DockPanel>-->
           <DockPanel>
             <TextBlock Text="{x:Static c:ControlsStrings.Xaml_be81ab98}" Width="80" Style="{StaticResource Label}" />
-            <mui:ProperPasswordBox Placeholder="Empty"
+            <mui:ProperPasswordBox Placeholder="{x:Static c:ControlsStrings.Xaml_3159fe42}"
                 Password="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=mui:SpacingStackPanel, AncestorLevel=2}}" />
           </DockPanel>
         </mui:SpacingStackPanel>
@@ -176,7 +176,7 @@
   <DataTemplate x:Key="WorkshopCommentForm" DataType="{x:Type data:WorkshopCommentsGroupModel}">
     <DockPanel>
       <mui:AsyncButton Command="{Binding SendCommentCommand}" Content="{x:Static c:ControlsStrings.Xaml_9bc2575c}" DockPanel.Dock="Right" Margin="4 0 0 0" />
-      <mui:BetterTextBox IsEnabled="{Binding CommentEditable}" Text="{Binding CommentText, UpdateSourceTrigger=PropertyChanged}" Placeholder="Write comment…" />
+      <mui:BetterTextBox IsEnabled="{Binding CommentEditable}" Text="{Binding CommentText, UpdateSourceTrigger=PropertyChanged}" Placeholder="{x:Static c:ControlsStrings.Xaml_b3eeb716}" />
     </DockPanel>
   </DataTemplate>
 
@@ -197,7 +197,7 @@
                 IsChecked="{Binding ReportWith, Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}" />
           </ContextMenu>
         </mui:ContextMenuButton>
-        <mui:PlaceholderTextBlock Text="{Binding UserInfo.Value.Username}" Placeholder="Username" FontWeight="Bold" />
+        <mui:PlaceholderTextBlock Text="{Binding UserInfo.Value.Username}" Placeholder="{x:Static c:ControlsStrings.Xaml_84c29015}" FontWeight="Bold" />
         <TextBlock Text="{Binding Date}" Margin="8 0 0 0" Foreground="{DynamicResource WindowTextReadOnly}" FontSize="{DynamicResource SmallFontSize}"
             VerticalAlignment="Bottom" />
       </DockPanel>
@@ -459,11 +459,11 @@
             </mui:SpacingUniformGrid>
 
             <c:PropertiesGrid Columns="1" VerticalSpacing="4" Margin="0 0 0 20" LabelWidth="140">
-              <TextBlock c:PropertiesGrid.Label="Version:" Text="{Binding Version}" />
-              <TextBlock c:PropertiesGrid.Label="Posted:" Text="{Binding DisplayReleaseDate}" />
-              <TextBlock c:PropertiesGrid.Label="Updated:" Text="{Binding DisplayLastDate}" />
+              <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.AcObject_VersionLabel}" Text="{Binding Version}" />
+              <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_63ea79cb}" Text="{Binding DisplayReleaseDate}" />
+              <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_702cad2f}" Text="{Binding DisplayLastDate}" />
 
-              <DockPanel c:PropertiesGrid.Label="Change notes:">
+              <DockPanel c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_1ecc73c8}">
                 <Button Padding="4" DockPanel.Dock="Right" Margin="4 -4 0 -4" Visibility="Hidden" VerticalAlignment="Center">
                   <Path Width="8" Height="8" Fill="{Binding Foreground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Button}}" Stretch="Fill"
                       VerticalAlignment="Center" HorizontalAlignment="Center" Data="{StaticResource ListSelectIconData}" />
@@ -473,8 +473,8 @@
             </c:PropertiesGrid>
 
             <!--<c:PropertiesGrid Columns="1" VerticalSpacing="4" Margin="0 0 0 20" LabelWidth="140">
-              <TextBlock c:PropertiesGrid.Label="Skins:" Text="{Binding Skins.Count}" />
-              <TextBlock c:PropertiesGrid.Label="Setups:" Text="0" />
+              <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_3b081a28}" Text="{Binding Skins.Count}" />
+              <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_0bbe5c82}" Text="0" />
             </c:PropertiesGrid>-->
 
             <mui:SpacingStackPanel Spacing="4" Margin="0 0 0 20">
@@ -504,9 +504,9 @@
             </mui:SpacingStackPanel>
 
             <c:PropertiesGrid Columns="1" VerticalSpacing="4" Margin="0 0 0 20" LabelWidth="140">
-              <TextBlock c:PropertiesGrid.Label="Downloads:" Text="0" />
-              <TextBlock c:PropertiesGrid.Label="Favourites:" Text="0" />
-              <c:RatingBar c:PropertiesGrid.Label="Rating:" Rating="3.5" HorizontalAlignment="Left" />
+              <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_b7f6d94f}" Text="0" />
+              <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_b5114c3b}" Text="0" />
+              <c:RatingBar c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Common_Rating}" Rating="3.5" HorizontalAlignment="Left" />
             </c:PropertiesGrid>
           </StackPanel>
         </Grid>
@@ -557,7 +557,7 @@
                   <mui:BetterTextBox Style="{StaticResource Borderless}" Margin="8 2 2 0" Text="{Binding UserInfo.Value.Username, Mode=OneWay}"
                       Foreground="{DynamicResource ButtonText}" DockPanel.Dock="Top" IsReadOnly="True" FontSize="{DynamicResource SmallFontSize}" />
                   <mui:BetterTextBox Style="{StaticResource Borderless}" Margin="8 0 2 2" Text="{Binding Role}" Foreground="{DynamicResource ButtonText}"
-                      Placeholder="Role" FontSize="{DynamicResource SmallFontSize}" Width="80" />
+                      Placeholder="{x:Static c:ControlsStrings.Xaml_c3f104d1}" FontSize="{DynamicResource SmallFontSize}" Width="80" />
                 </DockPanel>
               </Border>
             </DataTemplate>
@@ -582,7 +582,7 @@
                   Text="{Binding AuthorizedAs.Username, Source={x:Static ws:WorkshopHolder.Model}, Mode=OneWay}" Foreground="{DynamicResource ButtonText}"
                   DockPanel.Dock="Top" FontSize="{DynamicResource SmallFontSize}" />
               <mui:BetterTextBox Style="{StaticResource Borderless}" Margin="8 0 8 2" Text="{Binding UserRole}" Foreground="{DynamicResource ButtonText}"
-                  Placeholder="Role" FontSize="{DynamicResource SmallFontSize}" Width="80" />
+                  Placeholder="{x:Static c:ControlsStrings.Xaml_c3f104d1}" FontSize="{DynamicResource SmallFontSize}" Width="80" />
             </DockPanel>
           </Border>
           <CollectionContainer Collection="{Binding Source={StaticResource Rounds}}" />

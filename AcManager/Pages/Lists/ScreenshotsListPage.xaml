@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:lists="clr-namespace:AcManager.Pages.Lists" xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d" FocusVisualStyle="{x:Null}"
-    d:DataContext="{d:DesignInstance lists:ScreenshotsListPage+ViewModel}">
+    d:DataContext="{d:DesignInstance lists:ScreenshotsListPage+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <Grid Style="{StaticResource ContentRootWithPadding}">
     <ListBox ItemsSource="{Binding Screenshots}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
         ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True">
@@ -18,9 +18,9 @@
               PreviewMouseRightButtonUp="OnContextMenu">
             <mui:Cell.ToolTip>
               <c:PropertiesGrid LabelWidth="60" Columns="1">
-                <TextBlock c:PropertiesGrid.Label="Name:" Text="{Binding DisplayName}" />
-                <TextBlock c:PropertiesGrid.Label="Date:" Text="{Binding LastWriteTime}" />
-                <TextBlock c:PropertiesGrid.Label="Size:" Text="{Binding Size, Converter={StaticResource FileSizeConverter}}" />
+                <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Settings_Drive_NameLabel}" Text="{Binding DisplayName}" />
+                <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.AcObject_DateLabel}" Text="{Binding LastWriteTime}" />
+                <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.AcObject_SizeLabel}" Text="{Binding Size, Converter={StaticResource FileSizeConverter}}" />
               </c:PropertiesGrid>
             </mui:Cell.ToolTip>
             <mui:BetterImage Filename="{Binding Filename}" Width="192" Background="{DynamicResource ThumbnailBackground}" ClearOnChange="True" />

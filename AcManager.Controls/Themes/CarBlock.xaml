@@ -28,14 +28,14 @@
               <StackPanel DockPanel.Dock="Right" Margin="20 0 0 0" Width="240"
                   Visibility="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=DockPanel}, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter=640}">
                 <c:PropertiesGrid Columns="1" LabelPadding="0 1 0 0" LabelWidth="100" VerticalSpacing="4">
-                  <c:RatingBar c:PropertiesGrid.Label="Rating:" Rating="{Binding Rating}" HorizontalAlignment="Left" />
-                  <c:NotesBlock c:PropertiesGrid.Label="Notes:" AcObject="{Binding}" />
-                  <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Total driven:" Placeholder="…"
+                  <c:RatingBar c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Common_Rating}" Rating="{Binding Rating}" HorizontalAlignment="Left" />
+                  <c:NotesBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_9c3befe7}" AcObject="{Binding}" />
+                  <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_338823e7}" Placeholder="…"
                       Text="{Binding TotalDrivenDistanceKm, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.DistanceFormat}}" />
-                  <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Speed achieved:" Placeholder="…"
+                  <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_d3a36bca}" Placeholder="…"
                       Text="{Binding MaxSpeedAchieved, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}"
                       Visibility="{Binding MaxSpeedAchieved, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}" />
-                  <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Steer lock:" Placeholder="…" Text="{Binding SteerLock, StringFormat='{}{0:F0}°'}"
+                  <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_734f8b6d}" Placeholder="…" Text="{Binding SteerLock, StringFormat='{}{0:F0}°'}"
                       Visibility="{Binding DisplaySteerLock, Converter={StaticResource BooleanToVisibilityConverter}, Source={x:Static t:SettingsHolder.Content}}" />
                 </c:PropertiesGrid>
                 <c:BestLapsList CarId="{Binding Id}" Margin="0 7 0 0" Limit="10" />
@@ -150,14 +150,14 @@
                     <StackPanel DockPanel.Dock="Right" Margin="20 0 0 0" Width="240"
                         Visibility="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=DockPanel}, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter=640}">
                       <c:PropertiesGrid Columns="1" LabelPadding="0 1 0 0" LabelWidth="100" VerticalSpacing="4">
-                        <c:RatingBar c:PropertiesGrid.Label="Rating:" Rating="{Binding Rating}" HorizontalAlignment="Left" />
-                        <c:NotesBlock AcObject="{Binding}" c:PropertiesGrid.Label="Notes:" />
-                        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Total driven:" Placeholder="…"
+                        <c:RatingBar c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Common_Rating}" Rating="{Binding Rating}" HorizontalAlignment="Left" />
+                        <c:NotesBlock AcObject="{Binding}" c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_9c3befe7}" />
+                        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_338823e7}" Placeholder="…"
                             Text="{Binding TotalDrivenDistanceKm, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.DistanceFormat}}" />
-                        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Speed achieved:" Placeholder="…"
+                        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_d3a36bca}" Placeholder="…"
                             Text="{Binding MaxSpeedAchieved, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}"
                             Visibility="{Binding MaxSpeedAchieved, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}" />
-                        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Steer lock:" Placeholder="…" Text="{Binding SteerLock, StringFormat='{}{0:F0}°'}"
+                        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_734f8b6d}" Placeholder="…" Text="{Binding SteerLock, StringFormat='{}{0:F0}°'}"
                             Visibility="{Binding DisplaySteerLock, Converter={StaticResource BooleanToVisibilityConverter}, Source={x:Static t:SettingsHolder.Content}}" />
                       </c:PropertiesGrid>
                       <c:BestLapsList CarId="{Binding Id}" Margin="0 7 0 0" Limit="10" />

@@ -15,7 +15,7 @@
   <StackPanel>
     <!--<DockPanel Margin="0 8 0 0">
       <Label Content="{x:Static c:ControlsStrings.Xaml_b9b9293f}" Margin="0 1 0 0" Width="160" VerticalAlignment="Top" />
-      <mui:BooleanSwitch c:PropertiesGrid.Label="Install in one click:" Value="{Binding CupObject.CupUpdateInformation.IsLimited}">
+      <mui:BooleanSwitch c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_b9b9293f}" Value="{Binding CupObject.CupUpdateInformation.IsLimited}">
         <mui:BooleanSwitch.True>
           <TextBlock Foreground="{DynamicResource Error}" Text="{x:Static mui:UiStrings.No}" FontWeight="Bold" />
         </mui:BooleanSwitch.True>
@@ -27,7 +27,7 @@
 
     <c:PropertiesGrid Columns="1" HorizontalSpacing="12" VerticalSpacing="4" Margin="0 0 0 0" LabelPadding="0 1 0 0" LabelWidth="180"
         DataContext="{Binding CupObject}">
-      <mui:BooleanSwitch c:PropertiesGrid.Label="Install in one click:" Value="{Binding CupUpdateInformation.IsToUpdateManually}">
+      <mui:BooleanSwitch c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_b9b9293f}" Value="{Binding CupUpdateInformation.IsToUpdateManually}">
         <mui:BooleanSwitch.True>
           <TextBlock Foreground="{DynamicResource Error}" Text="{x:Static mui:UiStrings.No}" FontWeight="Bold" />
         </mui:BooleanSwitch.True>
@@ -35,9 +35,9 @@
           <TextBlock Foreground="{DynamicResource Go}" Text="{x:Static mui:UiStrings.Yes}" FontWeight="Bold" />
         </mui:BooleanSwitch.False>
       </mui:BooleanSwitch>
-      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="New version:" Text="{Binding CupUpdateInformation.Version}" Placeholder="Not set" />
-      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Installed version:" Text="{Binding Version}" Placeholder="Not set" />
-      <mui:BooleanSwitch c:PropertiesGrid.Label="Prefer clean installation:" Value="{Binding CupUpdateInformation.PreferCleanInstallation}">
+      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_131d1b1c}" Text="{Binding CupUpdateInformation.Version}" Placeholder="{x:Static c:ControlsStrings.Xaml_93039e60}" />
+      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_8e093bc4}" Text="{Binding Version}" Placeholder="{x:Static c:ControlsStrings.Xaml_93039e60}" />
+      <mui:BooleanSwitch c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_2726c8f1}" Value="{Binding CupUpdateInformation.PreferCleanInstallation}">
         <mui:BooleanSwitch.True>
           <TextBlock Text="{x:Static mui:UiStrings.No}" />
         </mui:BooleanSwitch.True>
@@ -45,21 +45,21 @@
           <TextBlock Text="{x:Static mui:UiStrings.Yes}" />
         </mui:BooleanSwitch.False>
       </mui:BooleanSwitch>
-      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Name:" Text="{Binding CupUpdateInformation.Name}" Placeholder="Not set" />
-      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Made by:" Text="{Binding CupUpdateInformation.Author}" Placeholder="Not set" />
-      <mui:PathTrimmingTextBlock c:PropertiesGrid.Label="More information at:" Text="{Binding CupUpdateInformation.InformationUrl}" Placeholder="Not set"
+      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.CustomShowroom_Selected_NameLabel}" Text="{Binding CupUpdateInformation.Name}" Placeholder="{x:Static c:ControlsStrings.Xaml_93039e60}" />
+      <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_e1be34d7}" Text="{Binding CupUpdateInformation.Author}" Placeholder="{x:Static c:ControlsStrings.Xaml_93039e60}" />
+      <mui:PathTrimmingTextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_3028ef5d}" Text="{Binding CupUpdateInformation.InformationUrl}" Placeholder="{x:Static c:ControlsStrings.Xaml_93039e60}"
           Style="{StaticResource RichTextBox.Hyperlink}" MouseLeftButtonUp="OnHyperlinkMouseUp" MouseLeftButtonDown="OnHyperlinkMouseDown"
           SelectionChanged="OnHyperlinkMouseSelection" />
     </c:PropertiesGrid>
 
     <DockPanel Margin="0 4 0 0">
       <Label Content="{x:Static c:ControlsStrings.Xaml_ac0d4b0d}" Margin="0 1 0 0" Width="180" VerticalAlignment="Top" />
-      <mui:PlaceholderTextBlock Text="{Binding DisplayAlternativeIds}" Placeholder="None" MaxHeight="60" />
+      <mui:PlaceholderTextBlock Text="{Binding DisplayAlternativeIds}" Placeholder="{x:Static c:ControlsStrings.Xaml_6eef6648}" MaxHeight="60" />
     </DockPanel>
 
     <DockPanel Margin="0 4 0 0">
       <Label Content="{x:Static c:ControlsStrings.Xaml_0e5d0292}" Margin="0 1 0 0" Width="180" VerticalAlignment="Top" />
-      <mui:PlaceholderTextBlock Text="{Binding CupObject.CupUpdateInformation.Changelog}" Placeholder="Not set" MaxHeight="60" />
+      <mui:PlaceholderTextBlock Text="{Binding CupObject.CupUpdateInformation.Changelog}" Placeholder="{x:Static c:ControlsStrings.Xaml_93039e60}" MaxHeight="60" />
     </DockPanel>
   </StackPanel>
 </mui:ModernDialog>

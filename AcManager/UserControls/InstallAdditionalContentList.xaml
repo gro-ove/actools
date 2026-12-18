@@ -338,7 +338,7 @@
 
             <CheckBox d:DataContext="{d:DesignInstance t:TrackContentEntry}" IsChecked="{Binding KeepExistingSharedModels}"
                 Visibility="{Binding SharedModelsOverlap, FallbackValue={x:Null}, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0 4 0 0">
-              <Label Content="{Binding DisplayOverlappedModels}" ContentStringFormat="{}Keep existing shared models: {0}">
+              <Label Content="{Binding DisplayOverlappedModels}" ContentStringFormat="{x:Static g:AppStrings.Xaml_744a5e0c}">
                 <Label.ToolTip>
                   <TextBlock MaxWidth="320" TextWrapping="Wrap"
                       Text="{x:Static g:AppStrings.Xaml_5bd20f85}" />

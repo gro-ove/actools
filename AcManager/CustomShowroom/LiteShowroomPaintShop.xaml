@@ -421,8 +421,8 @@
         </mui:BooleanSwitch.False>
       </mui:BooleanSwitch>
     </DockPanel>
-    <mui:LabeledToggleButton DockPanel.Dock="Bottom" IsChecked="{Binding SaveAsNewSkin}" HighlightChecked="False" LabelChecked="Save as new"
-        LabelUnchecked="Modify current" Margin="0 20 0 0" />
+    <mui:LabeledToggleButton DockPanel.Dock="Bottom" IsChecked="{Binding SaveAsNewSkin}" HighlightChecked="False" LabelChecked="{x:Static g:AppStrings.Xaml_ae54c19e}"
+        LabelUnchecked="{x:Static g:AppStrings.Xaml_7b89b56a}" Margin="0 20 0 0" />
 
     <!--<mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0 20 0 0" DockPanel.Dock="Bottom">
       <Button Command="{Binding SkinSaveChangesCommand}" Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadowsSize_Save}" Padding="0 3 0 5" />

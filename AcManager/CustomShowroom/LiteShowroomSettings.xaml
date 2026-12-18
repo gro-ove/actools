@@ -539,7 +539,7 @@
                       Data="F1 M 54.25,34L 42,34L 42,21.75L 46,17.75L 46,26.75L 54,18.75L 57.25,22L 49.25,30L 58.25,30L 54.25,34 Z M 34,21.75L 34,34L 21.75,34L 17.75,30L 26.75,30L 18.75,22L 22,18.75L 30,26.75L 30,17.75L 34,21.75 Z M 21.75,42L 34,42L 34,54.25L 30,58.25L 30,49.25L 22,57.25L 18.75,54L 26.75,46L 17.75,46L 21.75,42 Z M 42,54.25L 42,42L 54.25,42L 58.25,46L 49.25,46L 57.25,54L 54,57.25L 46,49.25L 46,58.25L 42,54.25 Z"
                       Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" />
                 </ToggleButton>
-                <mui:BetterTextBox Text="{Binding AttachedTo}" Placeholder="None" />
+                <mui:BetterTextBox Text="{Binding AttachedTo}" Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
               </DockPanel>
               <DockPanel Visibility="{Binding ActAsBrakeLight, Converter={StaticResource BooleanToVisibilityConverter}}"
                   ToolTip="{x:Static g:AppStrings.Xaml_8266d797}">

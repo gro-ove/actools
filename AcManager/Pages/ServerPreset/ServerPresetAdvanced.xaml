@@ -163,7 +163,7 @@
               VerticalAlignment="Top" />
           <mui:BooleanSwitch Value="{Binding SelectedObject.PluginEntries.Count, Converter={StaticResource MoreConverter}}">
             <mui:BooleanSwitch.False>
-              <mui:PlaceholderTextBlock Placeholder="None" />
+              <mui:PlaceholderTextBlock Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
             </mui:BooleanSwitch.False>
             <mui:BooleanSwitch.True>
               <ItemsControl ItemsSource="{Binding SelectedObject.PluginEntries}">
@@ -180,8 +180,8 @@
                         <ColumnDefinition Width="1*" />
                         <ColumnDefinition Width="Auto" />
                       </Grid.ColumnDefinitions>
-                      <mui:BetterTextBox Text="{Binding Address}" Placeholder="Address" />
-                      <mui:BetterTextBox Grid.Column="1" Text="{Binding UdpPort}" Placeholder="Local port" Mode="Integer" Minimum="1" Maximum="65535"
+                      <mui:BetterTextBox Text="{Binding Address}" Placeholder="{x:Static g:AppStrings.Xaml_d70f93df}" />
+                      <mui:BetterTextBox Grid.Column="1" Text="{Binding UdpPort}" Placeholder="{x:Static g:AppStrings.Xaml_cd09ff31}" Mode="Integer" Minimum="1" Maximum="65535"
                           Margin="4 0 0 0" />
                       <Button Grid.Column="2" Content="{x:Static g:AppStrings.Xaml_78752b4f}" Command="{Binding DeleteCommand}" Margin="4 0 0 0" VerticalAlignment="Top" />
                     </Grid>
@@ -209,7 +209,7 @@
 
               <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_c7102bdd}">
                 <Label Content="{x:Static g:AppStrings.AcSettings_Controls_Wheel_ForceFeedback_PostProcessingMode}" />
-                <mui:LabeledToggleButton LabelChecked="Fixed time" LabelUnchecked="Live time" IsChecked="{Binding UseFixedStartingTime}" />
+                <mui:LabeledToggleButton LabelChecked="{x:Static g:AppStrings.Xaml_40176a2e}" LabelUnchecked="{x:Static g:AppStrings.Xaml_c4452318}" IsChecked="{Binding UseFixedStartingTime}" />
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseFixedStartingTime, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -251,7 +251,7 @@
 
               <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_8c96d74f}">
                 <Label Content="{x:Static g:AppStrings.AcSettings_Controls_Wheel_ForceFeedback_PostProcessingMode}" />
-                <mui:LabeledToggleButton LabelChecked="Real conditions" LabelUnchecked="Randomized" IsChecked="{Binding UseRealConditions}" />
+                <mui:LabeledToggleButton LabelChecked="{x:Static g:AppStrings.Drive_RealConditions}" LabelUnchecked="{x:Static g:AppStrings.Xaml_3759c3de}" IsChecked="{Binding UseRealConditions}" />
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseRealConditions, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"

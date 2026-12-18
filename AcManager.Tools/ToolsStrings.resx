@@ -2360,4 +2360,25 @@ Would you like to pack it before starting the server? But don’t forget to shar
   <data name="Code_4580cde7" xml:space="preserve">
       <value>Disable read-only sources</value>
   </data>
+  <data name="Code_4e976230" xml:space="preserve">
+      <value>Getting a list of tyres…</value>
+  </data>
+  <data name="Code_45f98af5" xml:space="preserve">
+      <value>Careful now</value>
+  </data>
+  <data name="Code_aed3b8c6" xml:space="preserve">
+      <value>Verified</value>
+  </data>
+  <data name="Code_e63ab237" xml:space="preserve">
+      <value>Failed to register server to the lobby</value>
+  </data>
+  <data name="Code_4414e812" xml:space="preserve">
+      <value>Failed to start a server</value>
+  </data>
+  <data name="ControlsSettings_ForcingModifier" xml:space="preserve">
+      <value>Forcing modifier</value>
+  </data>
+  <data name="ControlsSettings_ForcedThrottle" xml:space="preserve">
+      <value>Forced throttle</value>
+  </data>
 </root>

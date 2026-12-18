@@ -553,11 +553,11 @@ namespace AcManager.Pages.Miscellaneous {
                 e.Handled = true;
                 var c = new ContextMenu();
                 if (item.JoinOnlineServerCommand.CanExecute()) {
-                    c.AddItem("Join online", item.JoinOnlineServerCommand).AddSeparator();
+                    c.AddItem(AppStrings.Code_14874add, item.JoinOnlineServerCommand).AddSeparator();
                 }
 
-                c.AddItem("Setup race", item.SetupRaceCommand)
-                        .AddItem("Start race", item.StartRaceCommand, style: TryFindResource("GoMenuItem") as Style)
+                c.AddItem(AppStrings.Code_f653c7d8, item.SetupRaceCommand)
+                        .AddItem(AppStrings.Code_ae4da5b7, item.StartRaceCommand, style: TryFindResource("GoMenuItem") as Style)
                         .IsOpen = true;
             }
         }

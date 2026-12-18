@@ -375,7 +375,7 @@ namespace AcManager.CustomShowroom {
                         throw new InformativeException("Can’t change texture", "Texture with that name not found.");
                     }
 
-                    using (new WaitingDialog("Changing…")) {
+                    using (new WaitingDialog(AppStrings.Code_a6eb2aeb)) {
                         var usedElsewhere = _kn5.Materials.Values.ApartFrom(material).Any(m =>
                                 m.TextureMappings.Any(slot => string.Equals(slot.Texture, TextureName, StringComparison.OrdinalIgnoreCase)));
 

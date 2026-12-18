@@ -46,33 +46,33 @@
       </DataTemplate>
 
       <DataTemplate x:Key="Detailed.GuidDataTemplate" DataType="{x:Type t:ServerPresetDriverEntry}">
-        <mui:BetterTextBox x:Name="TextBox" Text="{Binding Guid, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="Any"
+        <mui:BetterTextBox x:Name="TextBox" Text="{Binding Guid, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static g:AppStrings.Xaml_322444d3}"
             Style="{StaticResource Borderless.White}" />
       </DataTemplate>
 
       <DataTemplate x:Key="Detailed.NameDataTemplate" DataType="{x:Type t:ServerPresetDriverEntry}">
-        <mui:BetterTextBox x:Name="TextBox" Text="{Binding DriverName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="Client-defined"
+        <mui:BetterTextBox x:Name="TextBox" Text="{Binding DriverName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static g:AppStrings.Xaml_b5ed8723}"
             Style="{StaticResource Borderless.White}" />
       </DataTemplate>
 
       <DataTemplate x:Key="Detailed.NationalityDataTemplate" DataType="{x:Type t:ServerPresetDriverEntry}">
-        <mui:BetterTextBox x:Name="TextBox" Text="{Binding TeamName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="None"
+        <mui:BetterTextBox x:Name="TextBox" Text="{Binding TeamName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}"
             Style="{StaticResource Borderless.White}" />
       </DataTemplate>
 
       <DataTemplate x:Key="Detailed.BallastDataTemplate" DataType="{x:Type t:ServerPresetDriverEntry}">
         <DockPanel>
           <TextBlock DockPanel.Dock="Right" Text="{x:Static t:ToolsStrings.Common_KilogramsPostfix}" />
-          <mui:BetterTextBox x:Name="TextBox" Text="{Binding Ballast, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="None" Minimum="0" Maximum="100"
-              Mode="IntegerOrLabel" ModeLabel="None" Style="{StaticResource Borderless.White}" TextAlignment="Right" />
+          <mui:BetterTextBox x:Name="TextBox" Text="{Binding Ballast, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" Minimum="0" Maximum="100"
+              Mode="IntegerOrLabel" ModeLabel="{x:Static g:AppStrings.Xaml_6eef6648}" Style="{StaticResource Borderless.White}" TextAlignment="Right" />
         </DockPanel>
       </DataTemplate>
 
       <DataTemplate x:Key="Detailed.RestrictorDataTemplate" DataType="{x:Type t:ServerPresetDriverEntry}">
         <DockPanel>
           <TextBlock DockPanel.Dock="Right" Text="%" />
-          <mui:BetterTextBox x:Name="TextBox" Text="{Binding Restrictor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="None" Minimum="0"
-              Maximum="100" Mode="IntegerOrLabel" ModeLabel="None" Style="{StaticResource Borderless.White}" TextAlignment="Right" />
+          <mui:BetterTextBox x:Name="TextBox" Text="{Binding Restrictor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" Minimum="0"
+              Maximum="100" Mode="IntegerOrLabel" ModeLabel="{x:Static g:AppStrings.Xaml_6eef6648}" Style="{StaticResource Borderless.White}" TextAlignment="Right" />
         </DockPanel>
       </DataTemplate>
 
@@ -115,7 +115,7 @@
               </mui:SpacingStackPanel.ContextMenu>
               <mui:BetterTextBox Text="{Binding DriverName, ValidatesOnDataErrors=True}" Style="{StaticResource Borderless.White}" Placeholder="?" />
               <c:PropertiesGrid LabelWidth="60" TextBlock.FontSize="{DynamicResource SmallFontSize}" Height="32" Columns="1">
-                <mui:BetterTextBox c:PropertiesGrid.Label="Team:" Text="{Binding TeamName}" Style="{StaticResource Borderless.White.Small}" Placeholder="None" />
+                <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.AcObject_TeamLabel}" Text="{Binding TeamName}" Style="{StaticResource Borderless.White.Small}" Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
                 <mui:BetterTextBox c:PropertiesGrid.Label="GUID:" Text="{Binding Guid, ValidatesOnDataErrors=True}"
                     Style="{StaticResource Borderless.White.Small}" Placeholder="?" />
               </c:PropertiesGrid>

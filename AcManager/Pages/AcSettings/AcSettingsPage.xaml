@@ -12,12 +12,12 @@
         <mui:Link DisplayName="{x:Static g:AppStrings.AcSettings_Miscellaneous}" Source="/Pages/AcSettings/AcSettingsGeneral.xaml" />
         <mui:Link DisplayName="{x:Static g:AppStrings.AcSettings_System}" Source="/Pages/AcSettings/AcSettingsSystem.xaml" />
         <mui:Link DisplayName="{x:Static g:AppStrings.AcSettings_Apps}" Source="/Pages/AcSettings/AcSettingsPython.xaml" />
-        <mui:Link DisplayName="Python App Settings" Source="/Pages/Settings/PythonAppsSettings.xaml" />
-        <mui:Link DisplayName="App windows" Source="/Pages/AcSettings/AcSettingsPython_detailed.xaml" />
-        <mui:Link DisplayName="Chase camera" Source="/Pages/AcSettings/AcSettingsChaseCamera.xaml" />
-        <mui:Link DisplayName="Damage displayer" Source="/Pages/AcSettings/AcSettingsDamageDisplayer.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_66bd5f88}" Source="/Pages/Settings/PythonAppsSettings.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_5884fe2a}" Source="/Pages/AcSettings/AcSettingsPython_detailed.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_e8f3a32b}" Source="/Pages/AcSettings/AcSettingsChaseCamera.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_8a6c0dfa}" Source="/Pages/AcSettings/AcSettingsDamageDisplayer.xaml" />
         <mui:Link DisplayName="Fanatec" Source="/Pages/AcSettings/AcSettingsFanatec.xaml" IsNew="True" />
-        <mui:Link DisplayName="Presets per mode" Source="/Pages/AcSettings/PresetsPerMode.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_3d06efdb}" Source="/Pages/AcSettings/PresetsPerMode.xaml" />
       </mui:ModernTab.Links>
     </mui:ModernTab>
   </Grid>

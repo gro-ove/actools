@@ -40,11 +40,11 @@
               SelectedItem="{Binding AppAppearanceManager.SelectedTheme, Mode=TwoWay}" />
         </DockPanel>
         <c:PropertiesGrid Margin="156 0 0 0" Columns="1" LabelPadding="0 0 0 4" set:Search.Include="False">
-          <mui:BbCodeBlock c:PropertiesGrid.Label="Author:" DataContext="{DynamicResource Author}" Text="{Binding}" Margin="0 0 0 4"
+          <mui:BbCodeBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_844550ab}" DataContext="{DynamicResource Author}" Text="{Binding}" Margin="0 0 0 4"
               Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
-          <mui:BbCodeBlock c:PropertiesGrid.Label="Description:" DataContext="{DynamicResource Description}" Text="{Binding}" Margin="0 0 0 4"
+          <mui:BbCodeBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.TrackStateEditor_Description}" DataContext="{DynamicResource Description}" Text="{Binding}" Margin="0 0 0 4"
               Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
-          <mui:BbCodeBlock c:PropertiesGrid.Label="Version:" DataContext="{DynamicResource Version}" Text="{Binding}" Margin="0 0 0 4"
+          <mui:BbCodeBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_9f491270}" DataContext="{DynamicResource Version}" Text="{Binding}" Margin="0 0 0 4"
               Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
         </c:PropertiesGrid>
         <mui:BetterTextBox Text="{Binding AppAppearanceManager.ThemeError, Mode=OneWay}" Margin="156 0 0 8" FontWeight="Bold" set:Search.Include="False"

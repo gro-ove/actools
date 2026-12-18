@@ -140,9 +140,9 @@
             <ListBox.ItemTemplate>
               <DataTemplate DataType="{x:Type t:ThirdPartyOnlineSource}">
                 <StackPanel Margin="20 4">
-                  <mui:BetterTextBox Placeholder="Name" Text="{Binding DisplayName}" Style="{StaticResource Borderless.Small}"
+                  <mui:BetterTextBox Placeholder="{x:Static g:AppStrings.Settings_Sharing_HistoryTableName}" Text="{Binding DisplayName}" Style="{StaticResource Borderless.Small}"
                       TextChanged="OnUserLinkTextChanged" />
-                  <mui:BetterTextBox Placeholder="Description" Text="{Binding Description}" Style="{StaticResource Borderless}"
+                  <mui:BetterTextBox Placeholder="{x:Static g:AppStrings.Xaml_55f8ebc8}" Text="{Binding Description}" Style="{StaticResource Borderless}"
                       TextChanged="OnUserLinkTextChanged" />
                   <mui:BetterTextBox Text="{Binding Url, Mode=OneWay}" Style="{StaticResource TextBoxAsTextBlock.ReadOnly}" />
                 </StackPanel>

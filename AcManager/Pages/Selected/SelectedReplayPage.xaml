@@ -155,7 +155,7 @@
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <!--<mui:PlaceholderTextBlock c:PropertiesGrid.Label="Number of frames:" Text="{Binding SelectedObject.NumberOfFrames}" Placeholder="?">
+        <!--<mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_a8ccdc73}" Text="{Binding SelectedObject.NumberOfFrames}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
               <MenuItem Header="{x:Static g:AppStrings.Xaml_547a4bf8}" Command="{Binding FilterCommand}" CommandParameter="framesNumber" />
@@ -163,7 +163,7 @@
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>-->
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Recording quality"
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_0053789a}"
             Text="{Binding SelectedObject.RecordingQuality, StringFormat='{}{0} Hz', TargetNullValue={x:Null}}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
@@ -172,7 +172,7 @@
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Duration:" Text="{Binding SelectedObject.DisplayDuration}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_9693aeaa}" Text="{Binding SelectedObject.DisplayDuration}" Placeholder="?">
           <!--<TextBlock.ContextMenu>
             <ContextMenu>
               <MenuItem Header="{x:Static g:AppStrings.Xaml_eb5e6053}" Command="{Binding FilterCommand}" CommandParameter="duration" />
@@ -180,7 +180,7 @@
           </TextBlock.ContextMenu>-->
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Version:" Text="{Binding SelectedObject.Version}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_9f491270}" Text="{Binding SelectedObject.Version}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
               <MenuItem Header="{x:Static g:AppStrings.Xaml_213c4d54}" Command="{Binding FilterCommand}" CommandParameter="version" />
@@ -188,7 +188,7 @@
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Number of cars:" Text="{Binding SelectedObject.CarsNumber}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_f4f67dce}" Text="{Binding SelectedObject.CarsNumber}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
               <MenuItem Header="{x:Static g:AppStrings.Xaml_56e93634}" Command="{Binding FilterCommand}" CommandParameter="cars" />
@@ -196,7 +196,7 @@
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Time:" Text="{Binding SelectedObject.TimeRange}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Online_TimeLabel}" Text="{Binding SelectedObject.TimeRange}" Placeholder="?">
           <!--<TextBlock.ContextMenu>
             <ContextMenu>
               <MenuItem Header="{x:Static g:AppStrings.Xaml_3a037444}" Command="{Binding FilterCommand}" CommandParameter="time" />

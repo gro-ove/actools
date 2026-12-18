@@ -111,7 +111,7 @@
 
         <TextBlock Text="{x:Static g:AppStrings.Xaml_87506f2e}" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <mui:Switch Value="{Binding Povs.Count}" Margin="0 0 0 20" DockPanel.Dock="Top">
-          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="No POV inputs detected" />
+          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="{x:Static g:AppStrings.Xaml_399bf12f}" />
           <DataGrid ItemsSource="{Binding Povs}" Style="{StaticResource DataGrid.Lite}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
               ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Visible" VirtualizingStackPanel.CacheLength="1,1" Padding="8 0 0 0"
               Margin="-8 0 0 0" CanUserSortColumns="False" CellStyle="{StaticResource DataGridCell.Transparent}">
@@ -181,7 +181,7 @@
       <DockPanel Width="340">
         <TextBlock Text="{x:Static g:AppStrings.Xaml_58918afe}" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <mui:Switch Value="{Binding Buttons.Count}" Margin="0 0 0 42" DockPanel.Dock="Top">
-          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="No buttons detected" />
+          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="{x:Static g:AppStrings.Xaml_c5024f69}" />
 
           <DataGrid ItemsSource="{Binding Buttons}" Style="{StaticResource DataGrid.Lite}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
               ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Visible" VirtualizingStackPanel.CacheLength="1,1" Padding="8 0 0 0"

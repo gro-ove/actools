@@ -166,7 +166,7 @@
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.AiDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiLevel, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="Auto" Minimum="50" Maximum="100"
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiLevel, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_c614ba7c}" Minimum="50" Maximum="100"
         Mode="Integer" Style="{StaticResource Borderless.White}" />
     <DataTemplate.Triggers>
       <DataTrigger Binding="{Binding SpecialEntry}" Value="True">
@@ -176,7 +176,7 @@
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.AggressionDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiAggression, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="Auto" Minimum="0"
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiAggression, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_c614ba7c}" Minimum="0"
         Maximum="100" Mode="Integer" Style="{StaticResource Borderless.White}" />
     <DataTemplate.Triggers>
       <DataTrigger Binding="{Binding SpecialEntry}" Value="True">
@@ -186,13 +186,13 @@
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.BallastDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Ballast, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="None" Minimum="0" Maximum="100"
-        Mode="IntegerOrLabel" ModeLabel="None" Style="{StaticResource Borderless.White}" />
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Ballast, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" Minimum="0" Maximum="100"
+        Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}" Style="{StaticResource Borderless.White}" />
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.RestrictorDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Restrictor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="None" Minimum="0" Maximum="100"
-        Mode="IntegerOrLabel" ModeLabel="None" Style="{StaticResource Borderless.White}" />
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Restrictor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" Minimum="0" Maximum="100"
+        Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}" Style="{StaticResource Borderless.White}" />
   </DataTemplate>
 
   <mui:ContextMenuButton x:Key="AiLimitationButton" x:Shared="False" Padding="4" Margin="0 -4" VerticalAlignment="Center" DockPanel.Dock="Right"
@@ -359,13 +359,13 @@
             </DataGrid>
 
             <co:PropertiesGrid HorizontalSpacing="20" Grid.Row="1" Margin="0 8 0 0" Rows="1" LabelWidth="120" Columns="0" LabelPadding="0">
-              <mui:BetterTextBox x:Name="PART_PlayerBallast" co:PropertiesGrid.Label="Your ballast:"
-                  Text="{Binding Model.PlayerBallast, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="None"
-                  Placeholder="None" />
-              <mui:BetterTextBox x:Name="PART_PlayerRestrictor" co:PropertiesGrid.Label="Your restrictor:"
-                  Text="{Binding Model.PlayerRestrictor, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="None"
-                  Placeholder="None" />
-              <mui:HistoricalTextBox co:PropertiesGrid.Label="Random skins filter:"
+              <mui:BetterTextBox x:Name="PART_PlayerBallast" co:PropertiesGrid.Label="{x:Static co:ControlsStrings.Xaml_9c6f2744}"
+                  Text="{Binding Model.PlayerBallast, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}"
+                  Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" />
+              <mui:BetterTextBox x:Name="PART_PlayerRestrictor" co:PropertiesGrid.Label="{x:Static co:ControlsStrings.Xaml_36589254}"
+                  Text="{Binding Model.PlayerRestrictor, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}"
+                  Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" />
+              <mui:HistoricalTextBox co:PropertiesGrid.Label="{x:Static co:ControlsStrings.Xaml_1f647f3d}"
                   Text="{Binding Model.RandomSkinsFilter, RelativeSource={RelativeSource TemplatedParent}}" Placeholder="*" SaveKey="__randomSkinsFilters" />
               <CheckBox IsChecked="{Binding Model.SequentialSkins, RelativeSource={RelativeSource TemplatedParent}}" Margin="-120 -4 0 4"
                   ToolTip="{x:Static co:ControlsStrings.Xaml_ee20297a}">

@@ -129,7 +129,7 @@
         <Slider Minimum="1" Maximum="4" Value="{Binding Forms.SelectedDesktop}" TickFrequency="1" TickPlacement="BottomRight" />
       </DockPanel>
 
-      <Label Margin="0 0 0 8" Content="{x:Static g:AppStrings.AcSettings_Apps_FormsLabel}" ContentStringFormat="{}{0} (per desktop)" DockPanel.Dock="Top" />
+      <Label Margin="0 0 0 8" Content="{x:Static g:AppStrings.AcSettings_Apps_FormsLabel}" ContentStringFormat="{x:Static g:AppStrings.Xaml_b1e9a8ac}" DockPanel.Dock="Top" />
       <DataGrid x:Name="FormsDataGrid" ItemsSource="{Binding Forms.Entries, IsAsync=True}" Style="{StaticResource DataGrid.Lite}"
           ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Visible"
           VirtualizingStackPanel.CacheLength="1,1" mui:FancyScroll.InvertLocation="True" Padding="8 0 0 0" Margin="-8 0 0 0">

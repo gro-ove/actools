@@ -63,11 +63,11 @@
                   <DockPanel Margin="0">
                     <DockPanel.ToolTip>
                       <c:PropertiesGrid Columns="1" Margin="0 0 12 0">
-                        <TextBlock c:PropertiesGrid.Label="Average:"
+                        <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Main_FPS_Average}"
                             Text="{Binding Video.LastSessionPerformanceData.AverageFps, StringFormat='{}{0:F1} frames per second'}" />
-                        <TextBlock c:PropertiesGrid.Label="Minimum:"
+                        <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Main_FPS_Minimum}"
                             Text="{Binding Video.LastSessionPerformanceData.MinimumFps, StringFormat='{}{0:F1} frames per second', TargetNullValue='?'}" />
-                        <TextBlock c:PropertiesGrid.Label="Taken:"
+                        <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Main_FPS_Taken}"
                             Text="{Binding Video.LastSessionPerformanceData.SamplesTaken, Converter={StaticResource PluralizingConverter}, ConverterParameter='{}{0} sample'}" />
                       </c:PropertiesGrid>
                     </DockPanel.ToolTip>

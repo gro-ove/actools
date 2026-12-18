@@ -38,7 +38,7 @@
       <ProgressBar Maximum="{Binding WrappersList.Count}" Value="{Binding LoadedCount}" Margin="0 0 0 8" />
       <TextBlock>
         <TextBlock.Text>
-          <MultiBinding StringFormat="{}Loaded {1} out of {0}">
+          <MultiBinding StringFormat="{x:Static g:AppStrings.RaceGrid_LoadingProgress}">
             <Binding Path="WrappersList.Count" />
             <Binding Path="LoadedCount" />
           </MultiBinding>

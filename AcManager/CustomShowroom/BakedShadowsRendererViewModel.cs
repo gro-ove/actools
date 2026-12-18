@@ -301,7 +301,7 @@ namespace AcManager.CustomShowroom {
                     break;
             }
 
-            using (var waiting = new WaitingDialog(reportValue: "Rendering…") {
+            using (var waiting = new WaitingDialog(reportValue: AppStrings.Code_f388457e) {
                 Topmost = false,
                 ShowProgressBar = true
             }) {

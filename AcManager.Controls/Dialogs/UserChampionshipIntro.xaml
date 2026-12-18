@@ -90,9 +90,9 @@
           <TextBlock Text="{Binding UserChampionshipObject.Description}" TextWrapping="Wrap"
               Visibility="{Binding UserChampionshipObject.Description, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
           <c:PropertiesGrid>
-            <TextBlock c:PropertiesGrid.Label="Author:" Text="{Binding UserChampionshipObject.Author}" TextWrapping="Wrap"
+            <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.AcObject_AuthorLabel}" Text="{Binding UserChampionshipObject.Author}" TextWrapping="Wrap"
                 Visibility="{Binding UserChampionshipObject.Author, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
-            <TextBlock c:PropertiesGrid.Label="Difficulty:" Text="{Binding UserChampionshipObject.Difficulty}" TextWrapping="Wrap"
+            <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_e3c008bf}" Text="{Binding UserChampionshipObject.Difficulty}" TextWrapping="Wrap"
                 Visibility="{Binding UserChampionshipObject.Difficulty, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
           </c:PropertiesGrid>
         </mui:SpacingStackPanel>

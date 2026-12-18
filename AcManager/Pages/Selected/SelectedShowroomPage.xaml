@@ -129,7 +129,7 @@
         <!-- Description -->
         <TextBlock Text="{x:Static g:AppStrings.TrackStateEditor_Description}" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
         <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap"
-            Placeholder="None" />
+            Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
       </StackPanel>
     </StackPanel>
   </c:AcObjectBase>

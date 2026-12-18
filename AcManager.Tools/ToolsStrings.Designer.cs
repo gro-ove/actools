@@ -6702,5 +6702,68 @@ namespace AcManager.Tools {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Getting a list of tyres….
+        /// </summary>
+        public static string Code_4e976230 {
+            get {
+                return ResourceManager.GetString("Code_4e976230", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Careful now.
+        /// </summary>
+        public static string Code_45f98af5 {
+            get {
+                return ResourceManager.GetString("Code_45f98af5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verified.
+        /// </summary>
+        public static string Code_aed3b8c6 {
+            get {
+                return ResourceManager.GetString("Code_aed3b8c6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to register server to the lobby.
+        /// </summary>
+        public static string Code_e63ab237 {
+            get {
+                return ResourceManager.GetString("Code_e63ab237", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to start a server.
+        /// </summary>
+        public static string Code_4414e812 {
+            get {
+                return ResourceManager.GetString("Code_4414e812", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forcing modifier.
+        /// </summary>
+        public static string ControlsSettings_ForcingModifier {
+            get {
+                return ResourceManager.GetString("ControlsSettings_ForcingModifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forced throttle.
+        /// </summary>
+        public static string ControlsSettings_ForcedThrottle {
+            get {
+                return ResourceManager.GetString("ControlsSettings_ForcedThrottle", resourceCulture);
+            }
+        }
+        
     }
 }

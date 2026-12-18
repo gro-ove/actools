@@ -43,7 +43,7 @@
                 Command="{Binding HighlightDetailsCommand, RelativeSource={RelativeSource AncestorType=acsc:AcSettingsControls_Wheel_System}}"
                 CommandParameter="DetailsSecond">
               <Button.ToolTip>
-                <ToolTip Content="{Binding SystemButton.DisplayInvertCombination}" ContentStringFormat="{}Use {0} for inversion" />
+                <ToolTip Content="{Binding SystemButton.DisplayInvertCombination}" ContentStringFormat="{x:Static g:AppStrings.Xaml_7ef10a4e}" />
               </Button.ToolTip>
             </Button>
           </DockPanel>
@@ -214,7 +214,7 @@
 
             <DockPanel>
               <Label Content="{x:Static g:AppStrings.Xaml_b18a7de8}" />
-              <mui:PlaceholderTextBlock Placeholder="No apps found"
+              <mui:PlaceholderTextBlock Placeholder="{x:Static g:AppStrings.Xaml_e7dbe6bc}"
                   Visibility="{Binding AppsForOverlay.Count, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}" />
               <ListBox x:Name="EnabledAppsListBox" ItemsSource="{Binding AppsForOverlay}" SelectionMode="Multiple" Style="{StaticResource VirtualizingListBox}"
                   SelectionChanged="OnOverlayAppsListSelectionChanged" IsEnabled="{Binding Fullscreen, Source={x:Static acset:AcSettingsHolder.Video}}"

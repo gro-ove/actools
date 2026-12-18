@@ -1154,7 +1154,7 @@ Resulting LODs quality gets noticeably better if mesh roles are taken into accou
         ? "Generator tries to guess those roles automatically, but some cars are made differently, so you might want to help it by specifying filters manually."
         : "")}
 
-Would you like to continue as is?", "Warning", new MessageDialogButton {
+Would you like to continue as is?", AppStrings.Code_e9c45563, new MessageDialogButton {
     [MessageBoxResult.Yes] = "Yes, ignore and continue",
     [MessageBoxResult.No] = "No, go back"
 }, "carLodGeneratorWarning") != MessageBoxResult.Yes) {

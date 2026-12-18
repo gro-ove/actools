@@ -23,8 +23,8 @@
     </mui:ContextMenuButton>
     <mui:BetterImage Width="40" Height="40" Source="{Binding AuthorizedAs.AvatarSmall}" Margin="0 0 8 0" />
     <StackPanel VerticalAlignment="Center">
-      <mui:PlaceholderTextBlock Text="{Binding AuthorizedAs.Username}" Placeholder="Login" />
-      <mui:PlaceholderTextBlock Text="{Binding AuthorizedAs.Name}" Style="{StaticResource Small}" Placeholder="Name is not set" />
+      <mui:PlaceholderTextBlock Text="{Binding AuthorizedAs.Username}" Placeholder="{x:Static g:ControlsStrings.Xaml_4e5a2893}" />
+      <mui:PlaceholderTextBlock Text="{Binding AuthorizedAs.Name}" Style="{StaticResource Small}" Placeholder="{x:Static g:ControlsStrings.Xaml_8d5f268f}" />
     </StackPanel>
   </DockPanel>
 </UserControl>

@@ -52,7 +52,7 @@ namespace AcManager.QuickSwitches {
 
             new ContextMenu()
                     .AddItem(presetsItem)
-                    .AddItem("Save", new DelegateCommand(() => {
+                    .AddItem(AppStrings.Toolbar_Save, new DelegateCommand(() => {
                         var presetable = RhmService.Instance;
                         try {
                             PresetsManager.Instance.SavePresetUsingDialog(presetable.PresetableKey, presetable.PresetableCategory,
@@ -61,7 +61,7 @@ namespace AcManager.QuickSwitches {
                             NonfatalError.Notify(AppStrings.Code_cd4fc839, e);
                         }
                     }), iconData: icons["SaveIconData"] as Geometry)
-                    .AddItem("Share link", new AsyncCommand(async () => {
+                    .AddItem(AppStrings.Common_Share, new AsyncCommand(async () => {
                         var presetable = RhmService.Instance;
                         try {
                             var data = presetable.ExportToPresetData();
@@ -74,7 +74,7 @@ namespace AcManager.QuickSwitches {
                         }
                     }))
                     .AddSeparator()
-                    .AddItem("RHM settings", RhmService.Instance.ShowSettingsCommand, iconData: icons["GearIconData"] as Geometry)
+                    .AddItem(AppStrings.Code_171133d7, RhmService.Instance.ShowSettingsCommand, iconData: icons["GearIconData"] as Geometry)
                     .IsOpen = true;
         }, () => SettingsHolder.Drive.RhmIntegration && !string.IsNullOrWhiteSpace(SettingsHolder.Drive.RhmLocation));
     }

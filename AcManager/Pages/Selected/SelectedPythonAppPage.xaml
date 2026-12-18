@@ -54,10 +54,10 @@
             ToolTip="{x:Static g:AppStrings.Xaml_38c0d4bc}" Height="27">
           <mui:BooleanSwitch Value="{Binding SelectedObject.Windows.IsSet}" mui:Switch.When="0">
             <mui:BooleanSwitch.True>
-              <mui:PlaceholderTextBlock Placeholder="No windows found" />
+              <mui:PlaceholderTextBlock Placeholder="{x:Static g:AppStrings.Xaml_f7e7e3c8}" />
             </mui:BooleanSwitch.True>
             <mui:BooleanSwitch.False>
-              <mui:PlaceholderTextBlock Placeholder="Loading…" />
+              <mui:PlaceholderTextBlock Placeholder="{x:Static g:AppStrings.Xaml_33ce4174}" />
             </mui:BooleanSwitch.False>
           </mui:BooleanSwitch>
           <ItemsControl ItemsSource="{Binding SelectedObject.Windows.Value}">
@@ -111,7 +111,7 @@
 
         <TextBlock Text="{x:Static g:AppStrings.TrackStateEditor_Description}" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
         <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap" Height="60"
-            Placeholder="None" />
+            Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
       </StackPanel>
     </mui:SpacingStackPanel>
 

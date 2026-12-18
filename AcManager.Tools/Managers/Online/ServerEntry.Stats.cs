@@ -50,7 +50,7 @@ namespace AcManager.Tools.Managers.Online {
 
         public DelegateCommand ResetStatsCommand => _resetStatsCommand ?? (_resetStatsCommand = new DelegateCommand(() => {
             if (MessageDialog.Show(ToolsStrings.Code_7c68cb2f,
-                    "Careful now", MessageDialogButton.YesNo)
+                    ToolsStrings.Code_45f98af5, MessageDialogButton.YesNo)
                     != MessageBoxResult.Yes) {
                 return;
             }

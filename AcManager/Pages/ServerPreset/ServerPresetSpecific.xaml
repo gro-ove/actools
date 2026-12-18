@@ -89,7 +89,7 @@
 
               <DockPanel>
                 <Label Content="{x:Static g:AppStrings.Xaml_daae74c9}" />
-                <mui:LabeledToggleButton IsChecked="{Binding LimitByTime}" LabelChecked="Time" LabelUnchecked="Laps" Margin="0 0 0 0" />
+                <mui:LabeledToggleButton IsChecked="{Binding LimitByTime}" LabelChecked="{x:Static g:AppStrings.Drive_Time}" LabelUnchecked="{x:Static g:AppStrings.Xaml_cfc26f2f}" Margin="0 0 0 0" />
               </DockPanel>
 
               <mui:BooleanSwitch Value="{Binding LimitByTime}">
@@ -131,7 +131,7 @@
               <DockPanel>
                 <DockPanel.ToolTip>
                   <ToolTip Content="{Binding RaceOverTime, Converter={StaticResource ReadableTimeSpanConverter}}"
-                      ContentStringFormat="{}Time the server is going to wait for players to end the race: {0}" />
+                      ContentStringFormat="{x:Static g:AppStrings.Xaml_e94a1886}" />
                 </DockPanel.ToolTip>
                 <mui:ValueLabel Value="{Binding RaceOverTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Xaml_2389cc62}" />
                 <Slider Minimum="0" Maximum="300" TickFrequency="30" TickPlacement="BottomRight"
@@ -141,7 +141,7 @@
               <DockPanel>
                 <DockPanel.ToolTip>
                   <ToolTip Content="{Binding ResultScreenTime, Converter={StaticResource ReadableTimeSpanConverter}}"
-                      ContentStringFormat="{}Time the server is going to wait for players to end the race: {0}" />
+                      ContentStringFormat="{x:Static g:AppStrings.Xaml_e94a1886}" />
                 </DockPanel.ToolTip>
                 <mui:ValueLabel Value="{Binding ResultScreenTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Xaml_5dea2135}" />
                 <Slider Minimum="0" Maximum="120" TickFrequency="15" TickPlacement="BottomRight"
@@ -210,7 +210,7 @@
           Margin="0 0 0 8" />
 
       <DockPanel Margin="0 0 0 8">
-        <mui:LabeledToggleButton IsChecked="{Binding WeatherFxMode}" LabelChecked="Weather FX" LabelUnchecked="Basic weather" Margin="0 0 4 0"
+        <mui:LabeledToggleButton IsChecked="{Binding WeatherFxMode}" LabelChecked="{x:Static g:AppStrings.Xaml_41380d3a}" LabelUnchecked="{x:Static g:AppStrings.Xaml_3e771397}" Margin="0 0 4 0"
             DockPanel.Dock="Left" Height="23" />
 
         <mui:BooleanSwitch Value="{Binding WeatherFxMode}">
@@ -286,7 +286,7 @@
 
       <DockPanel>
         <DockPanel.ToolTip>
-          <ToolTip Content="{Binding RecommendedRoadTemperature}" ContentStringFormat="{}Recommended road temperature: {0:F1} °C" />
+          <ToolTip Content="{Binding RecommendedRoadTemperature}" ContentStringFormat="{x:Static g:AppStrings.Xaml_de99f6a4}" />
         </DockPanel.ToolTip>
         <c:DoubleTemperatureValueLabel Padding="8 0 0 0" RelativeRangeBase="{Binding BaseRoadTemperature, StringFormat='{}{0:F1}'}"
             RelativeRangeHalf="{Binding RoadTemperatureVariationHalf, StringFormat='{}{0:F1}'}" Background="Transparent" Content="{x:Static g:AppStrings.QuickDrive_RoadTemperature}" Width="240"

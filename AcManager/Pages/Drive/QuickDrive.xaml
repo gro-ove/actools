@@ -700,7 +700,7 @@
                   <Slider IsEnabled="{Binding CustomRoadTemperature}" Minimum="{x:Static a:CommonAcConsts.RoadTemperatureMinimum}"
                       Maximum="{x:Static a:CommonAcConsts.RoadTemperatureMaximum}" Value="{Binding CustomRoadTemperatureValue}" TickFrequency="6"
                       IsSnapToTickEnabled="False" TickPlacement="BottomRight" Margin="-5 0 0 0" SmallChange="5" LargeChange="5" />
-                  <c:TemperatureBlock Text="{Binding RecommendedRoadTemperature}" Prefix="Recommended: " Style="{StaticResource Small}" />
+                  <c:TemperatureBlock Text="{Binding RecommendedRoadTemperature}" Prefix="{x:Static g:AppStrings.Xaml_2d40a3d4}" Style="{StaticResource Small}" />
                 </mui:SpacingStackPanel>
               </c:ModernPopup>
             </mui:ContextMenuButton>

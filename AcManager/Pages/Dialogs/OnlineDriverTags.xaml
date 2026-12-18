@@ -42,9 +42,9 @@
       <DataTemplate>
         <DockPanel Margin="0 0 0 8" Width="240">
           <c:PropertiesGrid Columns="1" DockPanel.Dock="Top" VerticalSpacing="8">
-            <mui:BetterTextBox x:Name="TextBox" c:PropertiesGrid.Label="Name:"
+            <mui:BetterTextBox x:Name="TextBox" c:PropertiesGrid.Label="{x:Static g:AppStrings.Settings_Drive_NameLabel}"
                 Text="{Binding Tag.DisplayName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Placeholder="?" ToolTip="{x:Static g:AppStrings.Dialogs_OnlineDriverTags_NameOfTheTag_Tooltip}" />
-            <mui:ColorPicker c:PropertiesGrid.Label="Color:" Color="{Binding Tag.Color, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <mui:ColorPicker c:PropertiesGrid.Label="{x:Static g:AppStrings.Common_ColorLabel}" Color="{Binding Tag.Color, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
           </c:PropertiesGrid>
           <Button DockPanel.Dock="Bottom" Content="{x:Static g:AppStrings.Dialogs_OnlineDriverTags_DeleteTag}" Command="{Binding DeleteCommand}" Margin="0 8 0 0"
               Visibility="{Binding IsBuiltIn, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />

@@ -6,7 +6,7 @@
 
   <mui:SpacingStackPanel Spacing="8" Orientation="Vertical">
     <c:PropertiesGrid VerticalSpacing="8" Columns="2" VerticalAlignment="Top" WithoutMarginForEmptyLabels="True">
-      <mui:BetterComboBox c:PropertiesGrid.Label="Target:" IsEditable="False" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}">
+      <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_652ac2cb}" IsEditable="False" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}">
         <mui:BetterComboBox.ItemTemplate>
           <DataTemplate>
             <TextBlock Text="{Binding Converter={StaticResource EnumToDescriptionConverter}}" />

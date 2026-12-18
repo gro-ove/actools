@@ -82,8 +82,8 @@ namespace AcManager.Tools.Helpers.AcSettings {
             }.Union(WheelGearsButtonEntries.Select(x => x.KeyboardButton)).ToArray();
 
             KeyboardPatchButtonEntries = new KeyboardButtonEntry[] {
-                new KeyboardSpecificButtonEntry("KEY_MODIFICATOR", "Forcing modifier", "__EXT_KEYBOARD_GAS_RAW"),
-                new KeyboardSpecificButtonEntry("KEY", "Forced throttle", "__EXT_KEYBOARD_GAS_RAW")
+                new KeyboardSpecificButtonEntry("KEY_MODIFICATOR", ToolsStrings.ControlsSettings_ForcingModifier, "__EXT_KEYBOARD_GAS_RAW"),
+                new KeyboardSpecificButtonEntry("KEY", ToolsStrings.ControlsSettings_ForcedThrottle, "__EXT_KEYBOARD_GAS_RAW")
             };
 
             #region Joystick entires

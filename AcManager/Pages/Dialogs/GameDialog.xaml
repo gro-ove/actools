@@ -348,7 +348,7 @@
           <DockPanel>
             <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading1}" FontSize="24" Padding="20 0 20 20" TextAlignment="Center">
               <TextBlock.Text>
-                <MultiBinding StringFormat="{}{0} out of {1}, best reaction time: {2:F0} ms">
+                <MultiBinding StringFormat="{x:Static g:AppStrings.Xaml_2b4bd752}">
                   <Binding Path="Wins" Mode="OneWay" Converter="{StaticResource PluralizingConverter}" ConverterParameter="{}{0} win" />
                   <Binding Path="Runs" Mode="OneWay" Converter="{StaticResource PluralizingConverter}" ConverterParameter="{}{0} run" />
                   <Binding Path="BestReactionTime.TotalMilliseconds" Mode="OneWay" />

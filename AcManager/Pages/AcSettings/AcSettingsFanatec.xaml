@@ -29,7 +29,7 @@
           </CheckBox>
 
           <DockPanel>
-            <mui:ValueLabel Value="{Binding Fanatec.DisplayGearMaxTime}" mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="Always"
+            <mui:ValueLabel Value="{Binding Fanatec.DisplayGearMaxTime}" mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="{x:Static g:AppStrings.Xaml_a91bcce8}"
                 mui:BetterTextBox.ModeLabelValue="10"
                 Postfix="{Binding Fanatec.DisplayGearMaxTime, Converter={StaticResource PostfixLabelConverter}, ConverterParameter={x:Static c:ControlsStrings.Common_SecondsPostfix}}"
                 ToolTip="{x:Static g:AppStrings.Xaml_d4726a4a}" Content="{x:Static g:AppStrings.Xaml_8edb4645}" />

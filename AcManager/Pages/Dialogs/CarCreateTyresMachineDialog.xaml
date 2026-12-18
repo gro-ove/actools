@@ -36,9 +36,9 @@
       </Style>
 
       <c:PropertiesGrid x:Key="ResultParams" Columns="2" Rows="1">
-        <mui:BetterComboBox c:PropertiesGrid.Label="Tyres name:" Text="{Binding ExampleCarsModel.TyresName, UpdateSourceTrigger=PropertyChanged}"
+        <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_2bdfb1d3}" Text="{Binding ExampleCarsModel.TyresName, UpdateSourceTrigger=PropertyChanged}"
             ItemsSource="{Binding ExampleCarsModel.TyresNames}" Placeholder="{Binding ExampleCarsModel.TyresNames[0]}" />
-        <mui:BetterComboBox c:PropertiesGrid.Label="Short name:" Text="{Binding ExampleCarsModel.TyresShortName, UpdateSourceTrigger=PropertyChanged}"
+        <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_572acf8e}" Text="{Binding ExampleCarsModel.TyresShortName, UpdateSourceTrigger=PropertyChanged}"
             ItemsSource="{Binding ExampleCarsModel.TyresShortNames}" Placeholder="{Binding ExampleCarsModel.TyresShortNames[0]}" />
       </c:PropertiesGrid>
     </ResourceDictionary>
@@ -80,7 +80,7 @@
               <Button Content="+" Style="{StaticResource OneSymbolButton}" Margin="4 0 0 0" ToolTip="{x:Static g:AppStrings.Xaml_aacd4cdc}" Command="{Binding IncludeAllCommand}" />
               <TextBlock x:Name="PART_Name" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis">
                 <TextBlock.Text>
-                  <MultiBinding StringFormat="{}{0} ({1} out of {2} visible)">
+                  <MultiBinding StringFormat="{x:Static g:AppStrings.Xaml_1d3c5495}">
                     <Binding Path="DisplayName" />
                     <Binding Path="IncludedCount" />
                     <Binding Path="Count" />

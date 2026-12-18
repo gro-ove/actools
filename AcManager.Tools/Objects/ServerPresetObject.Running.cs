@@ -678,7 +678,7 @@ namespace AcManager.Tools.Objects {
                         + $"• Add TCP ({HttpPort}, {TcpPort}) and UDP ({UdpPort}) ports in Windows Firewall exceptions.\n\n"
                         + "Alternatively, for a private server you can try services like Hamachi or Radmin to set a LAN Assetto Corsa server "
                         + "(make sure to uncheck “Public server (show in the lobby)” option for it to work).",
-                        "Failed to register server to the lobby", MessageDialogButton.OK, @".serverFailure.lobby");
+                        ToolsStrings.Code_e63ab237, MessageDialogButton.OK, @".serverFailure.lobby");
             } else if (log.Any(x => x.EndsWith(@"invalid memory address or nil pointer dereference")) && log.Any(x => x.Contains(@".ReadFromUDP("))
                     || log.Any(x => x.EndsWith(@"HTTP port is busy"))) {
                 try {
@@ -689,7 +689,7 @@ namespace AcManager.Tools.Objects {
                                 ? $"a different process ({GetProcessName(conflicting[0])})"
                                 : $"different processes ({conflicting.Select(GetProcessName).JoinToReadableString()})";
                         if (MessageDialog.Show($"Selected ports are already taken by {takenBy}. Kill those processes and try again?",
-                                "Failed to start a server", MessageDialogButton.YesNo, @".serverFailure.port") == MessageBoxResult.Yes) {
+                                ToolsStrings.Code_4414e812, MessageDialogButton.YesNo, @".serverFailure.port") == MessageBoxResult.Yes) {
                             await conflicting.Select(x => ProcessExtension.Start("taskkill", new[] { "/F", "/PID", x.ToInvariantString() }).WaitForExitAsync())
                                     .WhenAll();
                             await Task.Delay(500);

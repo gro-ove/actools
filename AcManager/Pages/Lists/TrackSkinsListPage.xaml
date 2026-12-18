@@ -23,7 +23,7 @@
           <Button DockPanel.Dock="Right" Content="{x:Static g:AppStrings.Xaml_719ea396}" Margin="4 0 0 0" Command="{Binding JsgmeClearCommand}" />
           <Button DockPanel.Dock="Right" Content="{x:Static g:AppStrings.Xaml_64fbd995}" Margin="4 0 0 0" Command="{Binding JsgmeChangeCommand}" />
           <TextBlock Text="{x:Static g:AppStrings.Xaml_d51046c9}" DockPanel.Dock="Left" />
-          <mui:PathTrimmingTextBlock Text="{Binding IncludeJsgme}" Placeholder="No" />
+          <mui:PathTrimmingTextBlock Text="{Binding IncludeJsgme}" Placeholder="{x:Static g:AppStrings.Xaml_816c52fd}" />
         </DockPanel>
       </mui:SpacingStackPanel>
     </DataTemplate>

@@ -29,7 +29,7 @@ namespace AcManager.Tools.Objects {
                     try {
                         await CreateFtpClient().DirectoryListSimpleAsync(FtpDirectory);
                         c?.ThrowIfCancellationRequested();
-                        Toast.Show("Verified", ToolsStrings.Code_0ee2c5a9);
+                        Toast.Show(ToolsStrings.Code_aed3b8c6, ToolsStrings.Code_0ee2c5a9);
                     } catch (Exception e) when (e.IsCancelled()) {
                         // Do nothing
                     } catch (WebException e) when (e.Response is FtpWebResponse ftp && ftp.StatusCode == FtpStatusCode.NotLoggedIn) {
@@ -38,7 +38,7 @@ namespace AcManager.Tools.Objects {
                     } catch (WebException e) when (e.Response is FtpWebResponse ftp && ftp.StatusCode == FtpStatusCode.ActionNotTakenFileUnavailable) {
                         // Directory doesn’t exist, but will be created later
                         if (c?.IsCancellationRequested == true) return;
-                        Toast.Show("Verified", ToolsStrings.Code_0ee2c5a9);
+                        Toast.Show(ToolsStrings.Code_aed3b8c6, ToolsStrings.Code_0ee2c5a9);
                     } catch (Exception e) {
                         if (c?.IsCancellationRequested == true) return;
                         NonfatalError.Notify(ToolsStrings.Code_cb9d27ce, e);

@@ -61,7 +61,7 @@
       </CheckBox>
       <DockPanel>
         <mui:ValueLabel Value="{Binding MaxCollisionsPerKm, Converter={x:Static local:ServerPresetAssists.SpecialOffForNegativeConverter}}"
-            mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="Off" mui:BetterTextBox.ModeLabelValue="-1" Content="{x:Static g:AppStrings.Xaml_0a886fda}" />
+            mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="{x:Static g:AppStrings.Xaml_e3de5ab0}" mui:BetterTextBox.ModeLabelValue="-1" Content="{x:Static g:AppStrings.Xaml_0a886fda}" />
         <Slider Minimum="-1" Maximum="9" TickFrequency="1" TickPlacement="BottomRight" Value="{Binding MaxCollisionsPerKm}" />
       </DockPanel>
     </StackPanel>

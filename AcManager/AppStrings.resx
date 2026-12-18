@@ -9886,4 +9886,571 @@ Content Manager [url="/Pages/About/License.xaml|_top"]License[/url].</value>
     <data name="Code_c935214c" xml:space="preserve">
         <value>switch to full version</value>
     </data>
+    <data name="Xaml_4da9c9af" xml:space="preserve">
+        <value>Camera</value>
+    </data>
+    <data name="Xaml_a60f2c73" xml:space="preserve">
+        <value>Quality</value>
+    </data>
+    <data name="Xaml_33446003" xml:space="preserve">
+        <value>Scene</value>
+    </data>
+    <data name="Xaml_e39cf2e4" xml:space="preserve">
+        <value>Change material for selected mesh</value>
+    </data>
+    <data name="Xaml_ae54c19e" xml:space="preserve">
+        <value>Save as new</value>
+    </data>
+    <data name="Xaml_7b89b56a" xml:space="preserve">
+        <value>Modify current</value>
+    </data>
+    <data name="Xaml_0a893ece" xml:space="preserve">
+        <value>Misc</value>
+    </data>
+    <data name="Xaml_62bce942" xml:space="preserve">
+        <value>Main</value>
+    </data>
+    <data name="Xaml_c897b998" xml:space="preserve">
+        <value>Additional</value>
+    </data>
+    <data name="Xaml_190aa842" xml:space="preserve">
+        <value>Patch</value>
+    </data>
+    <data name="Xaml_3bd32832" xml:space="preserve">
+        <value>Hold</value>
+    </data>
+    <data name="Xaml_d5e14b06" xml:space="preserve">
+        <value>Toggle</value>
+    </data>
+    <data name="Xaml_e7dbe6bc" xml:space="preserve">
+        <value>No apps found</value>
+    </data>
+    <data name="Xaml_a91bcce8" xml:space="preserve">
+        <value>Always</value>
+    </data>
+    <data name="Xaml_66bd5f88" xml:space="preserve">
+        <value>Python App Settings</value>
+    </data>
+    <data name="Xaml_5884fe2a" xml:space="preserve">
+        <value>App windows</value>
+    </data>
+    <data name="Xaml_e8f3a32b" xml:space="preserve">
+        <value>Chase camera</value>
+    </data>
+    <data name="Xaml_8a6c0dfa" xml:space="preserve">
+        <value>Damage displayer</value>
+    </data>
+    <data name="Xaml_3d06efdb" xml:space="preserve">
+        <value>Presets per mode</value>
+    </data>
+    <data name="Xaml_29fa31fd" xml:space="preserve">
+        <value>Select all previews made with different style</value>
+    </data>
+    <data name="Xaml_b9b9293f" xml:space="preserve">
+        <value>Install in one click:</value>
+    </data>
+    <data name="Xaml_93039e60" xml:space="preserve">
+        <value>Not set</value>
+    </data>
+    <data name="Xaml_8e093bc4" xml:space="preserve">
+        <value>Installed version:</value>
+    </data>
+    <data name="Xaml_813d69f6" xml:space="preserve">
+        <value>Uncompressed:</value>
+    </data>
+    <data name="Xaml_a3d483b2" xml:space="preserve">
+        <value>Compressed:</value>
+    </data>
+    <data name="Xaml_b698febd" xml:space="preserve">
+        <value>On disk:</value>
+    </data>
+    <data name="Xaml_47191023" xml:space="preserve">
+        <value>Ratio:</value>
+    </data>
+    <data name="Xaml_2bdfb1d3" xml:space="preserve">
+        <value>Tyres name:</value>
+    </data>
+    <data name="Xaml_572acf8e" xml:space="preserve">
+        <value>Short name:</value>
+    </data>
+    <data name="Xaml_e3160aba" xml:space="preserve">
+        <value>Front:</value>
+    </data>
+    <data name="Xaml_0f67c860" xml:space="preserve">
+        <value>Rear:</value>
+    </data>
+    <data name="Xaml_d6b61171" xml:space="preserve">
+        <value>Loading details…</value>
+    </data>
+    <data name="Xaml_3b58d44a" xml:space="preserve">
+        <value>Current version:</value>
+    </data>
+    <data name="Xaml_0ba7e148" xml:space="preserve">
+        <value>Front tyres:</value>
+    </data>
+    <data name="Xaml_08d8be3f" xml:space="preserve">
+        <value>Rear tyres:</value>
+    </data>
+    <data name="Xaml_d6d35994" xml:space="preserve">
+        <value>Find fitting tyres</value>
+    </data>
+    <data name="Xaml_3528af42" xml:space="preserve">
+        <value>Generate new ones</value>
+    </data>
+    <data name="Xaml_2db44d52" xml:space="preserve">
+        <value>Power at wheels (data):</value>
+    </data>
+    <data name="Xaml_71236dfd" xml:space="preserve">
+        <value>Power at crankshaft (UI):</value>
+    </data>
+    <data name="Xaml_fd87d56a" xml:space="preserve">
+        <value>Torque at wheels (data):</value>
+    </data>
+    <data name="Xaml_26c0d85a" xml:space="preserve">
+        <value>Torque at crankshaft (UI):</value>
+    </data>
+    <data name="Xaml_399bf12f" xml:space="preserve">
+        <value>No POV inputs detected</value>
+    </data>
+    <data name="Xaml_c5024f69" xml:space="preserve">
+        <value>No buttons detected</value>
+    </data>
+    <data name="Xaml_dd93c5ce" xml:space="preserve">
+        <value>DLCs</value>
+    </data>
+    <data name="Xaml_848eed0f" xml:space="preserve">
+        <value>Tags</value>
+    </data>
+    <data name="Xaml_e23759ea" xml:space="preserve">
+        <value>Ratings &amp; Favourites</value>
+    </data>
+    <data name="Xaml_207b24fc" xml:space="preserve">
+        <value>No comments yet.</value>
+    </data>
+    <data name="Xaml_9bed5104" xml:space="preserve">
+        <value>Anonymous</value>
+    </data>
+    <data name="Xaml_e47011e2" xml:space="preserve">
+        <value>Last joined:</value>
+    </data>
+    <data name="Xaml_45c63319" xml:space="preserve">
+        <value>Counting stats from:</value>
+    </data>
+    <data name="Xaml_338823e7" xml:space="preserve">
+        <value>Total driven:</value>
+    </data>
+    <data name="Xaml_7fda206e" xml:space="preserve">
+        <value>Avg speed:</value>
+    </data>
+    <data name="Xaml_a478ed71" xml:space="preserve">
+        <value>Crashes:</value>
+    </data>
+    <data name="Xaml_d6442816" xml:space="preserve">
+        <value>CSP features</value>
+    </data>
+    <data name="Xaml_95c191e1" xml:space="preserve">
+        <value>Contacts:</value>
+    </data>
+    <data name="Xaml_aa561d4e" xml:space="preserve">
+        <value>Wind:</value>
+    </data>
+    <data name="Xaml_b1d5f8d0" xml:space="preserve">
+        <value>Road:</value>
+    </data>
+    <data name="Xaml_4576be44" xml:space="preserve">
+        <value>Grip:</value>
+    </data>
+    <data name="Xaml_f85306ef" xml:space="preserve">
+        <value>Empty slot</value>
+    </data>
+    <data name="Xaml_2d40a3d4" xml:space="preserve">
+        <value>Recommended:</value>
+    </data>
+    <data name="Xaml_9e5fbe95" xml:space="preserve">
+        <value>KN5 BC7 encoder</value>
+    </data>
+    <data name="Xaml_215156d0" xml:space="preserve">
+        <value>Switching animation generator</value>
+    </data>
+    <data name="Xaml_7b0b938b" xml:space="preserve">
+        <value>Tree model converter</value>
+    </data>
+    <data name="Xaml_586889f7" xml:space="preserve">
+        <value>UV2 model converter</value>
+    </data>
+    <data name="Xaml_283a5f74" xml:space="preserve">
+        <value>CSP KN5 patches optimizer</value>
+    </data>
+    <data name="Xaml_1e3abf60" xml:space="preserve">
+        <value>Analyze cars (data &amp; models)</value>
+    </data>
+    <data name="Xaml_592a22a7" xml:space="preserve">
+        <value>Analyze cars (data only)</value>
+    </data>
+    <data name="Xaml_954f7757" xml:space="preserve">
+        <value>Compress files</value>
+    </data>
+    <data name="Xaml_b135d743" xml:space="preserve">
+        <value>Check for content updates</value>
+    </data>
+    <data name="Xaml_f491ff58" xml:space="preserve">
+        <value>View car in custom CM showroom (Alt+H)</value>
+    </data>
+    <data name="Xaml_0f2cd127" xml:space="preserve">
+        <value>Last used:</value>
+    </data>
+    <data name="Xaml_d3a36bca" xml:space="preserve">
+        <value>Speed achieved:</value>
+    </data>
+    <data name="Xaml_734f8b6d" xml:space="preserve">
+        <value>Steer lock:</value>
+    </data>
+    <data name="Xaml_e72b6731" xml:space="preserve">
+        <value>Sound:</value>
+    </data>
+    <data name="Xaml_fa10ceb2" xml:space="preserve">
+        <value>View driver model in custom CM showroom (Alt+H)</value>
+    </data>
+    <data name="Xaml_f7e7e3c8" xml:space="preserve">
+        <value>No windows found</value>
+    </data>
+    <data name="Xaml_33ce4174" xml:space="preserve">
+        <value>Loading…</value>
+    </data>
+    <data name="Xaml_a8ccdc73" xml:space="preserve">
+        <value>Number of frames:</value>
+    </data>
+    <data name="Xaml_0053789a" xml:space="preserve">
+        <value>Recording quality</value>
+    </data>
+    <data name="Xaml_9693aeaa" xml:space="preserve">
+        <value>Duration:</value>
+    </data>
+    <data name="Xaml_f4f67dce" xml:space="preserve">
+        <value>Number of cars:</value>
+    </data>
+    <data name="Xaml_b5ffee15" xml:space="preserve">
+        <value>Re-create outline.png in Kunos style from map.png (Ctrl+U)</value>
+    </data>
+    <data name="Xaml_9e2c2a54" xml:space="preserve">
+        <value>Re-create map.png in Kunos style from fast_lane.ai</value>
+    </data>
+    <data name="Xaml_47460bf7" xml:space="preserve">
+        <value>Length:</value>
+    </data>
+    <data name="Xaml_ed9ebd2b" xml:space="preserve">
+        <value>Pits:</value>
+    </data>
+    <data name="Xaml_a44e592a" xml:space="preserve">
+        <value>Layout priority:</value>
+    </data>
+    <data name="Xaml_ba3c477a" xml:space="preserve">
+        <value>Affects order in which layouts are arranged (positive for first, negative for last)</value>
+    </data>
+    <data name="Xaml_45e118d0" xml:space="preserve">
+        <value>Normal</value>
+    </data>
+    <data name="Xaml_ca567dda" xml:space="preserve">
+        <value>Code:</value>
+    </data>
+    <data name="Xaml_e3c008bf" xml:space="preserve">
+        <value>Difficulty:</value>
+    </data>
+    <data name="Xaml_ba315abb" xml:space="preserve">
+        <value>Win condition:</value>
+    </data>
+    <data name="Xaml_c32a0147" xml:space="preserve">
+        <value>Place</value>
+    </data>
+    <data name="Xaml_55f8ebc8" xml:space="preserve">
+        <value>Description</value>
+    </data>
+    <data name="Xaml_2b226c79" xml:space="preserve">
+        <value>Ascending</value>
+    </data>
+    <data name="Xaml_36377adf" xml:space="preserve">
+        <value>Descending</value>
+    </data>
+    <data name="Xaml_6ec9354a" xml:space="preserve">
+        <value>Rules &amp; information</value>
+    </data>
+    <data name="Xaml_ceeac4ac" xml:space="preserve">
+        <value>Rounds</value>
+    </data>
+    <data name="Xaml_6e31539a" xml:space="preserve">
+        <value>Cars</value>
+    </data>
+    <data name="Xaml_923a9f2b" xml:space="preserve">
+        <value>Pack a new package for quick launching on a remote machine (Ctrl+P)</value>
+    </data>
+    <data name="Xaml_8bf95ea3" xml:space="preserve">
+        <value>Log</value>
+    </data>
+    <data name="Xaml_bae7d5be" xml:space="preserve">
+        <value>Status</value>
+    </data>
+    <data name="Xaml_ba065215" xml:space="preserve">
+        <value>Entry list</value>
+    </data>
+    <data name="Xaml_bb11a8e3" xml:space="preserve">
+        <value>Rules</value>
+    </data>
+    <data name="Xaml_4d064726" xml:space="preserve">
+        <value>Advanced</value>
+    </data>
+    <data name="Xaml_d70f93df" xml:space="preserve">
+        <value>Address</value>
+    </data>
+    <data name="Xaml_cd09ff31" xml:space="preserve">
+        <value>Local port</value>
+    </data>
+    <data name="Xaml_40176a2e" xml:space="preserve">
+        <value>Fixed time</value>
+    </data>
+    <data name="Xaml_c4452318" xml:space="preserve">
+        <value>Live time</value>
+    </data>
+    <data name="Xaml_3759c3de" xml:space="preserve">
+        <value>Randomized</value>
+    </data>
+    <data name="Xaml_e3de5ab0" xml:space="preserve">
+        <value>Off</value>
+    </data>
+    <data name="Xaml_42aa0f68" xml:space="preserve">
+        <value>Download URL</value>
+    </data>
+    <data name="Xaml_042a4cd7" xml:space="preserve">
+        <value>Packed archive is missing</value>
+    </data>
+    <data name="Xaml_322444d3" xml:space="preserve">
+        <value>Any</value>
+    </data>
+    <data name="Xaml_b5ed8723" xml:space="preserve">
+        <value>Client-defined</value>
+    </data>
+    <data name="Xaml_08133162" xml:space="preserve">
+        <value>Write chat message…</value>
+    </data>
+    <data name="Xaml_41380d3a" xml:space="preserve">
+        <value>Weather FX</value>
+    </data>
+    <data name="Xaml_3e771397" xml:space="preserve">
+        <value>Basic weather</value>
+    </data>
+    <data name="Xaml_aa4f4c23" xml:space="preserve">
+        <value>State: on</value>
+    </data>
+    <data name="Xaml_8f26b594" xml:space="preserve">
+        <value>State: off</value>
+    </data>
+    <data name="Xaml_08d82a22" xml:space="preserve">
+        <value>State: On</value>
+    </data>
+    <data name="Xaml_a15c8b48" xml:space="preserve">
+        <value>State: Off</value>
+    </data>
+    <data name="Xaml_5b5b26f7" xml:space="preserve">
+        <value>Generic mods</value>
+    </data>
+    <data name="Xaml_1766eae9" xml:space="preserve">
+        <value>Integrated</value>
+    </data>
+    <data name="Xaml_a8323a2a" xml:space="preserve">
+        <value>Web</value>
+    </data>
+    <data name="Xaml_6945a5a3" xml:space="preserve">
+        <value>Installed Patch</value>
+    </data>
+    <data name="Xaml_3d1db886" xml:space="preserve">
+        <value>Rarest to be won</value>
+    </data>
+    <data name="Xaml_792c81a4" xml:space="preserve">
+        <value>Configure</value>
+    </data>
+    <data name="Xaml_dbb5d483" xml:space="preserve">
+        <value>Top Speed</value>
+    </data>
+    <data name="Xaml_decd7ca8" xml:space="preserve">
+        <value>Latest</value>
+    </data>
+    <data name="Xaml_6e92a15d" xml:space="preserve">
+        <value>My</value>
+    </data>
+    <data name="Xaml_bfd58ee3" xml:space="preserve">
+        <value>Community</value>
+    </data>
+    <data name="Xaml_48072396" xml:space="preserve">
+        <value>Shaders Patch</value>
+    </data>
+    <data name="Xaml_9bbdd499" xml:space="preserve">
+        <value>Collector tools</value>
+    </data>
+    <data name="Xaml_62fbe232" xml:space="preserve">
+        <value>Creator tools</value>
+    </data>
+    <data name="Xaml_dac1bbfe" xml:space="preserve">
+        <value>Creator Zone</value>
+    </data>
+    <data name="Xaml_7185102d" xml:space="preserve">
+        <value>Banned drivers</value>
+    </data>
+    <data name="Xaml_1920c299" xml:space="preserve">
+        <value>Original value: {0}</value>
+    </data>
+    <data name="Xaml_c4239d22" xml:space="preserve">
+        <value>Fork material for mesh “{0}”</value>
+    </data>
+    <data name="Xaml_a8260758" xml:space="preserve">
+        <value>Visible from {0:F0} m to {1:F0} m ({2})</value>
+    </data>
+    <data name="Xaml_9e84d119" xml:space="preserve">
+        <value>Output size: {0}</value>
+    </data>
+    <data name="Xaml_7ef10a4e" xml:space="preserve">
+        <value>Use {0} for inversion</value>
+    </data>
+    <data name="Xaml_0cf4da70" xml:space="preserve">
+        <value>Maximum duration: ≈{0} ±10% (estimated for {1} cars).</value>
+    </data>
+    <data name="Xaml_b1e9a8ac" xml:space="preserve">
+        <value>{0} (per desktop)</value>
+    </data>
+    <data name="Xaml_1d3c5495" xml:space="preserve">
+        <value>{0} ({1} out of {2} visible)</value>
+    </data>
+    <data name="Xaml_1f4eaa65" xml:space="preserve">
+        <value>Cache size limit: {0}</value>
+    </data>
+    <data name="Xaml_2b4bd752" xml:space="preserve">
+        <value>{0} out of {1}, best reaction time: {2:F0} ms</value>
+    </data>
+    <data name="Xaml_0927632a" xml:space="preserve">
+        <value>Frequency: {0} Hz</value>
+    </data>
+    <data name="Xaml_512316f6" xml:space="preserve">
+        <value>{0:F0} km/h ({1})</value>
+    </data>
+    <data name="Xaml_a792c50a" xml:space="preserve">
+        <value>Grip transfer: {0:F1}%</value>
+    </data>
+    <data name="Xaml_cc975c37" xml:space="preserve">
+        <value>Parsed value: {0} m</value>
+    </data>
+    <data name="Xaml_f23e0882" xml:space="preserve">
+        <value>Approximate upload bandwidth required: {0:F2} Mbit/s</value>
+    </data>
+    <data name="Xaml_e94a1886" xml:space="preserve">
+        <value>Time the server is going to wait for players to end the race: {0}</value>
+    </data>
+    <data name="Xaml_de99f6a4" xml:space="preserve">
+        <value>Recommended road temperature: {0:F1} °C</value>
+    </data>
+    <data name="Xaml_73d4dd01" xml:space="preserve">
+        <value>Maximum duration: ≈{0} ±10% (estimated for {1} cars). Thanks to @Stereo for data and [url="http://assettocorsamods.net/threads/ac-replay-size-estimator.837/"]@luchian[/url] for the idea.</value>
+    </data>
+    <data name="Xaml_49e74453" xml:space="preserve">
+        <value>Latest version: {0}</value>
+    </data>
+    <data name="Xaml_3b5e1942" xml:space="preserve">
+        <value>Installed version: {0}</value>
+    </data>
+    <data name="Xaml_6764c9e9" xml:space="preserve">
+        <value>Used textures: {0}</value>
+    </data>
+    <data name="Xaml_744a5e0c" xml:space="preserve">
+        <value>Keep existing shared models: {0}</value>
+    </data>
+    <data name="Code_f388457e" xml:space="preserve">
+        <value>Rendering…</value>
+    </data>
+    <data name="Code_bc2ed242" xml:space="preserve">
+        <value>Optimizing…</value>
+    </data>
+    <data name="Code_e9c45563" xml:space="preserve">
+        <value>Warning</value>
+    </data>
+    <data name="Code_e2c5bdfa" xml:space="preserve">
+        <value>Important note</value>
+    </data>
+    <data name="Code_3e42265a" xml:space="preserve">
+        <value>Open in system</value>
+    </data>
+    <data name="Code_0a4cb13c" xml:space="preserve">
+        <value>Show in folder</value>
+    </data>
+    <data name="Code_4275a249" xml:space="preserve">
+        <value>Remove to the Recycle Bin</value>
+    </data>
+    <data name="Code_5241188e" xml:space="preserve">
+        <value>Test rule</value>
+    </data>
+    <data name="Code_9e1aa5eb" xml:space="preserve">
+        <value>Save rule</value>
+    </data>
+    <data name="Code_3b426d48" xml:space="preserve">
+        <value>Cancel rule editing</value>
+    </data>
+    <data name="Code_14874add" xml:space="preserve">
+        <value>Join online</value>
+    </data>
+    <data name="Code_f653c7d8" xml:space="preserve">
+        <value>Setup race</value>
+    </data>
+    <data name="Code_ae4da5b7" xml:space="preserve">
+        <value>Start race</value>
+    </data>
+    <data name="Code_10f1bb57" xml:space="preserve">
+        <value>Generating config…</value>
+    </data>
+    <data name="Code_3ab0d731" xml:space="preserve">
+        <value>Updating…</value>
+    </data>
+    <data name="Code_434eb26f" xml:space="preserve">
+        <value>Imported</value>
+    </data>
+    <data name="Code_54acd1e0" xml:space="preserve">
+        <value>Installing CSP…</value>
+    </data>
+    <data name="Code_1895d980" xml:space="preserve">
+        <value>Installing CSP preview…</value>
+    </data>
+    <data name="Code_6f6ffd79" xml:space="preserve">
+        <value>Manage skins</value>
+    </data>
+    <data name="Code_db0c43eb" xml:space="preserve">
+        <value>Open car in Quick Drive</value>
+    </data>
+    <data name="Code_e1219097" xml:space="preserve">
+        <value>Open car in Content tab</value>
+    </data>
+    <data name="Code_9d432e85" xml:space="preserve">
+        <value>Open track in Quick Drive</value>
+    </data>
+    <data name="Code_0159bda2" xml:space="preserve">
+        <value>Open track in Content tab</value>
+    </data>
+    <data name="Code_6cf8845e" xml:space="preserve">
+        <value>Download and install update</value>
+    </data>
+    <data name="Code_870d57b0" xml:space="preserve">
+        <value>Download update</value>
+    </data>
+    <data name="Code_34cc2955" xml:space="preserve">
+        <value>Get update</value>
+    </data>
+    <data name="Code_5a60e018" xml:space="preserve">
+        <value>View information</value>
+    </data>
+    <data name="Code_47e7d2b9" xml:space="preserve">
+        <value>Open information page</value>
+    </data>
+    <data name="Code_9f8f8f2a" xml:space="preserve">
+        <value>Ignore update</value>
+    </data>
+    <data name="Code_b4fb9ad8" xml:space="preserve">
+        <value>Ignore all updates</value>
+    </data>
+    <data name="Code_8353fb57" xml:space="preserve">
+        <value>Report update as broken</value>
+    </data>
 </root>

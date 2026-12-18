@@ -173,9 +173,9 @@ namespace AcManager.Pages.Lists {
         private void ShowContextMenu([CanBeNull] Screenshot image) {
             if (image == null) return;
             new ContextMenu()
-                    .AddItem("Open in system", () => WindowsHelper.OpenFile(image.Filename))
-                    .AddItem("Show in folder", image.ViewInExplorerCommand)
-                    .AddItem("Remove to the Recycle Bin", image.DeleteCommand)
+                    .AddItem(AppStrings.Code_3e42265a, () => WindowsHelper.OpenFile(image.Filename))
+                    .AddItem(AppStrings.Code_0a4cb13c, image.ViewInExplorerCommand)
+                    .AddItem(AppStrings.Code_4275a249, image.DeleteCommand)
                     .IsOpen = true;
         }
 

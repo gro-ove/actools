@@ -4160,5 +4160,347 @@ namespace AcManager.Controls {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Empty slot.
+        /// </summary>
+        public static string Xaml_f85306ef {
+            get {
+                return ResourceManager.GetString("Xaml_f85306ef", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Driver:.
+        /// </summary>
+        public static string Xaml_b5b7f6b7 {
+            get {
+                return ResourceManager.GetString("Xaml_b5b7f6b7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Team:.
+        /// </summary>
+        public static string Xaml_45362135 {
+            get {
+                return ResourceManager.GetString("Xaml_45362135", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number:.
+        /// </summary>
+        public static string Xaml_73089985 {
+            get {
+                return ResourceManager.GetString("Xaml_73089985", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time:.
+        /// </summary>
+        public static string Xaml_179578fe {
+            get {
+                return ResourceManager.GetString("Xaml_179578fe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Any.
+        /// </summary>
+        public static string Xaml_322444d3 {
+            get {
+                return ResourceManager.GetString("Xaml_322444d3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coefficient:.
+        /// </summary>
+        public static string Xaml_18ddacb6 {
+            get {
+                return ResourceManager.GetString("Xaml_18ddacb6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Temperature:.
+        /// </summary>
+        public static string Xaml_9aca4f67 {
+            get {
+                return ResourceManager.GetString("Xaml_9aca4f67", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not set.
+        /// </summary>
+        public static string Xaml_93039e60 {
+            get {
+                return ResourceManager.GetString("Xaml_93039e60", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Installed version:.
+        /// </summary>
+        public static string Xaml_8e093bc4 {
+            get {
+                return ResourceManager.GetString("Xaml_8e093bc4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Empty.
+        /// </summary>
+        public static string Xaml_3159fe42 {
+            get {
+                return ResourceManager.GetString("Xaml_3159fe42", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Write comment….
+        /// </summary>
+        public static string Xaml_b3eeb716 {
+            get {
+                return ResourceManager.GetString("Xaml_b3eeb716", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Username.
+        /// </summary>
+        public static string Xaml_84c29015 {
+            get {
+                return ResourceManager.GetString("Xaml_84c29015", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Posted:.
+        /// </summary>
+        public static string Xaml_63ea79cb {
+            get {
+                return ResourceManager.GetString("Xaml_63ea79cb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updated:.
+        /// </summary>
+        public static string Xaml_702cad2f {
+            get {
+                return ResourceManager.GetString("Xaml_702cad2f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change notes:.
+        /// </summary>
+        public static string Xaml_1ecc73c8 {
+            get {
+                return ResourceManager.GetString("Xaml_1ecc73c8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skins:.
+        /// </summary>
+        public static string Xaml_3b081a28 {
+            get {
+                return ResourceManager.GetString("Xaml_3b081a28", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Setups:.
+        /// </summary>
+        public static string Xaml_0bbe5c82 {
+            get {
+                return ResourceManager.GetString("Xaml_0bbe5c82", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloads:.
+        /// </summary>
+        public static string Xaml_b7f6d94f {
+            get {
+                return ResourceManager.GetString("Xaml_b7f6d94f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Favourites:.
+        /// </summary>
+        public static string Xaml_b5114c3b {
+            get {
+                return ResourceManager.GetString("Xaml_b5114c3b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Role.
+        /// </summary>
+        public static string Xaml_c3f104d1 {
+            get {
+                return ResourceManager.GetString("Xaml_c3f104d1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prefer clean installation:.
+        /// </summary>
+        public static string Xaml_2726c8f1 {
+            get {
+                return ResourceManager.GetString("Xaml_2726c8f1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Made by:.
+        /// </summary>
+        public static string Xaml_e1be34d7 {
+            get {
+                return ResourceManager.GetString("Xaml_e1be34d7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More information at:.
+        /// </summary>
+        public static string Xaml_3028ef5d {
+            get {
+                return ResourceManager.GetString("Xaml_3028ef5d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        public static string Xaml_6eef6648 {
+            get {
+                return ResourceManager.GetString("Xaml_6eef6648", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Difficulty:.
+        /// </summary>
+        public static string Xaml_e3c008bf {
+            get {
+                return ResourceManager.GetString("Xaml_e3c008bf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notes:.
+        /// </summary>
+        public static string Xaml_9c3befe7 {
+            get {
+                return ResourceManager.GetString("Xaml_9c3befe7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total driven:.
+        /// </summary>
+        public static string Xaml_338823e7 {
+            get {
+                return ResourceManager.GetString("Xaml_338823e7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speed achieved:.
+        /// </summary>
+        public static string Xaml_d3a36bca {
+            get {
+                return ResourceManager.GetString("Xaml_d3a36bca", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Steer lock:.
+        /// </summary>
+        public static string Xaml_734f8b6d {
+            get {
+                return ResourceManager.GetString("Xaml_734f8b6d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        public static string Xaml_c614ba7c {
+            get {
+                return ResourceManager.GetString("Xaml_c614ba7c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your ballast:.
+        /// </summary>
+        public static string Xaml_9c6f2744 {
+            get {
+                return ResourceManager.GetString("Xaml_9c6f2744", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your restrictor:.
+        /// </summary>
+        public static string Xaml_36589254 {
+            get {
+                return ResourceManager.GetString("Xaml_36589254", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Random skins filter:.
+        /// </summary>
+        public static string Xaml_1f647f3d {
+            get {
+                return ResourceManager.GetString("Xaml_1f647f3d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-mail.
+        /// </summary>
+        public static string Xaml_0d01e2e8 {
+            get {
+                return ResourceManager.GetString("Xaml_0d01e2e8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password.
+        /// </summary>
+        public static string Xaml_8be3c943 {
+            get {
+                return ResourceManager.GetString("Xaml_8be3c943", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Login.
+        /// </summary>
+        public static string Xaml_4e5a2893 {
+            get {
+                return ResourceManager.GetString("Xaml_4e5a2893", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name is not set.
+        /// </summary>
+        public static string Xaml_8d5f268f {
+            get {
+                return ResourceManager.GetString("Xaml_8d5f268f", resourceCulture);
+            }
+        }
+        
     }
 }

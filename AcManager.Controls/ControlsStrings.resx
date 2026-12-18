@@ -1520,4 +1520,118 @@ Depth mode: [b]{4}[/b]</value>
   <data name="Code_ddf72ba6" xml:space="preserve">
       <value>Alternatively, you can hold Ctrl or Shift and click a second item in the list</value>
   </data>
+  <data name="Xaml_f85306ef" xml:space="preserve">
+      <value>Empty slot</value>
+  </data>
+  <data name="Xaml_b5b7f6b7" xml:space="preserve">
+      <value>Driver:</value>
+  </data>
+  <data name="Xaml_45362135" xml:space="preserve">
+      <value>Team:</value>
+  </data>
+  <data name="Xaml_73089985" xml:space="preserve">
+      <value>Number:</value>
+  </data>
+  <data name="Xaml_179578fe" xml:space="preserve">
+      <value>Time:</value>
+  </data>
+  <data name="Xaml_322444d3" xml:space="preserve">
+      <value>Any</value>
+  </data>
+  <data name="Xaml_18ddacb6" xml:space="preserve">
+      <value>Coefficient:</value>
+  </data>
+  <data name="Xaml_9aca4f67" xml:space="preserve">
+      <value>Temperature:</value>
+  </data>
+  <data name="Xaml_93039e60" xml:space="preserve">
+      <value>Not set</value>
+  </data>
+  <data name="Xaml_8e093bc4" xml:space="preserve">
+      <value>Installed version:</value>
+  </data>
+  <data name="Xaml_3159fe42" xml:space="preserve">
+      <value>Empty</value>
+  </data>
+  <data name="Xaml_b3eeb716" xml:space="preserve">
+      <value>Write comment…</value>
+  </data>
+  <data name="Xaml_84c29015" xml:space="preserve">
+      <value>Username</value>
+  </data>
+  <data name="Xaml_63ea79cb" xml:space="preserve">
+      <value>Posted:</value>
+  </data>
+  <data name="Xaml_702cad2f" xml:space="preserve">
+      <value>Updated:</value>
+  </data>
+  <data name="Xaml_1ecc73c8" xml:space="preserve">
+      <value>Change notes:</value>
+  </data>
+  <data name="Xaml_3b081a28" xml:space="preserve">
+      <value>Skins:</value>
+  </data>
+  <data name="Xaml_0bbe5c82" xml:space="preserve">
+      <value>Setups:</value>
+  </data>
+  <data name="Xaml_b7f6d94f" xml:space="preserve">
+      <value>Downloads:</value>
+  </data>
+  <data name="Xaml_b5114c3b" xml:space="preserve">
+      <value>Favourites:</value>
+  </data>
+  <data name="Xaml_c3f104d1" xml:space="preserve">
+      <value>Role</value>
+  </data>
+  <data name="Xaml_2726c8f1" xml:space="preserve">
+      <value>Prefer clean installation:</value>
+  </data>
+  <data name="Xaml_e1be34d7" xml:space="preserve">
+      <value>Made by:</value>
+  </data>
+  <data name="Xaml_3028ef5d" xml:space="preserve">
+      <value>More information at:</value>
+  </data>
+  <data name="Xaml_6eef6648" xml:space="preserve">
+      <value>None</value>
+  </data>
+  <data name="Xaml_e3c008bf" xml:space="preserve">
+      <value>Difficulty:</value>
+  </data>
+  <data name="Xaml_9c3befe7" xml:space="preserve">
+      <value>Notes:</value>
+  </data>
+  <data name="Xaml_338823e7" xml:space="preserve">
+      <value>Total driven:</value>
+  </data>
+  <data name="Xaml_d3a36bca" xml:space="preserve">
+      <value>Speed achieved:</value>
+  </data>
+  <data name="Xaml_734f8b6d" xml:space="preserve">
+      <value>Steer lock:</value>
+  </data>
+  <data name="Xaml_c614ba7c" xml:space="preserve">
+      <value>Auto</value>
+  </data>
+  <data name="Xaml_9c6f2744" xml:space="preserve">
+      <value>Your ballast:</value>
+  </data>
+  <data name="Xaml_36589254" xml:space="preserve">
+      <value>Your restrictor:</value>
+  </data>
+  <data name="Xaml_1f647f3d" xml:space="preserve">
+      <value>Random skins filter:</value>
+  </data>
+  <data name="Xaml_0d01e2e8" xml:space="preserve">
+      <value>E-mail</value>
+  </data>
+  <data name="Xaml_8be3c943" xml:space="preserve">
+      <value>Password</value>
+  </data>
+  <data name="Xaml_4e5a2893" xml:space="preserve">
+      <value>Login</value>
+  </data>
+  <data name="Xaml_8d5f268f" xml:space="preserve">
+      <value>Name is not set</value>
+  </data>
 </root>

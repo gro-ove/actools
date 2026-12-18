@@ -105,8 +105,8 @@
     <Setter Property="ContextMenu">
       <Setter.Value>
         <ContextMenu>
-          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{}Latest version: {0}" StaysOpenOnClick="True" />
-          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{}Installed version: {0}" StaysOpenOnClick="True"
+          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_49e74453}" StaysOpenOnClick="True" />
+          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_3b5e1942}" StaysOpenOnClick="True"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
           <Separator />
           <MenuItem Header="{x:Static g:AppStrings.Xaml_8607e4ba}" Command="{Binding InstallCommand}"
@@ -136,11 +136,11 @@
             <MenuItem Header="{x:Static g:AppStrings.Xaml_8ca2cb92}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasOdometer, Mode=OneTime}" />
             <MenuItem Header="{x:Static g:AppStrings.Xaml_c6f84bcb}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasTurnSignals, Mode=OneTime}" />
             <MenuItem Header="{x:Static g:AppStrings.Xaml_0517f85b}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasTyresTextures, Mode=OneTime}" />
-            <MenuItem Header="{Binding DisplayTextures, Mode=OneTime}" HeaderStringFormat="{}Used textures: {0}" IsCheckable="False" StaysOpenOnClick="True"
+            <MenuItem Header="{Binding DisplayTextures, Mode=OneTime}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_6764c9e9}" IsCheckable="False" StaysOpenOnClick="True"
                 Visibility="{Binding HasTyresTextures, Mode=OneTime, Converter={StaticResource BooleanToVisibilityConverter}}" />
           </MenuItem>
-          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{}Latest version: {0}" StaysOpenOnClick="True" />
-          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{}Installed version: {0}" StaysOpenOnClick="True"
+          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_49e74453}" StaysOpenOnClick="True" />
+          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_3b5e1942}" StaysOpenOnClick="True"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
           <Separator />
           <MenuItem Header="{x:Static g:AppStrings.Xaml_8607e4ba}" Command="{Binding InstallCommand}"

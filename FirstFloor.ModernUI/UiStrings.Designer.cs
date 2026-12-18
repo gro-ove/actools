@@ -1759,5 +1759,14 @@ namespace FirstFloor.ModernUI {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Errors: {0}.
+        /// </summary>
+        public static string Xaml_d519446f {
+            get {
+                return ResourceManager.GetString("Xaml_d519446f", resourceCulture);
+            }
+        }
+        
     }
 }

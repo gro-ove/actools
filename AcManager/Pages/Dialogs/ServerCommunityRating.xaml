@@ -76,7 +76,7 @@
     <mui:FallbackSwitch>
       <mui:ModernProgressRing mui:FallbackSwitch.Value="{Binding Loading}" Width="80" Height="80" VerticalAlignment="Center" HorizontalAlignment="Center"
           IsActive="True" />
-      <mui:PlaceholderTextBlock mui:FallbackSwitch.Value="{Binding Comments.Count}" mui:FallbackSwitch.When="0" Placeholder="No comments yet." />
+      <mui:PlaceholderTextBlock mui:FallbackSwitch.Value="{Binding Comments.Count}" mui:FallbackSwitch.When="0" Placeholder="{x:Static g:AppStrings.Xaml_207b24fc}" />
       <ItemsControl ItemsSource="{Binding Comments}" Style="{StaticResource VirtualizingItemsControl}" mui:FancyScroll.Outside="True">
         <ItemsControl.ItemTemplate>
           <DataTemplate>
@@ -85,7 +85,7 @@
               <mui:BetterImage Filename="{Binding Avatar}" Height="28" Width="28" DockPanel.Dock="Left" Margin="0 4 12 0" AsyncDecode="True"
                   VerticalAlignment="Top" />
               <DockPanel Dock="Top" Margin="0 0 0 4">
-                <mui:PlaceholderTextBlock Text="{Binding Username}" Placeholder="Anonymous" FontWeight="Bold" />
+                <mui:PlaceholderTextBlock Text="{Binding Username}" Placeholder="{x:Static g:AppStrings.Xaml_9bed5104}" FontWeight="Bold" />
                 <TextBlock x:Name="PART_You" Visibility="Collapsed" Text="{x:Static g:AppStrings.Xaml_1647df12}" FontWeight="Bold" Foreground="{DynamicResource Accent}" />
                 <TextBlock Text="{Binding Date}" Margin="8 0 0 0" Foreground="{DynamicResource WindowTextReadOnly}" FontSize="{DynamicResource SmallFontSize}"
                     VerticalAlignment="Bottom" />

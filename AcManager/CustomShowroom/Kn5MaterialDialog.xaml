@@ -80,7 +80,7 @@
         <DockPanel Background="Transparent" mui:ContextMenuAdvancement.PropagateToChildren="True">
           <DockPanel.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="{Binding OriginalAlphaMode, Converter={StaticResource EnumToDescriptionConverter}}" HeaderStringFormat="{}Original value: {0}"
+              <MenuItem Header="{Binding OriginalAlphaMode, Converter={StaticResource EnumToDescriptionConverter}}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_1920c299}"
                   Command="{Binding ResetAlphaModeCommand}" />
             </ContextMenu>
           </DockPanel.ContextMenu>
@@ -96,7 +96,7 @@
         <DockPanel Background="Transparent" mui:ContextMenuAdvancement.PropagateToChildren="True">
           <DockPanel.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="{Binding OriginalDepthMode, Converter={StaticResource EnumToDescriptionConverter}}" HeaderStringFormat="{}Original value: {0}"
+              <MenuItem Header="{Binding OriginalDepthMode, Converter={StaticResource EnumToDescriptionConverter}}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_1920c299}"
                   Command="{Binding ResetDepthModeCommand}" />
             </ContextMenu>
           </DockPanel.ContextMenu>
@@ -124,7 +124,7 @@
                     Padding="0" Background="Transparent" mui:ContextMenuAdvancement.PropagateToChildren="True">
                   <mui:ValueLabel.ContextMenu>
                     <ContextMenu>
-                      <MenuItem Header="{Binding OriginalValue}" HeaderStringFormat="{}Original value: {0}" Command="{Binding ResetCommand}" />
+                      <MenuItem Header="{Binding OriginalValue}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_1920c299}" Command="{Binding ResetCommand}" />
                     </ContextMenu>
                   </mui:ValueLabel.ContextMenu>
                 </mui:ValueLabel>
@@ -146,7 +146,7 @@
                 <DockPanel Background="Transparent" mui:ContextMenuAdvancement.PropagateToChildren="True">
                   <DockPanel.ContextMenu>
                     <ContextMenu>
-                      <MenuItem Header="{Binding OriginalValue}" HeaderStringFormat="{}Original value: {0}" Command="{Binding ResetCommand}" />
+                      <MenuItem Header="{Binding OriginalValue}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_1920c299}" Command="{Binding ResetCommand}" />
                     </ContextMenu>
                   </DockPanel.ContextMenu>
 
@@ -177,11 +177,11 @@
   <mui:ModernDialog.ButtonsRowContent>
     <mui:SpacingStackPanel Orientation="Horizontal" Spacing="4">
       <c:UserPresetsControl UserPresetable="{Binding}" />
-      <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_5de494b3}" Command="{Binding ChangeMaterialCommand}" ButtonToolTip="Change material for selected mesh"
+      <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_5de494b3}" Command="{Binding ChangeMaterialCommand}" ButtonToolTip="{x:Static g:AppStrings.Xaml_e39cf2e4}"
           Visibility="{Binding ChangeMaterialCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}">
         <mui:ButtonWithComboBox.MenuItems>
           <MenuItem Command="{Binding RenameCommand}" Header="{x:Static g:AppStrings.Xaml_e1fb1b4d}" />
-          <MenuItem Command="{Binding ForkCommand}" Header="{Binding Material.Name}" HeaderStringFormat="Fork material for mesh “{0}”"
+          <MenuItem Command="{Binding ForkCommand}" Header="{Binding Material.Name}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_c4239d22}"
               Visibility="{Binding Material, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}"
               IsEnabled="{Binding IsForkAvailable}" ToolTip="{x:Static g:AppStrings.Xaml_1c8db270}" />
         </mui:ButtonWithComboBox.MenuItems>

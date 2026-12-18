@@ -1461,9 +1461,9 @@ window.$KEY = outline.stop.bind(outline);
 
             private void SetRule() {
                 _dialog.Buttons = new[] {
-                    FixButton(ModernDialog.CreateExtraDialogButton<AsyncButton>("Test rule", TestRuleCommand)),
-                    FixButton(ModernDialog.CreateExtraDialogButton("Save rule", SaveRuleCommand)),
-                    FixButton(ModernDialog.CreateExtraDialogButton("Cancel rule editing", CancelRuleEditing)),
+                    FixButton(ModernDialog.CreateExtraDialogButton<AsyncButton>(AppStrings.Code_5241188e, TestRuleCommand)),
+                    FixButton(ModernDialog.CreateExtraDialogButton(AppStrings.Code_9e1aa5eb, SaveRuleCommand)),
+                    FixButton(ModernDialog.CreateExtraDialogButton(AppStrings.Code_3b426d48, CancelRuleEditing)),
                 };
 
                 _message.Visibility = Visibility.Hidden;

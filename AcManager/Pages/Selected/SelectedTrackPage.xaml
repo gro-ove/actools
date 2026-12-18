@@ -67,11 +67,11 @@
               Command="{Binding UpdatePreviewDirectCommand}" />
         </mui:ButtonWithComboBox>
         <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_8730af2a}" Command="{Binding OutlineSettingsCommand}"
-            ButtonToolTip="Re-create outline.png in Kunos style from map.png (Ctrl+U)">
+            ButtonToolTip="{x:Static g:AppStrings.Xaml_b5ffee15}">
           <MenuItem Header="{x:Static c:ControlsStrings.Common_Options}" InputGestureText="Ctrl+Shift+U" Command="{Binding OutlineSettingsCommand}" />
         </mui:ButtonWithComboBox>
         <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_UpdateMap}" Command="{Binding UpdateMapCommand}"
-            ButtonToolTip="Re-create map.png in Kunos style from fast_lane.ai" CommandParameter="True">
+            ButtonToolTip="{x:Static g:AppStrings.Xaml_9e2c2a54}" CommandParameter="True">
           <MenuItem Header="{x:Static g:AppStrings.Xaml_506a15ad}" ToolTip="{x:Static g:AppStrings.Xaml_30b0673f}" Command="{Binding UpdateMapCommand}"
               CommandParameter="False" />
         </mui:ButtonWithComboBox>
@@ -199,14 +199,14 @@
 
             <c:PropertiesGrid Columns="1" LabelPadding="0 1 0 0">
               <!-- Length -->
-              <Border c:PropertiesGrid.Label="Length:" mui:ContextMenuAdvancement.PropagateToChildren="True">
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_47460bf7}" mui:ContextMenuAdvancement.PropagateToChildren="True">
                 <FrameworkElement.ToolTip>
                   <ToolTip Content="{x:Static g:AppStrings.TrackSpecs_Length_FormatTooltip}"
                       ContentStringFormat="{x:Static g:AppStrings.TrackSpecs_Length_Tooltip}" />
                 </FrameworkElement.ToolTip>
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
-                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsLengthValue}" HeaderStringFormat="Parsed value: {0} m" />
+                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsLengthValue}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_cc975c37}" />
                     <Separator />
                     <MenuItem Command="{Binding RecalculateLengthCommand}" Header="{x:Static g:AppStrings.CarSpecs_Recalculate}">
                       <MenuItem.ToolTip><x:Static Member="g:AppStrings.Xaml_8d4f9719" /></MenuItem.ToolTip>
@@ -223,7 +223,7 @@
               </Border>
 
               <!-- Width -->
-              <Border c:PropertiesGrid.Label="Width:" mui:ContextMenuAdvancement.PropagateToChildren="True">
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_bff1e21a}" mui:ContextMenuAdvancement.PropagateToChildren="True">
                 <FrameworkElement.ToolTip>
                   <ToolTip Content="{x:Static g:AppStrings.TrackSpecs_Width_FormatTooltip}"
                       ContentStringFormat="{x:Static g:AppStrings.TrackSpecs_Width_Tooltip}" />
@@ -245,14 +245,14 @@
               </Border>
 
               <!-- Pits -->
-              <Border c:PropertiesGrid.Label="Pits:" mui:ContextMenuAdvancement.PropagateToChildren="True">
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_ed9ebd2b}" mui:ContextMenuAdvancement.PropagateToChildren="True">
                 <FrameworkElement.ToolTip>
                   <ToolTip Content="{x:Static g:AppStrings.TrackSpecs_Pitboxes_FormatTooltip}"
                       ContentStringFormat="{x:Static g:AppStrings.TrackSpecs_Pitboxes_Tooltip}" />
                 </FrameworkElement.ToolTip>
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
-                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsPitboxesValue}" HeaderStringFormat="Parsed value: {0} m" />
+                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsPitboxesValue}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_cc975c37}" />
                     <Separator />
                     <MenuItem Command="{Binding RecalculatePitboxesCommand}" Header="{x:Static g:AppStrings.CarSpecs_Recalculate}" />
                     <Separator />
@@ -267,21 +267,21 @@
               </Border>
 
               <!-- Layout priority -->
-              <Border c:PropertiesGrid.Label="Layout priority:"
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_a44e592a}"
                   Visibility="{Binding SelectedObject.MultiLayoutMode, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <mui:BetterTextBox Text="{Binding SelectedTrackConfiguration.LayoutPriority}" Style="{StaticResource Borderless}" Mode="Integer"
-                    Placeholder="Affects order in which layouts are arranged (positive for first, negative for last)" />
+                    Placeholder="{x:Static g:AppStrings.Xaml_ba3c477a}" />
               </Border>
             </c:PropertiesGrid>
 
             <!-- Description -->
             <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedTrackConfiguration.Description}" AcceptsReturn="True" TextWrapping="Wrap"
-                Placeholder="None" />
+                Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
           </mui:SpacingStackPanel>
 
           <StackPanel>
             <c:PropertiesGrid Columns="1" LabelPadding="0 1 0 0">
-              <c:NotesBlock c:PropertiesGrid.Label="Notes:" AcObject="{Binding SelectedObject}">
+              <c:NotesBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Code_9c3befe7}" AcObject="{Binding SelectedObject}">
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
                     <MenuItem Header="{x:Static g:AppStrings.Selected_FilterByHavingNotes}" Command="{Binding Path=FilterCommand}" CommandParameter="notes" />
@@ -291,7 +291,7 @@
                 </FrameworkElement.ContextMenu>
               </c:NotesBlock>
 
-              <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Total driven:" Placeholder="…"
+              <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_338823e7}" Placeholder="…"
                   Text="{Binding SelectedTrackConfiguration.TotalDrivenDistance, Converter={StaticResource MultiplyConverter}, ConverterParameter=1e-3, StringFormat='{}{0:F1} km'}">
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
@@ -305,7 +305,7 @@
               </mui:PlaceholderTextBlock>
             </c:PropertiesGrid>
 
-            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Last used:" Placeholder="…"
+            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_0f2cd127}" Placeholder="…"
                 Text="{Binding SelectedTrackConfiguration.LastUsedAt, StringFormat='{}{0:dd/MM/yyyy hh:mm tt}'}"
                 Visibility="{Binding SelectedTrackConfiguration.LastUsedSet, Converter={StaticResource BooleanToVisibilityConverter}}">
               <FrameworkElement.ContextMenu>

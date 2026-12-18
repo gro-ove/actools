@@ -232,7 +232,7 @@ namespace AcManager.Pages.ContentTools {
         private AsyncCommand _optimizeAllCommand;
 
         public AsyncCommand OptimizeAllCommand => _optimizeAllCommand ?? (_optimizeAllCommand = new AsyncCommand(async () => {
-            using (var waiting = new WaitingDialog("Optimizing…")) {
+            using (var waiting = new WaitingDialog(AppStrings.Code_bc2ed242)) {
                 var list = Found.ToList();
                 await list.Select((x, i) => {
                     waiting.Report(new AsyncProgressEntry(Path.GetFileName(x.Kn5), i, list.Count));

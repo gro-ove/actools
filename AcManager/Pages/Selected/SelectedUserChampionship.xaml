@@ -142,13 +142,13 @@
           </DockPanel>
 
           <c:PropertiesGrid LabelWidth="100" VerticalSpacing="4">
-            <mui:BetterTextBox c:PropertiesGrid.Label="Code:" Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Code}"
+            <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_ca567dda}" Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Code}"
                 Placeholder="{Binding SelectedObject.DisplayCode}" />
 
-            <mui:BetterComboBox c:PropertiesGrid.Label="Difficulty:" IsEditable="True" Style="{StaticResource BetterComboBox.Borderless}"
+            <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_e3c008bf}" IsEditable="True" Style="{StaticResource BetterComboBox.Borderless}"
                 Text="{Binding SelectedObject.Difficulty}" ItemsSource="{Binding DifficultyList}" Placeholder="?" />
 
-            <DockPanel c:PropertiesGrid.Label="Win condition:">
+            <DockPanel c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_ba315abb}">
               <mui:BooleanSwitch Value="{Binding SelectedObject.ChampionshipPointsGoalType}" Margin="0 0 8 0" DockPanel.Dock="Left" Width="32">
                 <mui:BooleanSwitch.True>
                   <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.ChampionshipPointsGoal}" Placeholder="1" Mode="Integer"
@@ -161,7 +161,7 @@
               </mui:BooleanSwitch>
               <mui:LabeledToggleButton IsChecked="{Binding SelectedObject.ChampionshipPointsGoalType}"
                   LabelChecked="{Binding SelectedObject.ChampionshipPointsGoal, Converter={StaticResource PluralizingConverter}, ConverterParameter='Point'}"
-                  LabelUnchecked="Place" Height="18" Width="60" Padding="0" HorizontalAlignment="Left" />
+                  LabelUnchecked="{x:Static g:AppStrings.Xaml_c32a0147}" Height="18" Width="60" Padding="0" HorizontalAlignment="Left" />
             </DockPanel>
 
             <mui:BbCodeBlock Text="{Binding SelectedObject.VersionInfoDisplay}" Placeholder="?" MouseUp="OnVersionInfoBlockClick"
@@ -177,7 +177,7 @@
 
           <!-- description -->
           <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap"
-              Placeholder="Description" />
+              Placeholder="{x:Static g:AppStrings.Xaml_55f8ebc8}" />
 
           <StackPanel Style="{StaticResource SettingsPanel}">
             <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_d6ae0c8a}" />
@@ -462,7 +462,7 @@
                                                 IsEnabled="{Binding RaceGridViewModel.AiLevelArrangeRandom, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠1'}">
                                             <Label Content="{x:Static g:AppStrings.Drive_AiArrangeOrder}"
                                                     ToolTip="{x:Static g:AppStrings.Drive_AiArrangeOrder_Tooltip}" />
-                                            <mui:LabeledToggleButton LabelChecked="Ascending" LabelUnchecked="Descending"
+                                            <mui:LabeledToggleButton LabelChecked="{x:Static g:AppStrings.Xaml_2b226c79}" LabelUnchecked="{x:Static g:AppStrings.Xaml_36377adf}"
                                                     IsChecked="{Binding RaceGridViewModel.AiLevelArrangeReverse}" />
                                         </DockPanel>
 
@@ -565,9 +565,9 @@
     <mui:Cell>
       <mui:ModernTab x:Name="Tab" mui:ModernFrame.KeepContentAlive="True" SaveKey=".selectedUserChampionship:editing" LinksMargin="0" FrameMargin="0 28 0 0">
         <mui:ModernTab.Links>
-          <mui:Link DisplayName="Rules &amp; information" Key="Rules" />
-          <mui:Link DisplayName="Rounds" Key="Rounds" />
-          <mui:Link DisplayName="Cars" Key="Cars" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_6ec9354a}" Key="Rules" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_ceeac4ac}" Key="Rounds" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_6e31539a}" Key="Cars" />
         </mui:ModernTab.Links>
         <mui:ModernTab.ContentLoader>
           <mui:DirectContentLoader>

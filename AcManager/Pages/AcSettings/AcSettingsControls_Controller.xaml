@@ -3,10 +3,10 @@
   <mui:ModernTab Layout="Tab" SelectedSource="/Pages/AcSettings/AcSettingsControls_Controller_Main.xaml" SaveKey="__AcSettingsControls_Controller.SelectedPage"
       Margin="0 0 0 0" LinksMargin="0 0 44 0" FrameMargin="0 28 0 0">
     <mui:ModernTab.Links>
-      <mui:Link DisplayName="Main" Source="/Pages/AcSettings/AcSettingsControls_Controller_Main.xaml" />
-      <mui:Link DisplayName="Additional" Source="/Pages/AcSettings/AcSettingsControls_Controller_Buttons.xaml" />
+      <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_62bce942}" Source="/Pages/AcSettings/AcSettingsControls_Controller_Main.xaml" />
+      <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_c897b998}" Source="/Pages/AcSettings/AcSettingsControls_Controller_Buttons.xaml" />
       <mui:Link DisplayName="{x:Static g:AppStrings.AcSettings_System}" Source="/Pages/AcSettings/AcSettingsControls_Wheel_System.xaml" />
-      <mui:Link DisplayName="Patch" Source="/Pages/AcSettings/AcSettingsControls_Wheel_Patch.xaml" />
+      <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_190aa842}" Source="/Pages/AcSettings/AcSettingsControls_Wheel_Patch.xaml" />
     </mui:ModernTab.Links>
   </mui:ModernTab>
 </UserControl>
