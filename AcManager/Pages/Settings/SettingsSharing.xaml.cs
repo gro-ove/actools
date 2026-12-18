@@ -42,18 +42,18 @@ namespace AcManager.Pages.Settings {
                 new ContextMenu {
                     Items = {
                         new MenuItem {
-                            Header = "Delete shared…",
+                            Header = AppStrings.Code_73eee8a5,
                             Command = new AsyncCommand(async () => {
-                                if (ModernDialog.ShowMessage($"Are you sure you want to remove {value.Id}?", "Remove shared entry?", MessageBoxButton.YesNo)
+                                if (ModernDialog.ShowMessage(string.Format(AppStrings.Code_1481ee64, value.Id), AppStrings.Code_a136569e, MessageBoxButton.YesNo)
                                         == MessageBoxResult.Yes) {
                                     try {
-                                        using (WaitingDialog.Create("Removing…")) {
+                                        using (WaitingDialog.Create(AppStrings.Code_579d7e74)) {
                                             await InternalUtils.DeleteSharedEntryAsync(value.Id, value.RemovalKey, CmApiProvider.UserAgent);
                                         }
                                         SharingHelper.Instance.History.Remove(value);
                                         SharingHelper.Instance.SaveHistory();
                                     } catch (Exception ex) {
-                                        NonfatalError.Notify("Failed to remove shared entry", ex);
+                                        NonfatalError.Notify(AppStrings.Code_f2d59a43, ex);
                                     }
                                 }
                             })

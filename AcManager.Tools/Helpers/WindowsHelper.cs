@@ -54,7 +54,7 @@ namespace AcManager.Tools.Helpers {
             try {
                 Process.Start(url);
             } catch (Exception) {
-                NonfatalError.Notify("Can’t open link", $"App tried to open: “{url}”");
+                NonfatalError.Notify(ToolsStrings.Code_705d9609, string.Format(ToolsStrings.Code_60b894ba, url));
             }
         }
 

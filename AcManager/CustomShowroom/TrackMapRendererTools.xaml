@@ -2,8 +2,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" mc:Ignorable="d" LocationAndSizeKey="TrackMapRenderer.LS"
-    d:DataContext="{d:DesignInstance customShowroom:TrackMapRendererTools+ViewModel}" Topmost="True" Width="250" SizeToContent="Height">
-  <mui:ModernDialog.Title>Track’s Map</mui:ModernDialog.Title>
+    d:DataContext="{d:DesignInstance customShowroom:TrackMapRendererTools+ViewModel}" Topmost="True" Width="250" SizeToContent="Height" xmlns:g="clr-namespace:AcManager">
+  <mui:ModernDialog.Title><x:Static Member="g:AppStrings.Xaml_e93cbf22" /></mui:ModernDialog.Title>
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -41,18 +41,18 @@
 
     <mui:Switch Value="{Binding SurfaceMode}">
       <StackPanel mui:Switch.When="True">
-        <TextBlock Text="Surface mode" Style="{StaticResource Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_ead45933}" Style="{StaticResource Heading2}" />
 
-        <Label Content="Filter road surface by:" Margin="0 0 0 0" />
+        <Label Content="{x:Static g:AppStrings.Xaml_f183a851}" Margin="0 0 0 0" />
         <!--<mui:HistoricalTextBox Text="{Binding Filter, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 8"
                 SaveKey="TrackMapFilter" />-->
         <mui:BetterTextBox Text="{Binding Filter, NotifyOnValidationError=True, UpdateSourceTrigger=PropertyChanged}" Margin="0 4 0 0" />
 
         <CheckBox Margin="0 4 0 0" IsChecked="{Binding FilterIgnoreCase}">
-          <Label Content="Ignore case" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2048ca74}" />
         </CheckBox>
 
-        <Label Content="Surfaces:" Margin="0 8 0 0" />
+        <Label Content="{x:Static g:AppStrings.Xaml_129332ef}" Margin="0 8 0 0" />
         <ListBox x:Name="SurfacesListBox" ItemsSource="{Binding Surfaces}" SelectionMode="Multiple" SelectionChanged="OnSelectionChanged" MaxHeight="220"
             ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
             ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel" Margin="0 4 0 0"
@@ -68,84 +68,84 @@
         </ListBox>
       </StackPanel>
       <StackPanel mui:Switch.When="False">
-        <TextBlock Text="Surface mode" Style="{StaticResource Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_ead45933}" Style="{StaticResource Heading2}" />
 
         <CheckBox Margin="0 4 0 0" IsChecked="{Binding AiLaneActualWidth}">
-          <Label Content="Actual width" />
+          <Label Content="{x:Static g:AppStrings.Xaml_c4484eab}" />
         </CheckBox>
 
         <DockPanel Visibility="{Binding AiLaneActualWidth, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
             Margin="20 4 0 0">
-          <mui:ValueLabel Value="{Binding AiLaneWidth}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Width" />
+          <mui:ValueLabel Value="{Binding AiLaneWidth}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a58ddf50}" />
           <Slider Minimum="1" Maximum="50" TickFrequency="4.9" TickPlacement="BottomRight" IsSnapToTickEnabled="False"
               Value="{Binding AiLaneWidth, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" />
         </DockPanel>
 
         <CheckBox Margin="0 4 0 0" IsChecked="{Binding ShowPitlane}">
-          <Label Content="Show pitlane" />
+          <Label Content="{x:Static g:AppStrings.Xaml_d69d4616}" />
         </CheckBox>
 
         <DockPanel Visibility="{Binding ShowPitlane, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="20 4 0 0">
-          <mui:ValueLabel Value="{Binding AiPitLaneWidth}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Pitlane width" />
+          <mui:ValueLabel Value="{Binding AiPitLaneWidth}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_d76730ae}" />
           <Slider Minimum="1" Maximum="{Binding AiLaneWidth}"
               TickFrequency="{Binding AiLaneWidth, Converter={StaticResource MultiplyConverter}, ConverterParameter=0.1}" TickPlacement="BottomRight"
               IsSnapToTickEnabled="False" Value="{Binding AiPitLaneWidth, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" />
         </DockPanel>
 
         <DockPanel Visibility="{Binding ShowPitlane, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="20 4 0 0">
-          <Label Content="Pitlane color:" Margin="8 0 0 0" VerticalAlignment="Center" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0cff8cd9}" Margin="8 0 0 0" VerticalAlignment="Center" />
           <mui:ColorPicker Color="{Binding AiPitLaneColor}" />
         </DockPanel>
 
         <CheckBox Margin="0 4 0 0" IsChecked="{Binding ShowSpecialMarks}">
-          <Label Content="Show special marks" />
+          <Label Content="{x:Static g:AppStrings.Xaml_fef8e021}" />
         </CheckBox>
 
         <CheckBox Visibility="{Binding ShowSpecialMarks, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="20 4 0 0"
             IsChecked="{Binding ShowAiPitLaneMarks}">
-          <Label Content="Show pitlane marks" />
+          <Label Content="{x:Static g:AppStrings.Xaml_33c90c4f}" />
         </CheckBox>
 
         <DockPanel Visibility="{Binding ShowSpecialMarks, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="20 4 0 0">
-          <mui:ValueLabel Value="{Binding SpecialMarksWidth}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Marks width" />
+          <mui:ValueLabel Value="{Binding SpecialMarksWidth}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_eaca7d68}" />
           <Slider Minimum="1" Maximum="40" TickFrequency="3.9" TickPlacement="BottomRight" IsSnapToTickEnabled="False"
               Value="{Binding SpecialMarksWidth, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" />
         </DockPanel>
 
         <DockPanel Visibility="{Binding ShowSpecialMarks, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="20 4 0 0">
-          <mui:ValueLabel Value="{Binding SpecialMarksThickness}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Marks thickness" />
+          <mui:ValueLabel Value="{Binding SpecialMarksThickness}" Postfix=" m" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_e9cab1e2}" />
           <Slider Minimum="1" Maximum="40" TickFrequency="3.9" TickPlacement="BottomRight" IsSnapToTickEnabled="False"
               Value="{Binding SpecialMarksThickness, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" />
         </DockPanel>
       </StackPanel>
     </mui:Switch>
 
-    <TextBlock Text="View" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
+    <TextBlock Text="{x:Static g:AppStrings.Xaml_69bd4ef9}" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
 
     <UniformGrid Columns="2" Margin="0 4 0 0">
-      <Button Content="Go to start" Command="{Binding CameraToStartCommand}" Margin="0 0 2 0" />
-      <Button Content="Show all" Command="{Binding ResetCameraCommand}" Margin="2 0 0 0" />
+      <Button Content="{x:Static g:AppStrings.Xaml_81469d5b}" Command="{Binding CameraToStartCommand}" Margin="0 0 2 0" />
+      <Button Content="{x:Static g:AppStrings.Xaml_50a279de}" Command="{Binding ResetCameraCommand}" Margin="2 0 0 0" />
     </UniformGrid>
 
-    <TextBlock Text="Image parameters" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
+    <TextBlock Text="{x:Static g:AppStrings.Xaml_81ddf675}" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
 
     <CheckBox Margin="0 4 0 0" IsChecked="{Binding UseFxaa}">
       <Label Content="FXAA" />
     </CheckBox>
 
     <DockPanel>
-      <mui:ValueLabel Value="{Binding Margin, StringFormat='\{0:F0\}'}" Postfix="px" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Margin" />
+      <mui:ValueLabel Value="{Binding Margin, StringFormat='\{0:F0\}'}" Postfix="px" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_792fe4aa}" />
       <Slider Minimum="0" Maximum="20" Value="{Binding Margin}" TickFrequency="5" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
     </DockPanel>
 
     <DockPanel>
       <mui:ValueLabel Value="{Binding Scale, Converter={StaticResource PercentageConverter}, StringFormat='\{0:F0\}'}" Postfix="%"
-          mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Scale" />
+          mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a29f0256}" />
       <Slider Minimum="20" Maximum="320" Value="{Binding Scale, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" TickFrequency="100"
           TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
     </DockPanel>
 
-    <Button Margin="0 8 0 0" Content="Save map" ToolTip="Save new map.png and map.ini (original files will be moved to the Recycle Bin)"
+    <Button Margin="0 8 0 0" Content="{x:Static g:AppStrings.Xaml_204be728}" ToolTip="{x:Static g:AppStrings.Xaml_6864ee6d}"
         Command="{Binding SaveCommand}" />
   </StackPanel>
 </mui:ModernDialog>

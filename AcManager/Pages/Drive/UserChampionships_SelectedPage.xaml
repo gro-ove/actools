@@ -466,7 +466,7 @@
             <TextBlock TextWrapping="Wrap">
               <TextBlock.Text>
                 <Binding Path="AcObject.ChampionshipPlace" Converter="{StaticResource OrdinalizingLowerConverter}" ConverterParameter="place">
-                  <Binding.StringFormat>Congratulations! You’ve completed this championship, earned {0} place and won! Press “Reset” if you want to start again.</Binding.StringFormat>
+                  <Binding.StringFormat><x:Static Member="g:AppStrings.Xaml_9a72e719" /></Binding.StringFormat>
                 </Binding>
               </TextBlock.Text>
             </TextBlock>
@@ -479,7 +479,7 @@
             <TextBlock TextWrapping="Wrap">
               <TextBlock.Text>
                 <Binding Path="AcObject.ChampionshipPlace" Converter="{StaticResource OrdinalizingLowerConverter}" ConverterParameter="place">
-                  <Binding.StringFormat>You’ve completed this championship and earned {0} place. Sadly, it’s not good enough. Please, press “Reset” and try again!</Binding.StringFormat>
+                  <Binding.StringFormat><x:Static Member="g:AppStrings.Xaml_d01d52e1" /></Binding.StringFormat>
                 </Binding>
               </TextBlock.Text>
             </TextBlock>

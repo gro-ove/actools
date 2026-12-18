@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:li="clr-namespace:AcManager.Pages.Lists" xmlns:c="http://acstuff.club/app/controls"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" mc:Ignorable="d" Loaded="OnLoaded" Unloaded="OnUnloaded" Margin="{StaticResource ContentMargin}"
-    d:DataContext="{d:DesignInstance li:PythonAppsListPage+ViewModel}" ItemsSource="{Binding MainList}" SaveScrollKey="PythonAppsListPage.Scroll">
+    d:DataContext="{d:DesignInstance li:PythonAppsListPage+ViewModel}" ItemsSource="{Binding MainList}" SaveScrollKey="PythonAppsListPage.Scroll" xmlns:g="clr-namespace:AcManager">
   <c:AcListPage.Resources>
     <DataTemplate x:Key="Batch.PackPythonApps" DataType="{x:Type li:PythonAppsListPage+BatchAction_PackApps}">
       <DataTemplate.Resources>
@@ -11,7 +11,7 @@
       <mui:SpacingStackPanel Spacing="4">
         <mui:SpacingUniformGrid Columns="2" VerticalSpacing="4" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding PackSeparately}">
-            <Label Content="Pack separately" />
+            <Label Content="{x:Static g:AppStrings.Xaml_ed3d9108}" />
           </CheckBox>
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>

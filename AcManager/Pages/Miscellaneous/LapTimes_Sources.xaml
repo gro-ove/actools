@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:miscellaneous="clr-namespace:AcManager.Pages.Miscellaneous" xmlns:t="http://acstuff.club/app/tools" xmlns:c="http://acstuff.club/app/controls"
-    mc:Ignorable="d" d:DataContext="{d:DesignInstance miscellaneous:LapTimes_Sources+ViewModel}" Margin="{StaticResource ContentMarginWithPadding}">
+    mc:Ignorable="d" d:DataContext="{d:DesignInstance miscellaneous:LapTimes_Sources+ViewModel}" Margin="{StaticResource ContentMarginWithPadding}" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Assets/SettingsSpecific.xaml" />
   </UserControl.Resources>
@@ -34,7 +34,7 @@
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-              <Button Content="{x:Static c:ControlsStrings.CustomShowroom_Export}" ToolTip="Export lap times from other enabled sources"
+              <Button Content="{x:Static c:ControlsStrings.CustomShowroom_Export}" ToolTip="{x:Static g:AppStrings.Xaml_02072b39}"
                   Command="{Binding ExportCommand}" />
             </DockPanel>
 
@@ -56,13 +56,13 @@
               <mui:BbCodeBlock Text="{Binding Description}" Style="{StaticResource Small}" TextWrapping="Wrap" />
 
               <CheckBox IsChecked="{Binding IsEnabled}" Margin="0 12 0 0">
-                <Label>Enabled</Label>
+                <Label><x:Static Member="g:AppStrings.AcSettings_PresetsPerMode_Enabled" /></Label>
               </CheckBox>
 
               <mui:SpacingStackPanel Spacing="4" Visibility="{Binding IsEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <CheckBox IsChecked="{Binding AutoAddEntries}" IsEnabled="{Binding ReaderBased}"
                     Visibility="{Binding AutoAddAllowed, Converter={StaticResource BooleanToVisibilityConverter}}">
-                  <Label>Add new lap times automatically</Label>
+                  <Label><x:Static Member="g:AppStrings.Xaml_8a6ee3b5" /></Label>
                 </CheckBox>
 
                 <!-- Loading -->

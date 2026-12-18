@@ -97,7 +97,7 @@ namespace AcManager.Pages.ContentTools {
             var input = FileRelatedDialogs.Open(new OpenDialogParams {
                 DirectorySaveKey = "uv2modelorigin",
                 Filters = { DialogFilterPiece.FbxFiles, DialogFilterPiece.AllFiles },
-                Title = "Select FBX with UV2"
+                Title = AppStrings.Code_847b21a1
             });
             if (input == null) return;
 
@@ -107,7 +107,7 @@ namespace AcManager.Pages.ContentTools {
                 InitialDirectory = string.IsNullOrEmpty(stored) ? null : Path.GetDirectoryName(stored),
                 RestoreDirectory = string.IsNullOrEmpty(stored),
                 Filters = { new DialogFilterPiece("Converted models", "*.kn5"), DialogFilterPiece.AllFiles },
-                Title = "Select converted model",
+                Title = AppStrings.Code_f0759e44,
                 DefaultFileName =  string.IsNullOrEmpty(stored) ? Path.GetFileNameWithoutExtension(input) + ".kn5" : Path.GetFileName(stored),
                 OverwritePrompt = false
             });

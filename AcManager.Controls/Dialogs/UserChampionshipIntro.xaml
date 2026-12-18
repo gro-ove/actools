@@ -63,7 +63,7 @@
 
   <mui:Cell>
     <mui:Cell VerticalAlignment="Center" HorizontalAlignment="Center" Margin="-100 0 0 0" Background="{DynamicResource ThumbnailBackground}" Width="1022" Height="575">
-      <TextBlock Text="No preview" Style="{StaticResource Heading1}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="60" Opacity="0.4" />
+      <TextBlock Text="{x:Static c:ControlsStrings.Xaml_e49000cd}" Style="{StaticResource Heading1}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="60" Opacity="0.4" />
       <mui:BetterImage Filename="{Binding UserChampionshipObject.PreviewImage}" Stretch="UniformToFill" StretchDirection="DownOnly" Width="1022" Height="575"
           ShowBroken="False" CollapseIfMissing="True" />
     </mui:Cell>
@@ -72,16 +72,16 @@
         <mui:Switch Value="{Binding DialogMode}" DockPanel.Dock="Bottom">
           <mui:SpacingUniformGrid mui:Switch.When="{x:Static di:UserChampionshipIntroMode.InstallationPreview}" VerticalSpacing="4" Columns="1"
               Margin="0 8 0 0">
-            <Button Content="Install" mui:ModernDialog.ButtonBehavior="OK" />
-            <Button Content="Cancel" mui:ModernDialog.ButtonBehavior="Cancel" />
+            <Button Content="{x:Static c:ControlsStrings.Xaml_fd6c3ebf}" mui:ModernDialog.ButtonBehavior="OK" />
+            <Button Content="{x:Static c:ControlsStrings.Xaml_77dfd213}" mui:ModernDialog.ButtonBehavior="Cancel" />
           </mui:SpacingUniformGrid>
           <mui:SpacingUniformGrid mui:Switch.When="{x:Static di:UserChampionshipIntroMode.InstallationAlreadyExistingPreview}" VerticalSpacing="4" Columns="1"
               Margin="0 8 0 0">
-            <Button Content="Install as new" mui:ModernDialog.ButtonBehavior="OK" />
+            <Button Content="{x:Static c:ControlsStrings.Xaml_89744365}" mui:ModernDialog.ButtonBehavior="OK" />
             <Button Content="{Binding ExistingName}" mui:ModernDialog.ButtonBehavior="Yes">
               <Button.ContentStringFormat>Replace “{0}”</Button.ContentStringFormat>
             </Button>
-            <Button Content="Cancel" mui:ModernDialog.ButtonBehavior="Cancel" />
+            <Button Content="{x:Static c:ControlsStrings.Xaml_77dfd213}" mui:ModernDialog.ButtonBehavior="Cancel" />
           </mui:SpacingUniformGrid>
         </mui:Switch>
 
@@ -90,9 +90,9 @@
           <TextBlock Text="{Binding UserChampionshipObject.Description}" TextWrapping="Wrap"
               Visibility="{Binding UserChampionshipObject.Description, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
           <c:PropertiesGrid>
-            <TextBlock c:PropertiesGrid.Label="Author:" Text="{Binding UserChampionshipObject.Author}" TextWrapping="Wrap"
+            <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.AcObject_AuthorLabel}" Text="{Binding UserChampionshipObject.Author}" TextWrapping="Wrap"
                 Visibility="{Binding UserChampionshipObject.Author, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
-            <TextBlock c:PropertiesGrid.Label="Difficulty:" Text="{Binding UserChampionshipObject.Difficulty}" TextWrapping="Wrap"
+            <TextBlock c:PropertiesGrid.Label="{x:Static c:ControlsStrings.Xaml_e3c008bf}" Text="{Binding UserChampionshipObject.Difficulty}" TextWrapping="Wrap"
                 Visibility="{Binding UserChampionshipObject.Difficulty, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
           </c:PropertiesGrid>
         </mui:SpacingStackPanel>

@@ -2,7 +2,7 @@
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:t="http://acstuff.club/app/tools"
     xmlns:lp="clr-namespace:LicensePlates;assembly=LicensePlates" xmlns:cs="clr-namespace:AcManager.CustomShowroom" xmlns:c="http://acstuff.club/app/controls"
-    xmlns:paintShop="clr-namespace:AcManager.PaintShop" mc:Ignorable="d">
+    xmlns:paintShop="clr-namespace:AcManager.PaintShop" mc:Ignorable="d" xmlns:g="clr-namespace:AcManager">
   <ResourceDictionary.MergedDictionaries>
     <mui:SharedResourceDictionary Source="LiteShowroomSettings.xaml" />
   </ResourceDictionary.MergedDictionaries>
@@ -59,16 +59,16 @@
             </CheckBox>
 
             <CheckBox IsChecked="{Binding PreviewMode}" Margin="8 4 0 0">
-              <Label Content="Simplity in preview" ToolTip="Simplify normal map to make it work faster" />
+              <Label Content="{x:Static g:AppStrings.Xaml_8a6d5f8a}" ToolTip="{x:Static g:AppStrings.Xaml_d0c98c69}" />
             </CheckBox>
 
             <CheckBox IsChecked="{Binding SaveCompressed}" Margin="8 4 0 0">
-              <Label Content="Save compressed" ToolTip="Apply DXT5 compression" />
+              <Label Content="{x:Static g:AppStrings.Xaml_e9e064cc}" ToolTip="{x:Static g:AppStrings.Xaml_2e975195}" />
             </CheckBox>
 
             <StackPanel Margin="8 0 0 0" IsEnabled="{Binding Enabled}">
               <DockPanel Style="{StaticResource DockPanel}">
-                <Label Content="Style:" />
+                <Label Content="{x:Static g:AppStrings.LiveryIcon_StyleLabel}" />
                 <mui:BetterComboBox ItemsSource="{Binding Styles}" SelectedItem="{Binding SelectedStyleEntry}" IsEditable="False" DisplayMemberPath="Name" />
               </DockPanel>
             </StackPanel>
@@ -85,7 +85,7 @@
 
             <StackPanel Margin="8 0 0 0" IsEnabled="{Binding Enabled}">
               <DockPanel Style="{StaticResource DockPanel}">
-                <Label Content="Colors:" />
+                <Label Content="{x:Static g:AppStrings.Xaml_3d6235eb}" />
                 <ItemsControl ItemsSource="{Binding Colors.Colors}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -141,7 +141,7 @@
             <StackPanel Margin="8 0 0 0" IsEnabled="{Binding Enabled}">
               <DockPanel Style="{StaticResource DockPanel}"
                   Visibility="{Binding FixedColor, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                <Label Content="Color:" />
+                <Label Content="{x:Static g:AppStrings.Common_ColorLabel}" />
                 <ItemsControl ItemsSource="{Binding Colors.Colors}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -163,7 +163,7 @@
 
               <DockPanel Style="{StaticResource DockPanel}">
                 <mui:ValueLabel Value="{Binding Transparency, Converter={StaticResource PercentageConverter}}" Postfix="%" mui:BetterTextBox.Mode="Number"
-                    DockPanel.Dock="Top" Content="Transparency" />
+                    DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_7cb338a9}" />
                 <Slider Minimum="0" Maximum="100" TickPlacement="None" IsSnapToTickEnabled="False"
                     Value="{Binding Transparency, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" />
               </DockPanel>
@@ -223,13 +223,13 @@
                   DisplayMemberPath="Key" Visibility="{Binding HasColorReplacements, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
               <DockPanel Style="{StaticResource DockPanel}" Visibility="{Binding ColorAllowed, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Label Content="Color:" />
+                <Label Content="{x:Static g:AppStrings.Common_ColorLabel}" />
                 <mui:ColorPicker Color="{Binding Color}" />
               </DockPanel>
 
               <DockPanel Style="{StaticResource DockPanel}" Visibility="{Binding FlakesAllowed, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <mui:ValueLabel Value="{Binding Flakes, Converter={StaticResource PercentageConverter}}" Postfix="%" mui:BetterTextBox.Mode="Number"
-                    DockPanel.Dock="Top" Content="Flakes" />
+                    DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_262eb5a4}" />
                 <Slider Minimum="0" Maximum="100" TickPlacement="None" IsSnapToTickEnabled="False"
                     Value="{Binding Flakes, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" />
               </DockPanel>
@@ -237,7 +237,7 @@
               <StackPanel Margin="0 12 0 0"
                   Visibility="{Binding PatternTexture, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
                 <CheckBox IsChecked="{Binding PatternEnabled}">
-                  <Label Content="Specify pattern (txDiffuse)" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_6327917f}" />
                 </CheckBox>
                 <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding CurrentPattern}" ItemsSource="{Binding Patterns}" Margin="0 4 0 0"
                     DisplayMemberPath="DisplayName" IsEnabled="{Binding PatternEnabled}"
@@ -285,13 +285,13 @@
                   DisplayMemberPath="Key" Visibility="{Binding HasColorReplacements, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
               <DockPanel Style="{StaticResource DockPanel}" Visibility="{Binding ColorAllowed, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Label Content="Color:" />
+                <Label Content="{x:Static g:AppStrings.Common_ColorLabel}" />
                 <mui:ColorPicker Color="{Binding Color}" />
               </DockPanel>
 
               <DockPanel Style="{StaticResource DockPanel}" Visibility="{Binding FlakesAllowed, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <mui:ValueLabel Value="{Binding Flakes, Converter={StaticResource PercentageConverter}}" Postfix="%" mui:BetterTextBox.Mode="Number"
-                    DockPanel.Dock="Top" Content="Flakes" />
+                    DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_262eb5a4}" />
                 <Slider Minimum="0" Maximum="100" TickPlacement="None" IsSnapToTickEnabled="False"
                     Value="{Binding Flakes, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" />
               </DockPanel>
@@ -299,7 +299,7 @@
               <StackPanel Margin="0 12 0 0"
                   Visibility="{Binding PatternTexture, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
                 <CheckBox IsChecked="{Binding PatternEnabled}">
-                  <Label Content="Specify pattern (txDiffuse)" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_6327917f}" />
                 </CheckBox>
                 <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding CurrentPattern}" ItemsSource="{Binding Patterns}" Margin="0 4 0 0"
                     DisplayMemberPath="DisplayName" IsEnabled="{Binding PatternEnabled}"
@@ -334,26 +334,26 @@
               </StackPanel>
 
               <CheckBox IsChecked="{Binding ComplexMode}" Margin="0 12 0 0">
-                <Label Content="Specify params (txMaps)" />
+                <Label Content="{x:Static g:AppStrings.Xaml_126513cf}" />
               </CheckBox>
 
               <DockPanel Style="{StaticResource DockPanel}" IsEnabled="{Binding ComplexMode}">
                 <mui:ValueLabel Value="{Binding Reflection, Converter={StaticResource PercentageConverter}}" Postfix="%" mui:BetterTextBox.Mode="Number"
-                    DockPanel.Dock="Top" Content="Reflection" />
+                    DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_fda05af6}" />
                 <Slider Minimum="0" Maximum="100" TickPlacement="None" IsSnapToTickEnabled="False"
                     Value="{Binding Reflection, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" />
               </DockPanel>
 
               <DockPanel Style="{StaticResource DockPanel}" IsEnabled="{Binding ComplexMode}">
                 <mui:ValueLabel Value="{Binding Gloss, Converter={StaticResource PercentageConverter}}" Postfix="%" mui:BetterTextBox.Mode="Number"
-                    DockPanel.Dock="Top" Content="Gloss" />
+                    DockPanel.Dock="Top" Content="{x:Static g:AppStrings.LiveryIcon_Style_Gloss}" />
                 <Slider Minimum="0" Maximum="100" TickPlacement="None" IsSnapToTickEnabled="False"
                     Value="{Binding Gloss, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" />
               </DockPanel>
 
               <DockPanel Style="{StaticResource DockPanel}" IsEnabled="{Binding ComplexMode}">
                 <mui:ValueLabel Value="{Binding Specular, Converter={StaticResource PercentageConverter}}" Postfix="%" mui:BetterTextBox.Mode="Number"
-                    DockPanel.Dock="Top" Content="Specular" />
+                    DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_2021bfd2}" />
                 <Slider Minimum="0" Maximum="100" TickPlacement="None" IsSnapToTickEnabled="False"
                     Value="{Binding Specular, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" />
               </DockPanel>
@@ -381,18 +381,18 @@
   </DataTemplate>
 
   <DockPanel x:Key="Skin" d:DataContext="{d:DesignInstance cs:LiteShowroomTools+ViewModel}">
-    <TextBlock Text="Paint Shop:" Style="{StaticResource Heading2}" DockPanel.Dock="Top" Margin="0 0 0 8" />
+    <TextBlock Text="{x:Static g:AppStrings.Xaml_d2bf3c83}" Style="{StaticResource Heading2}" DockPanel.Dock="Top" Margin="0 0 0 8" />
 
     <DockPanel Style="{StaticResource DockPanel}" Dock="Top" Margin="0 0 0 8"
         Visibility="{Binding HasNumbers, Converter={StaticResource BooleanToVisibilityConverter}}">
       <mui:ValueLabel Value="{Binding SkinNumber}" mui:BetterTextBox.Mode="Integer" mui:BetterTextBox.Minimum="0" mui:BetterTextBox.Maximum="999"
-          DockPanel.Dock="Top" Content="Number" />
+          DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_b7baa1d4}" />
       <Slider Minimum="0" Maximum="99" Value="{Binding SkinNumber}" />
     </DockPanel>
 
     <DockPanel Style="{StaticResource DockPanel}" Dock="Top" Margin="0 0 0 8"
         Visibility="{Binding HasFlags, Converter={StaticResource BooleanToVisibilityConverter}}">
-      <Label Content="Country:" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="0 0 0 4" />
+      <Label Content="{x:Static g:AppStrings.Xaml_8c24c417}" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="0 0 0 4" />
       <mui:BetterComboBox ItemsSource="{Binding Countries}" Text="{Binding SkinFlagCountry}" Placeholder="?" IsEditable="False" />
     </DockPanel>
 
@@ -411,7 +411,7 @@
     <Button DockPanel.Dock="Bottom" Command="{Binding SkinSaveCommand}" Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadowsSize_Save}"
         Padding="0 3 0 5" />
     <DockPanel DockPanel.Dock="Bottom" Style="{StaticResource DockPanel}" Margin="0 4 0 4">
-      <Label Content="Skin ID:" Width="60" />
+      <Label Content="{x:Static g:AppStrings.Xaml_b71dd867}" Width="60" />
       <mui:BooleanSwitch Value="{Binding SaveAsNewSkin}">
         <mui:BooleanSwitch.True>
           <mui:BetterTextBox Text="{Binding SaveAsSkinId}" Placeholder="{Binding SaveAsSkinIdSuggested}" />
@@ -421,12 +421,12 @@
         </mui:BooleanSwitch.False>
       </mui:BooleanSwitch>
     </DockPanel>
-    <mui:LabeledToggleButton DockPanel.Dock="Bottom" IsChecked="{Binding SaveAsNewSkin}" HighlightChecked="False" LabelChecked="Save as new"
-        LabelUnchecked="Modify current" Margin="0 20 0 0" />
+    <mui:LabeledToggleButton DockPanel.Dock="Bottom" IsChecked="{Binding SaveAsNewSkin}" HighlightChecked="False" LabelChecked="{x:Static g:AppStrings.Xaml_ae54c19e}"
+        LabelUnchecked="{x:Static g:AppStrings.Xaml_7b89b56a}" Margin="0 20 0 0" />
 
     <!--<mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0 20 0 0" DockPanel.Dock="Bottom">
       <Button Command="{Binding SkinSaveChangesCommand}" Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadowsSize_Save}" Padding="0 3 0 5" />
-      <Button Command="{Binding SkinSaveAsNewCommand}" Content="Save as new…" Padding="0 3 0 5" />
+      <Button Command="{Binding SkinSaveAsNewCommand}" Content="{x:Static g:AppStrings.Xaml_2dee0db5}" Padding="0 3 0 5" />
     </mui:SpacingUniformGrid>-->
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" Margin="0 0 -8 0" Padding="0 0 8 0" mui:FancyScroll.Outside="True"

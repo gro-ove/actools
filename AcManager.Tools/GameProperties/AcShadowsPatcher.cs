@@ -189,9 +189,9 @@ namespace AcManager.Tools.GameProperties {
                     }
                 }
             } catch (PatchException e) {
-                NonfatalError.NotifyBackground("Can’t patch AC to disable shadows", e.Message.ToSentence());
+                NonfatalError.NotifyBackground(ToolsStrings.Code_81034369, e.Message.ToSentence());
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t patch AC to disable shadows", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_81034369, e);
             }
         }
 
@@ -204,10 +204,10 @@ namespace AcManager.Tools.GameProperties {
                         PatchFile(key, data, false);
                         PatchedStorage.Remove(key);
                     } catch (PatchException e) {
-                        NonfatalError.NotifyBackground("Can’t revert AC to its original state", e.Message.ToSentence());
+                        NonfatalError.NotifyBackground(ToolsStrings.Code_3ebb7cdf, e.Message.ToSentence());
                         PatchedStorage.Remove(key);
                     } catch (Exception e) {
-                        NonfatalError.NotifyBackground("Can’t revert AC to its original state", e);
+                        NonfatalError.NotifyBackground(ToolsStrings.Code_3ebb7cdf, e);
                     }
                 }
             }

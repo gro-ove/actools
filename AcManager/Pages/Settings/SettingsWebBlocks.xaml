@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:set="clr-namespace:AcManager.Pages.Settings"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" mc:Ignorable="d" FocusVisualStyle="{x:Null}"
-    d:DataContext="{d:DesignInstance set:SettingsWebBlocks+ViewModel}">
+    d:DataContext="{d:DesignInstance set:SettingsWebBlocks+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -13,54 +13,54 @@
 
   <ScrollViewer mui:SaveScroll.Key="SettingsWebBlocks">
     <StackPanel set:Search.Category="Web" set:Search.Limited="True" x:Name="Panel" Style="{StaticResource SettingsPanel}">
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="Staying alive in background:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Xaml_8d22de02}" />
       <DockPanel>
         <DockPanel.ToolTip>
-          <TextBlock Text="Use this option to set how many recently used browsers should be kept alive when you switch to a different section" MaxWidth="400"
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_56f47e58}" MaxWidth="400"
               TextWrapping="Wrap" />
         </DockPanel.ToolTip>
-        <mui:ValueLabel Value="{Binding WebBlocks.KeepInMemory}" mui:BetterTextBox.Minimum="0" Content="Keep alive"
+        <mui:ValueLabel Value="{Binding WebBlocks.KeepInMemory}" mui:BetterTextBox.Minimum="0" Content="{x:Static g:AppStrings.Xaml_44039614}"
             Postfix="{Binding WebBlocks.KeepInMemory, Converter={StaticResource PluralizingConverter}, ConverterParameter=' browser'}" />
         <Slider Minimum="0" Maximum="10" Value="{Binding WebBlocks.KeepInMemory}" TickFrequency="1" TickPlacement="BottomRight" />
       </DockPanel>
-      <CheckBox IsChecked="{Binding WebBlocks.AlwaysKeepImportantInMemory}" ToolTip="With the next option, they’ll still be unloaded before the race">
-        <Label Content="Always keep important browsers alive, such as SRS one" />
+      <CheckBox IsChecked="{Binding WebBlocks.AlwaysKeepImportantInMemory}" ToolTip="{x:Static g:AppStrings.Xaml_bf40fa1d}">
+        <Label Content="{x:Static g:AppStrings.Xaml_1d9886c1}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding WebBlocks.UnloadBeforeRace}">
-        <Label Content="Before the race, unload browsers in background" />
+        <Label Content="{x:Static g:AppStrings.Xaml_3ff1e68c}" />
       </CheckBox>
 
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Saving:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_852759f4}" />
       <CheckBox IsChecked="{Binding WebBlocks.SaveMainUrl}">
-        <Label Content="Save URL in the main tab" />
+        <Label Content="{x:Static g:AppStrings.Xaml_65e2c873}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding WebBlocks.SaveExtraTabs}" IsEnabled="{Binding WebBlocks.SaveMainUrl}">
-        <Label Content="Save extra tabs" />
+        <Label Content="{x:Static g:AppStrings.Xaml_b86d4c4f}" />
       </CheckBox>
 
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Downloads:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.MainWindow_Downloads}" />
       <CheckBox IsChecked="{Binding WebBlocks.NotifyOnWebDownloads}">
-        <Label Content="Show a notification for new downloads" />
+        <Label Content="{x:Static g:AppStrings.Xaml_965739ed}" />
       </CheckBox>
 
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Auto-downloads:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_99ca5aaa}" />
       <CheckBox IsChecked="{Binding WebBlocks.CaptureViaFileStorageLoaders}">
-        <Label Content="For supported file storages, capture new tabs and download file immediately"
-            ToolTip="List of supported storages includes Google Drive, Dropbox, OneDrive, Mega, Yandex.Disk, MediaFire, AdFly." />
+        <Label Content="{x:Static g:AppStrings.Xaml_8b973229}"
+            ToolTip="{x:Static g:AppStrings.Xaml_e92ae7ee}" />
       </CheckBox>
 
-      <TextBlock Text="Load rules suggested by community automatically:" Style="{StaticResource SettingsPanel.Heading2}" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_66e1e9df}" Style="{StaticResource SettingsPanel.Heading2}" />
       <CheckBox IsChecked="{Binding WebBlocks.ModsAutoLoadRuleForNew}" x:Name="ModsAutoLoadRuleForNew">
-        <Label Content="For newly added websites"
-            ToolTip="When you’re adding a new website, CM will set an auto-download rule automatically if somebody already shared it" />
+        <Label Content="{x:Static g:AppStrings.Xaml_1f0a3327}"
+            ToolTip="{x:Static g:AppStrings.Xaml_c0e6fadd}" />
       </CheckBox>
       <CheckBox IsEnabled="{Binding WebBlocks.ModsAutoLoadRuleForNew}" IsChecked="{Binding WebBlocks.ModsAutoLoadExtraForNew}" Margin="20 0 0 8"
           set:Search.LinkedTo="{Binding ElementName=ModsAutoLoadRuleForNew}">
-        <Label Content="Load extra parameters as well" ToolTip="Use suggested website name and icon as well" />
+        <Label Content="{x:Static g:AppStrings.Xaml_cbae2809}" ToolTip="{x:Static g:AppStrings.Xaml_bd7ea9fd}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding WebBlocks.ModsAutoLoadRuleForUnknown}">
-        <Label Content="For loading, if website is unknown"
-            ToolTip="When downloading a file from an unknown website, CM will check shared rules to see if there is anything helpful to use temporarily" />
+        <Label Content="{x:Static g:AppStrings.Xaml_08c612f7}"
+            ToolTip="{x:Static g:AppStrings.Xaml_534491d8}" />
       </CheckBox>
     </StackPanel>
   </ScrollViewer>

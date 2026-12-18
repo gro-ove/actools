@@ -708,7 +708,7 @@ namespace AcManager.Controls.ViewModels {
                         items.Add(new HierarchicalGroup(entry.Name, list));
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify($"Can’t add modes from “{Path.GetFileName(entry.Filename)}”", e);
+                    NonfatalError.Notify(string.Format(ControlsStrings.Code_755c477c, Path.GetFileName(entry.Filename)), e);
                 }
             }
 
@@ -1465,7 +1465,7 @@ namespace AcManager.Controls.ViewModels {
                     try {
                         entry.AiLimitationDetails.Apply(result);
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t make AI-specific version of a car", e);
+                        NonfatalError.Notify(ControlsStrings.Code_878cd332, e);
                     }
                 }
 

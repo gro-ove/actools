@@ -108,7 +108,7 @@ namespace AcManager.Pages.Workshop {
                     AvatarImageSource = _newAvatarLarge;
                     _revertAvatarCommand?.RaiseCanExecuteChanged();
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t crop avatar", e);
+                    NonfatalError.Notify(AppStrings.Code_e9350580, e);
                 }
             }
 
@@ -117,7 +117,7 @@ namespace AcManager.Pages.Workshop {
             public DelegateCommand ChangeAvatarCommand => _changeAvatarCommand ?? (_changeAvatarCommand = new DelegateCommand(() => {
                 var dialog = new OpenFileDialog {
                     Filter = FileDialogFilters.ImagesFilter,
-                    Title = "Select image for avatar",
+                    Title = AppStrings.Code_a0088044,
                     InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
                     RestoreDirectory = true
                 };

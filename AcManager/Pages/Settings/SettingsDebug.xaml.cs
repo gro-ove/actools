@@ -119,7 +119,7 @@ namespace AcManager.Pages.Settings {
             public DelegateCommand DecompressValuesCommand => _decompressValuesCommand ?? (_decompressValuesCommand = new DelegateCommand(() => {
                 var dialog = new OpenFileDialog {
                     Filter = "Storages (*.data)|*.data|All files (*.*)|*.*",
-                    Title = "Pick storage to resave"
+                    Title = AppStrings.Code_59f181b8
                 };
 
                 if (dialog.ShowDialog() == true) {
@@ -189,7 +189,7 @@ namespace AcManager.Pages.Settings {
                         .OrderByDescending(f => f.LastWriteTime)
                         .FirstOrDefault();
                 if (filename == null) {
-                    ModernDialog.ShowMessage("Can’t start. At least one bmp-file in screens directory required.");
+                    ModernDialog.ShowMessage(AppStrings.Code_0f7107db);
                     return;
                 }
 

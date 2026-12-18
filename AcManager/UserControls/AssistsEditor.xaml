@@ -109,7 +109,7 @@
   </StackPanel>
 
   <DockPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2">
-    <TextBlock Text="Some assists are defined by server" Style="{StaticResource Small}" TextWrapping="Wrap" MaxWidth="120" HorizontalAlignment="Left"
+    <TextBlock Text="{x:Static g:AppStrings.Xaml_961932f6}" Style="{StaticResource Small}" TextWrapping="Wrap" MaxWidth="120" HorizontalAlignment="Left"
         DockPanel.Dock="Left" Visibility="{Binding ServerAssists, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
       <c:UserPresetsControl UserPresetable="{Binding}" Margin="0 0 4 0" />

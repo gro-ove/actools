@@ -15,24 +15,24 @@
   <ScrollViewer mui:SaveScroll.Key="AcSettingsFanatec">
     <DockPanel>
       <c:MessageBlock DockPanel.Dock="Top" Margin="0 0 0 20" CloseKey="fanatecInfo">
-        <mui:BbCodeBlock Text="Here are some options for some Fanatec steering wheels. Thanks to Brandon Powell for helping with them!" />
+        <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_73096f77}" />
       </c:MessageBlock>
 
       <mui:SpacingUniformGrid x:Name="Grid" Columns="1" HorizontalSpacing="20" VerticalStackMode="True">
         <StackPanel set:Search.Category="{x:Static g:AppStrings.AcSettings_ViewAndUi}" Style="{StaticResource SettingsPanel}">
           <CheckBox IsChecked="{Binding Fanatec.Enabled}">
-            <Label Content="Enable LEDs" />
+            <Label Content="{x:Static g:AppStrings.Xaml_69cbc45d}" />
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Fanatec.ShowNextGear}">
-            <Label Content="Show next gear" />
+            <Label Content="{x:Static g:AppStrings.Xaml_e52dbf7f}" />
           </CheckBox>
 
           <DockPanel>
-            <mui:ValueLabel Value="{Binding Fanatec.DisplayGearMaxTime}" mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="Always"
+            <mui:ValueLabel Value="{Binding Fanatec.DisplayGearMaxTime}" mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="{x:Static g:AppStrings.Xaml_a91bcce8}"
                 mui:BetterTextBox.ModeLabelValue="10"
                 Postfix="{Binding Fanatec.DisplayGearMaxTime, Converter={StaticResource PostfixLabelConverter}, ConverterParameter={x:Static c:ControlsStrings.Common_SecondsPostfix}}"
-                ToolTip="Increase to make it show current gear all the time" Content="Show current gear" />
+                ToolTip="{x:Static g:AppStrings.Xaml_d4726a4a}" Content="{x:Static g:AppStrings.Xaml_8edb4645}" />
             <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight">
               <Slider.Value>
                 <Binding Path="Fanatec.GearMaxTime">
@@ -47,11 +47,11 @@
         </StackPanel>
         <StackPanel set:Search.Category="{x:Static g:AppStrings.AcSettings_ViewAndUi}" Style="{StaticResource SettingsPanel}">
           <CheckBox IsChecked="{Binding Fanatec.AllowToOverridePerCar}">
-            <Label Content="Allow to override settings per car" />
+            <Label Content="{x:Static g:AppStrings.Xaml_565793e4}" />
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Fanatec.GuessPerCar}">
-            <Label Content="Guess settings per car based on class and year" />
+            <Label Content="{x:Static g:AppStrings.Xaml_7ce60395}" />
           </CheckBox>
         </StackPanel>
       </mui:SpacingUniformGrid>

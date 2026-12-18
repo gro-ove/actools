@@ -104,7 +104,7 @@ namespace AcManager.Tools.Helpers {
                         DialogFilterPiece.Applications,
                         DialogFilterPiece.AllFiles,
                     },
-                    Title = "Select D-Box application",
+                    Title = ToolsStrings.Code_5c06c5b0,
                     DefaultFileName = Path.GetFileName(DBoxLocation),
                 }) ?? DBoxLocation;
             }));
@@ -139,7 +139,7 @@ namespace AcManager.Tools.Helpers {
                             "D-BOX stores its settings in local machine section of Windows Registry, so admin privilegies are required to change them. Would you like for Content Manager to handle everything automatically, or just prepare a .reg-file for you to inspect and import manually?",
                             @"DBoxParams.reg");
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t change D-BOX mode", e);
+                    NonfatalError.Notify(ToolsStrings.Code_121b1a20, e);
                 }
             }));
         }

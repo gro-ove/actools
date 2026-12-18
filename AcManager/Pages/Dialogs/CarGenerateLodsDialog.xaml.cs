@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -109,8 +109,8 @@ namespace AcManager.Pages.Dialogs {
             if (_closingGracefully) return;
             e.Cancel = e.Cancel
                     || (Model.GenerateCommand.IsInProcess || Model.HasDataToSave) && ShowMessage(Model.HasDataToSave
-                            ? "Are you sure you want to abandon generated models?"
-                            : "Are you sure you want to terminate generation?",
+                            ? AppStrings.Code_f3239c42
+                            : AppStrings.Code_167da1ce,
                             ControlsStrings.Common_AreYouSure, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
         }
 
@@ -444,11 +444,11 @@ namespace AcManager.Pages.Dialogs {
 
             public IReadOnlyList<Link> SettingsLinks { get; } = new[] {
                 new Link {
-                    DisplayName = "Base settings",
+                    DisplayName = AppStrings.Code_114b5e6d,
                     Key = "Base"
                 },
                 new Link {
-                    DisplayName = "To remove",
+                    DisplayName = AppStrings.Code_c2f7d3f1,
                     Key = "ElementsToRemove",
                     Tag =
                         "Nodes and meshes listed here will be removed completely, leaving more triangles for the rest of the model. Best way to improve overall quality is to add something here, like some suspension details or stuff under the bonnet."
@@ -460,31 +460,31 @@ namespace AcManager.Pages.Dialogs {
                         "Higher priority means more triangles. Since there are only so many triangles to go around, it can be helpful to seriously cut down on number of triangles wasted on interior, for example. Can’t see it from outside anyway."
                 },
                 new Link {
-                    DisplayName = "Merge exceptions",
+                    DisplayName = AppStrings.Code_d8901025,
                     Key = "MergeExceptions",
                     Tag =
                         "LOD generator will try to merge as many meshes as possible, separating them into groups based on materials and transparent flag. Of course though not every mesh needs merging. Here you can set all the exceptions."
                 },
                 new Link {
-                    DisplayName = "Merge parents",
+                    DisplayName = AppStrings.Code_2dfed33c,
                     Key = "MergeParents",
                     Tag =
                         "When merging meshes, LOD generator takes into account nearest merge parent and groups meshes around it. After all, we wouldn’t want left and right tyre, for example, merged together."
                 },
                 new Link {
-                    DisplayName = "Merge as black",
+                    DisplayName = AppStrings.Code_289c4f28,
                     Key = "MergeAsBlack",
                     Tag =
                         "Option for particularly hardcore optimization. Everything listed here will get a new pitch black material, allowing to merge meshes much better. Generally used for fourth LOD, coloring black any material other than car paint."
                 },
                 new Link {
-                    DisplayName = "Offsets along normal",
+                    DisplayName = AppStrings.Code_6570a53a,
                     Key = "OffsetsAlongNormal",
                     Tag =
                         "During preparation LOD generator would move vertices for meshes listed here along normal (in other words, perpendicular to surface). Positive values will make meshes “grow”, negative — shrink. Mainly meant for stickers to expand a bit to prevent them from clipping through underlying surface."
                 },
                 new Link {
-                    DisplayName = "Convert UV2",
+                    DisplayName = AppStrings.Code_2842ad27,
                     Key = "ConvertUv2",
                     Tag =
                         "Meshes to prepare UV2 patches for are listed here. Note: due to difficulties with UV2 support, the resulting mesh might be optimized to a lesser extend and looking worse. Consider not using UV2 patches for low-res cockpit and LOD D."
@@ -752,7 +752,7 @@ namespace AcManager.Pages.Dialogs {
                         })
                         .ToList();
                 if (newStages.Count == 0) {
-                    NonfatalError.Notify("Stage definitions are missing", "Make sure to have latest app data installed.");
+                    NonfatalError.Notify(AppStrings.Code_907706a6, AppStrings.Code_6ffec501);
                     Finished?.Invoke(this, EventArgs.Empty);
                 }
                 Stages.ReplaceEverythingBy(newStages);
@@ -962,7 +962,7 @@ namespace AcManager.Pages.Dialogs {
             }
 
             private ICommand ViewLodDetailsFactory(IKn5 kn5) {
-                return new DelegateCommand(() => MessageDialog.Show(CollectDistributionStats(kn5), "Triangles distribution", MessageDialogButton.OK));
+                return new DelegateCommand(() => MessageDialog.Show(CollectDistributionStats(kn5), AppStrings.Code_f05a6033, MessageDialogButton.OK));
             }
 
             private IEnumerable<CustomShowroomLodDefinition> LoadBaseLodDefinitions() {
@@ -1038,7 +1038,7 @@ namespace AcManager.Pages.Dialogs {
 
             public DelegateCommand ToolLocateCommand => _toolLocateCommand ?? (_toolLocateCommand = new DelegateCommand(() => {
                 if (ToolLocation == null) {
-                    ShowMessage("This LOD generator doesn’t need a tool");
+                    ShowMessage(AppStrings.Code_38cb3e62);
                     return;
                 }
                 ToolLocation.Value = _toolDetails.FindTool(ToolLocation.Value) ?? ToolLocation.Value;
@@ -1140,23 +1140,18 @@ namespace AcManager.Pages.Dialogs {
                     Kn5.FbxConverterLocation = PluginsManager.Instance.GetPluginFilename(KnownPlugins.FbxConverter, "FbxConverter.exe");
                     var selectedTool = _toolDetails;
                     if (!File.Exists(Kn5.FbxConverterLocation) && selectedTool.UseFbx) {
-                        throw new Exception("FbxConverter is not available");
+                        throw new Exception(AppStrings.Code_42570914);
                     }
 
                     if (Car.AcdData != null && !_warningShownOnce) {
                         var issues = await Task.Run(() => CollectPotentialIssues().ToList());
                         if (issues.Count > 0) {
-                            if (MessageDialog.Show($@"Potential {PluralizingConverter.Pluralize(issues.Count, "issue")} detected:
-{issues.Select(x => $"• {x}").JoinToString(";\n")}.
-
-Resulting LODs quality gets noticeably better if mesh roles are taken into account. For example, interior meshes can be optimized much further without major visual impact, while car paint meshes need to remain more detailed. {(UserDefinedValues
+                            if (MessageDialog.Show(string.Format(AppStrings.Code_cf782ad0, PluralizingConverter.Pluralize(issues.Count, "issue"), issues.Select(x => $"• {x}").JoinToString(";\n"), (UserDefinedValues
         .All(x => x.Value == null)
-        ? "Generator tries to guess those roles automatically, but some cars are made differently, so you might want to help it by specifying filters manually."
-        : "")}
-
-Would you like to continue as is?", "Warning", new MessageDialogButton {
-    [MessageBoxResult.Yes] = "Yes, ignore and continue",
-    [MessageBoxResult.No] = "No, go back"
+        ? AppStrings.Code_4ee5b7b6
+        : "")), AppStrings.Code_e9c45563, new MessageDialogButton {
+    [MessageBoxResult.Yes] = AppStrings.Code_a7301bba,
+    [MessageBoxResult.No] = AppStrings.Code_bbbf95d5
 }, "carLodGeneratorWarning") != MessageBoxResult.Yes) {
                                 return;
                             }
@@ -1232,7 +1227,7 @@ Would you like to continue as is?", "Warning", new MessageDialogButton {
                     }
                 } catch (Exception e) {
                     if (!e.IsCancelled()) {
-                        NonfatalError.Notify("Failed to generate LODs", e);
+                        NonfatalError.Notify(AppStrings.Code_daa47da2, e);
                     }
                 } finally {
                     foreach (var stage in Stages) {
@@ -1269,8 +1264,8 @@ Would you like to continue as is?", "Warning", new MessageDialogButton {
 
             private static bool Warn(CarObject car) {
                 if (ShowMessage(
-                        "LOD generator needs to save updated “lods.ini” to apply changes, but doing so will cause online integrity check to fail for this car. Should it continue? Select “No” and updated file instead will be saved in data folder for manual replacement.",
-                        "You’re about to modify car’s data", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
+                        AppStrings.Code_5b3f1e9a,
+                        AppStrings.Code_0c5fca22, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return false;
                 DataUpdateWarning.BackupData(car);
                 return true;
             }
@@ -1375,7 +1370,7 @@ Would you like to continue as is?", "Warning", new MessageDialogButton {
                     await SaveChangesAsync();
                     Finished?.Invoke(this, EventArgs.Empty);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to save LODs", e);
+                    NonfatalError.Notify(AppStrings.Code_ecbdd8f8, e);
                 }
             }, () => HasDataToSave));
         }
@@ -1386,7 +1381,7 @@ Would you like to continue as is?", "Warning", new MessageDialogButton {
                 dialog.ShowDialog();
                 return Task.FromResult(dialog.IsResultOk);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t generate LODs", e);
+                NonfatalError.Notify(AppStrings.Code_83766550, e);
                 return Task.FromResult(false);
             }
         }

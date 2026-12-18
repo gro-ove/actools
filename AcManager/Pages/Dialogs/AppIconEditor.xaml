@@ -2,10 +2,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:dialogs="clr-namespace:AcManager.Pages.Dialogs" xmlns:com="clr-namespace:System.ComponentModel;assembly=WindowsBase"
-    xmlns:c="http://acstuff.club/app/controls" xmlns:acTools="clr-namespace:AcTools;assembly=AcTools" mc:Ignorable="d" Title="App icons"
+    xmlns:c="http://acstuff.club/app/controls" xmlns:acTools="clr-namespace:AcTools;assembly=AcTools" mc:Ignorable="d" Title="{x:Static g:AppStrings.Xaml_b0852b31}"
     d:DataContext="{d:DesignInstance dialogs:AppIconEditor+ViewModel}" MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}"
     MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" Width="760" Height="800" SizeToContent="Height" ButtonsRowContentAlignment="Left" Padding="0 20"
-    Loaded="OnLoaded">
+    Loaded="OnLoaded" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <CollectionViewSource x:Key="AllFonts" Source="{Binding Source={x:Static Fonts.SystemFontFamilies}}">
       <CollectionViewSource.SortDescriptions>
@@ -16,13 +16,13 @@
   <mui:ModernDialog.ButtonsRowContent>
     <mui:SpacingStackPanel Orientation="Horizontal" Spacing="8">
       <CheckBox IsChecked="{Binding MovementMode.Value}">
-        <Label Content="Movement mode" />
+        <Label Content="{x:Static g:AppStrings.Xaml_b0da6ac0}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding ShowEnabled.Value}">
-        <Label Content="Show as enabled" />
+        <Label Content="{x:Static g:AppStrings.Xaml_0462d284}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding InverseBackground.Value}">
-        <Label Content="Highlight background" />
+        <Label Content="{x:Static g:AppStrings.Xaml_bbfeeaab}" />
       </CheckBox>
     </mui:SpacingStackPanel>
   </mui:ModernDialog.ButtonsRowContent>
@@ -32,7 +32,7 @@
     <c:MessageBlock CloseKey="AppIconEditor.Hint" Margin="20 0 20 8" DockPanel.Dock="Top">
       <!--<mui:BbCodeBlock
           BbCode="To move image and text, hold [b]Ctrl[/b]. To adjust their size, use mouse wheel or [b]Ctrl++[/b] and [b]Ctrl+−[/b] buttons while keeping mouse above them." />-->
-      <mui:BbCodeBlock Text="To adjust image scale or text size, use mouse wheel or [b]+[/b] and [b]−[/b] in movement mode." />
+      <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_ec848e6f}" />
     </c:MessageBlock>
 
     <ItemsControl x:Name="IconsList" ItemsSource="{Binding Windows}" Style="{StaticResource ScrollingItemsControl}" MaxHeight="800">
@@ -41,46 +41,46 @@
           <DockPanel Tag="Item" Background="Transparent" AllowDrop="True">
             <mui:UniformGridWithOrientation Rows="5" Columns="3" HorizontalSpacing="8" VerticalSpacing="4" Margin="12 20 20 20" DockPanel.Dock="Right"
                 Width="538" Orientation="Vertical" IsEnabled="{Binding IsInEditMode}">
-              <Label Content="Icon image:" />
-              <Button Content="Select" Command="{Binding SelectIconCommand}" />
-              <Button Content="Reset transform" Command="{Binding ResetIconTransformCommand}" />
-              <Button Content="Remove" Command="{Binding RemoveIconCommand}" />
+              <Label Content="{x:Static g:AppStrings.Xaml_f16d67a3}" />
+              <Button Content="{x:Static g:AppStrings.Xaml_85982229}" Command="{Binding SelectIconCommand}" />
+              <Button Content="{x:Static g:AppStrings.Xaml_ea7d4534}" Command="{Binding ResetIconTransformCommand}" />
+              <Button Content="{x:Static g:AppStrings.Settings_Sharing_Remove}" Command="{Binding RemoveIconCommand}" />
               <CheckBox IsChecked="{Binding IconShadow}">
-                <Label Content="Shadow" />
+                <Label Content="{x:Static g:AppStrings.Xaml_aa0e7e86}" />
               </CheckBox>
 
-              <Label Content="Text:" />
+              <Label Content="{x:Static g:AppStrings.Xaml_0a328f24}" />
               <DockPanel>
-                <TextBlock Text="Font:" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_6878d47a}" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
                 <mui:BetterComboBox ItemsSource="{Binding Source={StaticResource AllFonts}}" SelectedItem="{Binding FontFamily}" IsEditable="False"
                     IsSynchronizedWithCurrentItem="False" />
               </DockPanel>
               <DockPanel>
-                <TextBlock Text="Weight:" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
+                <TextBlock Text="{x:Static g:AppStrings.CarSpecs_WeightLabel}" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
                 <mui:BetterComboBox ItemsSource="{Binding AvailableFontWeights}" SelectedItem="{Binding FontWeight}" IsEditable="False"
                     IsEnabled="{Binding AvailableFontWeights.Count, Converter={StaticResource MoreConverter}, ConverterParameter=1}" />
               </DockPanel>
               <DockPanel>
-                <TextBlock Text="Style:" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
+                <TextBlock Text="{x:Static g:AppStrings.LiveryIcon_StyleLabel}" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
                 <mui:BetterComboBox ItemsSource="{Binding AvailableFontStyles}" SelectedItem="{Binding FontStyle}" IsEditable="False"
                     IsEnabled="{Binding AvailableFontStyles.Count, Converter={StaticResource MoreConverter}, ConverterParameter=1}" />
               </DockPanel>
               <DockPanel>
-                <TextBlock Text="Stretch:" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_11325b0d}" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
                 <mui:BetterComboBox ItemsSource="{Binding AvailableFontStretchs}" SelectedItem="{Binding FontStretch}" IsEditable="False"
                     IsEnabled="{Binding AvailableFontStretchs.Count, Converter={StaticResource MoreConverter}, ConverterParameter=1}" />
               </DockPanel>
 
-              <Label Content="Text look:" />
-              <Button Content="Reset transform" />
+              <Label Content="{x:Static g:AppStrings.Xaml_f6160458}" />
+              <Button Content="{x:Static g:AppStrings.Xaml_ea7d4534}" />
               <DockPanel>
-                <TextBlock Text="Color:" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
+                <TextBlock Text="{x:Static g:AppStrings.Common_ColorLabel}" Margin="0 2 4 0" Width="52" Style="{StaticResource Label}" />
                 <mui:ColorPicker Color="{Binding TextColor}" />
               </DockPanel>
               <CheckBox IsChecked="{Binding TextShadow}">
-                <Label Content="Shadow" />
+                <Label Content="{x:Static g:AppStrings.Xaml_aa0e7e86}" />
               </CheckBox>
-              <Button Content="Copy to other icons" Click="OnCopyStylesButtonClick" />
+              <Button Content="{x:Static g:AppStrings.Xaml_9ee413e7}" Click="OnCopyStylesButtonClick" />
 
             </mui:UniformGridWithOrientation>
             <DockPanel Dock="Top" Margin="20 20 0 0">
@@ -163,7 +163,7 @@
                         Visibility="{Binding IconOriginal, Converter={StaticResource ExistToVisibilityConverter}, ConverterParameter=inverse}">
                       <Path Data="{StaticResource AlertIconData}" SnapsToDevicePixels="True" Width="12" Height="12" Stretch="Uniform"
                           VerticalAlignment="Center" Fill="{DynamicResource Error}" Margin="0 0 4 0" />
-                      <TextBlock Text="Icon is missing" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <TextBlock Text="{x:Static g:AppStrings.Xaml_9bc8190b}" TextWrapping="Wrap" VerticalAlignment="Center" />
                     </DockPanel>
                   </mui:Cell>
                 </mui:BooleanSwitch.False>

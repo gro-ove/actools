@@ -230,15 +230,15 @@ namespace AcManager.CustomShowroom {
 
                 return new SaveableData().ToPreviewsOptions(true);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load preset", e);
+                NonfatalError.Notify(AppStrings.Code_f1528b19, e);
                 toWarnWith = null;
                 warningMessage = null;
                 return null;
             } finally {
                 if (toWarnWith != null) {
-                    NonfatalError.NotifyBackground("Can’t load preset", toWarnWith);
+                    NonfatalError.NotifyBackground(AppStrings.Code_f1528b19, toWarnWith);
                 } else if (warningMessage != null) {
-                    NonfatalError.NotifyBackground("Can’t load preset", warningMessage);
+                    NonfatalError.NotifyBackground(AppStrings.Code_f1528b19, warningMessage);
                 }
             }
         }

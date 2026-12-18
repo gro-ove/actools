@@ -59,7 +59,7 @@ namespace AcManager.Pages.Dialogs {
                     }
                 }, () => Model.SaveCommand.CanExecute()).ListenOnWeak(Model.SaveCommand)),
                 CreateExtraDialogButton(UiStrings.Cancel, new DelegateCommand(() => {
-                    if (!Model.Changed || ShowMessage("Are you sure you want to discard changes?",
+                    if (!Model.Changed || ShowMessage(AppStrings.Code_d2b15740,
                             ControlsStrings.Common_AreYouSure, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                         CloseWithResult(MessageBoxResult.Cancel);
                     }
@@ -194,7 +194,7 @@ namespace AcManager.Pages.Dialogs {
                         TyresLoadingProgress = AsyncProgressEntry.Ready;
                     });
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t get a list of tyres", e);
+                    NonfatalError.Notify(AppStrings.Code_6b45b0da, e);
                 }
             }
 
@@ -396,8 +396,8 @@ namespace AcManager.Pages.Dialogs {
 
             private void UpdateVersion(TyresSet set) {
                 if (ShowMessage(
-                        $"Existing tyres are v{SetsVersion}, when this pair is v{set.Front.Version}. To add it, app has to remove current tyres first. Are you sure?",
-                        "Versions differ", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                        string.Format(AppStrings.Code_79d67223, SetsVersion, set.Front.Version),
+                        AppStrings.Code_36271ac7, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                     SetsVersion = set.Front.Version;
 
                     set.DefaultSet = true;
@@ -408,8 +408,8 @@ namespace AcManager.Pages.Dialogs {
 
             private void UpdateVersion(TyresEntry tyre) {
                 if (ShowMessage(
-                        $"Existing tyres are v{SetsVersion}, when this pair is v{tyre.Version}. To add it, app has to remove current tyres first. Are you sure?",
-                        "Versions differ", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                        string.Format(AppStrings.Code_79d67223, SetsVersion, tyre.Version),
+                        AppStrings.Code_36271ac7, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                     SetsVersion = tyre.Version;
 
                     var set = CreateSet(tyre);
@@ -423,7 +423,7 @@ namespace AcManager.Pages.Dialogs {
                 var level = rear ? tyre.AppropriateLevelRear : tyre.AppropriateLevelFront;
                 var offset = rear ? tyre.DisplayOffsetRear : tyre.DisplayOffsetFront;
                 if (level > TyresAppropriateLevel.C && ShowMessage(
-                        $"Compatibility level with this car: {level} ({level.GetDescription()}).\n\n{offset}.\n\nAre you sure you want to continue?",
+                        string.Format(AppStrings.Code_d01b3a2a, level, level.GetDescription(), offset),
                         ControlsStrings.Common_AreYouSure, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                     return false;
                 }
@@ -648,7 +648,7 @@ namespace AcManager.Pages.Dialogs {
                 dialog.ShowDialog();
                 return Task.FromResult(dialog.IsResultOk);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t replace tyres", e);
+                NonfatalError.Notify(AppStrings.Code_0c07c316, e);
                 return Task.FromResult(false);
             }
         }
@@ -786,7 +786,7 @@ namespace AcManager.Pages.Dialogs {
                             : null);
                 } catch (Exception e) {
                     callback(null);
-                    NonfatalError.Notify("Can’t create tyres", e);
+                    NonfatalError.Notify(AppStrings.Code_4f785dd6, e);
                 }
             });
         }

@@ -178,7 +178,7 @@
     <value>是</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>新版本 {0} 已经可以安装</value>
+    <value>更新到 [b]{0}[/b] 版本</value>
   </data>
   <data name="ImagesFilter" xml:space="preserve">
     <value>图像文件|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif|所有文件 (*.*)|*.*</value>
@@ -367,7 +367,7 @@
     <value>放大</value>
   </data>
   <data name="LocalizationHelper_ReadableSize_GB" xml:space="preserve">
-    <value>BG</value>
+    <value>GB</value>
   </data>
   <data name="FiltersLinkAll" xml:space="preserve">
     <value>所有</value>
@@ -606,4 +606,112 @@
   <data name="Reload" xml:space="preserve">
     <value>刷新</value>
   <alternative>重新载入</alternative></data>
+  <data name="LocalizationHelper_ReadableSize_EB" xml:space="preserve">
+    <value>EB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="LocalizationHelper_ReadableSize_B" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Progress_Short" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="MessageDialog_DontAskAgain" xml:space="preserve">
+    <value>不再询问</value>
+  </data>
+  <data name="MessageDialog_DontShowAgain" xml:space="preserve">
+    <value>不再显示</value>
+  </data>
+  <data name="Xaml_ae4b45f5" xml:space="preserve">
+    <value>关闭偶尔出现的提示</value>
+  </data>
+  <data name="Xaml_5b8027fa" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="Xaml_805e86a8" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Xaml_d5f2afc7" xml:space="preserve">
+    <value>选择颜色</value>
+  </data>
+  <data name="Xaml_ce20e043" xml:space="preserve">
+    <value>详细信息：</value>
+  </data>
+  <data name="Xaml_d8f482ed" xml:space="preserve">
+    <value>复制到剪贴板</value>
+  </data>
+  <data name="Xaml_b134bd55" xml:space="preserve">
+    <value>重启</value>
+  </data>
+  <data name="Xaml_a4b06b74" xml:space="preserve">
+    <value>关闭标签页（鼠标中键）</value>
+  </data>
+  <data name="Xaml_98553cc8" xml:space="preserve">
+    <value>全部关闭</value>
+  </data>
+  <data name="Xaml_445ef4ad" xml:space="preserve">
+    <value>关闭其他</value>
+  </data>
+  <data name="Xaml_c03be14f" xml:space="preserve">
+    <value>关闭右侧</value>
+  </data>
+  <data name="Xaml_2c624e52" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Code_4c45f9d8" xml:space="preserve">
+    <value>修复</value>
+  </data>
+  <data name="Code_562030b5" xml:space="preserve">
+    <value>无法解决该问题</value>
+  </data>
+  <data name="Code_2f84eea5" xml:space="preserve">
+    <value>复制链接</value>
+  </data>
+  <data name="Code_5d53d4f0" xml:space="preserve">
+    <value>Lite 版本暂不支持</value>
+  </data>
+  <data name="Code_1d4396b3" xml:space="preserve">
+    <value>未处理的错误</value>
+  </data>
+  <data name="Code_705d9609" xml:space="preserve">
+    <value>无法打开链接</value>
+  </data>
+  <data name="Xaml_d519446f" xml:space="preserve">
+    <value>错误：{0}</value>
+  </data>
+  <data name="Code_60b894ba" xml:space="preserve">
+    <value>应用试图打开：“{0}”</value>
+  </data>
+  <data name="Code_7f2f6a15" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Code_7e7fd37f" xml:space="preserve">
+    <value>无法正常使用“打开文件”对话框</value>
+  </data>
+  <data name="Code_34b01384" xml:space="preserve">
+    <value>无法正常使用“保存文件”对话框</value>
+  </data>
+  <data name="Code_07d2c599" xml:space="preserve">
+    <value>无法复制文本</value>
+  </data>
+  <data name="Code_b3ceb17a" xml:space="preserve">
+    <value>没有访问剪贴板的权限。</value>
+  </data>
+  <data name="Code_33cbfd39" xml:space="preserve">
+    <value>看起来你没有安装 .NET 4.5.2。要现在安装吗？</value>
+  </data>
+  <data name="Code_e8327a33" xml:space="preserve">
+    <value>无法创建快捷方式</value>
+  </data>
 </root>

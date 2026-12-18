@@ -49,8 +49,8 @@ namespace AcManager.Tools.Managers.Online {
         private DelegateCommand _resetStatsCommand;
 
         public DelegateCommand ResetStatsCommand => _resetStatsCommand ?? (_resetStatsCommand = new DelegateCommand(() => {
-            if (MessageDialog.Show("Are you sure you want to reset server stats? Can’t be undone, you know.",
-                    "Careful now", MessageDialogButton.YesNo)
+            if (MessageDialog.Show(ToolsStrings.Code_7c68cb2f,
+                    ToolsStrings.Code_45f98af5, MessageDialogButton.YesNo)
                     != MessageBoxResult.Yes) {
                 return;
             }

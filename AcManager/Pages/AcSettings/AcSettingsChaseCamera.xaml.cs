@@ -156,7 +156,7 @@ namespace AcManager.Pages.AcSettings {
                 CompositionTargetEx.Rendering += OnRendering;
                 UpdateCamera();
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t display chase camera preview", e);
+                NonfatalError.Notify(AppStrings.Code_10f68320, e);
             } finally {
                 Progress.IsActive = false;
             }

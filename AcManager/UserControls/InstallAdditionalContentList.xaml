@@ -62,11 +62,11 @@
             </mui:SpacingUniformGrid>
             <mui:SpacingUniformGrid x:Name="PART_VersionComparison" HorizontalSpacing="4" Rows="1" Columns="2" Margin="0 4 0 0" DockPanel.Dock="Top">
               <DockPanel>
-                <TextBlock Style="{StaticResource Small}" Text="Existing: " />
+                <TextBlock Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_5dc58497}" />
                 <mui:BetterTextBox Style="{StaticResource Borderless.Small}" IsReadOnly="True" Text="{Binding ExistingVersion, Mode=OneWay}" Placeholder="?" />
               </DockPanel>
               <DockPanel>
-                <TextBlock Style="{StaticResource Small}" Text="New: " />
+                <TextBlock Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_3627917b}" />
                 <mui:BetterTextBox Style="{StaticResource Borderless.Small}" IsReadOnly="True" Text="{Binding Version, Mode=OneWay}" Placeholder="?"
                     x:Name="PART_NewVersion" />
               </DockPanel>
@@ -74,7 +74,7 @@
             <DockPanel Dock="Top" Margin="0 4 0 0" Visibility="{Binding ShowWarning, Converter={StaticResource BooleanToVisibilityConverter}}">
               <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                   Margin="2 2 4 0" VerticalAlignment="Center" />
-              <TextBlock Text="Please install mods from trusted sources only." Style="{StaticResource Small}" Foreground="{DynamicResource Error}" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_e71031c9}" Style="{StaticResource Small}" Foreground="{DynamicResource Error}" />
             </DockPanel>
           </DockPanel>
 
@@ -86,9 +86,9 @@
                 <Binding Path="GenericModSupported" />
               </MultiBinding>
             </mui:BooleanSwitch.Value>
-            <CheckBox IsChecked="{Binding InstallAsGenericMod}" ToolTip="Install as a generic mod as well, allowing to disable/remove it later"
+            <CheckBox IsChecked="{Binding InstallAsGenericMod}" ToolTip="{x:Static g:AppStrings.Xaml_cb6f6a19}"
                 Margin="0 4 0 0">
-              <Label Content="Install as a mod as well" />
+              <Label Content="{x:Static g:AppStrings.Xaml_157f0478}" />
             </CheckBox>
           </mui:BooleanSwitch>
 
@@ -99,18 +99,18 @@
                 <Binding Path="IsNew" />
               </MultiBinding>
             </mui:BooleanSwitch.Value>
-            <CheckBox IsChecked="{Binding EnableAfterwards}" ToolTip="Enable generic mod immediately; you can always disable it later" Margin="0 4 0 0">
-              <Label Content="Enable mod immediately" />
+            <CheckBox IsChecked="{Binding EnableAfterwards}" ToolTip="{x:Static g:AppStrings.Xaml_84042a27}" Margin="0 4 0 0">
+              <Label Content="{x:Static g:AppStrings.Xaml_9455f89d}" />
             </CheckBox>
           </mui:BooleanSwitch>
 
           <!-- Update options -->
           <mui:BetterComboBox x:Name="PART_UpdateOptions" ItemsSource="{Binding UpdateOptions}" SelectedItem="{Binding SelectedOption}" Margin="0 4 0 0"
               IsEnabled="{Binding Active}" IsEditable="False" DockPanel.Dock="Top"
-              ToolTip="Hold Ctrl when selecting a mode to select similar one for all the other mods">
+              ToolTip="{x:Static g:AppStrings.Xaml_0631da74}">
             <mui:BetterComboBox.ItemTemplate>
               <DataTemplate>
-                <TextBlock Text="{Binding DisplayName}" ToolTip="Hold Ctrl when selecting a mode to select similar one for all the other mods" />
+                <TextBlock Text="{Binding DisplayName}" ToolTip="{x:Static g:AppStrings.Xaml_0631da74}" />
               </DataTemplate>
             </mui:BetterComboBox.ItemTemplate>
           </mui:BetterComboBox>
@@ -189,11 +189,11 @@
             </mui:SpacingUniformGrid>
             <mui:SpacingUniformGrid x:Name="PART_VersionComparison" HorizontalSpacing="4" Rows="1" Columns="2" Margin="0 4 0 0" DockPanel.Dock="Top">
               <DockPanel>
-                <TextBlock Style="{StaticResource Small}" Text="Existing version: " />
+                <TextBlock Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_ffa53723}" />
                 <mui:BetterTextBox Style="{StaticResource Borderless.Small}" IsReadOnly="True" Text="{Binding ExistingVersion, Mode=OneWay}" Placeholder="?" />
               </DockPanel>
               <DockPanel>
-                <TextBlock Style="{StaticResource Small}" Text="New version: " />
+                <TextBlock Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_131d1b1c}" />
                 <mui:BetterTextBox Style="{StaticResource Borderless.Small}" IsReadOnly="True" Text="{Binding Version, Mode=OneWay}" Placeholder="?"
                     x:Name="PART_NewVersion" />
               </DockPanel>
@@ -208,9 +208,9 @@
                 <Binding Path="GenericModSupported" />
               </MultiBinding>
             </mui:BooleanSwitch.Value>
-            <CheckBox IsChecked="{Binding InstallAsGenericMod}" ToolTip="Install as a generic mod as well, allowing to disable/remove it later"
+            <CheckBox IsChecked="{Binding InstallAsGenericMod}" ToolTip="{x:Static g:AppStrings.Xaml_cb6f6a19}"
                 Margin="0 4 0 0">
-              <Label Content="Install as a mod as well" />
+              <Label Content="{x:Static g:AppStrings.Xaml_157f0478}" />
             </CheckBox>
           </mui:BooleanSwitch>
 
@@ -290,11 +290,11 @@
             </mui:SpacingUniformGrid>
             <mui:SpacingUniformGrid x:Name="PART_VersionComparison" HorizontalSpacing="4" Rows="1" Columns="2" Margin="0 4 0 0" DockPanel.Dock="Top">
               <DockPanel>
-                <TextBlock Style="{StaticResource Small}" Text="Existing version: " />
+                <TextBlock Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_ffa53723}" />
                 <mui:BetterTextBox Style="{StaticResource Borderless.Small}" IsReadOnly="True" Text="{Binding ExistingVersion, Mode=OneWay}" Placeholder="?" />
               </DockPanel>
               <DockPanel>
-                <TextBlock Style="{StaticResource Small}" Text="New version: " />
+                <TextBlock Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_131d1b1c}" />
                 <mui:BetterTextBox Style="{StaticResource Borderless.Small}" IsReadOnly="True" Text="{Binding Version, Mode=OneWay}" Placeholder="?"
                     x:Name="PART_NewVersion" />
               </DockPanel>
@@ -303,7 +303,7 @@
             <!-- Layouts -->
             <mui:ReferenceSwitch Value="{Binding Layouts}" d:DataContext="{d:DesignInstance t:TrackContentEntry}" DockPanel.Dock="Top">
               <DockPanel>
-                <TextBlock Style="{StaticResource Label}" Text="Layouts to install:" DockPanel.Dock="Top" Margin="0 12 0 0" />
+                <TextBlock Style="{StaticResource Label}" Text="{x:Static g:AppStrings.Xaml_cf474679}" DockPanel.Dock="Top" Margin="0 12 0 0" />
                 <ItemsControl ItemsSource="{Binding Layouts}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type t:TrackContentLayoutEntry}">
@@ -318,7 +318,7 @@
                             <mui:BetterTextBox IsReadOnly="True" Style="{StaticResource Borderless.Small}" Text="{Binding DisplayId, Mode=OneWay}" />
                           </DockPanel>
                           <DockPanel DockPanel.Dock="Top">
-                            <TextBlock Style="{StaticResource Small}" Text="Models: " />
+                            <TextBlock Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_525c5dd1}" />
                             <mui:BetterTextBox IsReadOnly="True" Style="{StaticResource Borderless.Small}" Text="{Binding DisplayKn5Files, Mode=OneTime}" />
                           </DockPanel>
                           <DockPanel Visibility="{Binding MissingKn5Files.Length, Converter={StaticResource MoreToVisibilityConverter}, FallbackValue=0}"
@@ -338,10 +338,10 @@
 
             <CheckBox d:DataContext="{d:DesignInstance t:TrackContentEntry}" IsChecked="{Binding KeepExistingSharedModels}"
                 Visibility="{Binding SharedModelsOverlap, FallbackValue={x:Null}, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0 4 0 0">
-              <Label Content="{Binding DisplayOverlappedModels}" ContentStringFormat="{}Keep existing shared models: {0}">
+              <Label Content="{Binding DisplayOverlappedModels}" ContentStringFormat="{x:Static g:AppStrings.Xaml_744a5e0c}">
                 <Label.ToolTip>
                   <TextBlock MaxWidth="320" TextWrapping="Wrap"
-                      Text="With AC, several track layouts might use the same objects. If you install an update for the track, you might want it to update all models, but if it’s just an additional layout, based, for instance, on an older version of the track, it’s better to keep existing shared models" />
+                      Text="{x:Static g:AppStrings.Xaml_5bd20f85}" />
                 </Label.ToolTip>
               </Label>
             </CheckBox>
@@ -515,14 +515,14 @@
                               <Path Data="{StaticResource QuestionMarkIconData}" Width="12" Height="12" DockPanel.Dock="Left"
                                   Fill="{DynamicResource WindowTextReadOnly}" Stretch="Uniform" Margin="0 1 4 -1" VerticalAlignment="Center" />
                               <TextBlock TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Text="{x:Static g:AppStrings.DownloadList_DetectionFailed}"
-                                  Style="{StaticResource Small}" ToolTip="Use context menu to access downloaded file" />
+                                  Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_7de89635}" />
                             </DockPanel>
                           </mui:BooleanSwitch.True>
                           <mui:BooleanSwitch.False>
                             <DockPanel>
                               <Path Data="{StaticResource CheckIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Go}"
                                   Stretch="Uniform" Margin="0 1 4 -1" VerticalAlignment="Center" />
-                              <TextBlock TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Text="Successfully installed." Style="{StaticResource Small}" />
+                              <TextBlock TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Text="{x:Static g:AppStrings.Xaml_6b036ac5}" Style="{StaticResource Small}" />
                             </DockPanel>
                           </mui:BooleanSwitch.False>
                         </mui:BooleanSwitch>

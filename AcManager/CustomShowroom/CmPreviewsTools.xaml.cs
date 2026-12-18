@@ -293,7 +293,7 @@ namespace AcManager.CustomShowroom {
 
                     _errors = new UpdatePreviewError[0];
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t update preview", e);
+                    NonfatalError.Notify(AppStrings.Code_55e6f916, e);
                     _errors = null;
                 } finally {
                     Renderer.IsPaused = false;
@@ -378,7 +378,7 @@ namespace AcManager.CustomShowroom {
                 return UpdatePreviewAsync(entries, CmPreviewsSettings.GetSavedOptions(presetFilename) ?? throw new Exception("Can’t load options"),
                         GetPresetName());
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t update preview", e);
+                NonfatalError.Notify(AppStrings.Code_55e6f916, e);
                 return null;
             }
         }

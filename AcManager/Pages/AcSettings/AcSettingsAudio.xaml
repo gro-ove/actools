@@ -65,7 +65,7 @@
         </DockPanel>
 
         <CheckBox IsChecked="{Binding Oculus.AutoselectRiftAudioDisplay}">
-          <Label Content="Automatically select Oculus audio device" />
+          <Label Content="{x:Static g:AppStrings.Xaml_4f57e9ff}" />
         </CheckBox>
 
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.AcSettings_Audio_LevelsHeader}" />

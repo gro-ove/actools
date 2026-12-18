@@ -43,7 +43,7 @@ namespace AcManager.Tools.Helpers.LodGeneratorServices {
                     DialogFilterPiece.Applications,
                     DialogFilterPiece.AllFiles,
                 },
-                Title = "Select Polygon Cruncher",
+                Title = AppStrings.Code_4da40126,
                 DefaultFileName = Path.GetFileName(currentLocation),
             });
         }

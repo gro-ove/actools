@@ -149,7 +149,7 @@ namespace AcManager.CustomShowroom {
                 try {
                     renderer?.Dispose();
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t close Custom Showroom", e);
+                    NonfatalError.Notify(AppStrings.Code_81655cf4, e);
                 } finally {
                     _starting = false;
                 }

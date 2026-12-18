@@ -350,7 +350,7 @@ namespace AcManager.Pages.Drive {
                     } catch (Exception e) when (e.IsCancelled()) {
                         return;
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t create race grid", e);
+                        NonfatalError.Notify(AppStrings.Code_26f25c1d, e);
                         return;
                     }
                 }

@@ -17,8 +17,8 @@
       <mui:BindingProxy x:Key="Model" Data="{Binding}" />
 
       <ContextMenu x:Key="CustomModeContextMenu" d:DataContext="{d:DesignInstance mui:Link}">
-        <MenuItem Header="View in Explorer" Command="{x:Static dr:QuickDrive.CustomModeViewInExplorer}" CommandParameter="{Binding Tag}" />
-        <MenuItem Header="Pack" Command="{x:Static dr:QuickDrive.CustomModePack}" CommandParameter="{Binding Tag}" />
+        <MenuItem Header="{x:Static g:AppStrings.ContentTools_FilesCompressor_ViewInExplorer}" Command="{x:Static dr:QuickDrive.CustomModeViewInExplorer}" CommandParameter="{Binding Tag}" />
+        <MenuItem Header="{x:Static g:AppStrings.Xaml_152a5035}" Command="{x:Static dr:QuickDrive.CustomModePack}" CommandParameter="{Binding Tag}" />
       </ContextMenu>
       
       <dr:QuickDriveModeLinksTemplateSelector x:Key="QuickDriveModeLinksTemplateSelector">
@@ -124,7 +124,7 @@
                           </mui:Cell>
                         </Popup>
                         <ToggleButton Background="Transparent" BorderThickness="0" Padding="0"
-                            ToolTip="Additional racing modes have been moved here. Please pin the ones you’re using often."
+                            ToolTip="{x:Static g:AppStrings.Xaml_ddffdbbf}"
                             IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
                         <DockPanel>
                           <Path x:Name="Icon" Margin="0 1 5 0" Fill="{TemplateBinding Foreground}"
@@ -135,7 +135,7 @@
                               HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False" DockPanel.Dock="Right" />
                           <Border IsHitTestVisible="False" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-                            <TextBlock Text="MORE" />
+                            <TextBlock Text="{x:Static g:AppStrings.Xaml_2c624e52}" />
                           </Border>
                         </DockPanel>
                       </mui:Cell>
@@ -700,7 +700,7 @@
                   <Slider IsEnabled="{Binding CustomRoadTemperature}" Minimum="{x:Static a:CommonAcConsts.RoadTemperatureMinimum}"
                       Maximum="{x:Static a:CommonAcConsts.RoadTemperatureMaximum}" Value="{Binding CustomRoadTemperatureValue}" TickFrequency="6"
                       IsSnapToTickEnabled="False" TickPlacement="BottomRight" Margin="-5 0 0 0" SmallChange="5" LargeChange="5" />
-                  <c:TemperatureBlock Text="{Binding RecommendedRoadTemperature}" Prefix="Recommended: " Style="{StaticResource Small}" />
+                  <c:TemperatureBlock Text="{Binding RecommendedRoadTemperature}" Prefix="{x:Static g:AppStrings.Xaml_2d40a3d4}" Style="{StaticResource Small}" />
                 </mui:SpacingStackPanel>
               </c:ModernPopup>
             </mui:ContextMenuButton>
@@ -964,12 +964,12 @@
           </CheckBox>
         </DockPanel>
 
-        <Border ToolTip="This feature is experimental. If you’d experience any issues with online servers after using it, please run Steam integrity check."
+        <Border ToolTip="{x:Static g:AppStrings.Xaml_8de37bf1}"
             Visibility="{Binding QuickDriveAllowExtendedPhysics, Source={x:Static t:SettingsHolder.Drive}, Converter={StaticResource BooleanToVisibilityConverter}}">
           <DockPanel c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureFullDay}">
             <mui:ContextMenuButton DockPanel.Dock="Right" VerticalAlignment="Center">
               <ContextMenu>
-                <MenuItem Header="Use extended physics (global)" IsCheckable="True" IsChecked="{Binding SelectedCar.UseExtendedPhysicsGlobal}" />
+                <MenuItem Header="{x:Static g:AppStrings.Xaml_e01d5e19}" IsCheckable="True" IsChecked="{Binding SelectedCar.UseExtendedPhysicsGlobal}" />
                 <MenuItem Header="{x:Static g:AppStrings.QuickDrive_UseUnpackedData_ResetCarSpecificFlag}"
                     Command="{Binding SelectedCar.ResetUseExtendedPhysicsFlagCommand}" />
               </ContextMenu>
@@ -977,7 +977,7 @@
             <CheckBox IsChecked="{Binding SelectedCar.UseExtendedPhysics}" Margin="0 0 0 0"
                 mui:FancyHintsService.Hint="{Binding Id, Source={x:Static c:FancyHints.ExtendedPhysics}, Mode=OneTime}"
                 mui:FancyHintsService.HorizontalAlignment="Left">
-              <Label Content="Use extended physics" />
+              <Label Content="{x:Static g:AppStrings.Xaml_3c8b1ac3}" />
             </CheckBox>
           </DockPanel>
         </Border>
@@ -1021,7 +1021,7 @@
             <TextBlock mui:FallbackSwitch.Value="{Binding SelectedModeViewModel.CarDoesNotFit}" mui:FallbackSwitch.WhenNot="{x:Null}"
                 Text="{Binding SelectedModeViewModel.CarDoesNotFit.Item1}" />
             <TextBlock mui:FallbackSwitch.Value="{Binding SelectedModeViewModel.HasAnyRestrictions}" mui:FallbackSwitch.When="True"
-                Text="Restrictions or ballast are active" />
+                Text="{x:Static g:AppStrings.Xaml_720cc416}" />
           </mui:FallbackSwitch>
         </Button.ToolTip>
         <DockPanel>

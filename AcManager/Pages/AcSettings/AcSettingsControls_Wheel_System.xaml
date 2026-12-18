@@ -34,7 +34,7 @@
                 Visibility="{Binding SystemButton, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
             <TextBlock Style="{StaticResource Label}" TextAlignment="Left"
                 Text="{Binding WheelButton.DisplayName, Converter={StaticResource ColonConverter}, ConverterParameter=trim}" />
-            <Button Content="1" Style="{StaticResource MoreDetailsSuperscript}" ToolTip="Non-default operations, works only in Content Manager (if it works)"
+            <Button Content="1" Style="{StaticResource MoreDetailsSuperscript}" ToolTip="{x:Static g:AppStrings.Xaml_f9695331}"
                 Margin="0 4 0 0" Visibility="{Binding CustomCommand, Converter={StaticResource BooleanToVisibilityConverter}}"
                 Command="{Binding HighlightDetailsCommand, RelativeSource={RelativeSource AncestorType=acsc:AcSettingsControls_Wheel_System}}"
                 CommandParameter="DetailsFirst" />
@@ -43,7 +43,7 @@
                 Command="{Binding HighlightDetailsCommand, RelativeSource={RelativeSource AncestorType=acsc:AcSettingsControls_Wheel_System}}"
                 CommandParameter="DetailsSecond">
               <Button.ToolTip>
-                <ToolTip Content="{Binding SystemButton.DisplayInvertCombination}" ContentStringFormat="{}Use {0} for inversion" />
+                <ToolTip Content="{Binding SystemButton.DisplayInvertCombination}" ContentStringFormat="{x:Static g:AppStrings.Xaml_7ef10a4e}" />
               </Button.ToolTip>
             </Button>
           </DockPanel>
@@ -53,7 +53,7 @@
               <Button Grid.Column="1" ToolTip="{x:Static c:ControlsStrings.Controls_KeyboardButton}" IsEnabled="False" Style="{StaticResource WaitingButton}">
                 <mui:Cell HorizontalAlignment="Stretch" Margin="0 -2">
                   <TextBlock Text="{Binding DisplayFixedValue}" />
-                  <TextBlock Text="Not assigned" Opacity="0.5" HorizontalAlignment="Left" VerticalAlignment="Center"
+                  <TextBlock Text="{x:Static g:AppStrings.Xaml_b781e616}" Opacity="0.5" HorizontalAlignment="Left" VerticalAlignment="Center"
                       Visibility="{Binding DisplayFixedValue, Converter={StaticResource NullToVisibilityConverter}}" TextTrimming="CharacterEllipsis"
                       Style="{StaticResource Small}" />
                 </mui:Cell>
@@ -84,7 +84,7 @@
             </mui:ReferenceSwitch.NonNull>
           </mui:ReferenceSwitch>
 
-          <Button Grid.Column="2" ToolTip="Steering wheel button as modifier" Margin="20 0 0 0" Style="{StaticResource WaitingButton}"
+          <Button Grid.Column="2" ToolTip="{x:Static g:AppStrings.Xaml_7858ceb8}" Margin="20 0 0 0" Style="{StaticResource WaitingButton}"
               Command="{Binding ToggleWaitingCommand, Source={x:Static acset:AcSettingsHolder.Controls}}" CommandParameter="{Binding WheelButtonModifier}"
               IsEnabled="{Binding WheelButton.Input, Converter={StaticResource NullToBooleanConverter}, ConverterParameter='inverse'}">
             <Button.ContextMenu>
@@ -98,7 +98,7 @@
                 <TextBlock Text="{Binding Input.Device.DisplayName}" DockPanel.Dock="Top" Style="{StaticResource Small}" HorizontalAlignment="Left"
                     TextTrimming="CharacterEllipsis" FontStyle="{Binding Input.Device.IsVirtual, Converter={StaticResource BooleanToFontStyleConverter}}" />
                 <TextBlock Text="{Binding Input.DisplayName}" FontWeight="Bold" HorizontalAlignment="Left" Margin="0 8 0 0" TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="No modifier" Opacity="0.5" HorizontalAlignment="Left" VerticalAlignment="Center"
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_1fb862d8}" Opacity="0.5" HorizontalAlignment="Left" VerticalAlignment="Center"
                     Visibility="{Binding Input, Converter={StaticResource NullToVisibilityConverter}}" TextTrimming="CharacterEllipsis"
                     Style="{StaticResource Small}" />
                 <Rectangle Fill="{DynamicResource Accent}" Width="4" Margin="-4 0" HorizontalAlignment="Right"
@@ -149,7 +149,7 @@
         <Button Content="2" Style="{StaticResource MoreDetailsSuperscript}" Margin="0 4 2 0"
             Command="{Binding HighlightDetailsCommand, RelativeSource={RelativeSource AncestorType=acsc:AcSettingsControls_Wheel_System}}"
             CommandParameter="DetailsSecond" />
-        <mui:BbCodeBlock Text="Hold Shift for inverse operation." />
+        <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_742d9420}" />
       </DockPanel>
     </Border>
 
@@ -159,7 +159,7 @@
             Command="{Binding HighlightDetailsCommand, RelativeSource={RelativeSource AncestorType=acsc:AcSettingsControls_Wheel_System}}"
             CommandParameter="DetailsFirst" />
         <mui:BbCodeBlock
-            Text="Non-default operations, so they will work only in Content Manager, or with [url=&quot;https://labs.assettocorsa.jp/downloads/addon/addshortcutkey&quot;]this Python app[/url]. Thanks to [url=&quot;https://twitter.com/Tsuka1427&quot;]Tsuka[/url] for the great help in implementation!" />
+            Text="{x:Static g:AppStrings.Xaml_eaa22c2d}" />
       </DockPanel>
     </Border>
 
@@ -193,28 +193,28 @@
           <StackPanel Style="{StaticResource SettingsPanel}" Margin="0 0 20 0">
 
             <CheckBox IsChecked="{Binding DelaySpecificSystemCommands}">
-              <Label Content="Delay race-terminating commands by half a second" />
+              <Label Content="{x:Static g:AppStrings.Xaml_1e94835b}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding ShowSystemDelays}" IsEnabled="{Binding DelaySpecificSystemCommands}">
-              <Label Content="Show overlay progress while delaying" />
+              <Label Content="{x:Static g:AppStrings.Xaml_3be1cd69}" />
             </CheckBox>
-            <CheckBox IsChecked="{Binding SystemIgnorePovInPits}" ToolTip="To avoid conflicts with pits menu">
-              <Label Content="Ignore POV1 buttons in pits" />
+            <CheckBox IsChecked="{Binding SystemIgnorePovInPits}" ToolTip="{x:Static g:AppStrings.Xaml_ecf9bd7f}">
+              <Label Content="{x:Static g:AppStrings.Xaml_1799d540}" />
             </CheckBox>
 
             <c:MessageBlock CloseKey="povcontrols">
-              <mui:BbCodeBlock Text="[i]Did you know?[/i] In this section, you can use POV buttons as well." />
+              <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_11872030}" />
             </c:MessageBlock>
 
-            <!--<TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Overlay-related options:" />
+            <!--<TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_62648522}" />
 
             <CheckBox IsChecked="{Binding Fullscreen, Source={x:Static acset:AcSettingsHolder.Video}}">
-              <Label Content="Fullscreen (from video settings)" />
+              <Label Content="{x:Static g:AppStrings.Xaml_d57e0fc7}" />
             </CheckBox>
 
             <DockPanel>
-              <Label Content="Overlay apps:" />
-              <mui:PlaceholderTextBlock Placeholder="No apps found"
+              <Label Content="{x:Static g:AppStrings.Xaml_b18a7de8}" />
+              <mui:PlaceholderTextBlock Placeholder="{x:Static g:AppStrings.Xaml_e7dbe6bc}"
                   Visibility="{Binding AppsForOverlay.Count, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=0}" />
               <ListBox x:Name="EnabledAppsListBox" ItemsSource="{Binding AppsForOverlay}" SelectionMode="Multiple" Style="{StaticResource VirtualizingListBox}"
                   SelectionChanged="OnOverlayAppsListSelectionChanged" IsEnabled="{Binding Fullscreen, Source={x:Static acset:AcSettingsHolder.Video}}"
@@ -254,7 +254,7 @@
 
             <c:MessageBlock>
               <mui:BbCodeBlock
-                  Text="[i]Please, read me![/i] To show popups — for example, for Discord join requests — CM needs to be able to display some stuff in AC. Now, it could be done either by just showing stuff on top of AC, but [b]only if AC is not in fullscreen mode[/b]. Or, alternatively, I’ve made [url=&quot;acmanager://install?url=https%3A%2F%2Fyadi.sk%2Fd%2F4_42zhk03RtCAL&quot;]a small Python app[/url] for it. It should work, although it won’t be as nice and smooth. For example, it won’t help at all if you’ll get a join request during loading or while in pits.[br][br]If you’re developing interface apps and want to integrate this feature, please, contact me." />
+                  Text="{x:Static g:AppStrings.Xaml_b3300e89}" />
             </c:MessageBlock>-->
           </StackPanel>
 

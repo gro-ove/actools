@@ -105,7 +105,7 @@ namespace AcManager.Pages.Lists {
                             _watcherBusy.Delay(500);
                             File.WriteAllText(_filename, Items.Select(x => x.Guid).JoinToString("\n"));
                         } catch (Exception e) {
-                            NonfatalError.NotifyBackground("Failed to save blacklist", e);
+                            NonfatalError.NotifyBackground(AppStrings.Code_e0516f07, e);
                         }
                     }, 500);
                 }

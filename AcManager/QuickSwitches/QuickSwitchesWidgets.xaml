@@ -36,12 +36,12 @@
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_DamageUi_Tooltip}" />
 
   <mui:ModernToggleButton x:Key="WidgetRhm" IsChecked="{Binding RhmIntegration, Source={x:Static t:SettingsHolder.Drive}}" Content="RHM"
-      IconData="{StaticResource PersonIconData}" ToolTip="Real Head Motion integration"
+      IconData="{StaticResource PersonIconData}" ToolTip="{x:Static g:AppStrings.Xaml_cbb5444c}"
       MoreCommand="{x:Static q:QuickSwitchCommands.RhmMenuCommand}" />
 
   <mui:ModernToggleButton x:Key="WidgetProximityIndicator" IsChecked="{Binding IsEnabled, Source={x:Static t:AcSettingsHolder.ProximityIndicator}}"
       Content="{x:Static c:ControlsStrings.QuickSwitches_Nearest}" IconData="{StaticResource ProximityIndicatiorIconData}"
-      ToolTip="Show nearest opponents with proximity indicator" />
+      ToolTip="{x:Static g:AppStrings.Xaml_261702c0}" />
   <mui:ModernToggleButton x:Key="WidgetFullscreen" IsChecked="{Binding Fullscreen, Source={x:Static t:AcSettingsHolder.Video}}"
       Content="{x:Static c:ControlsStrings.QuickSwitches_Fullscreen}" IconData="{StaticResource ExpandIconData}"
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_Fullscreen_Tooltip}" />
@@ -60,7 +60,7 @@
   <c:QuickSwitchPresetsControl x:Key="WidgetUiPresets" UserPresetable="{x:Static t:AcSettingsHolder.AppsPresets}" IconData="{StaticResource ScreenIconData}"
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_UiPresets_Tooltip}" />
   <c:QuickSwitchPresetsControl x:Key="WidgetAudioPresets" UserPresetable="{x:Static t:AcSettingsHolder.AudioPresets}" IconData="{StaticResource AudioIconData}"
-      ToolTip="Switch between audio presets" />
+      ToolTip="{x:Static g:AppStrings.Xaml_13f84085}" />
   <DockPanel x:Key="WidgetControlsPresets" FocusVisualStyle="{x:Null}" ToolTip="{x:Static c:ControlsStrings.QuickSwitches_ControlsPresets_Tooltip}"
       Background="Transparent" Width="{StaticResource BlockSize}" Height="{StaticResource BlockSize}" Margin="{StaticResource BlockMargin}" x:Shared="False">
     <mui:HierarchicalComboBox x:Name="PART_ComboBox" HorizontalAlignment="Center" DockPanel.Dock="Bottom" Margin="{StaticResource LabelMargin}"
@@ -100,7 +100,7 @@
       SelectedItem="{Binding PostProcessingFilterObject, Source={x:Static t:AcSettingsHolder.Video}}" IconData="{StaticResource PpFilterIconData}"
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_PpFilters_Tooltip}" DisplayMemberPath="DisplayName" />
   <c:ShadersPatchPresetsControl x:Key="WidgetShadersPatchPresets"
-      IconData="{StaticResource BulbIconData}" ToolTip="Switch between settings of Custom Shaders Patch" />
+      IconData="{StaticResource BulbIconData}" ToolTip="{x:Static g:AppStrings.Xaml_62727a03}" />
 
   <!-- Sliders -->
   <c:QuickSwitchSlider x:Key="WidgetExposure" DataContext="{x:Static t:AcSettingsHolder.Exposure}" Maximum="200" Minimum="0" Value="{Binding Value}"
@@ -111,7 +111,7 @@
       DisplayValue="{Binding FieldOfView, StringFormat='{}{0}°'}" ToolTip="{x:Static c:ControlsStrings.QuickSwitches_Fov_Tooltip}" />
 
   <mui:ModernButton x:Key="WidgetGoButton" Command="{x:Static q:QuickSwitchCommands.GoCommand}" Content="{x:Static g:AppStrings.Common_Go}"
-      IconData="{StaticResource CarIconData}" ToolTip="Start Quick Drive race" Foreground="{DynamicResource Go}">
+      IconData="{StaticResource CarIconData}" ToolTip="{x:Static g:AppStrings.Xaml_8bf80634}" Foreground="{DynamicResource Go}">
     <mui:ModernButton.Template>
       <ControlTemplate TargetType="mui:ModernButton">
         <Border x:Name="PART_Border" Background="{TemplateBinding Background}" BorderThickness="0" BorderBrush="Transparent">

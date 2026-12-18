@@ -185,7 +185,7 @@ namespace AcManager.CustomShowroom {
                     }
                     return await RunInnerAsync();
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t update preview", e);
+                    NonfatalError.Notify(AppStrings.Code_55e6f916, e);
                     return null;
                 } finally {
                     _waiting?.Dispose();
@@ -199,7 +199,7 @@ namespace AcManager.CustomShowroom {
             private void Initialize() {
                 _finished = false;
 
-                _waiting = _progress != null ? null : new WaitingDialog { CancellationText = "Stop" };
+                _waiting = _progress != null ? null : new WaitingDialog { CancellationText = AppStrings.Drive_OnlineServer_Stop };
                 progressReport = _progress ?? _waiting;
                 if (_progress == null) {
                     _cancellationToken = _waiting?.CancellationToken ?? default(CancellationToken);
@@ -230,7 +230,7 @@ namespace AcManager.CustomShowroom {
                 await FinalizeAsyncOverride();
 
                 if (_errors.Count > 0) {
-                    NonfatalError.Notify("Can’t update previews:\n"
+                    NonfatalError.Notify(AppStrings.Code_c55dae88
                             + _errors.Select(x => @"• " + x.Message.ToSentence()).JoinToString(";" + Environment.NewLine));
                 }
             }

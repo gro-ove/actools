@@ -96,9 +96,9 @@ namespace AcManager.Tools.Helpers {
             private SettingEntry[] _registryModes;
 
             public SettingEntry[] RegistryModes => _registryModes ?? (_registryModes = new[] {
-                new SettingEntry("off", "Disabled (not recommended, shared links won’t work)"),
-                new SettingEntry("protocolOnly", "Content Manager protocol only (for shared links)"),
-                new SettingEntry("protocolAndFiles", "Full integration (protocol and files)")
+                new SettingEntry("off", ToolsStrings.Code_affba141),
+                new SettingEntry("protocolOnly", ToolsStrings.Code_1d686227),
+                new SettingEntry("protocolAndFiles", ToolsStrings.Code_567ed2a3)
             });
 
             private SettingEntry _registryMode;

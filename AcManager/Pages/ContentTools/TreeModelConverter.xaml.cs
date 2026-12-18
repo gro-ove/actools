@@ -141,7 +141,7 @@ OPACITY=1.0";
             var input = FileRelatedDialogs.Open(new OpenDialogParams {
                 DirectorySaveKey = "treemodelorigin",
                 Filters = { DialogFilterPiece.FbxFiles, DialogFilterPiece.AllFiles },
-                Title = "Select FBX with tree meshes (mesh per LOD)"
+                Title = AppStrings.Code_1fb333a6
             });
             if (input == null) return;
 
@@ -151,7 +151,7 @@ OPACITY=1.0";
                 InitialDirectory = string.IsNullOrEmpty(stored) ? null : Path.GetDirectoryName(stored),
                 RestoreDirectory = string.IsNullOrEmpty(stored),
                 Filters = { new DialogFilterPiece("Converted models", "*.bin"), DialogFilterPiece.AllFiles },
-                Title = "Select destination for converted model",
+                Title = AppStrings.Code_e316c101,
                 DefaultFileName =  string.IsNullOrEmpty(stored) ? Path.GetFileNameWithoutExtension(input) + ".bin" : Path.GetFileName(stored)
             });
             if (output == null) return;

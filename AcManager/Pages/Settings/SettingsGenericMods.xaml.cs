@@ -73,7 +73,7 @@ namespace AcManager.Pages.Settings {
 
                 if (dialog.ShowDialog() == DialogResult.OK) {
                     if (FileUtils.ArePathsEqual(dialog.SelectedPath, AcRootDirectory.Instance.RequireValue)) {
-                        ModernDialog.ShowMessage("Can’t use AC root directory");
+                        ModernDialog.ShowMessage(AppStrings.Code_058fddb9);
                         return;
                     }
 

@@ -17,7 +17,7 @@ namespace AcManager {
             ActionExtension.InvokeInMainThreadAsync(() => {
                 Logging.Debug("Adding taskbar icon");
                 var patchSettings = SettingsShadersPatch.IsCustomShadersPatchInstalled() ? new MenuItem {
-                    Header = "Custom Shaders Patch settings",
+                    Header = AppStrings.Code_f397e275,
                     Command = SettingsShadersPatch.GetShowSettingsCommand()
                 } : null;
                 if (patchSettings != null) {
@@ -26,7 +26,7 @@ namespace AcManager {
 
                 var rhm = RhmService.Instance.Active
                         ? new MenuItem {
-                            Header = "RHM settings",
+                            Header = AppStrings.Code_171133d7,
                             Command = RhmService.Instance.ShowSettingsCommand
                         }
                         : null;

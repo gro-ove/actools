@@ -148,7 +148,7 @@ namespace AcManager {
         private static Task ShowMainWindowAsync() {
             if (AppArguments.Has(AppFlag.ServerManagementMode) && InternalUtils.IsAllRight) {
                 return new ModernWindow {
-                    Title = "Content Manager Servers Manager",
+                    Title = AppStrings.Code_e5fff984,
                     BackButtonVisibility = Visibility.Collapsed,
                     TitleButtonsVisibility = Visibility.Collapsed,
                     MenuTopRowVisibility = Visibility.Collapsed,
@@ -173,7 +173,7 @@ namespace AcManager {
             }
             if (AppArguments.Has(AppFlag.SimpleQuickDriveMode)) {
                 return new ModernWindow {
-                    Title = "Content Manager Quick Drive",
+                    Title = AppStrings.Code_3aa99cda,
                     BackButtonVisibility = Visibility.Collapsed,
                     TitleButtonsVisibility = Visibility.Collapsed,
                     MenuTopRowVisibility = Visibility.Collapsed,

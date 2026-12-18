@@ -60,7 +60,7 @@ namespace FirstFloor.ModernUI.Windows {
                 CreateShortcutCommand.RaiseCanExecuteChanged();
                 DeleteShortcutCommand.RaiseCanExecuteChanged();
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t create shortcut", e);
+                NonfatalError.NotifyBackground(UiStrings.Code_e8327a33, e);
             }
         }
     }

@@ -475,7 +475,7 @@ namespace AcManager.Pages.ContentTools {
                     }
                 }
             } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                NonfatalError.Notify("Can’t process files", e);
+                NonfatalError.Notify(AppStrings.Code_2abffae7, e);
             }
         }
 

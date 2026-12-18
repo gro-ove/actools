@@ -40,7 +40,7 @@ namespace FirstFloor.ModernUI.Helpers {
                         exception = e;
                     }
                 }
-                NonfatalError.NotifyBackground("Can’t copy text", "No access to clipboard.", exception);
+                NonfatalError.NotifyBackground(UiStrings.Code_07d2c599, UiStrings.Code_b3ceb17a, exception);
             });
         }
 

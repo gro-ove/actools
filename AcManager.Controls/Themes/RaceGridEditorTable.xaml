@@ -68,7 +68,7 @@
       <mui:ContextMenuButton DockPanel.Dock="Right">
         <uc:ModernPopup mui:PopupHelper.Group="1">
           <DockPanel MaxWidth="240">
-            <Button DockPanel.Dock="Bottom" Margin="0 8 0 0" Command="{Binding RandomSkinCommand}" Content="Random" />
+            <Button DockPanel.Dock="Bottom" Margin="0 8 0 0" Command="{Binding RandomSkinCommand}" Content="{x:Static co:ControlsStrings.Xaml_58d888c0}" />
             <ListBox ItemsSource="{Binding Car.EnabledSkinsListView}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                 ScrollViewer.CanContentScroll="True" Margin="4" IsSynchronizedWithCurrentItem="False" SelectedItem="{Binding CarSkin}" VerticalAlignment="Top"
                 BorderThickness="0" ItemTemplate="{StaticResource CarSkinItemTemplate}">
@@ -166,7 +166,7 @@
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.AiDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiLevel, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="Auto" Minimum="50" Maximum="100"
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiLevel, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_c614ba7c}" Minimum="50" Maximum="100"
         Mode="Integer" Style="{StaticResource Borderless.White}" />
     <DataTemplate.Triggers>
       <DataTrigger Binding="{Binding SpecialEntry}" Value="True">
@@ -176,7 +176,7 @@
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.AggressionDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiAggression, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="Auto" Minimum="0"
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding InputAiAggression, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_c614ba7c}" Minimum="0"
         Maximum="100" Mode="Integer" Style="{StaticResource Borderless.White}" />
     <DataTemplate.Triggers>
       <DataTrigger Binding="{Binding SpecialEntry}" Value="True">
@@ -186,13 +186,13 @@
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.BallastDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Ballast, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="None" Minimum="0" Maximum="100"
-        Mode="IntegerOrLabel" ModeLabel="None" Style="{StaticResource Borderless.White}" />
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Ballast, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" Minimum="0" Maximum="100"
+        Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}" Style="{StaticResource Borderless.White}" />
   </DataTemplate>
 
   <DataTemplate x:Key="Detailed.RestrictorDataTemplate" DataType="{x:Type c:RaceGridEntry}">
-    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Restrictor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="None" Minimum="0" Maximum="100"
-        Mode="IntegerOrLabel" ModeLabel="None" Style="{StaticResource Borderless.White}" />
+    <mui:BetterTextBox x:Name="TextBox" Text="{Binding Restrictor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" Minimum="0" Maximum="100"
+        Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}" Style="{StaticResource Borderless.White}" />
   </DataTemplate>
 
   <mui:ContextMenuButton x:Key="AiLimitationButton" x:Shared="False" Padding="4" Margin="0 -4" VerticalAlignment="Center" DockPanel.Dock="Right"
@@ -200,7 +200,7 @@
       d:DataContext="{d:DesignInstance {x:Type c:RaceGridEntry}}">
     <uc:ModernPopup Padding="16 12 16 16" TextBlock.Foreground="{DynamicResource WindowText}" StaysOpen="False">
       <mui:SpacingStackPanel Spacing="4" Width="200">
-        <TextBlock Text="Allowed tyres:" Style="{StaticResource Label}" />
+        <TextBlock Text="{x:Static co:ControlsStrings.Xaml_a861b6b4}" Style="{StaticResource Label}" />
         <ItemsControl ItemsSource="{Binding AiLimitationDetails.Tyres}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
@@ -223,7 +223,7 @@
           </Slider.Value>
         </Slider>
 
-        <mui:ValueLabel Content="Fuel tank size" Value="{Binding AiLimitationDetails.FuelMaxMultiplier}" Postfix="×" Margin="-8 4 0 0" />
+        <mui:ValueLabel Content="{x:Static co:ControlsStrings.Xaml_2f9e4915}" Value="{Binding AiLimitationDetails.FuelMaxMultiplier}" Postfix="×" Margin="-8 4 0 0" />
         <Slider Minimum="0" Maximum="1" Margin="0 0 0 4" TickFrequency="0.1" TickPlacement="None" IsSnapToTickEnabled="False">
           <Slider.Value>
             <Binding Path="AiLimitationDetails.FuelMaxMultiplier">
@@ -238,7 +238,7 @@
             Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
           <TextBlock Style="{StaticResource Small}" DockPanel.Dock="Bottom" Margin="0 4 0 0"
               Visibility="{Binding RatioMaxSpeed, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-            <Run Text="Maximum speed: " />
+            <Run Text="{x:Static co:ControlsStrings.Xaml_af74c869}" />
             <Run
                 Text="{Binding RatioMaxSpeed, Mode=OneWay, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}" />
           </TextBlock>
@@ -265,7 +265,7 @@
               d:DataContext="{d:DesignInstance {x:Type c:RaceGridEntry}}">
             <uc:ModernPopup Padding="16 12 16 16" TextBlock.Foreground="{DynamicResource WindowText}" StaysOpen="False">
               <mui:SpacingStackPanel Spacing="4" Width="200">
-                <TextBlock Text="Allowed tyres:" Style="{StaticResource Label}" />
+                <TextBlock Text="{x:Static co:ControlsStrings.Xaml_a861b6b4}" Style="{StaticResource Label}" />
                 <ItemsControl ItemsSource="{Binding AiLimitationDetails.Tyres}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -288,7 +288,7 @@
                   </Slider.Value>
                 </Slider>
 
-                <mui:ValueLabel Content="Fuel tank size" Value="{Binding AiLimitationDetails.FuelMaxMultiplier}" Postfix="×" Margin="-8 4 0 0" />
+                <mui:ValueLabel Content="{x:Static co:ControlsStrings.Xaml_2f9e4915}" Value="{Binding AiLimitationDetails.FuelMaxMultiplier}" Postfix="×" Margin="-8 4 0 0" />
                 <Slider Minimum="0" Maximum="1" Margin="0 0 0 4" TickFrequency="0.1" TickPlacement="None" IsSnapToTickEnabled="False">
                   <Slider.Value>
                     <Binding Path="AiLimitationDetails.FuelMaxMultiplier">
@@ -303,7 +303,7 @@
                     Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
                   <TextBlock Style="{StaticResource Small}" DockPanel.Dock="Bottom" Margin="0 4 0 0"
                       Visibility="{Binding RatioMaxSpeed, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-                    <Run Text="Maximum speed: " />
+                    <Run Text="{x:Static co:ControlsStrings.Xaml_af74c869}" />
                     <Run
                         Text="{Binding RatioMaxSpeed, Mode=OneWay, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}" />
                   </TextBlock>
@@ -319,7 +319,7 @@
       </mui:BooleanSwitch>
       <CheckBox IsChecked="{Binding AiLimitationDetails.IsEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 0" Width="80"
           Style="{StaticResource CheckBox.White}">
-        <Label Content="Enable" TextBlock.Foreground="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource AncestorType=DataGridCell}}" />
+        <Label Content="{x:Static co:ControlsStrings.Xaml_20063ad9}" TextBlock.Foreground="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource AncestorType=DataGridCell}}" />
       </CheckBox>
     </DockPanel>
   </DataTemplate>
@@ -346,36 +346,36 @@
                     CellTemplate="{StaticResource Detailed.NameDataTemplate}" />
                 <DataGridTemplateColumn x:Name="PART_NationalityColumn" Width="100" Header="{x:Static co:ControlsStrings.TableHeader_Nationality}"
                     SortMemberPath="Nationality" CellTemplate="{StaticResource Detailed.NationalityDataTemplate}" />
-                <DataGridTemplateColumn Width="100" Header="Strength" SortMemberPath="InputAiLevel" CellTemplate="{StaticResource Detailed.AiDataTemplate}" />
-                <DataGridTemplateColumn Width="100" Header="Aggression" SortMemberPath="InputAiAggression"
+                <DataGridTemplateColumn Width="100" Header="{x:Static co:ControlsStrings.Xaml_24d3e4fd}" SortMemberPath="InputAiLevel" CellTemplate="{StaticResource Detailed.AiDataTemplate}" />
+                <DataGridTemplateColumn Width="100" Header="{x:Static co:ControlsStrings.Xaml_3d124fd2}" SortMemberPath="InputAiAggression"
                     CellTemplate="{StaticResource Detailed.AggressionDataTemplate}" />
                 <DataGridTemplateColumn x:Name="PART_BallastColumn" Width="100" Header="{x:Static t:ToolsStrings.Common_Ballast}" SortMemberPath="Ballast"
                     CellTemplate="{StaticResource Detailed.BallastDataTemplate}" />
                 <DataGridTemplateColumn x:Name="PART_RestrictorColumn" Width="100" Header="{x:Static t:ToolsStrings.Common_Restrictor}" SortMemberPath="Restrictor"
                     CellTemplate="{StaticResource Detailed.RestrictorDataTemplate}" />
-                <DataGridTemplateColumn x:Name="PART_AiLimitationColumn" Width="120" Header="AI limitations" CanUserSort="False"
+                <DataGridTemplateColumn x:Name="PART_AiLimitationColumn" Width="120" Header="{x:Static co:ControlsStrings.Xaml_9a9965d2}" CanUserSort="False"
                     CellTemplate="{StaticResource Detailed.AiLimitationDataTemplate}" Visibility="Collapsed" />
               </DataGrid.Columns>
             </DataGrid>
 
             <co:PropertiesGrid HorizontalSpacing="20" Grid.Row="1" Margin="0 8 0 0" Rows="1" LabelWidth="120" Columns="0" LabelPadding="0">
-              <mui:BetterTextBox x:Name="PART_PlayerBallast" co:PropertiesGrid.Label="Your ballast:"
-                  Text="{Binding Model.PlayerBallast, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="None"
-                  Placeholder="None" />
-              <mui:BetterTextBox x:Name="PART_PlayerRestrictor" co:PropertiesGrid.Label="Your restrictor:"
-                  Text="{Binding Model.PlayerRestrictor, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="None"
-                  Placeholder="None" />
-              <mui:HistoricalTextBox co:PropertiesGrid.Label="Random skins filter:"
+              <mui:BetterTextBox x:Name="PART_PlayerBallast" co:PropertiesGrid.Label="{x:Static co:ControlsStrings.Xaml_9c6f2744}"
+                  Text="{Binding Model.PlayerBallast, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}"
+                  Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" />
+              <mui:BetterTextBox x:Name="PART_PlayerRestrictor" co:PropertiesGrid.Label="{x:Static co:ControlsStrings.Xaml_36589254}"
+                  Text="{Binding Model.PlayerRestrictor, RelativeSource={RelativeSource TemplatedParent}}" Mode="IntegerOrLabel" ModeLabel="{x:Static co:ControlsStrings.Xaml_6eef6648}"
+                  Placeholder="{x:Static co:ControlsStrings.Xaml_6eef6648}" />
+              <mui:HistoricalTextBox co:PropertiesGrid.Label="{x:Static co:ControlsStrings.Xaml_1f647f3d}"
                   Text="{Binding Model.RandomSkinsFilter, RelativeSource={RelativeSource TemplatedParent}}" Placeholder="*" SaveKey="__randomSkinsFilters" />
               <CheckBox IsChecked="{Binding Model.SequentialSkins, RelativeSource={RelativeSource TemplatedParent}}" Margin="-120 -4 0 4"
-                  ToolTip="App will try to arrange skins in ascending order, while respecting filter and keeping everything shuffled if needed">
-                <Label Content="Pick skins sequentially" />
+                  ToolTip="{x:Static co:ControlsStrings.Xaml_ee20297a}">
+                <Label Content="{x:Static co:ControlsStrings.Xaml_25fa9b57}" />
               </CheckBox>
             </co:PropertiesGrid>
 
             <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0 8 0 0" HorizontalAlignment="Right">
               <co:UserPresetsControl Margin="0 0 4 0" UserPresetable="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}" MinWidth="300" />
-              <Button Command="{Binding Model.ShareCommand, RelativeSource={RelativeSource TemplatedParent}}" Margin="0 0 4 0" Content="Share link" />
+              <Button Command="{Binding Model.ShareCommand, RelativeSource={RelativeSource TemplatedParent}}" Margin="0 0 4 0" Content="{x:Static co:ControlsStrings.Xaml_3c136226}" />
               <!--ToolTip="{x:Static g:AppStrings.Common_Share_SettingsTooltip}"-->
               <Button Command="{TemplateBinding AddOpponentCommand}" Content="{x:Static mui:UiStrings.Common_Add}" />
               <Button Command="{TemplateBinding CloseCommand}" Content="{x:Static mui:UiStrings.Close}" Margin="4 0 0 0" />

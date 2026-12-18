@@ -2,9 +2,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:di="clr-namespace:AcManager.Pages.Dialogs" xmlns:c="http://acstuff.club/app/controls" xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d"
-    Title="Online servers lists" d:DataContext="{d:DesignInstance di:OnlineListsManager+ViewModel}" SizeToContent="Manual" ResizeMode="CanResize" Width="800"
+    Title="{x:Static g:AppStrings.Xaml_a94089f4}" d:DataContext="{d:DesignInstance di:OnlineListsManager+ViewModel}" SizeToContent="Manual" ResizeMode="CanResize" Width="800"
     Height="480" MinWidth="600" MinHeight="320" LocationAndSizeKey=".OnlineListManager" Closed="OnClosed"
-    MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}">
+    MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -24,7 +24,7 @@
 
       <DataTemplate x:Key="DataGridCell.Name" DataType="{x:Type di:OnlineListsManager+ListEntry}">
         <mui:BetterTextBox x:Name="TextBox" Text="{Binding DisplayName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Placeholder="?"
-            Style="{StaticResource Borderless.White}" ToolTip="Name of the list" />
+            Style="{StaticResource Borderless.White}" ToolTip="{x:Static g:AppStrings.Xaml_389f5e35}" />
         <DataTemplate.Triggers>
           <DataTrigger Binding="{Binding IsBuiltIn}" Value="True">
             <Setter TargetName="TextBox" Property="IsReadOnly" Value="True" />
@@ -34,7 +34,7 @@
 
       <DataTemplate x:Key="DataGridCell.Label" DataType="{x:Type di:OnlineListsManager+ListEntry}">
         <mui:BetterTextBox x:Name="TextBox" Text="{Binding Information.Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-            Placeholder="{x:Static t:ToolsStrings.Common_None}" Style="{StaticResource Borderless.White}" ToolTip="Label shown in the list" />
+            Placeholder="{x:Static t:ToolsStrings.Common_None}" Style="{StaticResource Borderless.White}" ToolTip="{x:Static g:AppStrings.Xaml_71bf066c}" />
         <DataTemplate.Triggers>
           <DataTrigger Binding="{Binding IsBuiltIn}" Value="True">
             <Setter TargetName="TextBox" Property="IsEnabled" Value="False" />
@@ -57,12 +57,12 @@
 
   <DataGrid ItemsSource="{Binding Entries}" Style="{StaticResource DataGrid.Lite}">
     <DataGrid.Columns>
-      <DataGridTemplateColumn Width="90" Header="Built-In" SortMemberPath="IsBuiltIn" CellTemplate="{StaticResource DataGridCell.IsBuiltIn}" />
+      <DataGridTemplateColumn Width="90" Header="{x:Static g:AppStrings.Xaml_512ac44c}" SortMemberPath="IsBuiltIn" CellTemplate="{StaticResource DataGridCell.IsBuiltIn}" />
       <DataGridTemplateColumn Width="1*" Header="{x:Static c:ControlsStrings.TableHeader_Name}" SortMemberPath="DisplayName"
           CellTemplate="{StaticResource DataGridCell.Name}" />
-      <DataGridTemplateColumn Width="0.6*" MinWidth="100" Header="Label" SortMemberPath="Information.Label" CellTemplate="{StaticResource DataGridCell.Label}" />
-      <DataGridTemplateColumn Width="120" Header="Label color" SortMemberPath="Information.Color" CellTemplate="{StaticResource DataGridCell.LabelColor}" />
-      <DataGridCheckBoxColumn Width="90" Header="Hidden" SortMemberPath="Information.Hidden"
+      <DataGridTemplateColumn Width="0.6*" MinWidth="100" Header="{x:Static g:AppStrings.Xaml_74341e3c}" SortMemberPath="Information.Label" CellTemplate="{StaticResource DataGridCell.Label}" />
+      <DataGridTemplateColumn Width="120" Header="{x:Static g:AppStrings.Xaml_c51b6d80}" SortMemberPath="Information.Color" CellTemplate="{StaticResource DataGridCell.LabelColor}" />
+      <DataGridCheckBoxColumn Width="90" Header="{x:Static g:AppStrings.Xaml_d4c2792a}" SortMemberPath="Information.Hidden"
           Binding="{Binding Information.Hidden, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ElementStyle="{StaticResource {x:Type CheckBox}}"
           EditingElementStyle="{StaticResource {x:Type CheckBox}}">
         <DataGridCheckBoxColumn.CellStyle>
@@ -72,7 +72,7 @@
           </Style>
         </DataGridCheckBoxColumn.CellStyle>
       </DataGridCheckBoxColumn>
-      <DataGridCheckBoxColumn Width="90" Header="Excluded" SortMemberPath="Information.Excluded"
+      <DataGridCheckBoxColumn Width="90" Header="{x:Static g:AppStrings.Xaml_9804952b}" SortMemberPath="Information.Excluded"
           Binding="{Binding Information.Excluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ElementStyle="{StaticResource {x:Type CheckBox}}"
           EditingElementStyle="{StaticResource {x:Type CheckBox}}">
         <DataGridCheckBoxColumn.CellStyle>
@@ -93,9 +93,9 @@
           <ListBox ItemsSource="{Binding Servers}" ItemTemplate="{StaticResource SimpleListItem}" Style="{StaticResource VirtualizingListBox}"
               TextSearch.TextPath="DisplayName" MaxHeight="320" SelectionMode="Extended" />
           <mui:SpacingStackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4" Margin="0 4 0 0">
-            <Button Content="Add server" Command="{Binding AddServerCommand}" />
-            <Button Content="Remove selected servers" DockPanel.Dock="Right" />
-            <Button Content="Remove list" Command="{Binding RemoveListCommand}" />
+            <Button Content="{x:Static g:AppStrings.Xaml_37a460a1}" Command="{Binding AddServerCommand}" />
+            <Button Content="{x:Static g:AppStrings.Xaml_67f7bb97}" DockPanel.Dock="Right" />
+            <Button Content="{x:Static g:AppStrings.Xaml_454d1aed}" Command="{Binding RemoveListCommand}" />
           </mui:SpacingStackPanel>
         </StackPanel>
       </DataTemplate>

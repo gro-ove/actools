@@ -1058,7 +1058,7 @@ window.$KEY = outline.stop.bind(outline);
                     _dialog.Hide();
 
                     if (firstDownload && SettingsHolder.WebBlocks.NotifyOnWebDownloads) {
-                        Toast.Show("New download started", FileName ?? url);
+                        Toast.Show(AppStrings.Code_5492bc7d, FileName ?? url);
                     }
 
                     var result = await newLoader.DownloadAsync(webClient, destinationCallback, reportDestinationCallback, null, progress, _cancellation);
@@ -1121,7 +1121,7 @@ window.$KEY = outline.stop.bind(outline);
 
                     try {
                         if (firstDownload && SettingsHolder.WebBlocks.NotifyOnWebDownloads) {
-                            Toast.Show("New download started", suggestedName ?? url);
+                            Toast.Show(AppStrings.Code_5492bc7d, suggestedName ?? url);
                         }
 
                         resultTask.TrySetResult(await downloader.DownloadAsync(destination.Filename, progress, _cancellation));
@@ -1411,8 +1411,8 @@ window.$KEY = outline.stop.bind(outline);
                 void DisplayResult(bool triggered) {
                     if (c?.IsCancellationRequested == true) return;
                     ModernDialog.ShowMessage(triggered && _testMessage != null
-                            ? "Download triggered:\n" + _testMessage
-                            : "Download wasn’t triggered. Please, make sure the download button doesn’t redirect to a unknown website.",
+                            ? AppStrings.Code_4146c6ab + _testMessage
+                            : AppStrings.Code_677b3afd,
                             AppStrings.Common_Test, MessageBoxButton.OK);
                 }
             }, c => !string.IsNullOrWhiteSpace(_finder.Model.Value)).ListenOn(_finder.Model, nameof(_finder.Model.Value)));
@@ -1424,7 +1424,7 @@ window.$KEY = outline.stop.bind(outline);
 
             private async Task Save() {
                 _source.AutoDownloadRule = _finder.Model.Value;
-                _message.Text = "Please, wait for newly created rule to start download…";
+                _message.Text = AppStrings.Code_0bb3fe1f;
                 CancelRuleEditing();
 
                 using (var token = new CancellationTokenSource()) {
@@ -1461,9 +1461,9 @@ window.$KEY = outline.stop.bind(outline);
 
             private void SetRule() {
                 _dialog.Buttons = new[] {
-                    FixButton(ModernDialog.CreateExtraDialogButton<AsyncButton>("Test rule", TestRuleCommand)),
-                    FixButton(ModernDialog.CreateExtraDialogButton("Save rule", SaveRuleCommand)),
-                    FixButton(ModernDialog.CreateExtraDialogButton("Cancel rule editing", CancelRuleEditing)),
+                    FixButton(ModernDialog.CreateExtraDialogButton<AsyncButton>(AppStrings.Code_5241188e, TestRuleCommand)),
+                    FixButton(ModernDialog.CreateExtraDialogButton(AppStrings.Code_9e1aa5eb, SaveRuleCommand)),
+                    FixButton(ModernDialog.CreateExtraDialogButton(AppStrings.Code_3b426d48, CancelRuleEditing)),
                 };
 
                 _message.Visibility = Visibility.Hidden;

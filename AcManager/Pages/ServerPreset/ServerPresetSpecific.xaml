@@ -24,18 +24,18 @@
 
             <StackPanel Style="{StaticResource SettingsPanel}" Margin="0" IsEnabled="{Binding IsEnabled}">
               <!--<DockPanel>
-                      <Label Content="Name:" />
+                      <Label Content="{x:Static g:AppStrings.Settings_Drive_NameLabel}" />
                       <mui:BetterTextBox Text="{Binding ConfigName}" Placeholder="{Binding DisplayName}" />
                     </DockPanel>-->
 
               <DockPanel ToolTip="{Binding Time, Converter={StaticResource ReadableTimeSpanConverter}}">
-                <mui:ValueLabel Value="{Binding Time, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="Time" mui:BetterTextBox.Mode="Time" />
+                <mui:ValueLabel Value="{Binding Time, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Drive_Time}" mui:BetterTextBox.Mode="Time" />
                 <Slider Minimum="1" Maximum="90" TickFrequency="8.9" TickPlacement="BottomRight"
                     Value="{Binding Time, Converter={StaticResource TimeSpanMinutesConverter}, ConverterParameter=1}" />
               </DockPanel>
 
               <CheckBox IsChecked="{Binding IsOpen}" Visibility="{Binding IsClosable, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Label Content="Can join" />
+                <Label Content="{x:Static g:AppStrings.Xaml_4f38d897}" />
               </CheckBox>
             </StackPanel>
           </DockPanel>
@@ -51,22 +51,22 @@
 
             <StackPanel Style="{StaticResource SettingsPanel}" Margin="0" IsEnabled="{Binding IsEnabled}">
               <!--<DockPanel>
-                      <Label Content="Name:" />
+                      <Label Content="{x:Static g:AppStrings.Settings_Drive_NameLabel}" />
                       <mui:BetterTextBox Text="{Binding ConfigName}" Placeholder="{Binding DisplayName}" />
                     </DockPanel>-->
 
               <DockPanel ToolTip="{Binding Time, Converter={StaticResource ReadableTimeSpanConverter}}">
-                <mui:ValueLabel Value="{Binding Time, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="Time" mui:BetterTextBox.Mode="Time" />
+                <mui:ValueLabel Value="{Binding Time, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Drive_Time}" mui:BetterTextBox.Mode="Time" />
                 <Slider Minimum="1" Maximum="90" TickFrequency="8.9" TickPlacement="BottomRight"
                     Value="{Binding Time, Converter={StaticResource TimeSpanMinutesConverter}, ConverterParameter=1}" />
               </DockPanel>
 
               <CheckBox IsChecked="{Binding IsOpen}" Visibility="{Binding IsClosable, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Label Content="Can join" />
+                <Label Content="{x:Static g:AppStrings.Xaml_4f38d897}" />
               </CheckBox>
 
               <DockPanel>
-                <mui:ValueLabel Value="{Binding QualifyLimitPercentage}" Postfix="%" Content="Qualify limit" />
+                <mui:ValueLabel Value="{Binding QualifyLimitPercentage}" Postfix="%" Content="{x:Static g:AppStrings.Xaml_89275873}" />
                 <Slider Minimum="100" Maximum="200" Value="{Binding QualifyLimitPercentage}" TickFrequency="25" TickPlacement="BottomRight" />
               </DockPanel>
             </StackPanel>
@@ -83,22 +83,22 @@
 
             <StackPanel Style="{StaticResource SettingsPanel}" Margin="0" IsEnabled="{Binding IsEnabled}">
               <!--<DockPanel>
-                      <Label Content="Name:" />
+                      <Label Content="{x:Static g:AppStrings.Settings_Drive_NameLabel}" />
                       <mui:BetterTextBox Text="{Binding ConfigName}" Placeholder="{Binding DisplayName}" />
                     </DockPanel>-->
 
               <DockPanel>
-                <Label Content="Limit by:" />
-                <mui:LabeledToggleButton IsChecked="{Binding LimitByTime}" LabelChecked="Time" LabelUnchecked="Laps" Margin="0 0 0 0" />
+                <Label Content="{x:Static g:AppStrings.Xaml_daae74c9}" />
+                <mui:LabeledToggleButton IsChecked="{Binding LimitByTime}" LabelChecked="{x:Static g:AppStrings.Drive_Time}" LabelUnchecked="{x:Static g:AppStrings.Xaml_cfc26f2f}" Margin="0 0 0 0" />
               </DockPanel>
 
               <mui:BooleanSwitch Value="{Binding LimitByTime}">
                 <mui:BooleanSwitch.True>
                   <DockPanel ToolTip="{Binding Time, Converter={StaticResource ReadableTimeSpanConverter}}">
-                    <mui:ValueLabel Value="{Binding Time, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="Time" mui:BetterTextBox.Mode="Time"
+                    <mui:ValueLabel Value="{Binding Time, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Drive_Time}" mui:BetterTextBox.Mode="Time"
                         VerticalAlignment="Top" Margin="0 6 16 0" />
                     <CheckBox IsChecked="{Binding ExtraLap}" Margin="0 4 0 0" DockPanel.Dock="Bottom">
-                      <Label Content="Extra lap" />
+                      <Label Content="{x:Static g:AppStrings.Xaml_563f4b3c}" />
                     </CheckBox>
                     <Slider Minimum="1" Maximum="90" TickFrequency="8.9" TickPlacement="BottomRight"
                         Value="{Binding Time, Converter={StaticResource TimeSpanMinutesConverter}, ConverterParameter=1}" />
@@ -122,7 +122,7 @@
               </mui:BooleanSwitch>
 
               <DockPanel ToolTip="{Binding WaitTime, Converter={StaticResource ReadableTimeSpanConverter}}">
-                <mui:ValueLabel Value="{Binding WaitTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="Initial delay"
+                <mui:ValueLabel Value="{Binding WaitTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Xaml_d74e87d7}"
                     mui:BetterTextBox.Mode="Time" />
                 <Slider Minimum="1" Maximum="120" TickFrequency="11.9" TickPlacement="BottomRight"
                     Value="{Binding WaitTime, Converter={StaticResource TimeSpanSecondsConverter}, ConverterParameter=1}" />
@@ -131,9 +131,9 @@
               <DockPanel>
                 <DockPanel.ToolTip>
                   <ToolTip Content="{Binding RaceOverTime, Converter={StaticResource ReadableTimeSpanConverter}}"
-                      ContentStringFormat="{}Time the server is going to wait for players to end the race: {0}" />
+                      ContentStringFormat="{x:Static g:AppStrings.Xaml_e94a1886}" />
                 </DockPanel.ToolTip>
-                <mui:ValueLabel Value="{Binding RaceOverTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="Race over" />
+                <mui:ValueLabel Value="{Binding RaceOverTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Xaml_2389cc62}" />
                 <Slider Minimum="0" Maximum="300" TickFrequency="30" TickPlacement="BottomRight"
                     Value="{Binding RaceOverTime, Converter={StaticResource TimeSpanSecondsConverter}, ConverterParameter=1}" />
               </DockPanel>
@@ -141,15 +141,15 @@
               <DockPanel>
                 <DockPanel.ToolTip>
                   <ToolTip Content="{Binding ResultScreenTime, Converter={StaticResource ReadableTimeSpanConverter}}"
-                      ContentStringFormat="{}Time the server is going to wait for players to end the race: {0}" />
+                      ContentStringFormat="{x:Static g:AppStrings.Xaml_e94a1886}" />
                 </DockPanel.ToolTip>
-                <mui:ValueLabel Value="{Binding ResultScreenTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="Result screen" />
+                <mui:ValueLabel Value="{Binding ResultScreenTime, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Xaml_5dea2135}" />
                 <Slider Minimum="0" Maximum="120" TickFrequency="15" TickPlacement="BottomRight"
                     Value="{Binding ResultScreenTime, Converter={StaticResource TimeSpanSecondsConverter}, ConverterParameter=1}" />
               </DockPanel>
 
               <DockPanel>
-                <Label Content="Join type:" />
+                <Label Content="{x:Static g:AppStrings.Xaml_f15a2b02}" />
                 <ComboBox ItemsSource="{x:Static local:SelectedPage.RaceJoinTypes}" SelectedItem="{Binding JoinType}">
                   <ComboBox.ItemTemplate>
                     <DataTemplate>
@@ -161,27 +161,27 @@
 
               <DockPanel>
                 <CheckBox IsChecked="{Binding MandatoryPit}" DockPanel.Dock="Left" Width="148" Margin="0 4 8 0">
-                  <Label Content="Mandatory pit" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_be8c68cb}" />
                 </CheckBox>
 
                 <mui:BooleanSwitch Value="{Binding LimitByTime}" Margin="0 4 0 0" IsEnabled="{Binding MandatoryPit}">
                   <mui:BooleanSwitch.True>
                     <mui:SpacingUniformGrid HorizontalSpacing="8" Rows="1">
-                      <mui:ValueLabel Value="{Binding MandatoryPitFrom}" Content="From" Postfix=" min" mui:BetterTextBox.Mode="Integer" Margin="0" />
-                      <mui:ValueLabel Value="{Binding MandatoryPitTo}" Content="To" Postfix=" min" mui:BetterTextBox.Mode="Integer" Margin="0" />
+                      <mui:ValueLabel Value="{Binding MandatoryPitFrom}" Content="{x:Static g:AppStrings.Xaml_3f66052a}" Postfix=" min" mui:BetterTextBox.Mode="Integer" Margin="0" />
+                      <mui:ValueLabel Value="{Binding MandatoryPitTo}" Content="{x:Static g:AppStrings.Xaml_ae79ea1e}" Postfix=" min" mui:BetterTextBox.Mode="Integer" Margin="0" />
                     </mui:SpacingUniformGrid>
                   </mui:BooleanSwitch.True>
                   <mui:BooleanSwitch.False>
                     <mui:SpacingUniformGrid HorizontalSpacing="8" Rows="1">
-                      <mui:ValueLabel Value="{Binding MandatoryPitFrom}" Content="From" Postfix=" lap" mui:BetterTextBox.Mode="Integer" Margin="0" />
-                      <mui:ValueLabel Value="{Binding MandatoryPitTo}" Content="To" Postfix=" lap" mui:BetterTextBox.Mode="Integer" Margin="0" />
+                      <mui:ValueLabel Value="{Binding MandatoryPitFrom}" Content="{x:Static g:AppStrings.Xaml_3f66052a}" Postfix=" lap" mui:BetterTextBox.Mode="Integer" Margin="0" />
+                      <mui:ValueLabel Value="{Binding MandatoryPitTo}" Content="{x:Static g:AppStrings.Xaml_ae79ea1e}" Postfix=" lap" mui:BetterTextBox.Mode="Integer" Margin="0" />
                     </mui:SpacingUniformGrid>
                   </mui:BooleanSwitch.False>
                 </mui:BooleanSwitch>
               </DockPanel>
 
-              <DockPanel ToolTip="Repeat race with reversed grid; top X position or −1 for all valid positions">
-                <mui:ValueLabel Value="{Binding ReversedGridRacePositions}" Content="Reversed grid" HorizontalAlignment="Left" Margin="0 8 0 0" />
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_b5899318}">
+                <mui:ValueLabel Value="{Binding ReversedGridRacePositions}" Content="{x:Static g:AppStrings.Xaml_2ce494ec}" HorizontalAlignment="Left" Margin="0 8 0 0" />
               </DockPanel>
 
             </StackPanel>
@@ -197,12 +197,12 @@
         mui:ContextMenuAdvancement.PropagateToChildren="True">
       <StackPanel.ContextMenu>
         <ContextMenu>
-          <MenuItem Header="Temperature in relative range" IsCheckable="True" IsChecked="{mui:Stored 'temperatureRelativeRange=True'}" />
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_b37f9aea}" IsCheckable="True" IsChecked="{mui:Stored 'temperatureRelativeRange=True'}" />
           <Separator />
-          <MenuItem Header="Wind speed in meters per second" IsCheckable="True" IsChecked="{mui:Stored windSpeedInMetersPerSecond}" />
-          <MenuItem Header="Wind speed in relative range" IsCheckable="True" IsChecked="{mui:Stored 'windSpeedRelativeRange=True'}" />
-          <MenuItem Header="Wind direction in degrees" IsCheckable="True" IsChecked="{mui:Stored windDirectionInDegrees}" />
-          <MenuItem Header="Wind speed in relative range" IsCheckable="True" IsChecked="{mui:Stored 'windSpeedRelativeRange=True'}" />
+          <MenuItem Header="{x:Static g:AppStrings.QuickDrive_Wind_MetersPerSecond}" IsCheckable="True" IsChecked="{mui:Stored windSpeedInMetersPerSecond}" />
+          <MenuItem Header="{x:Static g:AppStrings.QuickDrive_Wind_RelativeRange}" IsCheckable="True" IsChecked="{mui:Stored 'windSpeedRelativeRange=True'}" />
+          <MenuItem Header="{x:Static g:AppStrings.QuickDrive_Wind_Degrees}" IsCheckable="True" IsChecked="{mui:Stored windDirectionInDegrees}" />
+          <MenuItem Header="{x:Static g:AppStrings.QuickDrive_Wind_RelativeRange}" IsCheckable="True" IsChecked="{mui:Stored 'windSpeedRelativeRange=True'}" />
         </ContextMenu>
       </StackPanel.ContextMenu>
 
@@ -210,7 +210,7 @@
           Margin="0 0 0 8" />
 
       <DockPanel Margin="0 0 0 8">
-        <mui:LabeledToggleButton IsChecked="{Binding WeatherFxMode}" LabelChecked="Weather FX" LabelUnchecked="Basic weather" Margin="0 0 4 0"
+        <mui:LabeledToggleButton IsChecked="{Binding WeatherFxMode}" LabelChecked="{x:Static g:AppStrings.Xaml_41380d3a}" LabelUnchecked="{x:Static g:AppStrings.Xaml_3e771397}" Margin="0 0 4 0"
             DockPanel.Dock="Left" Height="23" />
 
         <mui:BooleanSwitch Value="{Binding WeatherFxMode}">
@@ -248,7 +248,7 @@
 
                     <DockPanel>
                       <CheckBox IsChecked="{Binding WeatherFxCustomStartDate}" Width="121">
-                        <Label Content="Specific date:" />
+                        <Label Content="{x:Static g:AppStrings.Xaml_9073fdd7}" />
                       </CheckBox>
                       <DatePicker IsEnabled="{Binding WeatherFxCustomStartDate}" SelectedDate="{Binding WeatherFxStartDate}"
                           c:AcDateLimiter.After1970Only="True" />
@@ -286,10 +286,10 @@
 
       <DockPanel>
         <DockPanel.ToolTip>
-          <ToolTip Content="{Binding RecommendedRoadTemperature}" ContentStringFormat="{}Recommended road temperature: {0:F1} °C" />
+          <ToolTip Content="{Binding RecommendedRoadTemperature}" ContentStringFormat="{x:Static g:AppStrings.Xaml_de99f6a4}" />
         </DockPanel.ToolTip>
         <c:DoubleTemperatureValueLabel Padding="8 0 0 0" RelativeRangeBase="{Binding BaseRoadTemperature, StringFormat='{}{0:F1}'}"
-            RelativeRangeHalf="{Binding RoadTemperatureVariationHalf, StringFormat='{}{0:F1}'}" Background="Transparent" Content="Road temperature" Width="240"
+            RelativeRangeHalf="{Binding RoadTemperatureVariationHalf, StringFormat='{}{0:F1}'}" Background="Transparent" Content="{x:Static g:AppStrings.QuickDrive_RoadTemperature}" Width="240"
             JoinIfEqual="True" RelativeRange="{mui:Stored 'temperatureRelativeRange=True'}" />
         <mui:DoubleSlider TickFrequency="6" TickPlacement="BottomRight" Value="{Binding BaseRoadTemperature}" Range="{Binding RoadTemperatureVariation}"
             BindingMode="PositionRange" Minimum="{x:Static a:CommonAcConsts.RoadTemperatureMinimum}" Maximum="{x:Static a:CommonAcConsts.RoadTemperatureMaximum}" />
@@ -321,13 +321,13 @@
 
         <mui:BooleanSwitch Value="{mui:Stored windSpeedInMetersPerSecond}" Margin="0 0 0 -2" DockPanel.Dock="Top" HorizontalAlignment="Left">
           <mui:BooleanSwitch.True>
-            <mui:DoubleValueLabel Padding="8 0 0 0" Content="Wind" Postfix="{x:Static t:ToolsStrings.Common_MetersPerSecondPostfix}" JoinIfEqual="True" RelativeRange="{mui:Stored 'windSpeedRelativeRange=True'}"
+            <mui:DoubleValueLabel Padding="8 0 0 0" Content="{x:Static g:AppStrings.AcSettings_Audio_Wind}" Postfix="{x:Static t:ToolsStrings.Common_MetersPerSecondPostfix}" JoinIfEqual="True" RelativeRange="{mui:Stored 'windSpeedRelativeRange=True'}"
                 RelativeRangeStringFormat="0.#"
                 Value="{Binding WindSpeedMin, StringFormat='{}{0:F1}', Converter={StaticResource MultiplyConverter}, ConverterParameter=0.277778}"
                 SecondValue="{Binding WindSpeedMax, StringFormat='{}{0:F1}', Converter={StaticResource MultiplyConverter}, ConverterParameter=0.277778}" />
           </mui:BooleanSwitch.True>
           <mui:BooleanSwitch.False>
-            <mui:DoubleValueLabel Padding="8 0 0 0" Content="Wind" Postfix=" km/h" JoinIfEqual="True"
+            <mui:DoubleValueLabel Padding="8 0 0 0" Content="{x:Static g:AppStrings.AcSettings_Audio_Wind}" Postfix=" km/h" JoinIfEqual="True"
                 RelativeRange="{mui:Stored 'windSpeedRelativeRange=True'}" RelativeRangeStringFormat="0.#" Value="{Binding WindSpeedMin}"
                 SecondValue="{Binding WindSpeedMax}" />
           </mui:BooleanSwitch.False>
@@ -341,11 +341,11 @@
 
       <DockPanel>
         <mui:ValueLabel Padding="8 0 0 0" Value="{Binding WindDirectionVariation, StringFormat='{}{0:F0}'}" Background="Transparent"
-            Content="Wind direction variation" Width="240" Postfix="°" />
+            Content="{x:Static g:AppStrings.Xaml_baec6da0}" Width="240" Postfix="°" />
         <Slider TickFrequency="15" TickPlacement="BottomRight" Value="{Binding WindDirectionVariation}" Minimum="0" Maximum="90" />
       </DockPanel>
 
-      <Button Content="Delete" Command="{Binding DeleteCommand}"
+      <Button Content="{x:Static g:AppStrings.Toolbar_Delete}" Command="{Binding DeleteCommand}"
           Visibility="{Binding Index, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter='0,hidden'}" />
     </StackPanel>
   </DataTemplate>

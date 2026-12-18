@@ -5,7 +5,7 @@ namespace AcManager.Tools.AcErrors {
     public class AcErrorFixer : IAcErrorFixer {
         async void IAcErrorFixer.Run(AcError error) {
             AcErrorSolutionSelector selector;
-            using (WaitingDialog.Create("Looking for solutions…")) {
+            using (WaitingDialog.Create(AppStrings.Code_a5c7f83b)) {
                 selector = await AcErrorSolutionSelector.Create(error);
             }
 

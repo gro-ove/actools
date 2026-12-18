@@ -41,7 +41,7 @@
               <DockPanel>
                 <TextBlock Style="{StaticResource Small}" DockPanel.Dock="Bottom" Margin="0 4 0 0"
                     Visibility="{Binding RatioMaxSpeed, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-                  <Run Text="Maximum speed: " />
+                  <Run Text="{x:Static g:AppStrings.Xaml_af74c869}" />
                   <Run
                       Text="{Binding RatioMaxSpeed, Mode=OneWay, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}" />
                 </TextBlock>
@@ -74,7 +74,7 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Reload}" ToolTip="{x:Static g:AppStrings.Toolbar_Reload_Tooltip}"
             Command="{Binding SelectedObject.ReloadCommand}" CommandParameter="full" />
         <Separator />
-        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="Clone setup (Ctrl+Shift+D)" />
+        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="{x:Static g:AppStrings.Xaml_4c1e82a5}" />
         <Separator />
         <Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Toolbar_Share_SetupTooltip}" />
         <Button Content="{x:Static g:AppStrings.Common_Test}" Command="{Binding TestCommand}" ToolTip="{x:Static g:AppStrings.Toolbar_Test_SetupTooltip}"

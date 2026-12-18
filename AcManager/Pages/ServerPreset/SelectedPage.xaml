@@ -25,17 +25,17 @@
     <c:AcObjectBase.ToolBars>
       <ToolBar ToolBarTray.IsLocked="True" Band="0" BandIndex="0">
         <Button Content="{x:Static g:AppStrings.Toolbar_Folder}" Command="{Binding SelectedObject.ViewInExplorerCommand}">
-          <Button.ToolTip>Open preset’s folder (Ctrl+F)</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_363214dd" /></Button.ToolTip>
         </Button>
         <Button Content="{x:Static g:AppStrings.Toolbar_Reload}" ToolTip="{x:Static g:AppStrings.Toolbar_Reload_Tooltip}"
             Command="{Binding SelectedObject.ReloadCommand}" CommandParameter="full" />
         <Separator />
-        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="Clone preset (Ctrl+Shift+D)" />
+        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="{x:Static g:AppStrings.Xaml_614f6ee3}" />
         <Separator />
-        <!--<Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="Share preset (Ctrl+Page Up)" IsEnabled="False" />-->
-        <mui:ButtonWithComboBox Content="Pack" ButtonToolTip="Pack a new package for quick launching on a remote machine (Ctrl+P)"
+        <!--<Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Xaml_cb055a40}" IsEnabled="False" />-->
+        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_152a5035}" ButtonToolTip="{x:Static g:AppStrings.Xaml_923a9f2b}"
             Command="{Binding PackCommand}" PreviewMouseDown="OnPackServerButtonMouseDown">
-          <!--<MenuItem Header="Pack For Linux" ToolTip="Pack server for Linux machine" Command="{Binding PackCommand}" CommandParameter="linux" />-->
+          <!--<MenuItem Header="{x:Static g:AppStrings.Xaml_8dd0bc14}" ToolTip="{x:Static g:AppStrings.Xaml_bdd684aa}" Command="{Binding PackCommand}" CommandParameter="linux" />-->
           <MenuItem Header="{x:Static c:ControlsStrings.Common_Options}" ToolTip="{x:Static g:AppStrings.Toolbar_ShowroomOptions_Tooltip}"
               InputGestureText="Ctrl+Shift+P" Command="{Binding PackOptionsCommand}" />
           <MenuItem Header="{x:Static c:ControlsStrings.Common_Presets}">
@@ -46,12 +46,12 @@
             </MenuItem.ItemsSource>
           </MenuItem>
         </mui:ButtonWithComboBox>
-        <Button Content="Run" Style="{StaticResource Go.ToolBarButton}" Command="{Binding GoCommand}" ToolTip="Run a new server using this preset (Ctrl+G)"
+        <Button Content="{x:Static g:AppStrings.Xaml_b1b39260}" Style="{StaticResource Go.ToolBarButton}" Command="{Binding GoCommand}" ToolTip="{x:Static g:AppStrings.Xaml_5893eea8}"
             Visibility="{Binding SelectedObject.IsRunning, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />
-        <Button Content="Restart" Style="{StaticResource Go.ToolBarButton}" Command="{Binding RestartCommand}"
-            ToolTip="Restart server using this preset (Ctrl+Shift+G)"
+        <Button Content="{x:Static g:AppStrings.Common_Restart}" Style="{StaticResource Go.ToolBarButton}" Command="{Binding RestartCommand}"
+            ToolTip="{x:Static g:AppStrings.Xaml_c953b8db}"
             Visibility="{Binding SelectedObject.IsRunning, Converter={StaticResource BooleanToVisibilityConverter}}" />
-        <Button Content="Stop" Command="{Binding SelectedObject.StopServerCommand}" ToolTip="Stop running server"
+        <Button Content="{x:Static g:AppStrings.Drive_OnlineServer_Stop}" Command="{Binding SelectedObject.StopServerCommand}" ToolTip="{x:Static g:AppStrings.Xaml_0e1f5f94}"
             Visibility="{Binding SelectedObject.IsRunning, Converter={StaticResource BooleanToVisibilityConverter}}" />
         <Separator x:Name="InviteButtonSeparator" Visibility="Collapsed" />
         <mui:ButtonWithComboBox x:Name="InviteButton" Visibility="Collapsed" Content="{x:Static mui:UiStrings.Toolbar_Invite}"
@@ -60,8 +60,8 @@
               IsCheckable="True" IsEnabled="{Binding SelectedObject.Password, Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}"
               StaysOpenOnClick="True" />
           <Separator />
-          <MenuItem Header="Invite Steam friend…" Command="{Binding InviteSteamFriendCommand}" ToolTipService.ShowOnDisabled="True"
-              ToolTip="Please maks sure both you and your friend have Steam integration in CM settings/Integrated enabled (currently it’s in experimental stage, so it’s disabled by default)" />
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_e237eb84}" Command="{Binding InviteSteamFriendCommand}" ToolTipService.ShowOnDisabled="True"
+              ToolTip="{x:Static g:AppStrings.Xaml_7241ad2f}" />
         </mui:ButtonWithComboBox>
       </ToolBar>
       <ToolBar Band="1" BandIndex="1">
@@ -75,13 +75,13 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Save}" Command="{Binding SelectedObject.SaveCommand}"
             ToolTip="{x:Static g:AppStrings.Toolbar_Save_IniTooltip}" />
         <Button Content="{x:Static g:AppStrings.Toolbar_Delete}" Command="{Binding SelectedObject.DeleteCommand}"
-            ToolTip="Remove object to Recycle Bin (Ctrl+Delete)" />
+            ToolTip="{x:Static g:AppStrings.Xaml_6fb9eec8}" />
         <Separator x:Name="ExtraButtonsSeparator" />
-        <Button x:Name="RandomizeSkinsButton" Content="Randomize skins" Command="{Binding SelectedObject.RandomizeSkinsCommand}" />
-        <Button x:Name="RemoveEntriesButton" Content="Delete all entries" Command="{Binding SelectedObject.DeleteAllEntriesCommand}" />
-        <Button x:Name="RepackAllArchivesButton" Content="Repack all" Command="{Binding WrapperRepackAllCommand}" />
-        <Button x:Name="ClearUnusedArchivesButton" Content="Remove unused archives" Command="{Binding WrapperRemoveUnusedCommand}"
-            ToolTip="Unused files from content subfolder will be moved to the Recycle Bin" />
+        <Button x:Name="RandomizeSkinsButton" Content="{x:Static g:AppStrings.Xaml_c2684090}" Command="{Binding SelectedObject.RandomizeSkinsCommand}" />
+        <Button x:Name="RemoveEntriesButton" Content="{x:Static g:AppStrings.Xaml_a7a092e6}" Command="{Binding SelectedObject.DeleteAllEntriesCommand}" />
+        <Button x:Name="RepackAllArchivesButton" Content="{x:Static g:AppStrings.Xaml_2b9a0a3c}" Command="{Binding WrapperRepackAllCommand}" />
+        <Button x:Name="ClearUnusedArchivesButton" Content="{x:Static g:AppStrings.Xaml_e9b1bb41}" Command="{Binding WrapperRemoveUnusedCommand}"
+            ToolTip="{x:Static g:AppStrings.Xaml_2e16f170}" />
         <Separator />
         <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_Drive}" Command="{Binding QuickDriveButton.DriveCommand}"
             PreviewMouseDown="OnDriveButtonMouseDown" Style="{StaticResource ToolBarButtonWithComboBox}">
@@ -113,17 +113,17 @@
           </ControlTemplate>
         </mui:ModernTab.LinksListBoxTemplate>
         <mui:ModernTab.Links>
-          <mui:Link x:Name="RunningLogLink" DisplayName="Log" Source="{StaticResource RunningLogUri}" />
-          <mui:Link x:Name="RunningStatusLink" DisplayName="Status" Source="{StaticResource RunningStatusUri}" />
-          <mui:Link x:Name="MainBasicLink" DisplayName="Main" Source="/Pages/ServerPreset/ServerPresetBasic.xaml" />
-          <!--<mui:Link x:Name="MainCombinedLink" DisplayName="Main" Source="/Pages/ServerPreset/ServerPresetCombined.xaml" />-->
-          <mui:Link DisplayName="Entry list" Source="{StaticResource EntryListUri}" />
-          <mui:Link x:Name="AssistsLink" DisplayName="Rules" Source="/Pages/ServerPreset/ServerPresetAssists.xaml" />
-          <mui:Link x:Name="ConditionsLink" DisplayName="Conditions" Source="/Pages/ServerPreset/ServerPresetConditions.xaml" />
-          <mui:Link x:Name="SessionsLink" DisplayName="Sessions" Source="/Pages/ServerPreset/ServerPresetSessions.xaml" />
-          <mui:Link DisplayName="Advanced" Source="{StaticResource AdvancedUri}" />
-          <!--<mui:Link DisplayName="Plugins" Source="{StaticResource PluginsUri}" />-->
-          <mui:Link DisplayName="Details" Source="{StaticResource DetailsUri}" />
+          <mui:Link x:Name="RunningLogLink" DisplayName="{x:Static g:AppStrings.Xaml_8bf95ea3}" Source="{StaticResource RunningLogUri}" />
+          <mui:Link x:Name="RunningStatusLink" DisplayName="{x:Static g:AppStrings.Xaml_bae7d5be}" Source="{StaticResource RunningStatusUri}" />
+          <mui:Link x:Name="MainBasicLink" DisplayName="{x:Static g:AppStrings.Xaml_62bce942}" Source="/Pages/ServerPreset/ServerPresetBasic.xaml" />
+          <!--<mui:Link x:Name="MainCombinedLink" DisplayName="{x:Static g:AppStrings.Xaml_62bce942}" Source="/Pages/ServerPreset/ServerPresetCombined.xaml" />-->
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_ba065215}" Source="{StaticResource EntryListUri}" />
+          <mui:Link x:Name="AssistsLink" DisplayName="{x:Static g:AppStrings.Xaml_bb11a8e3}" Source="/Pages/ServerPreset/ServerPresetAssists.xaml" />
+          <mui:Link x:Name="ConditionsLink" DisplayName="{x:Static g:AppStrings.Xaml_5506eb61}" Source="/Pages/ServerPreset/ServerPresetConditions.xaml" />
+          <mui:Link x:Name="SessionsLink" DisplayName="{x:Static g:AppStrings.PlayerStats_Sessions}" Source="/Pages/ServerPreset/ServerPresetSessions.xaml" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_4d064726}" Source="{StaticResource AdvancedUri}" />
+          <!--<mui:Link DisplayName="{x:Static g:AppStrings.Settings_Plugins}" Source="{StaticResource PluginsUri}" />-->
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_dc3decbb}" Source="{StaticResource DetailsUri}" />
         </mui:ModernTab.Links>
       </mui:ModernTab>
 
@@ -135,7 +135,7 @@
             <Path Data="{StaticResource PlayIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Go}" Stretch="Uniform"
                 Margin="0 0 8 0" VerticalAlignment="Center" />
             <TextBlock VerticalAlignment="Center" TextWrapping="Wrap">
-              <TextBlock.Text>Server is running</TextBlock.Text>
+              <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_b87c81c4" /></TextBlock.Text>
             </TextBlock>
           </DockPanel>
         </Border>

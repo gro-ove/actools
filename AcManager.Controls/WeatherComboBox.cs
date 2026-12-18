@@ -306,7 +306,7 @@ namespace AcManager.Controls {
                     
                     list.Add(new Separator());
                     list.Add(new TextBlock { 
-                        Text = "Static:", Style = (Style)SettingsDictionary[@"Label"], 
+                        Text = ControlsStrings.Code_608d167f, Style = (Style)SettingsDictionary[@"Label"], 
                         Margin = new Thickness(-20d, 0d, 0d, 0d) 
                     });
                     list.Add(new WeatherTypeWrapped(WeatherType.Clear));

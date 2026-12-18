@@ -82,8 +82,8 @@ namespace AcManager.Tools.Helpers.AcSettings {
             }.Union(WheelGearsButtonEntries.Select(x => x.KeyboardButton)).ToArray();
 
             KeyboardPatchButtonEntries = new KeyboardButtonEntry[] {
-                new KeyboardSpecificButtonEntry("KEY_MODIFICATOR", "Forcing modifier", "__EXT_KEYBOARD_GAS_RAW"),
-                new KeyboardSpecificButtonEntry("KEY", "Forced throttle", "__EXT_KEYBOARD_GAS_RAW")
+                new KeyboardSpecificButtonEntry("KEY_MODIFICATOR", ToolsStrings.ControlsSettings_ForcingModifier, "__EXT_KEYBOARD_GAS_RAW"),
+                new KeyboardSpecificButtonEntry("KEY", ToolsStrings.ControlsSettings_ForcedThrottle, "__EXT_KEYBOARD_GAS_RAW")
             };
 
             #region Joystick entires
@@ -1058,8 +1058,8 @@ namespace AcManager.Tools.Helpers.AcSettings {
         #endregion
 
         public static readonly SettingEntry[] ControllerSticks = {
-            new SettingEntry("LEFT", "Left thumb"),
-            new SettingEntry("RIGHT", "Right thumb"),
+            new SettingEntry("LEFT", ToolsStrings.Code_8634b0b0),
+            new SettingEntry("RIGHT", ToolsStrings.Code_c56cbfe6),
         };
 
         private SettingEntry _controllerSteeringStick = ControllerSticks[0];
@@ -1221,11 +1221,11 @@ namespace AcManager.Tools.Helpers.AcSettings {
 
         public List<SettingEntry> CustomGasRawMouseValues => _customGasRawMouseValues ?? (_customGasRawMouseValues = new List<SettingEntry> {
             new SettingEntry(0, "Disabled"),
-            new SettingEntry(1, "Left mouse button"),
-            new SettingEntry(2, "Right mouse button"),
-            new SettingEntry(3, "Middle mouse button"),
-            new SettingEntry(4, "Fourth mouse button"),
-            new SettingEntry(5, "Fifth mouse button"),
+            new SettingEntry(1, ToolsStrings.Code_27e85ba4),
+            new SettingEntry(2, ToolsStrings.Code_a78cd302),
+            new SettingEntry(3, ToolsStrings.Code_48a374e7),
+            new SettingEntry(4, ToolsStrings.Code_ba98de70),
+            new SettingEntry(5, ToolsStrings.Code_3181989f),
         });
 
         private SettingEntry _customGasRawMouseModifier;
@@ -1511,7 +1511,7 @@ namespace AcManager.Tools.Helpers.AcSettings {
                 Save();
             }
 
-            Toast.Show("Controls config fixed", "Controllers have changed in order, so Content Manager re-saved your configuration correctly");
+            Toast.Show(ToolsStrings.Code_933e1468, ToolsStrings.Code_e7503ce9);
         }
 
         protected override void LoadFromIni() {

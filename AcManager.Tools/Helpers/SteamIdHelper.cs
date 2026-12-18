@@ -122,7 +122,7 @@ namespace AcManager.Tools.Helpers {
                     throw new Exception("Config is invalid");
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t get Steam ID from its config", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_216159f7, e);
                 yield break;
             }
 

@@ -172,7 +172,7 @@ namespace AcManager.Pages.Drive {
                                 await SpecialEventsManager.Instance.UpdateProgress(waiting, waiting.CancellationToken);
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t get challenges progress", e);
+                            NonfatalError.Notify(AppStrings.Code_57bb38fc, e);
                         }
                     }, () => SteamIdHelper.Instance.Value != null));
 
@@ -185,7 +185,7 @@ namespace AcManager.Pages.Drive {
                                 await SpecialEventsManager.Instance.UpdateProgressViaModule(waiting, waiting.CancellationToken);
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t get challenges progress", e);
+                            NonfatalError.Notify(AppStrings.Code_57bb38fc, e);
                         }
                     }, () => SettingsHolder.Drive.SelectedStarterType == SettingsHolder.DriveSettings.UiModuleStarterType));
 
@@ -198,7 +198,7 @@ namespace AcManager.Pages.Drive {
                                 await SpecialEventsManager.Instance.UpdateProgressViaSidePassage(waiting, waiting.CancellationToken);
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t get challenges progress", e);
+                            NonfatalError.Notify(AppStrings.Code_57bb38fc, e);
                         }
                     }, () => SettingsHolder.Drive.SelectedStarterType == SettingsHolder.DriveSettings.SidePassageStarterType));
 
@@ -211,7 +211,7 @@ namespace AcManager.Pages.Drive {
                                 await SpecialEventsManager.Instance.UpdateProgressViaSteamStarter(waiting, waiting.CancellationToken);
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t get challenges progress", e);
+                            NonfatalError.Notify(AppStrings.Code_57bb38fc, e);
                         }
                     }, () => SettingsHolder.Drive.SelectedStarterType == SettingsHolder.DriveSettings.SteamStarterType));
 
@@ -224,7 +224,7 @@ namespace AcManager.Pages.Drive {
                                 await SpecialEventsManager.Instance.UpdateProgressViaAppIdStarter(waiting, waiting.CancellationToken);
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t get challenges progress", e);
+                            NonfatalError.Notify(AppStrings.Code_57bb38fc, e);
                         }
                     }, () => SettingsHolder.Drive.SelectedStarterType == SettingsHolder.DriveSettings.AppIdStarterType));
         }

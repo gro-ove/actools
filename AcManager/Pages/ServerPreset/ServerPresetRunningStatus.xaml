@@ -1,8 +1,8 @@
-<UserControl x:Class="AcManager.Pages.ServerPreset.ServerPresetRunningStatus" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<UserControl x:Class="AcManager.Pages.ServerPreset.ServerPresetRunningStatus" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:AcManager.Pages.ServerPreset"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:extras="clr-namespace:AcManager.Tools.AcPlugins.Extras;assembly=AcManager.Tools"
-    xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d" d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}">
+    xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d" d:DataContext="{d:DesignInstance local:SelectedPage+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -13,7 +13,7 @@
 
       <DataTemplate x:Key="DriverToolTipContent" DataType="{x:Type extras:AcDriverLeaderboardDetails}">
         <mui:SpacingStackPanel Spacing="4">
-          <TextBlock x:Name="PART_DriverMissing" Visibility="Collapsed" Text="Slot is empty" />
+          <TextBlock x:Name="PART_DriverMissing" Visibility="Collapsed" Text="{x:Static g:AppStrings.Xaml_1d5e1dc6}" />
           <TextBlock x:Name="PART_DriverGuid" Text="{Binding Driver.Guid, StringFormat='{}ID: {0}'}" />
           <TextBlock x:Name="PART_DriverName" Text="{Binding Driver.DriverName, StringFormat='{}Driver: {0}'}" />
           <TextBlock x:Name="PART_CarName" Text="{Binding Driver.CarName, StringFormat='{}Car: {0}'}" />
@@ -40,12 +40,12 @@
 
       <ToolTip x:Key="DriverToolTip" ContentTemplate="{StaticResource DriverToolTipContent}" Content="{Binding}" />
       <ContextMenu x:Key="DriverContextMenu" d:DataContext="{d:DesignInstance {x:Type extras:AcDriverLeaderboardDetails}}">
-        <MenuItem Header="Send a message directly" Command="{Binding SendMessageCommand}" />
-        <MenuItem Header="Mention in chat" Command="{Binding MentionCommand}" />
-        <MenuItem Header="Copy GUID" Command="{Binding CopyGuidCommand}" />
+        <MenuItem Header="{x:Static g:AppStrings.Xaml_627a328e}" Command="{Binding SendMessageCommand}" />
+        <MenuItem Header="{x:Static g:AppStrings.Xaml_17155333}" Command="{Binding MentionCommand}" />
+        <MenuItem Header="{x:Static g:AppStrings.Xaml_84c50653}" Command="{Binding CopyGuidCommand}" />
         <Separator />
-        <MenuItem Header="Kick driver" Command="{Binding KickCommand}" />
-        <MenuItem Header="Ban driver" Command="{Binding BanCommand}" />
+        <MenuItem Header="{x:Static g:AppStrings.Xaml_b80b89b2}" Command="{Binding KickCommand}" />
+        <MenuItem Header="{x:Static g:AppStrings.Xaml_f5f2d16d}" Command="{Binding BanCommand}" />
       </ContextMenu>
 
       <DataTemplate x:Key="DataGridCell.Name" DataType="{x:Type extras:AcDriverLeaderboardDetails}">
@@ -92,7 +92,7 @@
     <DockPanel Dock="Bottom" Margin="0 20 0 0">
 
       <DockPanel Width="360" Height="280">
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Map:" Margin="0 0 0 8" DockPanel.Dock="Top" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_9d0c4ff1}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <mui:Cell>
           <mui:BetterImage x:Name="TrackMap" Filename="{Binding Track.MapImage}" HorizontalAlignment="Center" VerticalAlignment="Center" />
           <mui:Cell x:Name="TrackMapItems" Width="{Binding ActualWidth, ElementName=TrackMap}" Height="{Binding ActualHeight, ElementName=TrackMap}"
@@ -102,12 +102,12 @@
 
       <DockPanel DataContext="{Binding CmPlugin}" Margin="20 0 0 0"
           IsEnabled="{Binding Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}">
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Chat:" Margin="0 0 0 8" DockPanel.Dock="Top" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_dd24eba4}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <DockPanel DockPanel.Dock="Bottom" Margin="0 4 0 0">
-          <mui:AsyncButton Command="{Binding Chat.SendChatCommand}" Content="Send" DockPanel.Dock="Right" Margin="4 0 0 0" />
-          <mui:BetterTextBox Text="{Binding Chat.ChatText, UpdateSourceTrigger=PropertyChanged}" Placeholder="Write chat message…" TextWrapping="NoWrap"
+          <mui:AsyncButton Command="{Binding Chat.SendChatCommand}" Content="{x:Static g:AppStrings.Xaml_9bc2575c}" DockPanel.Dock="Right" Margin="4 0 0 0" />
+          <mui:BetterTextBox Text="{Binding Chat.ChatText, UpdateSourceTrigger=PropertyChanged}" Placeholder="{x:Static g:AppStrings.Xaml_08133162}" TextWrapping="NoWrap"
               AcceptsReturn="True" PreviewKeyDown="OnChatTextKeyDown" PreviewKeyUp="OnChatTextKeyUp" FontSize="{DynamicResource SmallFontSize}"
-              ToolTip="Use “#CAR_ID message” or “#DRIVER_NAME message” to send a message to a single driver instead of broadcasting for all" />
+              ToolTip="{x:Static g:AppStrings.Xaml_29908714}" />
         </DockPanel>
         <ItemsControl ItemsSource="{Binding Chat.ChatMessages}" Style="{StaticResource VirtualizingItemsControl}">
           <ItemsControl.ItemTemplate>
@@ -119,7 +119,7 @@
                         FontWeight="Bold" ToolTip="{StaticResource DriverToolTip}" ContextMenu="{StaticResource DriverContextMenu}" />
                   </mui:ReferenceSwitch.NonNull>
                   <mui:ReferenceSwitch.Null>
-                    <TextBlock Text="Server" Style="{StaticResource Small}" FontWeight="Bold" Foreground="{DynamicResource WindowTextReadOnly}" />
+                    <TextBlock Text="{x:Static g:AppStrings.Main_Server}" Style="{StaticResource Small}" FontWeight="Bold" Foreground="{DynamicResource WindowTextReadOnly}" />
                   </mui:ReferenceSwitch.Null>
                 </mui:ReferenceSwitch>
                 <mui:SelectableBbCodeBlock x:Name="PART_Message" Mode="WithoutBbCodes" Text="{Binding Message}" />
@@ -138,19 +138,19 @@
       </DockPanel>
     </DockPanel>
 
-    <TextBlock Style="{StaticResource Label.Padding}" Text="Leaderboard:" Margin="0 0 0 8" DockPanel.Dock="Top" />
+    <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_a07a41b4}" Margin="0 0 0 8" DockPanel.Dock="Top" />
     <mui:Switch Value="{Binding Leaderboard.ConnectedOnly.Count}">
-      <TextBlock mui:Switch.When="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Server is empty" Style="{StaticResource Title}"
+      <TextBlock mui:Switch.When="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{x:Static g:AppStrings.Drive_OnlineServer_ServerIsEmpty}" Style="{StaticResource Title}"
           Foreground="{DynamicResource WindowTextReadOnly}" />
       <DataGrid ItemsSource="{Binding Leaderboard.ConnectedOnly}" Style="{StaticResource DataGrid.Lite}">
         <DataGrid.Columns>
-          <DataGridTemplateColumn Width="1*" Header="Name" SortMemberPath="Driver.DriverName" CellTemplate="{StaticResource DataGridCell.Name}" />
-          <DataGridTemplateColumn Width="1*" Header="Car" SortMemberPath="Driver.CarName" CellTemplate="{StaticResource DataGridCell.CarName}" />
-          <DataGridTemplateColumn Width="80" Header="Collisions" SortMemberPath="Collisions" CellTemplate="{StaticResource DataGridCell.Collisions}" />
-          <DataGridTemplateColumn Width="60" Header="Laps" SortMemberPath="TotalLaps" CellTemplate="{StaticResource DataGridCell.Laps}" />
-          <DataGridTemplateColumn Width="100" Header="Best lap" SortMemberPath="BestLapTime" CellTemplate="{StaticResource DataGridCell.BestLapTime}" />
-          <DataGridTemplateColumn Width="100" Header="Last lap" SortMemberPath="LastLapTime" CellTemplate="{StaticResource DataGridCell.LastLapTime}" />
-          <DataGridTemplateColumn Width="140" Header="Current lap" SortMemberPath="CurrentLapTime" CellTemplate="{StaticResource DataGridCell.CurrentLap}" />
+          <DataGridTemplateColumn Width="1*" Header="{x:Static g:AppStrings.Settings_Sharing_HistoryTableName}" SortMemberPath="Driver.DriverName" CellTemplate="{StaticResource DataGridCell.Name}" />
+          <DataGridTemplateColumn Width="1*" Header="{x:Static g:AppStrings.Xaml_bc47a3dc}" SortMemberPath="Driver.CarName" CellTemplate="{StaticResource DataGridCell.CarName}" />
+          <DataGridTemplateColumn Width="80" Header="{x:Static g:AppStrings.Xaml_44c02412}" SortMemberPath="Collisions" CellTemplate="{StaticResource DataGridCell.Collisions}" />
+          <DataGridTemplateColumn Width="60" Header="{x:Static g:AppStrings.Xaml_cfc26f2f}" SortMemberPath="TotalLaps" CellTemplate="{StaticResource DataGridCell.Laps}" />
+          <DataGridTemplateColumn Width="100" Header="{x:Static g:AppStrings.Xaml_e21b10d4}" SortMemberPath="BestLapTime" CellTemplate="{StaticResource DataGridCell.BestLapTime}" />
+          <DataGridTemplateColumn Width="100" Header="{x:Static g:AppStrings.Xaml_64e7c4cc}" SortMemberPath="LastLapTime" CellTemplate="{StaticResource DataGridCell.LastLapTime}" />
+          <DataGridTemplateColumn Width="140" Header="{x:Static g:AppStrings.Xaml_22da8171}" SortMemberPath="CurrentLapTime" CellTemplate="{StaticResource DataGridCell.CurrentLap}" />
         </DataGrid.Columns>
       </DataGrid>
     </mui:Switch>

@@ -332,7 +332,7 @@ namespace AcManager.Pages.Selected {
                     }
 
                     var destination = FileUtils.EnsureUnique(Path.Combine(SelectedObject.Location, "sfx-samples"));
-                    using (WaitingDialog.Create("Extracting…"))
+                    using (WaitingDialog.Create(AppStrings.Code_0902e3c0))
                     using (var process = ProcessExtension.Start(filename, new[] {
                         "/C", "/V1", "/S1", "/L:sfx-samples/log.txt", "/O:sfx-samples",
                         FileUtils.GetRelativePath(SelectedObject.SoundbankFilename, SelectedObject.Location)
@@ -348,7 +348,7 @@ namespace AcManager.Pages.Selected {
                         WindowsHelper.ViewDirectory(destination);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t extract sounds", ToolsStrings.Common_MakeSureThereIsEnoughSpace, e);
+                    NonfatalError.Notify(AppStrings.Code_35cd97bc, ToolsStrings.Common_MakeSureThereIsEnoughSpace, e);
                 }
             }, () => SettingsHolder.Common.DeveloperMode && PluginsManager.Instance.IsPluginEnabled("FmodHelper")));
 
@@ -424,7 +424,7 @@ namespace AcManager.Pages.Selected {
                 var data = SelectedObject.AcdData;
                 var weight = data?.GetIniFile("car.ini")["BASIC"].GetInt("TOTALMASS", 0);
                 if (weight == null || data.IsEmpty || weight < CommonAcConsts.DriverWeight) {
-                    MessageBox.Show("Data is damaged", ToolsStrings.Common_CannotDo_Title, MessageBoxButton.OK);
+                    MessageBox.Show(AppStrings.Code_ee3d9f12, ToolsStrings.Common_CannotDo_Title, MessageBoxButton.OK);
                     return;
                 }
 
@@ -438,7 +438,7 @@ namespace AcManager.Pages.Selected {
 
                 var data = o.AcdData;
                 if (data == null) {
-                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                     return null;
                 }
 
@@ -578,7 +578,7 @@ namespace AcManager.Pages.Selected {
 
                         var data = o.AcdData;
                         if (data == null) {
-                            NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                            NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                             return;
                         }
 
@@ -624,7 +624,7 @@ namespace AcManager.Pages.Selected {
 
                 var data = o.AcdData;
                 if (data == null) {
-                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                     return;
                 }
 
@@ -907,7 +907,7 @@ namespace AcManager.Pages.Selected {
             var obj = _model.SelectedObject;
             if (obj.SoundDonorId == TatuusId) {
                 ModernDialog.ShowMessage(
-                        $"Most likely, sound is not from {obj.SoundDonor?.DisplayName ?? obj.SoundDonorId}, but instead it’s based on Kunos sample soundbank and its author forgot to change GUIDs before compiling it. Usually it’s not a problem, but in a race with two different cars having same GUIDs, one of them will use sound of another one.\n\nIf you’re the author, please, consider [url=\"https://www.youtube.com/watch?v=BdKsHBn8wh4\"]fixing it[/url].",
+                        string.Format(AppStrings.Code_401864eb, obj.SoundDonor?.DisplayName ?? obj.SoundDonorId),
                         ToolsStrings.Common_Warning, MessageBoxButton.OK);
             }
         }

@@ -488,9 +488,9 @@ namespace AcManager.CustomShowroom {
                         Showroom = null;
                     }
 
-                    NonfatalError.Notify($"Can’t fully load the preset: showroom “{showroomId}” is missing",
-                            "Maybe you can find it online?", solutions: new[] {
-                                new NonfatalErrorSolution("Search for showroom", token => {
+                    NonfatalError.Notify(string.Format(AppStrings.Code_5f26020f, showroomId),
+                            AppStrings.Code_6020babd, solutions: new[] {
+                                new NonfatalErrorSolution(AppStrings.Code_98bf9df5, token => {
                                     WindowsHelper.ViewInBrowser(SettingsHolder.Content.MissingContentSearch.GetUri(showroomId,
                                             SettingsHolder.MissingContentType.Showroom));
                                     return Task.Delay(0);
@@ -1270,7 +1270,7 @@ namespace AcManager.CustomShowroom {
                 var filename = FileRelatedDialogs.Open(new OpenDialogParams {
                     DirectorySaveKey = "colorgradingtexture",
                     Filters = { DialogFilterPiece.ImageFiles },
-                    Title = "Select color grading texture",
+                    Title = AppStrings.Code_bf38c5f5,
                 });
 
                 if (filename != null) {
@@ -1278,7 +1278,7 @@ namespace AcManager.CustomShowroom {
                     Renderer.LoadColorGradingData();
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load color grading texture", "Make sure it’s a volume DDS texture.", e);
+                NonfatalError.Notify(AppStrings.Code_14d471c4, AppStrings.Code_080fd0d8, e);
             }
         }));
 
@@ -1289,7 +1289,7 @@ namespace AcManager.CustomShowroom {
                 var filename = FileRelatedDialogs.Open(new OpenDialogParams {
                     DirectorySaveKey = "reflectionstexture",
                     Filters = { DialogFilterPiece.ImageFiles },
-                    Title = "Select reflections texture",
+                    Title = AppStrings.Code_9fecb3e0,
                 });
 
                 if (filename != null) {
@@ -1301,7 +1301,7 @@ namespace AcManager.CustomShowroom {
                     Renderer.LoadCustomReflectionCubemap();
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load color grading texture", "Make sure it’s a volume DDS texture.", e);
+                NonfatalError.Notify(AppStrings.Code_14d471c4, AppStrings.Code_080fd0d8, e);
             }
         }));
 

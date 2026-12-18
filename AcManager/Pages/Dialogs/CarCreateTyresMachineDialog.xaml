@@ -2,10 +2,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:di="clr-namespace:AcManager.Pages.Dialogs" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:t="http://acstuff.club/app/tools"
-    xmlns:c="http://acstuff.club/app/controls" xmlns:ae="http://icsharpcode.net/sharpdevelop/avalonedit" mc:Ignorable="d" Title="Tyres machine editor"
+    xmlns:c="http://acstuff.club/app/controls" xmlns:ae="http://icsharpcode.net/sharpdevelop/avalonedit" mc:Ignorable="d" Title="{x:Static g:AppStrings.Xaml_e6563648}"
     SizeToContent="Manual" Width="1400" Height="800" MinWidth="1200" MinHeight="600" MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}"
     MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" LocationAndSizeKey=".CarCreateTyresMachineDialog" ResizeMode="CanResizeWithGrip"
-    d:DataContext="{d:DesignInstance di:CarCreateTyresMachineDialog+ViewModel}" x:Name="This" DoNotAttachToWaitingDialogs="True" ContentMargin="0 0 0 -42">
+    d:DataContext="{d:DesignInstance di:CarCreateTyresMachineDialog+ViewModel}" x:Name="This" DoNotAttachToWaitingDialogs="True" ContentMargin="0 0 0 -42" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -36,9 +36,9 @@
       </Style>
 
       <c:PropertiesGrid x:Key="ResultParams" Columns="2" Rows="1">
-        <mui:BetterComboBox c:PropertiesGrid.Label="Tyres name:" Text="{Binding ExampleCarsModel.TyresName, UpdateSourceTrigger=PropertyChanged}"
+        <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_2bdfb1d3}" Text="{Binding ExampleCarsModel.TyresName, UpdateSourceTrigger=PropertyChanged}"
             ItemsSource="{Binding ExampleCarsModel.TyresNames}" Placeholder="{Binding ExampleCarsModel.TyresNames[0]}" />
-        <mui:BetterComboBox c:PropertiesGrid.Label="Short name:" Text="{Binding ExampleCarsModel.TyresShortName, UpdateSourceTrigger=PropertyChanged}"
+        <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_572acf8e}" Text="{Binding ExampleCarsModel.TyresShortName, UpdateSourceTrigger=PropertyChanged}"
             ItemsSource="{Binding ExampleCarsModel.TyresShortNames}" Placeholder="{Binding ExampleCarsModel.TyresShortNames[0]}" />
       </c:PropertiesGrid>
     </ResourceDictionary>
@@ -58,7 +58,7 @@
       <c:UserPresetsControl UserPresetable="{Binding ExampleCarsModel}" ShowSaveButton="True" Margin="0 8 0 0" DockPanel.Dock="Bottom" />
 
       <DockPanel DockPanel.Dock="Top" Margin="0 0 0 8">
-        <TextBlock Text="Cars display filter:" Width="120" Style="{StaticResource Label}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_0d36377b}" Width="120" Style="{StaticResource Label}" />
         <mui:HistoricalTextBox Style="{StaticResource BetterComboBox.Borderless}" Placeholder="*"
             Text="{Binding ExampleCarsModel.CarsFilter, UpdateSourceTrigger=PropertyChanged}" SaveKey="CreateTyres.CarsFilter.History">
           <mui:HistoricalTextBox.DefaultItems>
@@ -76,11 +76,11 @@
                 <TextBlock Text="{Binding DisplaySource.Value}" TextWrapping="Wrap" FontSize="{StaticResource SmallFontSize}" MaxWidth="400"
                     DockPanel.Dock="Bottom" />
               </DockPanel.ToolTip>
-              <Button Content="−" Style="{StaticResource OneSymbolButton}" Margin="4 0 8 0" ToolTip="Exclude all" Command="{Binding ExcludeAllCommand}" />
-              <Button Content="+" Style="{StaticResource OneSymbolButton}" Margin="4 0 0 0" ToolTip="Include all" Command="{Binding IncludeAllCommand}" />
+              <Button Content="−" Style="{StaticResource OneSymbolButton}" Margin="4 0 8 0" ToolTip="{x:Static g:AppStrings.Xaml_7a5dd8a9}" Command="{Binding ExcludeAllCommand}" />
+              <Button Content="+" Style="{StaticResource OneSymbolButton}" Margin="4 0 0 0" ToolTip="{x:Static g:AppStrings.Xaml_aacd4cdc}" Command="{Binding IncludeAllCommand}" />
               <TextBlock x:Name="PART_Name" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis">
                 <TextBlock.Text>
-                  <MultiBinding StringFormat="{}{0} ({1} out of {2} visible)">
+                  <MultiBinding StringFormat="{x:Static g:AppStrings.Xaml_1d3c5495}">
                     <Binding Path="DisplayName" />
                     <Binding Path="IncludedCount" />
                     <Binding Path="Count" />
@@ -146,59 +146,59 @@
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" DockPanel.Dock="Top">
         <mui:SpacingStackPanel Spacing="8">
           <DockPanel>
-            <TextBlock Text="Total tyres selected:" Width="180" Style="{StaticResource Label}" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_79546a81}" Width="180" Style="{StaticResource Label}" />
             <mui:BetterTextBox Text="{Binding ExampleCarsModel.TotalTyresCount, Mode=OneWay}" Style="{StaticResource Borderless}" IsReadOnly="True" />
           </DockPanel>
 
           <DockPanel>
-            <TextBlock Text="Unique tyres selected:" Width="180" Style="{StaticResource Label}" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_b87e64a8}" Width="180" Style="{StaticResource Label}" />
             <mui:BetterTextBox Text="{Binding ExampleCarsModel.UniqueTyresCount, Mode=OneWay}" Style="{StaticResource Borderless}" IsReadOnly="True" />
           </DockPanel>
 
           <DockPanel>
             <mui:ValueLabel Value="{Binding ExampleCarsModel.ValuePadding, Converter={StaticResource PercentageConverter}}" mui:BetterTextBox.Mode="Number"
-                Postfix="%" Content="Padding" Width="180" Padding="0" />
+                Postfix="%" Content="{x:Static g:AppStrings.Xaml_9c47ca55}" Width="180" Padding="0" />
             <Slider Minimum="0" Maximum="0.5"
                 Value="{Binding ExampleCarsModel.ValuePadding, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" TickFrequency="0.1"
                 LargeChange="0.1" SmallChange="0.1" TickPlacement="None" />
           </DockPanel>
 
           <DockPanel Visibility="{Binding ExampleCarsModel.UniqueTyresCount, Converter={StaticResource MoreToVisibilityConverter}}">
-            <TextBlock Text="Radius:" Width="180" Style="{StaticResource Label}" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_96f54ca7}" Width="180" Style="{StaticResource Label}" />
             <mui:BetterTextBox Text="{Binding ExampleCarsModel.Radius.DisplayValue, Mode=OneWay}" Style="{StaticResource Borderless}" IsReadOnly="True" />
           </DockPanel>
 
           <DockPanel Visibility="{Binding ExampleCarsModel.UniqueTyresCount, Converter={StaticResource MoreToVisibilityConverter}}">
-            <TextBlock Text="Rim radius:" Width="180" Style="{StaticResource Label}" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_77d933f5}" Width="180" Style="{StaticResource Label}" />
             <mui:BetterTextBox Text="{Binding ExampleCarsModel.RimRadius.DisplayValue, Mode=OneWay}" Style="{StaticResource Borderless}" IsReadOnly="True" />
           </DockPanel>
 
           <DockPanel Visibility="{Binding ExampleCarsModel.UniqueTyresCount, Converter={StaticResource MoreToVisibilityConverter}}">
-            <TextBlock Text="Width:" Width="180" Style="{StaticResource Label}" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_bff1e21a}" Width="180" Style="{StaticResource Label}" />
             <mui:BetterTextBox Text="{Binding ExampleCarsModel.Width.DisplayValue, Mode=OneWay}" Style="{StaticResource Borderless}" IsReadOnly="True" />
           </DockPanel>
         </mui:SpacingStackPanel>
 
         <mui:SpacingStackPanel Spacing="8">
           <CheckBox IsChecked="{Binding TrainingModel.SeparateNetworks}">
-            <Label Content="Use a separate network for each value" />
+            <Label Content="{x:Static g:AppStrings.Xaml_ca1f787a}" />
           </CheckBox>
 
           <DockPanel>
-            <TextBlock Text="Neurons in hidden layers:" Style="{StaticResource Label}" Width="180" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_06407316}" Style="{StaticResource Label}" Width="180" />
             <mui:BetterTextBox Text="{Binding TrainingModel.Layers}" Placeholder="{x:Static di:CarCreateTyresMachineDialog.DefaultNeuralLayers}" />
           </DockPanel>
 
           <DockPanel Visibility="{Binding TrainingModel.FannAlgorithm.IntValue, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠2'}">
             <mui:ValueLabel Value="{Binding TrainingModel.LearningRate, Converter={StaticResource PercentageConverter}}" mui:BetterTextBox.Mode="Number"
-                Postfix="%" Content="Learning rate" Width="180" Padding="0" />
+                Postfix="%" Content="{x:Static g:AppStrings.Xaml_052f487f}" Width="180" Padding="0" />
             <Slider Minimum="0" Maximum="1"
                 Value="{Binding TrainingModel.LearningRate, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" TickFrequency="0.1"
                 LargeChange="0.1" SmallChange="0.1" TickPlacement="None" />
           </DockPanel>
 
           <DockPanel>
-            <mui:ValueLabel Value="{Binding TrainingModel.TrainingRuns}" mui:BetterTextBox.Mode="Integer" Content="Training runs" Width="180" Padding="0"
+            <mui:ValueLabel Value="{Binding TrainingModel.TrainingRuns}" mui:BetterTextBox.Mode="Integer" Content="{x:Static g:AppStrings.Xaml_c8c07405}" Width="180" Padding="0"
                 Postfix="{Binding TrainingModel.TrainingRuns, Converter={StaticResource PluralizingConverter}, ConverterParameter=' run'}" />
             <Slider Minimum="0" Maximum="1" TickFrequency="0.2" LargeChange="0.2" SmallChange="0.2" TickPlacement="None">
               <Slider.Value>
@@ -212,7 +212,7 @@
           </DockPanel>
 
           <DockPanel>
-            <mui:ValueLabel Value="{Binding TrainingModel.AverageAmount}" mui:BetterTextBox.Mode="Integer" Content="Average between" Width="180" Padding="0"
+            <mui:ValueLabel Value="{Binding TrainingModel.AverageAmount}" mui:BetterTextBox.Mode="Integer" Content="{x:Static g:AppStrings.Xaml_0ab8de25}" Width="180" Padding="0"
                 Postfix="{Binding TrainingModel.AverageAmount, Converter={StaticResource PluralizingConverter}, ConverterParameter=' network'}" />
             <Slider Minimum="1" Maximum="5" Value="{Binding TrainingModel.AverageAmount}" TickFrequency="1" LargeChange="1" SmallChange="1"
                 TickPlacement="None" />
@@ -225,7 +225,7 @@
 
         <mui:SpacingStackPanel Spacing="8">
           <DockPanel>
-            <TextBlock Text="FANN algorithm:" Style="{StaticResource Label}" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_0ace9a93}" Style="{StaticResource Label}" />
             <mui:BetterComboBox ItemsSource="{Binding Source={x:Static di:CarCreateTyresMachineDialog.FannAlgorithms}}"
                 SelectedItem="{Binding TrainingModel.FannAlgorithm}" Width="120" IsEditable="False">
               <mui:BetterComboBox.ItemTemplate>
@@ -237,12 +237,12 @@
           </DockPanel>
 
           <CheckBox IsChecked="{Binding TrainingModel.HighPrecision}">
-            <Label Content="High precision" />
+            <Label Content="{x:Static g:AppStrings.Xaml_4bcbb80c}" />
           </CheckBox>
 
           <DockPanel Visibility="{Binding TrainingModel.FannAlgorithm.Value, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='0'}">
             <mui:ValueLabel Value="{Binding TrainingModel.LearningMomentum, Converter={StaticResource PercentageConverter}}" mui:BetterTextBox.Mode="Number"
-                Postfix="%" Content="Learning momentum" Width="180" Padding="0" />
+                Postfix="%" Content="{x:Static g:AppStrings.Xaml_c92279c3}" Width="180" Padding="0" />
             <Slider Minimum="0" Maximum="1"
                 Value="{Binding TrainingModel.LearningMomentum, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" TickFrequency="0.1"
                 LargeChange="0.1" SmallChange="0.1" TickPlacement="None" />
@@ -250,7 +250,7 @@
 
           <DockPanel>
             <mui:ValueLabel Value="{Binding TrainingModel.RandomBounds, Converter={StaticResource PercentageConverter}}" mui:BetterTextBox.Mode="Number"
-                Postfix="%" Content="Random bounds" Width="180" Padding="0" />
+                Postfix="%" Content="{x:Static g:AppStrings.Xaml_bd9dd6b0}" Width="180" Padding="0" />
             <Slider Minimum="0.1" Maximum="1"
                 Value="{Binding TrainingModel.RandomBounds, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" TickFrequency="0.1"
                 LargeChange="0.1" SmallChange="0.1" TickPlacement="None" />
@@ -261,7 +261,7 @@
       <DockPanel DockPanel.Dock="Top" Margin="0 20">
         <CheckBox IsChecked="{Binding ExampleCarsModel.TestSingleKey}"
             Visibility="{Binding TrainingModel.SeparateNetworks, Converter={StaticResource BooleanToVisibilityConverter}}">
-          <Label Content="Train only:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_08b4b030}" />
         </CheckBox>
 
         <mui:BetterComboBox ItemsSource="{Binding ExampleCarsModel.TestKeysView}" SelectedItem="{Binding ExampleCarsModel.SelectedTestKey}" Width="120"
@@ -302,7 +302,7 @@
 			 M282.112,352.256H146.944v-30.72h135.168V352.256z M328.704,218.624c0,24.576-19.968,44.544-44.544,44.544
 			c-25.088,0-45.056-19.968-45.568-44.544c0-25.088,19.968-45.056,44.544-45.568c24.576-0.512,45.056,19.968,45.568,44.544
 			C328.704,218.112,328.704,218.112,328.704,218.624z" />
-            <TextBlock Text="Create new Tyres Machine" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_4949668f}" />
           </DockPanel>
         </mui:AsyncButton>
       </DockPanel>
@@ -340,16 +340,16 @@
           <mui:SpacingStackPanel Spacing="4" Margin="0 20 0 0" DockPanel.Dock="Bottom">
             <DockPanel>
               <RadioButton Width="20" Margin="0 -2 0 2" IsChecked="{Binding GraphWidth, Converter={StaticResource InvertBooleanConverter}}" />
-              <mui:ValueLabel Value="{Binding DisplayTestWidth}" mui:BetterTextBox.Mode="Number" Postfix=" cm" Content="Width" Width="200" Padding="0" />
+              <mui:ValueLabel Value="{Binding DisplayTestWidth}" mui:BetterTextBox.Mode="Number" Postfix=" cm" Content="{x:Static g:AppStrings.Xaml_a58ddf50}" Width="200" Padding="0" />
               <Slider Minimum="0" Maximum="1" Value="{Binding TestWidth}" TickPlacement="None" />
             </DockPanel>
             <DockPanel>
               <RadioButton Width="20" Margin="0 -2 0 2" IsChecked="{Binding GraphWidth}" />
-              <mui:ValueLabel Value="{Binding DisplayTestRadius}" mui:BetterTextBox.Mode="Number" Postfix=" cm" Content="Radius" Width="200" Padding="0" />
+              <mui:ValueLabel Value="{Binding DisplayTestRadius}" mui:BetterTextBox.Mode="Number" Postfix=" cm" Content="{x:Static g:AppStrings.Xaml_e5aaeaac}" Width="200" Padding="0" />
               <Slider Minimum="0" Maximum="1" Value="{Binding TestRadius}" TickPlacement="None" />
             </DockPanel>
             <DockPanel Margin="20 0 0 0">
-              <mui:ValueLabel Value="{Binding DisplayTestProfile}" mui:BetterTextBox.Mode="Number" Postfix=" cm" Content="Profile" Width="200" Padding="0" />
+              <mui:ValueLabel Value="{Binding DisplayTestProfile}" mui:BetterTextBox.Mode="Number" Postfix=" cm" Content="{x:Static g:AppStrings.Main_Profile}" Width="200" Padding="0" />
               <Slider Minimum="0" Maximum="1" Value="{Binding TestProfile}" TickPlacement="None" />
             </DockPanel>
           </mui:SpacingStackPanel>

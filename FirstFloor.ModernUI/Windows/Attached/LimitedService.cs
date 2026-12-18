@@ -67,7 +67,7 @@ namespace FirstFloor.ModernUI.Windows.Attached {
             if (GetLimited(c)) {
                 // AdornerLayer.GetAdornerLayer(c)?.Add(new LimitedMarkAdorner(c));
                 c.IsEnabled = false;
-                c.ToolTip = "Not available in the Lite version yet";
+                c.ToolTip = UiStrings.Code_5d53d4f0;
                 c.SetValue(ToolTipService.ShowOnDisabledProperty, true);
                 c.SetValue(ToolTipService.PlacementProperty, PlacementMode.Bottom);
                 c.SetValue(ToolTipService.InitialShowDelayProperty, 100);

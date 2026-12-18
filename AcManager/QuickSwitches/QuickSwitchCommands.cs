@@ -33,7 +33,7 @@ namespace AcManager.QuickSwitches {
             var currentPreset = UserPresetsControl.GetCurrentFilename(RhmService.Instance.PresetableKey);
             var presetsItem = new MenuItem {
                 Header = new BbCodeBlock {
-                    Text = currentPreset == null ? @"Current Preset: [i]None[/i]" : "Current Preset: " + Path.GetFileNameWithoutExtension(currentPreset)
+                    Text = currentPreset == null ? AppStrings.Code_b71543fc : AppStrings.Code_7c5d3c02 + Path.GetFileNameWithoutExtension(currentPreset)
                 },
                 StaysOpenOnClick = true
             };
@@ -52,16 +52,16 @@ namespace AcManager.QuickSwitches {
 
             new ContextMenu()
                     .AddItem(presetsItem)
-                    .AddItem("Save", new DelegateCommand(() => {
+                    .AddItem(AppStrings.Toolbar_Save, new DelegateCommand(() => {
                         var presetable = RhmService.Instance;
                         try {
                             PresetsManager.Instance.SavePresetUsingDialog(presetable.PresetableKey, presetable.PresetableCategory,
                                     presetable.ExportToPresetData(), UserPresetsControl.GetCurrentFilename(presetable.PresetableKey));
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t save preset", e);
+                            NonfatalError.Notify(AppStrings.Code_cd4fc839, e);
                         }
                     }), iconData: icons["SaveIconData"] as Geometry)
-                    .AddItem("Share link", new AsyncCommand(async () => {
+                    .AddItem(AppStrings.Common_Share, new AsyncCommand(async () => {
                         var presetable = RhmService.Instance;
                         try {
                             var data = presetable.ExportToPresetData();
@@ -70,11 +70,11 @@ namespace AcManager.QuickSwitches {
                                     Path.GetFileNameWithoutExtension(UserPresetsControl.GetCurrentFilename(presetable.PresetableKey)), null,
                                     data);
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t share preset", e);
+                            NonfatalError.Notify(AppStrings.Code_49d6b60c, e);
                         }
                     }))
                     .AddSeparator()
-                    .AddItem("RHM settings", RhmService.Instance.ShowSettingsCommand, iconData: icons["GearIconData"] as Geometry)
+                    .AddItem(AppStrings.Code_171133d7, RhmService.Instance.ShowSettingsCommand, iconData: icons["GearIconData"] as Geometry)
                     .IsOpen = true;
         }, () => SettingsHolder.Drive.RhmIntegration && !string.IsNullOrWhiteSpace(SettingsHolder.Drive.RhmLocation));
     }

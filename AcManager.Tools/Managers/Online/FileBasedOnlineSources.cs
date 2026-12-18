@@ -322,7 +322,7 @@ namespace AcManager.Tools.Managers.Online {
                     File.WriteAllText(Filename, list.JoinToString('\n'));
                     _lastDateTime = new FileInfo(Filename).LastWriteTime;
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t save list information", e);
+                    NonfatalError.Notify(ToolsStrings.Code_587c0827, e);
                 }
             }
 
@@ -469,7 +469,7 @@ namespace AcManager.Tools.Managers.Online {
                 File.Move(Path.Combine(Instance.RootDirectory, key + Extension), Path.Combine(Instance.RootDirectory, newName + Extension));
                 Instance.Rescan();
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t rename list", e);
+                NonfatalError.Notify(ToolsStrings.Code_242754e5, e);
             }
         }
 
@@ -477,7 +477,7 @@ namespace AcManager.Tools.Managers.Online {
             try {
                 FileUtils.Recycle(Path.Combine(Instance.RootDirectory, key + Extension));
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t remove list", e);
+                NonfatalError.Notify(ToolsStrings.Code_64875509, e);
             }
         }
 
@@ -485,7 +485,7 @@ namespace AcManager.Tools.Managers.Online {
             try {
                 File.WriteAllText(Path.Combine(Instance.RootDirectory, name + Extension), "");
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t create list", e);
+                NonfatalError.Notify(ToolsStrings.Code_9c6d4216, e);
             }
         }
 

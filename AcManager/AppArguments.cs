@@ -108,7 +108,7 @@ namespace AcManager {
             var value = Get(flag);
             if (value == null) return;
             if (!int.TryParse(value, NumberStyles.Any, CultureInfo.InvariantCulture, out option)) {
-                MessageBox.Show($"Can’t parse option value: “{value}”");
+                MessageBox.Show(string.Format(AppStrings.Code_795e6c5a, value));
             }
         }
 
@@ -149,7 +149,7 @@ namespace AcManager {
                     bytes = (long)(1099511627776 * val);
                     return true;
                 default:
-                    MessageBox.Show($"Unknown postfix: {postfix}");
+                    MessageBox.Show(string.Format(AppStrings.Code_7cb1c56a, postfix));
                     bytes = (long)val;
                     return false;
             }
@@ -160,7 +160,7 @@ namespace AcManager {
             if (value == null) return;
 
             if (!ParseSize(value, out option)) {
-                MessageBox.Show($"Can’t parse option value: “{value}”");
+                MessageBox.Show(string.Format(AppStrings.Code_795e6c5a, value));
             }
         }
 
@@ -168,7 +168,7 @@ namespace AcManager {
             var value = Get(flag);
             if (value == null) return;
             if (!double.TryParse(value, NumberStyles.Any, CultureInfo.InvariantCulture, out option)) {
-                MessageBox.Show($"Can’t parse option value: “{value}”");
+                MessageBox.Show(string.Format(AppStrings.Code_795e6c5a, value));
             }
         }
 
@@ -213,7 +213,7 @@ namespace AcManager {
             var value = Get(flag);
             if (value == null) return;
             if (!TryParse(value, ref option)) {
-                MessageBox.Show($"Can’t parse option value: “{value}”");
+                MessageBox.Show(string.Format(AppStrings.Code_795e6c5a, value));
             }
         }
     }

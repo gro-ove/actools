@@ -1,4 +1,4 @@
-<tools:ContentTool x:Class="AcManager.Pages.ContentTools.KsAnimSwitchGenerator" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<tools:ContentTool x:Class="AcManager.Pages.ContentTools.KsAnimSwitchGenerator" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:tools="clr-namespace:AcManager.Pages.ContentTools"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:g="clr-namespace:AcManager" xmlns:c="http://acstuff.club/app/controls"
@@ -37,13 +37,13 @@
   <DockPanel mui:Switch.When="{x:Static tools:Stage.Ready}" x:Name="RootPanel">
     <mui:SpacingStackPanel Spacing="8" DockPanel.Dock="Top" Margin="0 0 0 20">
       <TextBlock TextWrapping="Wrap"
-          Text="Generate .ksanim to use for a wing for hiding or showing geometry configurable in car setup menu. This tool will generate an efficient animation forcing CSP to hide hidden geometry completely and save on rendering." />
+          Text="{x:Static g:AppStrings.Xaml_167b4d94}" />
     </mui:SpacingStackPanel>
     <Button DockPanel.Dock="Top" Command="{Binding ConvertCommand}" Margin="0 0 0 8">
       <Button.Content>
         <mui:ReferenceSwitch Value="{Binding ModelFileName}">
           <mui:ReferenceSwitch.Null>
-            <TextBlock Text="Select main car model" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_68cc73e3}" />
           </mui:ReferenceSwitch.Null>
           <mui:ReferenceSwitch.NonNull>
             <TextBlock Text="{Binding ModelFileName, StringFormat='{}Selected model: {0}'}" />
@@ -52,9 +52,9 @@
       </Button.Content>
     </Button>
     <DockPanel Visibility="{Binding ModelFilename, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-      <Button DockPanel.Dock="Bottom" Content="Save .ksanim" Command="{Binding SaveCommand}" Margin="0 8 0 0" />
+      <Button DockPanel.Dock="Bottom" Content="{x:Static g:AppStrings.Xaml_cc9e98ad}" Command="{Binding SaveCommand}" Margin="0 8 0 0" />
       <avalonEdit:TextEditor c:AvalonExtension.Text="{Binding SuggestedConfig}" c:AvalonExtension.Mode="Ini" DockPanel.Dock="Bottom" Margin="0 8 0 0"
-          Height="120" ToolTip="Optionally, add this to your car config to ensure CSP will hide things properly (should work without it as well though)" />
+          Height="120" ToolTip="{x:Static g:AppStrings.Xaml_c2ecf453}" />
       <ScrollViewer>
         <StackPanel>
           <ItemsControl ItemsSource="{Binding Frames}" mui:Draggable.Destination="{x:Static tools:KsAnimSwitchGenerator+FrameEntry.DraggableFormat}"
@@ -62,14 +62,14 @@
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <DockPanel Margin="0 0 0 8" Background="Transparent">
-                  <Button DockPanel.Dock="Right" Command="{Binding RemoveCommand}" Content="Remove" VerticalAlignment="Center" Margin="8 0 0 0" />
+                  <Button DockPanel.Dock="Right" Command="{Binding RemoveCommand}" Content="{x:Static g:AppStrings.Settings_Sharing_Remove}" VerticalAlignment="Center" Margin="8 0 0 0" />
                   <mui:TagsList ItemsSource="{Binding Nodes}"
                       SuggestionsSource="{Binding DataContext.CarTagsListView, ElementName=RootPanel}" />
                 </DockPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-          <Button Content="Add a frame" Command="{Binding AddFrameCommand}" />
+          <Button Content="{x:Static g:AppStrings.Xaml_77561f2f}" Command="{Binding AddFrameCommand}" />
         </StackPanel>
       </ScrollViewer>
     </DockPanel>

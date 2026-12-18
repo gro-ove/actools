@@ -198,7 +198,7 @@ namespace FirstFloor.ModernUI.Dialogs {
                 }
                 return dialog.FileName;
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t use Open File Dialog properly", e);
+                NonfatalError.NotifyBackground(UiStrings.Code_7e7fd37f, e);
                 return OpenFallback(key);
             }
         }
@@ -224,7 +224,7 @@ namespace FirstFloor.ModernUI.Dialogs {
                 }
                 return dialog.FileNames.Distinct().ToArray();
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t use Open File Dialog properly", e);
+                NonfatalError.NotifyBackground(UiStrings.Code_7e7fd37f, e);
                 return new[]{ OpenFallback(key) };
             }
         }
@@ -283,7 +283,7 @@ namespace FirstFloor.ModernUI.Dialogs {
 
                 return dialog.FileName;
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t use Save File Dialog properly", e);
+                NonfatalError.NotifyBackground(UiStrings.Code_34b01384, e);
                 return SaveFallback(key);
             }
         }

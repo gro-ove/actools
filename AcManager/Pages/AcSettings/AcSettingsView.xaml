@@ -41,7 +41,7 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Gameplay.DownshiftProtectionNotification}">
-          <Label Content="Display downshift protection notification" />
+          <Label Content="{x:Static g:AppStrings.Xaml_4eae6349}" />
         </CheckBox>
 
         <!-- Camera -->
@@ -123,7 +123,7 @@
         <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static t:ToolsStrings.AcSettings_View_ViewHeader}" />
 
         <DockPanel>
-          <Label Content="Fade color:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_bafde2b4}" />
           <mui:ColorPicker Color="{Binding CameraManager.FadeColor}" />
         </DockPanel>
 
@@ -148,30 +148,30 @@
         </DockPanel>
 
         <!-- Messages -->
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Messages:" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_b8bafd3e}" />
 
         <mui:SpacingUniformGrid Columns="2" HorizontalSpacing="20">
           <StackPanel>
             <CheckBox IsChecked="{Binding Messages.NewGhost}">
-              <Label Content="New ghost" />
+              <Label Content="{x:Static g:AppStrings.Xaml_23662711}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.PenaltyLockControl}">
-              <Label Content="Control locked due to penalty" />
+              <Label Content="{x:Static g:AppStrings.Xaml_10dc0ee4}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.Abs}">
               <Label Content="ABS" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.TractionControl}">
-              <Label Content="Traction control" />
+              <Label Content="{x:Static g:AppStrings.Xaml_7b32356c}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.Turbo}">
-              <Label Content="Turbo" />
+              <Label Content="{x:Static g:AppStrings.Xaml_c6f941d9}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.BrakeBias}">
-              <Label Content="Brake bias" />
+              <Label Content="{x:Static g:AppStrings.Xaml_4748af12}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.BrakeEngine}">
-              <Label Content="Brake engine" />
+              <Label Content="{x:Static g:AppStrings.Xaml_37c98c7f}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.Mgu}">
               <Label Content="MGU" />
@@ -179,22 +179,22 @@
           </StackPanel>
           <StackPanel>
             <CheckBox IsChecked="{Binding Messages.ServerPlayerJoined}">
-              <Label Content="Online: player joined" />
+              <Label Content="{x:Static g:AppStrings.Xaml_0aa44d99}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.ServerPlayerDisconnected}">
-              <Label Content="Online: player disconnected" />
+              <Label Content="{x:Static g:AppStrings.Xaml_fe256cf9}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.ServerKickedMsg}">
-              <Label Content="Online: player kicked" />
+              <Label Content="{x:Static g:AppStrings.Xaml_2c6b8bd4}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.ServerSessionVoting}">
-              <Label Content="Online: voting for next session" />
+              <Label Content="{x:Static g:AppStrings.Xaml_541ec8e8}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.ServerKickVoting}">
-              <Label Content="Online: voting for kick" />
+              <Label Content="{x:Static g:AppStrings.Xaml_c090ed98}" />
             </CheckBox>
             <CheckBox IsChecked="{Binding Messages.ServerVote}">
-              <Label Content="Online: vote results" />
+              <Label Content="{x:Static g:AppStrings.Xaml_953d6273}" />
             </CheckBox>
           </StackPanel>
         </mui:SpacingUniformGrid>

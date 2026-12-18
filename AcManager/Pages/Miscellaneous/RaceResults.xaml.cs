@@ -454,7 +454,7 @@ namespace AcManager.Pages.Miscellaneous {
                     if (e != null) {
                         SpecialEvents.Show(e);
                     } else {
-                        NonfatalError.Notify("Can’t show event with GUID=" + special, "Event not found.");
+                        NonfatalError.Notify(AppStrings.Code_f7b69cbf + special, AppStrings.Code_0f7c1f48);
                     }
                     return;
                 }
@@ -553,11 +553,11 @@ namespace AcManager.Pages.Miscellaneous {
                 e.Handled = true;
                 var c = new ContextMenu();
                 if (item.JoinOnlineServerCommand.CanExecute()) {
-                    c.AddItem("Join online", item.JoinOnlineServerCommand).AddSeparator();
+                    c.AddItem(AppStrings.Code_14874add, item.JoinOnlineServerCommand).AddSeparator();
                 }
 
-                c.AddItem("Setup race", item.SetupRaceCommand)
-                        .AddItem("Start race", item.StartRaceCommand, style: TryFindResource("GoMenuItem") as Style)
+                c.AddItem(AppStrings.Code_f653c7d8, item.SetupRaceCommand)
+                        .AddItem(AppStrings.Code_ae4da5b7, item.StartRaceCommand, style: TryFindResource("GoMenuItem") as Style)
                         .IsOpen = true;
             }
         }

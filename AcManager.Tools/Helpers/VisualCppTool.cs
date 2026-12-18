@@ -61,8 +61,8 @@ namespace AcManager.Tools.Helpers {
                 } else {
                     _shown = true;
                     if (IsVisualCppInstalled()) {
-                        NonfatalError.Notify("Looks like app can’t load native library, even though it’s installed",
-                                "Maybe it’s damaged? Or, possibly, some system libraries are missing.", e);
+                        NonfatalError.Notify(ToolsStrings.Code_c7f30a9c,
+                                ToolsStrings.Code_61b531dd, e);
                     } else {
                         ShowMessage(e);
                     }
@@ -129,9 +129,9 @@ namespace AcManager.Tools.Helpers {
         }
 
         private static void ShowMessage(Exception e) {
-            NonfatalError.Notify("Looks like app can’t load native library",
-                    "Visual C++ Redistributable might be missing or damaged. Would you like to install the package prepared specially for CM?", e, new[] {
-                        new NonfatalErrorSolution("Download and install", DownloadAndInstall, "DownloadIconData"),
+            NonfatalError.Notify(ToolsStrings.Code_f821bac8,
+                    ToolsStrings.Code_bb518a9e, e, new[] {
+                        new NonfatalErrorSolution(ToolsStrings.Code_0388ee8f, DownloadAndInstall, "DownloadIconData"),
                     });
         }
 
@@ -155,7 +155,7 @@ namespace AcManager.Tools.Helpers {
                     });
 
                     FileUtils.TryToDelete(data.Item1);
-                    if (ModernDialog.ShowMessage("The package is installed. Now, app needs to be restarted. Restart it now?", "The package is installed",
+                    if (ModernDialog.ShowMessage(ToolsStrings.Code_774b713b, ToolsStrings.Code_7fd125bd,
                             MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                         WindowsHelper.RestartCurrentApplication();
                     }
@@ -167,10 +167,10 @@ namespace AcManager.Tools.Helpers {
 
         private static void ManualInstallation([CanBeNull] Exception e, string directory) {
             var downloadUrl = @"https://drive.google.com/uc?id=1vPW58x0AsD3XzSSq8MzN9FEuZt6vGTLq";
-            NonfatalError.Notify("Can’t download the package",
-                    $"You can try to [url={BbCodeBlock.EncodeAttribute(downloadUrl)}]download[/url] and install it manually. Don’t forget to restart CM after it was installed.",
+            NonfatalError.Notify(ToolsStrings.Code_54e7e3cc,
+                    string.Format(ToolsStrings.Code_80741406, BbCodeBlock.EncodeAttribute(downloadUrl)),
                     e, new[] {
-                        new NonfatalErrorSolution("Open destination folder", t => {
+                        new NonfatalErrorSolution(ToolsStrings.Code_097903ec, t => {
                             WindowsHelper.ViewDirectory(directory);
                             return Task.Delay(0);
                         }, "FolderIconData"),

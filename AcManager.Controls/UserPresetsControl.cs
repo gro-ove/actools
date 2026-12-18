@@ -127,7 +127,7 @@ namespace AcManager.Controls {
                 try {
                     c.UserPresetable?.ImportFromPresetData(serialized);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load preset", e);
+                    NonfatalError.Notify(ControlsStrings.Code_f1528b19, e);
                 }
 
                 c.SetChanged(changed);
@@ -148,7 +148,7 @@ namespace AcManager.Controls {
                 try {
                     c.UserPresetable?.ImportFromPresetData(serialized);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load preset", e);
+                    NonfatalError.Notify(ControlsStrings.Code_f1528b19, e);
                 }
 
                 r = true;
@@ -244,7 +244,7 @@ namespace AcManager.Controls {
                 try {
                     _presetable.ImportFromPresetData(entry.ReadData());
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load preset", e);
+                    NonfatalError.Notify(ControlsStrings.Code_f1528b19, e);
                     return;
                 }
             }
@@ -270,7 +270,7 @@ namespace AcManager.Controls {
                 PresetsManager.Instance.SavePresetUsingDialog(_presetable.PresetableKey, _presetable.PresetableCategory,
                         _presetable.ExportToPresetData(), CurrentUserPreset?.VirtualFilename);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t save preset", e);
+                NonfatalError.Notify(ControlsStrings.Code_cd4fc839, e);
             }
         }
 

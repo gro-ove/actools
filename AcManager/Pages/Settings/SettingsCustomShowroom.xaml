@@ -20,7 +20,7 @@
 
         <CheckBox IsChecked="{Binding Holder.CustomShowroomInstead}">
           <Label Content="{x:Static g:AppStrings.Settings_CustomShowroom_UseCustomShowroomInstead}">
-            <Label.ToolTip>Such as double-click on car’s skin icon in Content/Cars</Label.ToolTip>
+            <Label.ToolTip><x:Static Member="g:AppStrings.Xaml_6543832b" /></Label.ToolTip>
           </Label>
         </CheckBox>
 
@@ -32,7 +32,7 @@
 
         <CheckBox IsChecked="{Binding Holder.CspPreviews}" IsEnabled="{Binding Holder.CustomShowroomPreviews}"
             c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureCarPreviews}">
-          <Label Content="Use CSP for final previews render" />
+          <Label Content="{x:Static g:AppStrings.Xaml_393135d5}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Holder.DetailedExifForPreviews}">
@@ -45,7 +45,7 @@
 
         <c:MessageBlock CloseKey="fancy-showroom-previews">
           <mui:BbCodeBlock>
-            <mui:BbCodeBlock.Text>Custom Showroom works faster and has some additional features, such as reflections (both ground and SSLR aka local reflections), smooth shadows (using PCSS technique) or an option to turn on the lights or steer the wheels.</mui:BbCodeBlock.Text>
+            <mui:BbCodeBlock.Text><x:Static Member="g:AppStrings.Xaml_a4db5cbb" /></mui:BbCodeBlock.Text>
           </mui:BbCodeBlock>
         </c:MessageBlock>
 
@@ -76,7 +76,7 @@
         <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.AcSettings_Video_QualityHeader}" />
 
         <CheckBox IsChecked="{Binding Holder.UseOldLiteShowroom}">
-          <CheckBox.ToolTip>It’s rendering is way less accurate and it doesn’t support skinned meshes, but maybe you still need it for whatever reason?</CheckBox.ToolTip>
+          <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_01b6ce43" /></CheckBox.ToolTip>
           <Label Content="{x:Static g:AppStrings.Settings_CustomShowroom_UseTheOldVersion}" />
         </CheckBox>
 
@@ -122,7 +122,7 @@
 
         <c:MessageBlock CloseKey="bye-bye-fancy-showroom">
           <mui:BbCodeBlock>
-            <mui:BbCodeBlock.Text>In the previous version, there was the Fancy showroom, but we’ve got rid of it. Speaking as it is, it wasn’t fancy, and could barely be called “showroom”, especially comparing to the new one. And it was very slow.</mui:BbCodeBlock.Text>
+            <mui:BbCodeBlock.Text><x:Static Member="g:AppStrings.Xaml_105d11cd" /></mui:BbCodeBlock.Text>
           </mui:BbCodeBlock>
         </c:MessageBlock>
 

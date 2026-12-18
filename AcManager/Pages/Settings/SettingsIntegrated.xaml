@@ -17,40 +17,40 @@
       <StackPanel set:Search.Category="Integrated" Style="{StaticResource SettingsPanel}">
 
         <!-- Steam -->
-        <TextBlock Text="Steam:" Style="{StaticResource SettingsPanel.Heading2.First}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_91598424}" Style="{StaticResource SettingsPanel.Heading2.First}" />
         <DockPanel Visibility="{Binding IsSteamFullyIntegrated, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
           <Button Visibility="{Binding SteamRestartRequired, Converter={StaticResource BooleanToVisibilityConverter}}"
               Command="{Binding RestartCommand}" Content="{x:Static g:AppStrings.Common_Restart}" Margin="0 -2" />
           <Button Visibility="{Binding SteamRestartRequired, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
-              ToolTip="With full integration, Steam will open Content Manager when you’re starting Assetto Corsa, or when you get an invite to a race and Content Manager is closed"
-              Command="{Binding FullIntegrationCommand}" Content="Full integration"  Margin="0 -2" />
+              ToolTip="{x:Static g:AppStrings.Xaml_d04488c1}"
+              Command="{Binding FullIntegrationCommand}" Content="{x:Static g:AppStrings.Xaml_7eaff1d6}"  Margin="0 -2" />
           <CheckBox IsChecked="{Binding Integrated.SteamIntegration}" Margin="0"
-              ToolTip="Use Steam overlay in Content Manager, count is as Assetto Corsa running, send and accept invites for online races">
-            <Label Content="Connect to Steam API at launch (restart required)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_14b433ee}">
+            <Label Content="{x:Static g:AppStrings.Xaml_06849451}" />
           </CheckBox>
         </DockPanel>
         <DockPanel Visibility="{Binding IsSteamFullyIntegrated, Converter={StaticResource BooleanToVisibilityConverter}}">
           <CheckBox IsChecked="True" IsEnabled="False" Margin="0" ToolTipService.ShowOnDisabled="True"
-              ToolTip="To disable full integration, move Content Manager somewhere else and rename “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”">
-            <Label Content="Connect to Steam API at launch (restart required)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_9f8df5f7}">
+            <Label Content="{x:Static g:AppStrings.Xaml_06849451}" />
           </CheckBox>
         </DockPanel>
 
         <!-- Discord -->
-        <TextBlock Text="Discord:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.AcSettings_Controls_Wheel_System_Discord}" Style="{StaticResource SettingsPanel.Heading2}" />
         <DockPanel>
           <Button Visibility="{Binding DiscordRestartRequired, Converter={StaticResource BooleanToVisibilityConverter}}" Command="{Binding RestartCommand}"
               Content="{x:Static g:AppStrings.Common_Restart}" Margin="0 -2 0 -3" />
           <CheckBox IsChecked="{Binding Integrated.DiscordIntegration}" Margin="0">
-            <Label Content="Discord Rich Presence (restart required)" />
+            <Label Content="{x:Static g:AppStrings.Xaml_812ba404}" />
           </CheckBox>
         </DockPanel>
 
         <TextBlock Text="RSR:" Style="{StaticResource SettingsPanel.Heading2}" />
 
         <CheckBox IsChecked="{Binding Integrated.RsrLimitTemperature}"
-            ToolTip="There is a rumour you might get banned on RSR for setting the temperature lower than 10 °C; with this option enabled, if you have RSR app enabled, CM will automatically raise temperature if needed up to 10 °C to avoid getting banned">
-          <Label Content="Limit lower temperature by 10 °C to avoid being banned on RSR" />
+            ToolTip="{x:Static g:AppStrings.Xaml_8e09d3db}">
+          <Label Content="{x:Static g:AppStrings.Xaml_ef0eb8b4}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Live.RsrEnabled}">
@@ -86,7 +86,7 @@
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Live.SrsCollectCombinations}">
-            <Label Content="Collect race combinations for quick testing and training" />
+            <Label Content="{x:Static g:AppStrings.Xaml_aa579723}" />
           </CheckBox>
 
           <!--<CheckBox IsChecked="{Binding Live.SrsAutoMode}" ToolTip="{x:Static g:AppStrings.Settings_Live_SrsJoinFromOnline_Tooltip}">
@@ -99,35 +99,35 @@
           </DockPanel>-->
         </StackPanel>
 
-        <TextBlock Text="Track Titan:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_34fac6a0}" Style="{StaticResource SettingsPanel.Heading2}" />
 
         <CheckBox IsChecked="{Binding Live.TrackTitanEnabled}">
-          <Label Content="Enable Track Titan" />
+          <Label Content="{x:Static g:AppStrings.Xaml_74e1c6b0}" />
         </CheckBox>
 
-        <TextBlock Text="United Racing Data:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_a86c2511}" Style="{StaticResource SettingsPanel.Heading2}" />
 
         <CheckBox IsChecked="{Binding Live.UnitedRacingDataEnabled}">
-          <Label Content="Enable United Racing Data" />
+          <Label Content="{x:Static g:AppStrings.Xaml_5044c6d2}" />
         </CheckBox>
 
-        <TextBlock Text="World Sim Series:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_5723307e}" Style="{StaticResource SettingsPanel.Heading2}" />
 
         <CheckBox IsChecked="{Binding Live.WorldSimSeriesEnabled}">
-          <Label Content="Enable World Sim Series" />
+          <Label Content="{x:Static g:AppStrings.Xaml_47ffc97b}" />
         </CheckBox>
 
-        <TextBlock Text="RaceU:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_62e8517e}" Style="{StaticResource SettingsPanel.Heading2}" />
 
         <CheckBox IsChecked="{Binding Live.RaceUEnabled}">
-          <Label Content="Enable RaceU" />
+          <Label Content="{x:Static g:AppStrings.Xaml_12543927}" />
         </CheckBox>
 
         <!-- Custom services -->
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Extra Live Services:" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_598e4c8f}" />
 
         <DockPanel>
-          <Label Content="Services:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_ec944166}" />
           <ListBox SelectedItem="{Binding LiveModel.SelectedLiveService}" ItemsSource="{Binding Live.UserEntries}" DockPanel.Dock="Top"
               ItemContainerStyle="{StaticResource RibbonListBoxItem.Left}">
             <ListBox.ItemTemplate>
@@ -140,10 +140,10 @@
             </ListBox.ItemTemplate>
           </ListBox>
           <mui:SpacingUniformGrid Rows="1" Columns="3" HorizontalSpacing="0" Margin="0 8 0 0">
-            <Button Content="Add service" Command="{Binding LiveModel.AddLiveServiceCommand}" />
-            <Button Content="Delete service" Command="{Binding LiveModel.DeleteSelectedServiceCommand}"
+            <Button Content="{x:Static g:AppStrings.Xaml_52fe0352}" Command="{Binding LiveModel.AddLiveServiceCommand}" />
+            <Button Content="{x:Static g:AppStrings.Xaml_a6952d13}" Command="{Binding LiveModel.DeleteSelectedServiceCommand}"
                 IsEnabled="{Binding LiveModel.SelectedLiveService, Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}" />
-            <Button Content="Share service" Command="{Binding LiveModel.ShareSelectedServiceCommand}"
+            <Button Content="{x:Static g:AppStrings.Xaml_0e9d4ff0}" Command="{Binding LiveModel.ShareSelectedServiceCommand}"
                 IsEnabled="{Binding LiveModel.SelectedLiveService, Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}" />
           </mui:SpacingUniformGrid>
         </DockPanel>
@@ -152,87 +152,87 @@
       <StackPanel set:Search.Category="Integrated" Style="{StaticResource SettingsPanel}">
 
         <!-- Camber Extravaganza -->
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="Camber Extravaganza:" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Xaml_01b82135}" />
         <CheckBox IsChecked="{Binding Drive.CamberExtravaganzaIntegration}">
-          <Label Content="Add missing tyres information" />
+          <Label Content="{x:Static g:AppStrings.Xaml_1172c9a7}" />
         </CheckBox>
 
         <!-- Sidekick -->
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Sidekick:" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_4bf7f904}" />
         <CheckBox IsChecked="{Binding Drive.SidekickIntegration}">
-          <Label Content="Extend Sidekick’s tyres information if needed" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3cadf911}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.SidekickUpdateExistingKunos}">
-          <Label Content="Update entries for Kunos cars if different" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8b4b60e4}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.SidekickUpdateExistingMods}">
-          <Label Content="Update entries for mods if different" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8983c88e}" />
         </CheckBox>
         <DockPanel>
-          <Button Content="Import all distances now" ToolTip="By default, CM will only update values for selected car before the race" Margin="8 -4 0 -4"
+          <Button Content="{x:Static g:AppStrings.Xaml_87d72f31}" ToolTip="{x:Static g:AppStrings.Xaml_f4a75ea2}" Margin="8 -4 0 -4"
               Command="{Binding ImportSidekickOdometerCommand}" />
           <CheckBox IsChecked="{Binding Drive.SidekickOdometerImportValues}">
-            <Label Content="Import driven distance from Sidekick app if bigger" />
+            <Label Content="{x:Static g:AppStrings.Xaml_afb6a6c0}" />
           </CheckBox>
         </DockPanel>
         <CheckBox IsChecked="{Binding Drive.SidekickOdometerExportValues}">
-          <Label Content="Export driven distance to Sidekick app if bigger" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0f541934}" />
         </CheckBox>
 
         <!-- Race Essentials -->
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Race Essentials:" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_16778440}" />
         <CheckBox IsChecked="{Binding Drive.RaceEssentialsIntegration}">
-          <Label Content="Extend RaceEssentials’s tyres information if needed" />
+          <Label Content="{x:Static g:AppStrings.Xaml_56270d95}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.RaceEssentialsUpdateExistingKunos}">
-          <Label Content="Update entries for Kunos cars if different" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8b4b60e4}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Drive.RaceEssentialsUpdateExistingMods}">
-          <Label Content="Update entries for mods if different" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8983c88e}" />
         </CheckBox>
 
         <!-- Odometer by Stereo -->
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Odometer by Stereo:" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_abbcd8e2}" />
         <DockPanel>
-          <Button Content="Import all distances now" ToolTip="By default, CM will only update values for selected car before the race" Margin="8 -4 0 -4"
+          <Button Content="{x:Static g:AppStrings.Xaml_87d72f31}" ToolTip="{x:Static g:AppStrings.Xaml_f4a75ea2}" Margin="8 -4 0 -4"
               Command="{Binding ImportStereoOdometerCommand}" />
           <CheckBox IsChecked="{Binding Drive.StereoOdometerImportValues}">
-            <Label Content="Import driven distance from Odometer app if bigger" />
+            <Label Content="{x:Static g:AppStrings.Xaml_35934ae9}" />
           </CheckBox>
         </DockPanel>
         <CheckBox IsChecked="{Binding Drive.StereoOdometerExportValues}">
-          <Label Content="Export driven distance to Odometer app if bigger" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b11d84de}" />
         </CheckBox>
         <c:MessageBlock>
           <mui:BbCodeBlock
-              Text="Please, keep in mind that Odometer calculates distance made by wheels, while CM stores the distance car moved in space. If you want to remove imported values, simply uncheck “Import driven distance …” checkbox and use “Recalculate” button in stats section." />
+              Text="{x:Static g:AppStrings.Xaml_2db3dd16}" />
         </c:MessageBlock>
 
         <!-- Real Head Motion -->
         <DockPanel set:Search.SubCategory="Real Head Motion:" Margin="0 20 0 8" Style="{x:Null}" set:Search.Keywords="real head motion;rhm">
-          <TextBlock Text="Real Head Motion:" Style="{StaticResource Heading2}" />
+          <TextBlock Text="{x:Static g:AppStrings.Settings_Drive_RealHeadMotion}" Style="{StaticResource Heading2}" />
           <Button Style="{StaticResource MoreDetailsSuperscript}"
               CommandParameter="http://www.assettocorsa.net/forum/index.php?threads/real-head-motion-1-0-2.4755/" />
         </DockPanel>
 
         <CheckBox IsChecked="{Binding Drive.RhmIntegration}" set:Search.Keywords="real head motion;rhm">
-          <Label Content="RHM integration" />
+          <Label Content="{x:Static g:AppStrings.Settings_Drive_RHMIntegration}" />
         </CheckBox>
 
         <DockPanel IsEnabled="{Binding Drive.RhmIntegration}" set:Search.Keywords="real head motion;rhm">
-          <Label Content="RHM location:" />
-          <Button Content="Browse" Command="{Binding Drive.SelectRhmLocationCommand}" />
+          <Label Content="{x:Static g:AppStrings.Settings_Drive_RHMLocation}" />
+          <Button Content="{x:Static g:AppStrings.Xaml_2f3b5c55}" Command="{Binding Drive.SelectRhmLocationCommand}" />
           <mui:BetterTextBox Text="{Binding Drive.RhmLocation}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
 
         <DockPanel IsEnabled="{Binding Drive.RhmIntegration}" set:Search.Keywords="real head motion;rhm">
-          <Label Content="RHM settings location:" />
-          <Button Content="Browse" Command="{Binding Drive.SelectRhmSettingsCommand}" />
+          <Label Content="{x:Static g:AppStrings.Xaml_806fb075}" />
+          <Button Content="{x:Static g:AppStrings.Xaml_2f3b5c55}" Command="{Binding Drive.SelectRhmSettingsCommand}" />
           <mui:BetterTextBox Text="{Binding Drive.RhmSettingsLocation}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
 
-        <DockPanel ToolTip="How long RHM will be running after the race (to avoid restarting it over and over)" set:Search.Keywords="real head motion;rhm">
-          <Label Content="Keep alive for:" />
+        <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_a7405856}" set:Search.Keywords="real head motion;rhm">
+          <Label Content="{x:Static g:AppStrings.Xaml_69f09988}" />
           <mui:BetterComboBox IsEditable="False" ItemsSource="{Binding Drive.RhmKeepAlivePeriods}" SelectedItem="{Binding Drive.RhmKeepAlivePeriod}"
               DisplayMemberPath="DisplayName" />
         </DockPanel>
@@ -244,32 +244,32 @@
         </DockPanel>
 
         <CheckBox IsChecked="{Binding Integrated.DBoxIntegration}" set:Search.Keywords="dbox">
-          <Label Content="D-BOX integration" />
+          <Label Content="{x:Static g:AppStrings.Xaml_6c8afef9}" />
         </CheckBox>
 
         <mui:SpacingUniformGrid IsEnabled="{Binding Integrated.DBoxIntegration}" Rows="1" HorizontalSpacing="8" Margin="0 0 0 8" set:Search.Keywords="dbox">
           <Button Command="{Binding Integrated.SwitchDBoxModeCommand}" CommandParameter="{x:Static t:SettingsHolder+IntegratedSettings+DBoxMode.CmCompatible}">
-            <TextBlock Text="Switch D-BOX to CM‑compatible mode" TextWrapping="Wrap" TextAlignment="Center" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_e280a9c1}" TextWrapping="Wrap" TextAlignment="Center" />
           </Button>
           <Button Command="{Binding Integrated.SwitchDBoxModeCommand}" CommandParameter="{x:Static t:SettingsHolder+IntegratedSettings+DBoxMode.Stock}">
-            <TextBlock Text="Restore original D‑BOX settings" TextWrapping="Wrap" TextAlignment="Center" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_4acad329}" TextWrapping="Wrap" TextAlignment="Center" />
           </Button>
         </mui:SpacingUniformGrid>
 
         <DockPanel IsEnabled="{Binding Integrated.DBoxIntegration}" set:Search.Keywords="dbox">
-          <Label Content="D-BOX location:" />
-          <Button Content="Browse" Command="{Binding Integrated.SelectDBoxLocationCommand}" />
+          <Label Content="{x:Static g:AppStrings.Xaml_f91dd98f}" />
+          <Button Content="{x:Static g:AppStrings.Xaml_2f3b5c55}" Command="{Binding Integrated.SelectDBoxLocationCommand}" />
           <mui:BetterTextBox Text="{Binding Integrated.DBoxLocation}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
 
         <DockPanel>
-          <mui:ValueLabel Value="{Binding Integrated.DBoxDelay}" mui:BetterTextBox.Minimum="1" Postfix=" s" Content="D-BOX delay" />
+          <mui:ValueLabel Value="{Binding Integrated.DBoxDelay}" mui:BetterTextBox.Minimum="1" Postfix=" s" Content="{x:Static g:AppStrings.Xaml_1a2a3b7f}" />
           <Slider Minimum="0" Maximum="60" Value="{Binding Integrated.DBoxDelay}" TickFrequency="6" TickPlacement="BottomRight" />
         </DockPanel>
 
         <c:MessageBlock Margin="0 0 0 8" c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureSharedMemoryReduceGForcesWhenSlow}">
           <mui:BbCodeBlock
-              Text="You can use Custom Shaders Patch to reduce G-forces for cars going slower than 6 km/h. There is an option for it in General settings." />
+              Text="{x:Static g:AppStrings.Xaml_409e9482}" />
         </c:MessageBlock>
 
       </StackPanel>

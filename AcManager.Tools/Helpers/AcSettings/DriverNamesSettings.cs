@@ -6,9 +6,9 @@ namespace AcManager.Tools.Helpers.AcSettings {
         internal DriverNamesSettings() : base("name_displayer", systemConfig: true) { }
 
         public SettingEntry[] Modes { get; } = {
-            new SettingEntry("simple", "Simple label"),
-            new SettingEntry("withFlag", "With flag"),
-            new SettingEntry("withoutFlag", "Without flag"),
+            new SettingEntry("simple", ToolsStrings.Code_98c6de60),
+            new SettingEntry("withFlag", ToolsStrings.Code_2c3d2e8d),
+            new SettingEntry("withoutFlag", ToolsStrings.Code_79da065b),
         };
 
         private SettingEntry _mode;

@@ -54,7 +54,7 @@ namespace AcManager.Tools.Helpers.LodGeneratorServices {
                     DialogFilterPiece.Applications,
                     DialogFilterPiece.AllFiles,
                 },
-                Title = "Select Python with PyMeshLab installed (pip install pymeshlab)",
+                Title = AppStrings.Code_8b9e093f,
                 DefaultFileName = Path.GetFileName(currentLocation),
             });
         }

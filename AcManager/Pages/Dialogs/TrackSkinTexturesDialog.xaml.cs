@@ -87,7 +87,7 @@ namespace AcManager.Pages.Dialogs {
             public AsyncCommand ZoomCommand => _zoomCommand ?? (_zoomCommand = new AsyncCommand(async () => {
                 try {
                     Tuple<BetterImage.Image, Format> data;
-                    using (WaitingDialog.Create("Loading texture…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_dc6b19c4)) {
                         data = await Task.Run(() => {
                             var loader = new SingleTextureLoader(Key);
                             Kn5.FromFile(SourceKn5, loader, SkippingMaterialLoader.Instance, SkippingNodeLoader.Instance);
@@ -102,7 +102,7 @@ namespace AcManager.Pages.Dialogs {
 
                     new ImageViewer(data.Item1, GetDetails).ShowDialog();
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load texture", e);
+                    NonfatalError.Notify(AppStrings.Code_808694a0, e);
                 }
 
                 object GetDetails(int index) => $"File name: {BbCodeBlock.Encode(Key)}\n"
@@ -187,7 +187,7 @@ namespace AcManager.Pages.Dialogs {
 
             public AsyncCommand SaveCommand => _saveCommand ?? (_saveCommand = new AsyncCommand(async () => {
                 try {
-                    using (var waiting = WaitingDialog.Create("Saving textures…")) {
+                    using (var waiting = WaitingDialog.Create(AppStrings.Code_0e8a2e9e)) {
                         foreach (var kn5Group in Images.Where(x => x.IsSelected).GroupBy(x => x.SourceKn5)) {
                             await Task.Run(() => Kn5.FromFile(kn5Group.Key,
                                     new SavingTextureLoader(kn5Group.Select(x => x.Key), TrackSkin.Location,
@@ -197,7 +197,7 @@ namespace AcManager.Pages.Dialogs {
                         }
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t save textures", e);
+                    NonfatalError.Notify(AppStrings.Code_9eeeb09d, e);
                 }
             }, () => DisplaySummary != null));
         }
@@ -237,7 +237,7 @@ namespace AcManager.Pages.Dialogs {
                 if (track == null) throw new Exception($"Track {trackSkin.TrackId} not found");
 
                 var images = new Dictionary<string, TextureEntry>();
-                using (var waiting = WaitingDialog.Create("Loading textures…"))
+                using (var waiting = WaitingDialog.Create(AppStrings.Code_bb9c1d02))
                 using (var reader = new TextureReader()) {
                     var loader = new AsImagesLoader(trackSkin.Location, reader, waiting, images);
                     await Task.Run(() => {

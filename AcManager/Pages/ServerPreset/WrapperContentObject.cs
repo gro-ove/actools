@@ -67,18 +67,18 @@ namespace AcManager.Pages.ServerPreset {
         private void UpdateDisplayName() {
             switch (AcObject.GetType().Name) {
                 case nameof(CarObject):
-                    DisplayName = "Car: " + AcObject.DisplayName;
+                    DisplayName = AppStrings.AcSettings_Controls_Wheel_System_Car + AcObject.DisplayName;
                     break;
                 case nameof(CarSkinObject):
-                    DisplayName = "Skin: " + AcObject.DisplayName;
+                    DisplayName = AppStrings.Code_29ffbea2 + AcObject.DisplayName;
                     break;
                 case nameof(TrackObject):
                 case nameof(TrackExtraLayoutObject):
                 case nameof(TrackObjectBase):
-                    DisplayName = "Track: " + AcObject.Name;
+                    DisplayName = AppStrings.AcObject_TrackLabel + AcObject.Name;
                     break;
                 case nameof(WeatherObject):
-                    DisplayName = "Weather: " + AcObject.DisplayName;
+                    DisplayName = AppStrings.AcObject_WeatherLabel + AcObject.DisplayName;
                     break;
                 default:
                     DisplayName = AcObject.DisplayName;
@@ -275,7 +275,7 @@ namespace AcManager.Pages.ServerPreset {
 
         public DelegateCommand SelectFileCommand => _selectFileCommand ?? (_selectFileCommand = new DelegateCommand(() => {
             var dialog = new OpenFileDialog {
-                Title = "Select packed archive",
+                Title = AppStrings.Code_bb00bb4a,
                 CheckFileExists = true,
                 Filter = FileDialogFilters.ArchivesFilter,
                 InitialDirectory = _contentDirectory,
@@ -370,7 +370,7 @@ namespace AcManager.Pages.ServerPreset {
 
         public async Task RepackAndUpload() {
             try {
-                using (var waiting = WaitingDialog.Create("Packing and uploading…")) {
+                using (var waiting = WaitingDialog.Create(AppStrings.Code_5dc262a4)) {
                     waiting.Report(ControlsStrings.Common_Preparing);
                     var uploader = LargeFileUploaderParams.ShareContent.SelectedUploader;
                     await uploader.SignInAsync(waiting.CancellationToken);
@@ -390,7 +390,7 @@ namespace AcManager.Pages.ServerPreset {
                     }
                 }
             } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                NonfatalError.Notify("Can’t pack and upload", e);
+                NonfatalError.Notify(AppStrings.Code_02f1b4cb, e);
             }
         }
 

@@ -1118,7 +1118,7 @@ namespace AcManager.Tools.Helpers {
                         DialogFilterPiece.Applications,
                         DialogFilterPiece.AllFiles,
                     },
-                    Title = "Select Real Head Motion application",
+                    Title = ToolsStrings.Code_c8173e23,
                     InitialDirectory = FileUtils.GetDirectoryNameSafe(RhmLocation) ?? "",
                     DefaultFileName = FileUtils.GetFileNameSafe(RhmLocation),
                 }) ?? RhmLocation;
@@ -1134,7 +1134,7 @@ namespace AcManager.Tools.Helpers {
                         DialogFilterPiece.XmlFiles,
                         DialogFilterPiece.AllFiles
                     },
-                    Title = "Select Real Head Motion settings",
+                    Title = ToolsStrings.Code_c454e0ca,
                     InitialDirectory = FileUtils.GetDirectoryNameSafe(RhmSettingsLocation) ?? "",
                     DefaultFileName = FileUtils.GetFileNameSafe(RhmSettingsLocation),
                 }) ?? RhmSettingsLocation;

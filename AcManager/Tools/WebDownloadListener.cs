@@ -99,7 +99,7 @@ namespace AcManager.Tools {
 
                     try {
                         if (SettingsHolder.WebBlocks.NotifyOnWebDownloads) {
-                            Toast.Show("New download started", suggestedName ?? _url);
+                            Toast.Show(AppStrings.Code_5492bc7d, suggestedName ?? _url);
                         }
 
                         resultTask.TrySetResult(await downloader.DownloadAsync(destination.Filename, progress, _cancellation));

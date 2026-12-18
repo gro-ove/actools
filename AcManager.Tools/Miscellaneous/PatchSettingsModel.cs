@@ -270,7 +270,7 @@ namespace AcManager.Tools.Miscellaneous {
                 _instance?.RescanPossibleIssues();
             }));
             BbCodeBlock.AddLinkCommand(new Uri("cmd://settingsShadersPatch/fixPatch/getPdbFile"), new AsyncCommand(async () => {
-                using (var waiting = WaitingDialog.Create("Loading data…")) {
+                using (var waiting = WaitingDialog.Create(ToolsStrings.Code_089f19c5)) {
                     var data = await CmApiProvider.GetStaticDataBytesAsync("acs_pdb", TimeSpan.FromDays(3d), waiting, waiting.CancellationToken);
                     if (data != null) {
                         using (var stream = new MemoryStream(data))

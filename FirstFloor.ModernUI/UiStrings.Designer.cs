@@ -1597,5 +1597,248 @@ namespace FirstFloor.ModernUI {
                 return ResourceManager.GetString("Yes", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Disable occasional hints.
+        /// </summary>
+        public static string Xaml_ae4b45f5 {
+            get {
+                return ResourceManager.GetString("Xaml_ae4b45f5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Got it.
+        /// </summary>
+        public static string Xaml_5b8027fa {
+            get {
+                return ResourceManager.GetString("Xaml_5b8027fa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Errors.
+        /// </summary>
+        public static string Xaml_805e86a8 {
+            get {
+                return ResourceManager.GetString("Xaml_805e86a8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a Color.
+        /// </summary>
+        public static string Xaml_d5f2afc7 {
+            get {
+                return ResourceManager.GetString("Xaml_d5f2afc7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Detailed information:.
+        /// </summary>
+        public static string Xaml_ce20e043 {
+            get {
+                return ResourceManager.GetString("Xaml_ce20e043", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy to clipboard.
+        /// </summary>
+        public static string Xaml_d8f482ed {
+            get {
+                return ResourceManager.GetString("Xaml_d8f482ed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart.
+        /// </summary>
+        public static string Xaml_b134bd55 {
+            get {
+                return ResourceManager.GetString("Xaml_b134bd55", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close tab (middle button).
+        /// </summary>
+        public static string Xaml_a4b06b74 {
+            get {
+                return ResourceManager.GetString("Xaml_a4b06b74", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close all.
+        /// </summary>
+        public static string Xaml_98553cc8 {
+            get {
+                return ResourceManager.GetString("Xaml_98553cc8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close others.
+        /// </summary>
+        public static string Xaml_445ef4ad {
+            get {
+                return ResourceManager.GetString("Xaml_445ef4ad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close to the right.
+        /// </summary>
+        public static string Xaml_c03be14f {
+            get {
+                return ResourceManager.GetString("Xaml_c03be14f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MORE.
+        /// </summary>
+        public static string Xaml_2c624e52 {
+            get {
+                return ResourceManager.GetString("Xaml_2c624e52", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix it.
+        /// </summary>
+        public static string Code_4c45f9d8 {
+            get {
+                return ResourceManager.GetString("Code_4c45f9d8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t solve the issue.
+        /// </summary>
+        public static string Code_562030b5 {
+            get {
+                return ResourceManager.GetString("Code_562030b5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy link.
+        /// </summary>
+        public static string Code_2f84eea5 {
+            get {
+                return ResourceManager.GetString("Code_2f84eea5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not available in the Lite version yet.
+        /// </summary>
+        public static string Code_5d53d4f0 {
+            get {
+                return ResourceManager.GetString("Code_5d53d4f0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unhandled error.
+        /// </summary>
+        public static string Code_1d4396b3 {
+            get {
+                return ResourceManager.GetString("Code_1d4396b3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t open link.
+        /// </summary>
+        public static string Code_705d9609 {
+            get {
+                return ResourceManager.GetString("Code_705d9609", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Errors: {0}.
+        /// </summary>
+        public static string Xaml_d519446f {
+            get {
+                return ResourceManager.GetString("Xaml_d519446f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to App tried to open: “{0}”.
+        /// </summary>
+        public static string Code_60b894ba {
+            get {
+                return ResourceManager.GetString("Code_60b894ba", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string Code_7f2f6a15 {
+            get {
+                return ResourceManager.GetString("Code_7f2f6a15", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t use Open File Dialog properly.
+        /// </summary>
+        public static string Code_7e7fd37f {
+            get {
+                return ResourceManager.GetString("Code_7e7fd37f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t use Save File Dialog properly.
+        /// </summary>
+        public static string Code_34b01384 {
+            get {
+                return ResourceManager.GetString("Code_34b01384", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t copy text.
+        /// </summary>
+        public static string Code_07d2c599 {
+            get {
+                return ResourceManager.GetString("Code_07d2c599", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No access to clipboard..
+        /// </summary>
+        public static string Code_b3ceb17a {
+            get {
+                return ResourceManager.GetString("Code_b3ceb17a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Looks like you don’t have .NET 4.5.2 installed. Would you like to install it?.
+        /// </summary>
+        public static string Code_33cbfd39 {
+            get {
+                return ResourceManager.GetString("Code_33cbfd39", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can’t create shortcut.
+        /// </summary>
+        public static string Code_e8327a33 {
+            get {
+                return ResourceManager.GetString("Code_e8327a33", resourceCulture);
+            }
+        }
+        
     }
 }

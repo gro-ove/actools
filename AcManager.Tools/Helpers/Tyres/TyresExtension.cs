@@ -130,7 +130,7 @@ namespace AcManager.Tools.Helpers.Tyres {
 
                 tyresIni.Save(true);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t save changes", e);
+                NonfatalError.Notify(ToolsStrings.Code_2695f328, e);
             }
         }
 

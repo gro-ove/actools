@@ -264,8 +264,8 @@ namespace AcManager.Tools.AcManagersNew {
 
             try {
                 if (MessageDialog.Show(
-                        string.Format("Are you sure you want to move {0} to the Recycle Bin?", objs.Select(x => x.DisplayName).JoinToReadableString()),
-                        "Are You Sure?", MessageBoxButton.YesNo, new MessageDialog.ShowMessageCallbacks(
+                        string.Format(ToolsStrings.Code_fc4fb3e8, objs.Select(x => x.DisplayName).JoinToReadableString()),
+                        ToolsStrings.Code_9c1c8035, MessageBoxButton.YesNo, new MessageDialog.ShowMessageCallbacks(
                                 () => SettingsHolder.Content.DeleteConfirmation ? (MessageBoxResult?)null : MessageBoxResult.Yes,
                                 r => {
                                     if (r == MessageBoxResult.Yes) {

@@ -17,7 +17,7 @@
               <DockPanel>
                 <TextBlock Style="{StaticResource Small}" DockPanel.Dock="Bottom" Margin="0 4 0 0"
                     Visibility="{Binding RatioMaxSpeed, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-                  <Run Text="Maximum speed: " />
+                  <Run Text="{x:Static g:AppStrings.Xaml_af74c869}" />
                   <Run
                       Text="{Binding RatioMaxSpeed, Mode=OneWay, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}" />
                 </TextBlock>
@@ -45,14 +45,14 @@
   <c:AcObjectBase AcObject="{Binding SelectedObject}" ShowIcon="True" Icon="{Binding Car.BrandBadge}" IsNameReadOnly="True" Scrollable="False">
     <c:AcObjectBase.ToolBars>
       <ToolBar ToolBarTray.IsLocked="True" Band="0" BandIndex="0">
-        <Button Content="View in browser" Command="{Binding SelectedObject.ViewInBrowserCommand}" ToolTip="View setup’s page in the webbrowser (Ctrl+F)" />
-        <Button Content="Copy URL" Command="{Binding SelectedObject.CopyUrlCommand}" ToolTip="Copy URL to this setup to the clipboard (Ctrl+Alt+Page Up)" />
-        <Button Content="Share link" Command="{Binding ShareCommand}" ToolTip="Copy URL to quickly install this setup via Content Manager (Ctrl+Page Up)" />
+        <Button Content="{x:Static g:AppStrings.Xaml_daaa0d89}" Command="{Binding SelectedObject.ViewInBrowserCommand}" ToolTip="{x:Static g:AppStrings.Xaml_30b3683d}" />
+        <Button Content="{x:Static g:AppStrings.Xaml_1ad646dc}" Command="{Binding SelectedObject.CopyUrlCommand}" ToolTip="{x:Static g:AppStrings.Xaml_327d8d66}" />
+        <Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Xaml_f5c3cb49}" />
       </ToolBar>
       <ToolBar Band="1" BandIndex="1">
-        <Button Content="Install" Command="{Binding SelectedObject.InstallCommand}" ToolTip="Install setup (Ctrl+S)" />
-        <Button Content="Install as generic" Command="{Binding SelectedObject.InstallCommand}" CommandParameter="{x:Static t:CarSetupObject.GenericDirectory}"
-            ToolTip="Install setup as generic (Ctrl+Alt+S)" />
+        <Button Content="{x:Static g:AppStrings.DownloadList_Install}" Command="{Binding SelectedObject.InstallCommand}" ToolTip="{x:Static g:AppStrings.Xaml_fe0ade05}" />
+        <Button Content="{x:Static g:AppStrings.Xaml_818e9799}" Command="{Binding SelectedObject.InstallCommand}" CommandParameter="{x:Static t:CarSetupObject.GenericDirectory}"
+            ToolTip="{x:Static g:AppStrings.Xaml_8c5d2d82}" />
       </ToolBar>
     </c:AcObjectBase.ToolBars>
 
@@ -71,46 +71,46 @@
           </DockPanel>
 
           <DockPanel>
-            <Label Content="Author:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_844550ab}" />
             <mui:BetterTextBox Style="{StaticResource Borderless}" IsReadOnly="True" Text="{Binding SelectedObject.Author, Mode=OneWay}" Placeholder="?" />
           </DockPanel>
 
           <DockPanel>
-            <Label Content="Date:" />
+            <Label Content="{x:Static g:AppStrings.AcObject_DateLabel}" />
             <mui:BetterTextBox Style="{StaticResource Borderless}" IsReadOnly="True" Text="{Binding SelectedObject.CreationDateTime, Mode=OneWay}"
                 Placeholder="?" />
           </DockPanel>
 
           <DockPanel>
-            <Label Content="Your rating (local):" />
+            <Label Content="{x:Static g:AppStrings.Xaml_12c2ce4d}" />
             <c:RatingBar Rating="{Binding SelectedObject.Rating}" HorizontalAlignment="Left" />
           </DockPanel>
 
           <DockPanel>
-            <Label Content="Version:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_9f491270}" />
             <mui:BetterTextBox Style="{StaticResource Borderless}" IsReadOnly="True" Text="{Binding SelectedObject.Version, Mode=OneWay}" Placeholder="?" />
           </DockPanel>
         </StackPanel>
 
         <StackPanel Style="{StaticResource SettingsPanel}">
           <DockPanel>
-            <Label Content="Downloads:" />
+            <Label Content="{x:Static g:AppStrings.MainWindow_Downloads}" />
             <mui:BetterTextBox Style="{StaticResource Borderless}" IsReadOnly="True" Text="{Binding SelectedObject.Downloads, Mode=OneWay}" Placeholder="?" />
           </DockPanel>
 
           <DockPanel>
-            <Label Content="Trim:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_10fd9b18}" />
             <mui:BetterTextBox Style="{StaticResource Borderless}" IsReadOnly="True" Text="{Binding SelectedObject.Trim, Mode=OneWay}" Placeholder="?" />
           </DockPanel>
 
           <DockPanel>
-            <Label Content="Best time:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_24ac30e5}" />
             <mui:BetterTextBox Style="{StaticResource Borderless}" IsReadOnly="True"
                 Text="{Binding SelectedObject.BestTime, Converter={StaticResource MillisecondsTimeSpanConverter}, Mode=OneWay}" Placeholder="?" />
           </DockPanel>
 
           <DockPanel>
-            <Label Content="Community rating:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_54a155ce}" />
             <c:RatingBar Rating="{Binding SelectedObject.CommunityRating, Mode=OneWay}" IsReadOnly="True" HorizontalAlignment="Left" />
           </DockPanel>
         </StackPanel>

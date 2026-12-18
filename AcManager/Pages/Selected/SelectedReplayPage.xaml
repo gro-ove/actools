@@ -45,7 +45,7 @@
             ButtonToolTip="{x:Static g:AppStrings.Toolbar_UploadAndShare_ReplayTooltip}" Command="{Binding ShareCommand}"
             Visibility="{Binding AlreadyShared, Converter={StaticResource BooleanToVisibilityConverter}}">
           <mui:ButtonWithComboBox.MenuItems>
-            <MenuItem Header="Reupload" Command="{Binding ShareCommand}" CommandParameter="True" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_b7ae8f64}" Command="{Binding ShareCommand}" CommandParameter="True" />
           </mui:ButtonWithComboBox.MenuItems>
         </mui:ButtonWithComboBox>
 
@@ -63,14 +63,14 @@
     <StackPanel Margin="0 0 0 8">
       <StackPanel Style="{StaticResource SettingsPanel}">
         <DockPanel>
-          <Label Content="Category:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_61b9204f}" />
           <Button Command="{Binding ClearCategoryCommand}" Content="{x:Static c:ControlsStrings.Common_Clear}" />
           <Button Command="{Binding ChangeCategoryCommand}" Content="{x:Static c:ControlsStrings.Common_Change}" />
           <mui:BetterTextBox Style="{StaticResource Borderless}" IsReadOnly="True" Text="{Binding SelectedObject.EditableCategory, Mode=OneWay}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Rating:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b5bc8a6d}" />
           <c:RatingBar Rating="{Binding SelectedObject.Rating}" HorizontalAlignment="Left" />
         </DockPanel>
       </StackPanel>
@@ -155,51 +155,51 @@
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <!--<mui:PlaceholderTextBlock c:PropertiesGrid.Label="Number of frames:" Text="{Binding SelectedObject.NumberOfFrames}" Placeholder="?">
+        <!--<mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_a8ccdc73}" Text="{Binding SelectedObject.NumberOfFrames}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="Filter by number of frames" Command="{Binding FilterCommand}" CommandParameter="framesNumber" />
+              <MenuItem Header="{x:Static g:AppStrings.Xaml_547a4bf8}" Command="{Binding FilterCommand}" CommandParameter="framesNumber" />
             </ContextMenu>
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>-->
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Recording quality"
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_0053789a}"
             Text="{Binding SelectedObject.RecordingQuality, StringFormat='{}{0} Hz', TargetNullValue={x:Null}}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="Filter by recording quality" Command="{Binding FilterCommand}" CommandParameter="recordingquality" />
+              <MenuItem Header="{x:Static g:AppStrings.Xaml_27ad30b3}" Command="{Binding FilterCommand}" CommandParameter="recordingquality" />
             </ContextMenu>
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Duration:" Text="{Binding SelectedObject.DisplayDuration}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_9693aeaa}" Text="{Binding SelectedObject.DisplayDuration}" Placeholder="?">
           <!--<TextBlock.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="Filter by duration" Command="{Binding FilterCommand}" CommandParameter="duration" />
+              <MenuItem Header="{x:Static g:AppStrings.Xaml_eb5e6053}" Command="{Binding FilterCommand}" CommandParameter="duration" />
             </ContextMenu>if
           </TextBlock.ContextMenu>-->
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Version:" Text="{Binding SelectedObject.Version}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_9f491270}" Text="{Binding SelectedObject.Version}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="Filter by version" Command="{Binding FilterCommand}" CommandParameter="version" />
+              <MenuItem Header="{x:Static g:AppStrings.Xaml_213c4d54}" Command="{Binding FilterCommand}" CommandParameter="version" />
             </ContextMenu>
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Number of cars:" Text="{Binding SelectedObject.CarsNumber}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_f4f67dce}" Text="{Binding SelectedObject.CarsNumber}" Placeholder="?">
           <TextBlock.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="Filter by number of cars" Command="{Binding FilterCommand}" CommandParameter="cars" />
+              <MenuItem Header="{x:Static g:AppStrings.Xaml_56e93634}" Command="{Binding FilterCommand}" CommandParameter="cars" />
             </ContextMenu>
           </TextBlock.ContextMenu>
         </mui:PlaceholderTextBlock>
 
-        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Time:" Text="{Binding SelectedObject.TimeRange}" Placeholder="?">
+        <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Online_TimeLabel}" Text="{Binding SelectedObject.TimeRange}" Placeholder="?">
           <!--<TextBlock.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="Filter by time" Command="{Binding FilterCommand}" CommandParameter="time" />
+              <MenuItem Header="{x:Static g:AppStrings.Xaml_3a037444}" Command="{Binding FilterCommand}" CommandParameter="time" />
             </ContextMenu>
           </TextBlock.ContextMenu>-->
         </mui:PlaceholderTextBlock>
@@ -241,8 +241,8 @@
               <StackPanel>
                 <TextBlock Style="{StaticResource Label}" Foreground="{DynamicResource Error}" Text="{x:Static t:ToolsStrings.Common_Warning}" />
                 <TextBlock TextWrapping="Wrap" Margin="0 4 0 0"
-                    Text="This replay was saved automatically and it will be overwritten soon. Move it from “Autosave” category to keep it." />
-                <Button Command="{Binding KeepReplayCommand}" Content="Keep replay" Visibility="{Binding KeepReplayCommand}" Margin="0 8 0 0" />
+                    Text="{x:Static g:AppStrings.Xaml_a3d21172}" />
+                <Button Command="{Binding KeepReplayCommand}" Content="{x:Static g:AppStrings.RaceResult_SaveReplay}" Visibility="{Binding KeepReplayCommand}" Margin="0 8 0 0" />
               </StackPanel>
             </mui:BooleanSwitch.True>
           </mui:BooleanSwitch>
@@ -251,9 +251,9 @@
 
       <c:MessageBlock Visibility="{Binding SelectedObject.AllowToOverrideTime, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0 20 0 0">
         <DockPanel>
-          <TextBlock Style="{StaticResource Label}" Text="Set playback time manually" Margin="0 0 0 4" DockPanel.Dock="Top" />
+          <TextBlock Style="{StaticResource Label}" Text="{x:Static g:AppStrings.Xaml_8c5c4afb}" Margin="0 0 0 4" DockPanel.Dock="Top" />
           <TextBlock Margin="0 0 0 4" DockPanel.Dock="Top"
-              Text="Because of night mode being in development and all that, if you want to run a replay of a night race saved without extended information, you would need to remind CM and AC what time it took place in." />
+              Text="{x:Static g:AppStrings.Xaml_c6a30682}" />
           <mui:ValueLabel Value="{Binding DisplayTime}" mui:BetterTextBox.Mode="Time" Margin="0 0 20 0" Content="{x:Static g:AppStrings.Drive_Time}" />
           <Slider Value="{Binding TimeSliderMapper.MappedValue}" Margin="0 0 0 4" TickFrequency="3600" TickPlacement="BottomRight" IsSnapToTickEnabled="False"
               Minimum="0" Maximum="{Binding TimeSliderMapper.Size}" SmallChange="900" LargeChange="1800" />

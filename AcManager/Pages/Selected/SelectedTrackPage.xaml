@@ -19,7 +19,7 @@
             </mui:ModernProgressRing.RenderTransform>
           </mui:ModernProgressRing>
         </Canvas>
-        <TextBlock Text="Applying changes…" Style="{StaticResource Label}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_9f7cdd77}" Style="{StaticResource Label}" />
       </DockPanel>
     </ResourceDictionary>
   </UserControl.Resources>
@@ -37,7 +37,7 @@
       </ToolBar>
       <ToolBar Band="0" BandIndex="0"
           Visibility="{Binding SelectedTrackConfiguration.AiLaneCandidateExists, ConverterParameter={StaticResource BooleanToVisibilityConverter}}">
-        <Button Content="Apply AI lane" ToolTip="New candidates to AI lanes found, apply? Current lanes, if any, will be moved to the Recycle Bin"
+        <Button Content="{x:Static g:AppStrings.Xaml_e14dd305}" ToolTip="{x:Static g:AppStrings.Xaml_3eaea803}"
             Command="{Binding SelectedTrackConfiguration.ApplyAiLaneCandidatesCommand}" />
         <Separator />
         <Button Content="{x:Static g:AppStrings.Toolbar_CarSkins}" Command="{Binding ManageSkinsCommand}"
@@ -66,16 +66,16 @@
               ToolTip="{x:Static g:AppStrings.Toolbar_UpdatePreviewWithoutShooting_Tooltip}" InputGestureText="Ctrl+Alt+P"
               Command="{Binding UpdatePreviewDirectCommand}" />
         </mui:ButtonWithComboBox>
-        <mui:ButtonWithComboBox Content="Update outline" Command="{Binding OutlineSettingsCommand}"
-            ButtonToolTip="Re-create outline.png in Kunos style from map.png (Ctrl+U)">
+        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_8730af2a}" Command="{Binding OutlineSettingsCommand}"
+            ButtonToolTip="{x:Static g:AppStrings.Xaml_b5ffee15}">
           <MenuItem Header="{x:Static c:ControlsStrings.Common_Options}" InputGestureText="Ctrl+Shift+U" Command="{Binding OutlineSettingsCommand}" />
         </mui:ButtonWithComboBox>
         <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_UpdateMap}" Command="{Binding UpdateMapCommand}"
-            ButtonToolTip="Re-create map.png in Kunos style from fast_lane.ai" CommandParameter="True">
-          <MenuItem Header="Update map from surfaces" ToolTip="Re-create map.png using surfaces instead" Command="{Binding UpdateMapCommand}"
+            ButtonToolTip="{x:Static g:AppStrings.Xaml_9e2c2a54}" CommandParameter="True">
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_506a15ad}" ToolTip="{x:Static g:AppStrings.Xaml_30b0673f}" Command="{Binding UpdateMapCommand}"
               CommandParameter="False" />
         </mui:ButtonWithComboBox>
-        <!--<Button Content="Bake shaders" Command="{Binding BakeShadersCommand}" />-->
+        <!--<Button Content="{x:Static g:AppStrings.Xaml_560bd671}" Command="{Binding BakeShadersCommand}" />-->
       </ToolBar>
     </c:AcObjectBase.ToolBars>
 
@@ -117,7 +117,7 @@
         <mui:Cell Height="200" Width="355" VerticalAlignment="Center" Margin="20 0 0 0" Background="Transparent">
           <mui:Cell.ContextMenu>
             <ContextMenu>
-              <MenuItem Header="Update outline" Command="{Binding OutlineSettingsCommand}" CommandParameter="{Binding SelectedTrackConfiguration.LayoutId}"
+              <MenuItem Header="{x:Static g:AppStrings.Xaml_8730af2a}" Command="{Binding OutlineSettingsCommand}" CommandParameter="{Binding SelectedTrackConfiguration.LayoutId}"
                   InputGestureText="Ctrl+U" />
             </ContextMenu>
           </mui:Cell.ContextMenu>
@@ -188,7 +188,7 @@
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
                     <MenuItem Header="{x:Static g:AppStrings.Filter_ByAuthor}" Command="{Binding Path=FilterCommand}" CommandParameter="author" />
-                    <MenuItem Header="Filter by origin" Command="{Binding Path=FilterCommand}" CommandParameter="origin" />
+                    <MenuItem Header="{x:Static g:AppStrings.Selected_FilterByOrigin}" Command="{Binding Path=FilterCommand}" CommandParameter="origin" />
                   </ContextMenu>
                 </FrameworkElement.ContextMenu>
                 <mui:BbCodeBlock Text="{Binding SelectedTrackConfiguration.VersionInfoDisplay}" Placeholder="?" MouseUp="OnVersionInfoBlockClick"
@@ -199,17 +199,17 @@
 
             <c:PropertiesGrid Columns="1" LabelPadding="0 1 0 0">
               <!-- Length -->
-              <Border c:PropertiesGrid.Label="Length:" mui:ContextMenuAdvancement.PropagateToChildren="True">
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_47460bf7}" mui:ContextMenuAdvancement.PropagateToChildren="True">
                 <FrameworkElement.ToolTip>
                   <ToolTip Content="{x:Static g:AppStrings.TrackSpecs_Length_FormatTooltip}"
                       ContentStringFormat="{x:Static g:AppStrings.TrackSpecs_Length_Tooltip}" />
                 </FrameworkElement.ToolTip>
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
-                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsLengthValue}" HeaderStringFormat="Parsed value: {0} m" />
+                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsLengthValue}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_cc975c37}" />
                     <Separator />
                     <MenuItem Command="{Binding RecalculateLengthCommand}" Header="{x:Static g:AppStrings.CarSpecs_Recalculate}">
-                      <MenuItem.ToolTip>Recalculate track’s length from fast_lane.ai</MenuItem.ToolTip>
+                      <MenuItem.ToolTip><x:Static Member="g:AppStrings.Xaml_8d4f9719" /></MenuItem.ToolTip>
                     </MenuItem>
                     <Separator />
                     <MenuItem Command="{Binding FixFormatCommand}" CommandParameter="power" Header="{x:Static g:AppStrings.CarSpecs_FixFormat}" />
@@ -223,7 +223,7 @@
               </Border>
 
               <!-- Width -->
-              <Border c:PropertiesGrid.Label="Width:" mui:ContextMenuAdvancement.PropagateToChildren="True">
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_bff1e21a}" mui:ContextMenuAdvancement.PropagateToChildren="True">
                 <FrameworkElement.ToolTip>
                   <ToolTip Content="{x:Static g:AppStrings.TrackSpecs_Width_FormatTooltip}"
                       ContentStringFormat="{x:Static g:AppStrings.TrackSpecs_Width_Tooltip}" />
@@ -231,7 +231,7 @@
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
                     <MenuItem Command="{Binding RecalculateWidthCommand}" Header="{x:Static g:AppStrings.CarSpecs_Recalculate}">
-                      <MenuItem.ToolTip>Recalculate track’s width from fast_lane.ai</MenuItem.ToolTip>
+                      <MenuItem.ToolTip><x:Static Member="g:AppStrings.Xaml_f1025b3f" /></MenuItem.ToolTip>
                     </MenuItem>
                     <Separator />
                     <MenuItem Command="{Binding FixFormatCommand}" CommandParameter="torque" Header="{x:Static g:AppStrings.CarSpecs_FixFormat}" />
@@ -245,14 +245,14 @@
               </Border>
 
               <!-- Pits -->
-              <Border c:PropertiesGrid.Label="Pits:" mui:ContextMenuAdvancement.PropagateToChildren="True">
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_ed9ebd2b}" mui:ContextMenuAdvancement.PropagateToChildren="True">
                 <FrameworkElement.ToolTip>
                   <ToolTip Content="{x:Static g:AppStrings.TrackSpecs_Pitboxes_FormatTooltip}"
                       ContentStringFormat="{x:Static g:AppStrings.TrackSpecs_Pitboxes_Tooltip}" />
                 </FrameworkElement.ToolTip>
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
-                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsPitboxesValue}" HeaderStringFormat="Parsed value: {0} m" />
+                    <MenuItem StaysOpenOnClick="True" Header="{Binding SelectedTrackConfiguration.SpecsPitboxesValue}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_cc975c37}" />
                     <Separator />
                     <MenuItem Command="{Binding RecalculatePitboxesCommand}" Header="{x:Static g:AppStrings.CarSpecs_Recalculate}" />
                     <Separator />
@@ -267,51 +267,51 @@
               </Border>
 
               <!-- Layout priority -->
-              <Border c:PropertiesGrid.Label="Layout priority:"
+              <Border c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_a44e592a}"
                   Visibility="{Binding SelectedObject.MultiLayoutMode, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <mui:BetterTextBox Text="{Binding SelectedTrackConfiguration.LayoutPriority}" Style="{StaticResource Borderless}" Mode="Integer"
-                    Placeholder="Affects order in which layouts are arranged (positive for first, negative for last)" />
+                    Placeholder="{x:Static g:AppStrings.Xaml_ba3c477a}" />
               </Border>
             </c:PropertiesGrid>
 
             <!-- Description -->
             <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedTrackConfiguration.Description}" AcceptsReturn="True" TextWrapping="Wrap"
-                Placeholder="None" />
+                Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
           </mui:SpacingStackPanel>
 
           <StackPanel>
             <c:PropertiesGrid Columns="1" LabelPadding="0 1 0 0">
-              <c:NotesBlock c:PropertiesGrid.Label="Notes:" AcObject="{Binding SelectedObject}">
+              <c:NotesBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Code_9c3befe7}" AcObject="{Binding SelectedObject}">
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
-                    <MenuItem Header="Filter by having notes" Command="{Binding Path=FilterCommand}" CommandParameter="notes" />
+                    <MenuItem Header="{x:Static g:AppStrings.Selected_FilterByHavingNotes}" Command="{Binding Path=FilterCommand}" CommandParameter="notes" />
                     <Separator />
-                    <MenuItem Header="Clear notes" Command="{Binding Path=ClearNotesCommand}" />
+                    <MenuItem Header="{x:Static g:AppStrings.Selected_ClearNotes}" Command="{Binding Path=ClearNotesCommand}" />
                   </ContextMenu>
                 </FrameworkElement.ContextMenu>
               </c:NotesBlock>
 
-              <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Total driven:" Placeholder="…"
+              <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_338823e7}" Placeholder="…"
                   Text="{Binding SelectedTrackConfiguration.TotalDrivenDistance, Converter={StaticResource MultiplyConverter}, ConverterParameter=1e-3, StringFormat='{}{0:F1} km'}">
                 <FrameworkElement.ContextMenu>
                   <ContextMenu>
-                    <MenuItem Header="Filter by similar driven distance" Command="{Binding Path=FilterCommand}" CommandParameter="driven" />
+                    <MenuItem Header="{x:Static g:AppStrings.Selected_FilterBySimilarDrivenDistance}" Command="{Binding Path=FilterCommand}" CommandParameter="driven" />
                     <Separator />
-                    <MenuItem Header="Clear stats from this track" Command="{Binding Path=ClearStatsCommand}" />
-                    <MenuItem Header="Clear stats from this track (all layouts)" Command="{Binding Path=ClearStatsAllCommand}"
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_fdc4a369}" Command="{Binding Path=ClearStatsCommand}" />
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_3a610215}" Command="{Binding Path=ClearStatsAllCommand}"
                         Visibility="{Binding SelectedObject.MultiLayoutMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
                   </ContextMenu>
                 </FrameworkElement.ContextMenu>
               </mui:PlaceholderTextBlock>
             </c:PropertiesGrid>
 
-            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Last used:" Placeholder="…"
+            <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_0f2cd127}" Placeholder="…"
                 Text="{Binding SelectedTrackConfiguration.LastUsedAt, StringFormat='{}{0:dd/MM/yyyy hh:mm tt}'}"
                 Visibility="{Binding SelectedTrackConfiguration.LastUsedSet, Converter={StaticResource BooleanToVisibilityConverter}}">
               <FrameworkElement.ContextMenu>
                 <ContextMenu>
-                  <MenuItem Header="Clear stats from this track" Command="{Binding Path=ClearStatsCommand}" />
-                  <MenuItem Header="Clear stats from this track (all layouts)" Command="{Binding Path=ClearStatsAllCommand}"
+                  <MenuItem Header="{x:Static g:AppStrings.Xaml_fdc4a369}" Command="{Binding Path=ClearStatsCommand}" />
+                  <MenuItem Header="{x:Static g:AppStrings.Xaml_3a610215}" Command="{Binding Path=ClearStatsAllCommand}"
                       Visibility="{Binding SelectedObject.MultiLayoutMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </ContextMenu>
               </FrameworkElement.ContextMenu>
@@ -324,15 +324,15 @@
             <DockPanel DockPanel.Dock="Top" Margin="0 0 0 8">
               <mui:BooleanLazySwitch DockPanel.Dock="Right" Value="{Binding SelectedObject.ApplyingSkins}" TrueResourceKey="ProgressAnimation" Height="20"
                   Margin="4 0 0 0" />
-              <TextBlock Text="Skins:" Style="{StaticResource Label}" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_3b081a28}" Style="{StaticResource Label}" />
             </DockPanel>
 
             <mui:Switch Value="{Binding SelectedObject.EnabledOnlySkins.Count}">
-              <TextBlock mui:Switch.When="0" Text="None" FontStyle="Italic" />
+              <TextBlock mui:Switch.When="0" Text="{x:Static g:AppStrings.Xaml_6eef6648}" FontStyle="Italic" />
               <DockPanel>
                 <mui:SpacingUniformGrid DockPanel.Dock="Bottom" Rows="1" HorizontalSpacing="4" Margin="0 0 1 0">
-                  <Button Content="Manage" Command="{Binding ManageSkinsCommand}" />
-                  <Button Content="View result" Command="{Binding ViewSkinsResultCommand}" />
+                  <Button Content="{x:Static g:AppStrings.Common_Manage}" Command="{Binding ManageSkinsCommand}" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_a4a3e204}" Command="{Binding ViewSkinsResultCommand}" />
                 </mui:SpacingUniformGrid>
                 <ItemsControl ItemsSource="{Binding SelectedObject.EnabledOnlySkins}" Style="{StaticResource VirtualizingItemsControl}">
                   <ItemsControl.ItemTemplate>

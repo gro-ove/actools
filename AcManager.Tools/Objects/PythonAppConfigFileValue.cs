@@ -94,9 +94,9 @@ namespace AcManager.Tools.Objects {
                     }
                 }
             } catch (ArgumentException ex) {
-                NonfatalError.Notify("Can’t select file", ex);
+                NonfatalError.Notify(ToolsStrings.Code_6043c82e, ex);
             } catch (Exception ex) {
-                NonfatalError.Notify("Can’t change value", ex);
+                NonfatalError.Notify(ToolsStrings.Code_811669b1, ex);
             }
 
             string FinalizeFilename(string value) {

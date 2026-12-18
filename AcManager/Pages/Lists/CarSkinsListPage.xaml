@@ -4,7 +4,7 @@
     xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     mc:Ignorable="d" Loaded="OnLoaded" Unloaded="OnUnloaded" Margin="{StaticResource ContentMargin}"
     d:DataContext="{d:DesignInstance li:CarSkinsListPage+ViewModel}" ItemsSource="{Binding MainList}"
-    SaveScrollKey="{Binding SelectedCar.Id, StringFormat='{}CarSkinsListPage.Scroll:{0}'}">
+    SaveScrollKey="{Binding SelectedCar.Id, StringFormat='{}CarSkinsListPage.Scroll:{0}'}" xmlns:g="clr-namespace:AcManager">
   <c:AcListPage.Resources>
     <DataTemplate x:Key="Batch.UpdateLivery" DataType="{x:Type li:CarSkinsListPage+BatchAction_UpdateLivery}">
       <DataTemplate.Resources>
@@ -12,15 +12,15 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <!--<DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" />
         </DockPanel>-->
         <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding RandomShape}">
-            <Label Content="Random shape" />
+            <Label Content="{x:Static g:AppStrings.Xaml_fa3d006c}" />
           </CheckBox>
           <!--<CheckBox Style="{StaticResource CheckBox}" IsChecked="{Binding SortTags}">
-            <Label Content="Sort tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_Sort}" />
           </CheckBox>-->
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>
@@ -32,24 +32,24 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <!--<DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" />
         </DockPanel>-->
         <mui:SpacingUniformGrid Columns="2" VerticalSpacing="4" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding CmForFlag}">
-            <Label Content="Add “cm_skin_for.json” to make sure CM will know where to install this skin" />
+            <Label Content="{x:Static g:AppStrings.Xaml_a5560de0}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding CmPaintShopValues}">
-            <Label Content="Keep “cm_skin.json” with Paint Shop values if found" />
+            <Label Content="{x:Static g:AppStrings.Xaml_be940270}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding PackSeparately}">
-            <Label Content="Pack separately" />
+            <Label Content="{x:Static g:AppStrings.Xaml_ed3d9108}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding PackWithSkinIni}">
-            <Label Content="Include “skin.ini” and non-standard referenced textures" />
+            <Label Content="{x:Static g:AppStrings.Xaml_01a71ff3}" />
           </CheckBox>
           <!--<CheckBox IsChecked="{Binding SortTags}">
-            <Label Content="Sort tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_Sort}" />
           </CheckBox>-->
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>
@@ -61,18 +61,18 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Prefix or postfix to add:" Width="120" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2cca6140}" Width="120" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:BetterTextBox Text="{Binding Prefix}" />
         </DockPanel>
         <mui:SpacingUniformGrid Columns="2" VerticalSpacing="4" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding PostfixMode}">
-            <Label Content="Add as postfix" />
+            <Label Content="{x:Static g:AppStrings.Xaml_8e6eeade}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SkipExisting}">
-            <Label Content="Skip if already added" />
+            <Label Content="{x:Static g:AppStrings.Xaml_def6c540}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding KeepSpace}">
-            <Label Content="Make sure there is a space between" />
+            <Label Content="{x:Static g:AppStrings.Xaml_1b408fd1}" />
           </CheckBox>
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>

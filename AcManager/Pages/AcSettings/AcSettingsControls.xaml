@@ -153,16 +153,16 @@
                       <MenuItem.ToolTip>
                         <ToolTip>
                           <mui:BbCodeBlock TextWrapping="WrapWithOverflow" MaxWidth="400"
-                              Text="Content Manager will scan devices in advance to reduce waiting time when devices are needed. It shouldn’t negatively affect the performance." />
+                              Text="{x:Static g:AppStrings.Xaml_c9314df8}" />
                         </ToolTip>
                       </MenuItem.ToolTip>
                     </MenuItem>
-                    <MenuItem Header="For several controllers of the same type, keep the first one" IsCheckable="True"
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_4c240e8c}" IsCheckable="True"
                         IsChecked="{Binding SameControllersKeepFirst, Source={x:Static t:SettingsHolder.Drive}}">
                       <MenuItem.ToolTip>
                         <ToolTip>
                           <mui:BbCodeBlock TextWrapping="WrapWithOverflow" MaxWidth="400"
-                              Text="Some (rare) controllers might be listed twice in devices. Apparently, it’s better to keep the last one, but if AC doesn’t see them after being set in CM, change this option and reload CM." />
+                              Text="{x:Static g:AppStrings.Xaml_9b28e915}" />
                         </ToolTip>
                       </MenuItem.ToolTip>
                     </MenuItem>

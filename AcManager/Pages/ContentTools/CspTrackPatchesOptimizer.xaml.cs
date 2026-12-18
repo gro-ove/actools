@@ -182,7 +182,7 @@ namespace AcManager.Pages.ContentTools {
                     }
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Failed to check KN5 for a cleanup", e);
+                NonfatalError.NotifyBackground(AppStrings.Code_da8e8743, e);
             }
             return texturesToRemove;
         }
@@ -223,7 +223,7 @@ namespace AcManager.Pages.ContentTools {
                 try {
                     await Task.Run(() => CleanReplacementTextures(Kn5, _texturesToRemove));
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Failed to optimize inserting KN5", e);
+                    NonfatalError.NotifyBackground(AppStrings.Code_f08311f5, e);
                 }
                 Optimized = true;
             }, () => !_optimized));
@@ -232,7 +232,7 @@ namespace AcManager.Pages.ContentTools {
         private AsyncCommand _optimizeAllCommand;
 
         public AsyncCommand OptimizeAllCommand => _optimizeAllCommand ?? (_optimizeAllCommand = new AsyncCommand(async () => {
-            using (var waiting = new WaitingDialog("Optimizing…")) {
+            using (var waiting = new WaitingDialog(AppStrings.Code_bc2ed242)) {
                 var list = Found.ToList();
                 await list.Select((x, i) => {
                     waiting.Report(new AsyncProgressEntry(Path.GetFileName(x.Kn5), i, list.Count));

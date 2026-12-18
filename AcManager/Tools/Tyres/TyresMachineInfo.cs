@@ -39,7 +39,7 @@ namespace AcManager.Tools.Tyres {
 
             IEnumerable<TyresMachineInfo> GetList() {
                 return FilesStorage.Instance.GetContentFiles(ContentCategory.NeuralTyresMachines)
-                                   .TryToSelect(CreateTyresMachineInfo, e => NonfatalError.NotifyBackground("Failed to load tyres machine", e))
+                                   .TryToSelect(CreateTyresMachineInfo, e => NonfatalError.NotifyBackground(AppStrings.Code_78cc69d8, e))
                                    .ToList();
             }
         }

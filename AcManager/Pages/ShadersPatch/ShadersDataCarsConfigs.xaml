@@ -1,7 +1,7 @@
-<UserControl x:Class="AcManager.Pages.ShadersPatch.ShadersDataCarsConfigs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<UserControl x:Class="AcManager.Pages.ShadersPatch.ShadersDataCarsConfigs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:t="http://acstuff.club/app/tools"
-    mc:Ignorable="d">
+    mc:Ignorable="d" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <mui:SharedResourceDictionary Source="ShadersDataLists.xaml" />
   </UserControl.Resources>
@@ -9,14 +9,14 @@
     <DataGrid ItemsSource="{Binding View}" Style="{StaticResource DataGrid.Lite}" IsReadOnly="True" RowStyle="{StaticResource CarsConfigsRowStyle}"
         RowDetailsVisibilityMode="Visible" RowDetailsTemplate="{StaticResource NotesDetails}">
       <DataGrid.Columns>
-        <DataGridTemplateColumn Width="3*" Header="For" SortDirection="Ascending" SortMemberPath="DisplayName"
+        <DataGridTemplateColumn Width="3*" Header="{x:Static g:AppStrings.Xaml_f7880600}" SortDirection="Ascending" SortMemberPath="DisplayName"
             CellTemplate="{StaticResource CarColumnTemplate}" />
-        <DataGridTemplateColumn Width="80" Header="Size" SortMemberPath="Size" CellTemplate="{StaticResource SizeColumnTemplate}" />
-        <DataGridTemplateColumn MinWidth="160" Width="2*" Header="Author" SortMemberPath="Author" CellTemplate="{StaticResource AuthorColumnTemplate}" />
-        <DataGridTemplateColumn Width="80" Header="Tyres" SortMemberPath="HasTyresTextures">
+        <DataGridTemplateColumn Width="80" Header="{x:Static g:AppStrings.ContentTools_FilesCompressor_Original}" SortMemberPath="Size" CellTemplate="{StaticResource SizeColumnTemplate}" />
+        <DataGridTemplateColumn MinWidth="160" Width="2*" Header="{x:Static g:AppStrings.Xaml_5fda23d6}" SortMemberPath="Author" CellTemplate="{StaticResource AuthorColumnTemplate}" />
+        <DataGridTemplateColumn Width="80" Header="{x:Static g:AppStrings.AcSettings_Audio_Tyres}" SortMemberPath="HasTyresTextures">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate DataType="{x:Type t:PatchCarDataEntry}">
-              <TextBlock x:Name="PART_Text" Text="No" Foreground="{DynamicResource WindowTextReadOnly}" />
+              <TextBlock x:Name="PART_Text" Text="{x:Static g:AppStrings.Xaml_816c52fd}" Foreground="{DynamicResource WindowTextReadOnly}" />
               <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding HasTyresTextures, Mode=OneTime}" Value="True">
                   <Setter TargetName="PART_Text" Property="Text" Value="Yes" />
@@ -26,10 +26,10 @@
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>
         </DataGridTemplateColumn>
-        <DataGridTemplateColumn Width="80" Header="Signals" SortMemberPath="HasTurnSignals">
+        <DataGridTemplateColumn Width="80" Header="{x:Static g:AppStrings.Xaml_2346a18e}" SortMemberPath="HasTurnSignals">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate DataType="{x:Type t:PatchCarDataEntry}">
-              <TextBlock x:Name="PART_Text" Text="No" Foreground="{DynamicResource WindowTextReadOnly}" />
+              <TextBlock x:Name="PART_Text" Text="{x:Static g:AppStrings.Xaml_816c52fd}" Foreground="{DynamicResource WindowTextReadOnly}" />
               <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding HasTurnSignals, Mode=OneTime}" Value="True">
                   <Setter TargetName="PART_Text" Property="Text" Value="Yes" />

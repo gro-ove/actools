@@ -23,7 +23,7 @@
 
       <StackPanel set:Search.Category="{x:Static g:AppStrings.Settings_Sharing}" Style="{StaticResource SettingsPanel}" Margin="0 0 20 0">
         <CheckBox IsChecked="{Binding Sharing.ShowSharedDialog}">
-          <Label Content="Show message with a link after sharing" />
+          <Label Content="{x:Static g:AppStrings.Xaml_c43edeec}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Sharing.CopyLinkToClipboard}">

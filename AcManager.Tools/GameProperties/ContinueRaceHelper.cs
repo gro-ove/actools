@@ -57,7 +57,7 @@ namespace AcManager.Tools.GameProperties {
                 try {
                     DisposeHelper.Dispose(ref _keyboard);
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t remove events hook", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_a97e5655, e);
                 }
             }
         }

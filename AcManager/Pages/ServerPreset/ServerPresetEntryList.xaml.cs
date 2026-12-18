@@ -107,7 +107,7 @@ namespace AcManager.Pages.ServerPreset {
         private void OnItemsControlDrop(object sender, DragEventArgs e) {
             if (e.Data.GetData(ServerPresetDriverEntry.DraggableFormat) is ServerPresetDriverEntry entry) {
                 if (string.IsNullOrWhiteSpace(entry.DriverName) || string.IsNullOrWhiteSpace(entry.Guid)) {
-                    NonfatalError.Notify("Can’t save driver entry", "GUID and driver’s name are required.");
+                    NonfatalError.Notify(AppStrings.Code_e3801848, AppStrings.Code_dd9cd724);
                 } else {
                     ServerPresetsManager.Instance.StoreDriverEntry(entry);
                 }

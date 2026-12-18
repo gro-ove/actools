@@ -257,7 +257,7 @@ namespace AcManager.Pages.Drive {
                         time = PatchHelper.ClampTime(t.TimeOfDay.TotalSeconds.RoundToInt());
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t launch the race", e);
+                    NonfatalError.Notify(AppStrings.Code_36482abe, e);
                 }
             }));
 
@@ -299,7 +299,7 @@ namespace AcManager.Pages.Drive {
                         }
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t create race grid", e);
+                    NonfatalError.Notify(AppStrings.Code_26f25c1d, e);
                 }
             }));
 

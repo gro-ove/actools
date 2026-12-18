@@ -60,9 +60,9 @@ namespace AcManager.Tools.Profile {
             try {
                 _server.RunAsync();
             } catch (HttpListenerException e) when (e.ToString().Contains("0x80004005")) {
-                NonfatalError.NotifyBackground("Can’t start web server",
-                        $"Don’t forget to allow port’s usage with something like “netsh http add urlacl url=\"http://+:{port}/\" user=everyone”.", e, new[] {
-                            new NonfatalErrorSolution($"Use “netsh” to allow usage of port {port}", async token => {
+                NonfatalError.NotifyBackground(ToolsStrings.Code_7df0f9c0,
+                        string.Format(ToolsStrings.Code_5902d5a1, port), e, new[] {
+                            new NonfatalErrorSolution(string.Format(ToolsStrings.Code_7dbd46b7, port), async token => {
                                 try {
                                     var command = $"netsh http add urlacl url=\"http://+:{port}/\" user=everyone";
                                     var proc = ProcessExtension.Start("cmd", new[] {

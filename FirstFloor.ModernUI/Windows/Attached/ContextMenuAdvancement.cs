@@ -48,7 +48,7 @@ namespace FirstFloor.ModernUI.Windows.Attached {
 
                 if ((Mouse.DirectlyOver as Run)?.Parent is Hyperlink hyperlink && (hyperlink.Tag?.ToString()).IsWebUrl()) {
                     menu.Items.Insert(0, new MenuItem {
-                        Header = "Copy link",
+                        Header = UiStrings.Code_2f84eea5,
                         Command = new DelegateCommand(() => ClipboardHelper.SetText(hyperlink.Tag?.ToString())),
                         Tag = @"copylink"
                     });

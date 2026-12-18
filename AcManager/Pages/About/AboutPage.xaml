@@ -41,59 +41,37 @@
           </TextBox>
         </StackPanel>
 
-        <TextBlock x:Name="ThankYouHeader" Style="{StaticResource Heading2}" Text="First of all, thank you for your support!" Foreground="{DynamicResource Go}" />
+        <TextBlock x:Name="ThankYouHeader" Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.Xaml_546d8dc1}" Foreground="{DynamicResource Go}" />
         <mui:BbCodeBlock x:Name="ThankYouText" Margin="0 8 0 40" FontSize="{DynamicResource SmallFontSize}"
-            Text="If you want to support development of Content Manager and [url=&quot;https://acstuff.club/f/t/mods&quot;]other projects[/url] more, here is [url=&quot;https://www.patreon.com/x4fab&quot;]a Patreon link[/url]." />
+            Text="{x:Static g:AppStrings.Xaml_65e40590}" />
 
         <TextBlock Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.About_ContactUsHeader}" />
         <mui:BbCodeBlock Margin="0 8 0 40" FontSize="{DynamicResource SmallFontSize}" Text="{x:Static g:AppStrings.About_ContactInformation}" />
 
-        <TextBlock Style="{StaticResource Heading2}" Text="Thanks to:" />
+        <TextBlock Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.Xaml_75c5ce1c}" />
 
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Contributions:" Margin="0 12 0 0" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_dfeb0bbe}" Margin="0 12 0 0" />
         <mui:SelectableBbCodeBlock Margin="-4 4 0 12" FontSize="{DynamicResource SmallFontSize}"
-            Text="[url=&quot;https://github.com/chrisraff&quot;]chrisraff[/url],
-[url=&quot;https://github.com/Conor94&quot;]Conor94[/url],
-[url=&quot;https://github.com/isaac-weisberg&quot;]isaac-weisberg[/url],
-[url=&quot;https://github.com/Marco01ok&quot;]Marco01ok[/url],
-[url=&quot;https://github.com/MrXANA91&quot;]MrXANA91[/url],
-[url=&quot;https://github.com/Ultrawipf&quot;]Ultrawipf[/url]." />
+            Text="{x:Static g:AppStrings.Xaml_f0cf040c}" />
         
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Translation:" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_95dda371}" />
         <mui:SelectableBbCodeBlock Margin="-4 4 0 12" FontSize="{DynamicResource SmallFontSize}"
-            Text="AJ, Alex, Alex Kim, Alessandro Branchi, Alexandr (alexandrvob), andrewz, Artyom Korychev (corych), Byoung Chul Kim, Chris33, Christian Rask, Epistolarius, Gerard Rex, Fetzcat, Haluk, kevin, Krom &amp; Joshker, J D, jimke, Jinho Kim, Joojo19, mayto, Mumaransa, Roberto Geminiani, Roberto Zagallo, shadow118, Shijie Zhang (St3fan), Stanislav Minakov, Tesla Hunt, Tuomas, Vanildo Junior, Xeins, Zhiyu Zhong." />
+            Text="{x:Static g:AppStrings.Xaml_0361d614}" />
 
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Ideas, reports and testing:" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_31111cc6}" />
         <mui:SelectableBbCodeBlock Margin="-4 4 0 12" FontSize="{DynamicResource SmallFontSize}"
-            Text="Anton Malishev, cq.mysk, dr8008, /u/FolkSong, leBluem, lianju, MadMat, Marco Mollace, MicaLovesKPOP, Peter Boese, Scott Shaw, Topuz, Tsuka, visionaryBlender, Zkirtaem." />
+            Text="{x:Static g:AppStrings.Xaml_31fef838}" />
 
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Screenshots for Discord integration:" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_de3d320a}" />
         <mui:SelectableBbCodeBlock Margin="-4 4 0 12" FontSize="{DynamicResource SmallFontSize}" Text="/u/CipherO32." />
 
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Ideas for animations:" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_53cd10ee}" />
         <mui:SelectableBbCodeBlock Margin="-4 4 0 12" FontSize="{DynamicResource SmallFontSize}"
-            Text="[url=&quot;https://twitter.com/beesandbombs&quot;]Bees &amp; Bombs (/u/davebees)[/url],
-[url=&quot;https://www.reddit.com/user/blueconcepts&quot;]/u/blueconcepts[/url],
-[url=&quot;https://www.reddit.com/user/FastAsUcan&quot;]/u/FastAsUcan[/url],
-[url=&quot;https://codepen.io/Akiletour/&quot;]Pascal Gault[/url],
-[url=&quot;https://dribbble.com/PellyBenassi&quot;]Pelly Benassi[/url],
-[url=&quot;https://twitter.com/tobiasahlin&quot;]tobiasahlin[/url],
-[url=&quot;https://codepen.io/tomhazledine/&quot;]Tom Hazledine[/url]." />
+            Text="{x:Static g:AppStrings.Xaml_2ce0b70e}" />
 
-        <TextBlock Style="{StaticResource Label.Padding}" Text="Services used:" />
+        <TextBlock Style="{StaticResource Label.Padding}" Text="{x:Static g:AppStrings.Xaml_46814da0}" />
         <mui:SelectableBbCodeBlock Margin="-4 4 0 12" FontSize="{DynamicResource SmallFontSize}"
-            Text="[url=&quot;https://www.dropbox.com&quot;]Dropbox[/url],
-[url=&quot;https://www.google.com/drive/&quot;]Google Drive[/url],
-[url=&quot;https://maps.google.com/&quot;]Google Maps[/url],
-[url=&quot;https://icons8.com/&quot;]Icons8[/url],
-[url=&quot;http://ipinfo.io/&quot;]ipinfo[/url],
-[url=&quot;https://mega.nz/&quot;]Mega[/url],
-[url=&quot;https://onedrive.live.com/&quot;]Microsoft OneDrive[/url],
-[url=&quot;http://www.radiators-champ.com/RSRLiveTiming/index.php&quot;]RSR[/url],
-[url=&quot;http://store.steampowered.com/&quot;]Steam[/url],
-[url=&quot;https://openweathermap.org/&quot;]OpenWeatherMap[/url],
-[url=&quot;https://www.yahoo.com/&quot;]Yahoo[/url],
-[url=&quot;https://disk.yandex.ru&quot;]Yandex.Disk[/url]." />
+            Text="{x:Static g:AppStrings.Xaml_1cb3910b}" />
       </StackPanel>
     </ScrollViewer>
 

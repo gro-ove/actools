@@ -48,7 +48,7 @@ namespace AcManager.Tools.Helpers {
                     try {
                         _dataArchive = ZipFile.OpenRead(archive);
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t read Paint Shop resouces", e);
+                        NonfatalError.Notify(ToolsStrings.Code_690794c8, e);
                     }
                 }
             }

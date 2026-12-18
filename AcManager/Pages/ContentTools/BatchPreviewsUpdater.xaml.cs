@@ -359,7 +359,7 @@ namespace AcManager.Pages.ContentTools {
             if (TotalSelected == 0) return;
 
             if (_showMessage && ModernDialog.ShowMessage(
-                    "To save time and memory, new previews will be applied immediately. Current ones, if exist, will be moved to the Recycle Bin. Continue?",
+                    AppStrings.Code_f90061b4,
                     ToolsStrings.Common_Warning, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                 return;
             }
@@ -408,7 +408,7 @@ namespace AcManager.Pages.ContentTools {
 
         private async Task SelectDifferent(string presetFilename = null) {
             if (!SettingsHolder.CustomShowroom.CustomShowroomPreviews) return;
-            using (var waiting = WaitingDialog.Create("Scanning…")) {
+            using (var waiting = WaitingDialog.Create(AppStrings.Code_36c4a06f)) {
                 var list = Entries.ToList();
                 var cancellation = waiting.CancellationToken;
 

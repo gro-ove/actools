@@ -975,7 +975,7 @@ namespace AcManager.Tools.Objects {
                     ChangedData = false;
                     _lastSavedData = DateTime.Now;
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t save data", e);
+                    NonfatalError.Notify(ToolsStrings.Code_46c37da0, e);
                 }
             }
 
@@ -985,7 +985,7 @@ namespace AcManager.Tools.Objects {
                     ChangedExtended = false;
                     _lastSavedExtended = DateTime.Now;
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t save extra data", e);
+                    NonfatalError.Notify(ToolsStrings.Code_f4129167, e);
                 }
             }
 

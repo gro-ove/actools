@@ -48,8 +48,8 @@ namespace AcManager.Tools {
                     case UpdatePreviewMode.Options:
                         return CmPreviewsFormWrapper.Run(list, presetFilename);
                     case UpdatePreviewMode.StartManual:
-                        NonfatalError.Notify("Can’t update previews in Manual Mode with Custom Showroom",
-                                "Why would you need it anyway? Just open Custom Previews settings, locate camera the way you want and update one or all previews.");
+                        NonfatalError.Notify(AppStrings.Code_cab1840d,
+                                AppStrings.Code_fd15765e);
                         return Task.FromResult<IReadOnlyList<UpdatePreviewError>>(null);
                     default:
                         return CmPreviewsTools.UpdatePreviewAsync(list, presetFilename);

@@ -19,31 +19,31 @@
     <mui:BbCodeBlock Height="15" FontSize="11" FontStyle="Normal" FontFamily="{StaticResource CondensedFont}" />
   </Border>
 
-  <Border x:Key="MinoratingIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="Minorating server" x:Shared="False">
+  <Border x:Key="MinoratingIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="{x:Static c:ControlsStrings.Xaml_c81deede}" x:Shared="False">
     <Path Data="{StaticResource MinoratingIconData}" Fill="#FF0000" Width="21" Height="10" Stretch="Uniform" />
   </Border>
 
-  <Border x:Key="ThirdPartyIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="Custom lobby" x:Shared="False">
+  <Border x:Key="ThirdPartyIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="{x:Static c:ControlsStrings.Xaml_9a10fcfb}" x:Shared="False">
     <Path Data="{StaticResource ListGearIconData}" Fill="#FFFF00" Width="21" Height="10" Stretch="Uniform" />
   </Border>
 
-  <Border x:Key="LanIcon" Padding="4 3 4 0" Background="{DynamicResource ButtonBackground}" ToolTip="Server from LAN" x:Shared="False">
+  <Border x:Key="LanIcon" Padding="4 3 4 0" Background="{DynamicResource ButtonBackground}" ToolTip="{x:Static c:ControlsStrings.Xaml_c5402b58}" x:Shared="False">
     <TextBlock Foreground="#00FFFF" Height="15" Text="LAN" FontSize="11" FontStyle="Normal" FontFamily="{StaticResource CondensedFont}" />
   </Border>
 
-  <Border x:Key="KunosIcon" Padding="4 3 4 0" Background="{DynamicResource ButtonBackground}" ToolTip="Server from Kunos list" x:Shared="False">
+  <Border x:Key="KunosIcon" Padding="4 3 4 0" Background="{DynamicResource ButtonBackground}" ToolTip="{x:Static c:ControlsStrings.Xaml_c405b653}" x:Shared="False">
     <TextBlock Foreground="#FF7700" Height="15" Text="Kunos" FontSize="11" FontStyle="Normal" FontFamily="{StaticResource CondensedFont}" />
   </Border>
 
-  <Border x:Key="FavouriteIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="Favourite server" x:Shared="False">
+  <Border x:Key="FavouriteIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="{x:Static c:ControlsStrings.Xaml_4d9c9d36}" x:Shared="False">
     <Path Data="{StaticResource BookmarkIconData}" Fill="{DynamicResource FavouriteBrush}" Width="10" Height="10" Stretch="Uniform" />
   </Border>
 
-  <Border x:Key="HiddenIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="Hidden server" x:Shared="False">
+  <Border x:Key="HiddenIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="{x:Static c:ControlsStrings.Xaml_eefe027d}" x:Shared="False">
     <Path Data="{StaticResource HiddenIconData}" Fill="#999999" Width="10" Height="10" Stretch="Uniform" />
   </Border>
 
-  <Border x:Key="RecentIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="Recently used server" x:Shared="False">
+  <Border x:Key="RecentIcon" Padding="4" Background="{DynamicResource ButtonBackground}" ToolTip="{x:Static c:ControlsStrings.Xaml_c76112b5}" x:Shared="False">
     <Path Data="{StaticResource RedoPointIconData}" Fill="#00FF00" Width="10" Height="10" Stretch="Uniform" />
   </Border>
 
@@ -143,7 +143,7 @@
     <DockPanel Width="200">
       <mui:BetterImage Filename="{Binding CarSkin.LiveryImage}" Width="16" Height="16" Margin="4" ClearOnChange="True" />
       <DockPanel DockPanel.Dock="Top">
-        <mui:PlaceholderTextBlock Text="{Binding Name}" Placeholder="Empty slot" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+        <mui:PlaceholderTextBlock Text="{Binding Name}" Placeholder="{x:Static c:ControlsStrings.Xaml_f85306ef}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
         <ItemsControl ItemsSource="{Binding Tags}" Height="16" Margin="4 1 0 -1">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
@@ -167,7 +167,7 @@
   <ToolTip x:Key="ClientsTooltip" d:DataContext="{d:DesignInstance t:ServerEntry}" x:Shared="False"
       Visibility="{Binding CurrentDrivers.Count, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}">
     <mui:Switch Value="{Binding CurrentDrivers.Count, FallbackValue=0}">
-      <TextBlock mui:Switch.When="0" Text="No drivers connected" />
+      <TextBlock mui:Switch.When="0" Text="{x:Static c:ControlsStrings.Xaml_1c6cf456}" />
       <StackPanel Margin="4">
         <TextBlock Text="{x:Static c:ControlsStrings.Online_DriversOnlineLabel}" Style="{StaticResource Label}" />
         <ItemsControl ItemsSource="{Binding CurrentDrivers}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MaxHeight="480" MaxWidth="450"
@@ -231,7 +231,7 @@
       </MenuItem.Header>
     </MenuItem>
     <!-- TODO: rework this -->
-    <MenuItem Header="Add to Recent &amp; Shortcuts" Command="{Binding AddToRecentCommand}" />
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_4e2aa54d}" Command="{Binding AddToRecentCommand}" />
   </ContextMenu>
 
   <!-- Lite version -->

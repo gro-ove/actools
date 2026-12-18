@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:di="clr-namespace:AcManager.Pages.Dialogs" xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d" Title="{Binding Device.DisplayName}"
     d:DataContext="{d:DesignInstance di:ControllerDefinitionsDialog+ViewModel}" MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}"
-    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MinWidth="200" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ContentMargin="0 0 0 -42">
+    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MinWidth="200" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ContentMargin="0 0 0 -42" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <DataTemplate x:Key="RecommendedNameTemplate" DataType="{x:Type di:ControllerDefinitionsDialog+RecommendedName}">
@@ -20,16 +20,16 @@
   </mui:ModernDialog.Resources>
   <mui:ModernDialog.ButtonsRowContent>
     <CheckBox VerticalAlignment="Center" IsChecked="{mui:Stored 'ControllerDefinitionsDialog.ShareNames=False'}" Background="Transparent"
-        ToolTip="Enable this option to help other CM users to get proper definitions">
-      <Label Content="Upload labels to improve CM" Margin="0 0 8 0" />
+        ToolTip="{x:Static g:AppStrings.Xaml_68e059d6}">
+      <Label Content="{x:Static g:AppStrings.Xaml_067c7340}" Margin="0 0 8 0" />
     </CheckBox>
   </mui:ModernDialog.ButtonsRowContent>
 
   <DockPanel>
 
     <DockPanel Background="Transparent" Dock="Top" Margin="0 0 0 20"
-        ToolTip="It’s better to keep it short. For example, “Logitech G29” instead of “Logitech G29 Driving Force Racing Wheel USB”">
-      <Label Content="Name:" Width="80" VerticalAlignment="Center" />
+        ToolTip="{x:Static g:AppStrings.Xaml_225e934a}">
+      <Label Content="{x:Static g:AppStrings.Settings_Drive_NameLabel}" Width="80" VerticalAlignment="Center" />
       <mui:BetterTextBox Text="{Binding DeviceName}" Placeholder="{Binding DefaultDeviceName}" />
     </DockPanel>
 
@@ -49,18 +49,18 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-          <Button Content="Find more" Command="{x:Static mui:LinkCommands.NavigateLinkMainWindow}" CommandParameter="https://unicode-table.com/en/"
+          <Button Content="{x:Static g:AppStrings.Xaml_118909da}" Command="{x:Static mui:LinkCommands.NavigateLinkMainWindow}" CommandParameter="https://unicode-table.com/en/"
               HorizontalAlignment="Left" />
         </DockPanel>
-        <TextBlock Text="Extra symbols:" Style="{StaticResource Heading2}" Margin="0 20 0 8" DockPanel.Dock="Bottom"
-            ToolTip="Works as virtual keyboard, or you can click any button to copy a symbol" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_009d2e15}" Style="{StaticResource Heading2}" Margin="0 20 0 8" DockPanel.Dock="Bottom"
+            ToolTip="{x:Static g:AppStrings.Xaml_84b50d95}" />
 
-        <TextBlock Text="Axis:" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_248bbc8d}" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <DataGrid ItemsSource="{Binding Axis}" Style="{StaticResource DataGrid.Lite}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
             ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Visible" VirtualizingStackPanel.CacheLength="1,1" Padding="8 0 0 0"
             Margin="-8 0 0 20" DockPanel.Dock="Top" CanUserSortColumns="False" CellStyle="{StaticResource DataGridCell.Transparent}">
           <DataGrid.Columns>
-            <DataGridTemplateColumn Width="180" Header="Preview" SortMemberPath="Input.DefaultName">
+            <DataGridTemplateColumn Width="180" Header="{x:Static g:AppStrings.Xaml_f1fbb2b4}" SortMemberPath="Input.DefaultName">
               <DataGridTemplateColumn.CellTemplate>
                 <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputAxleItem}">
                   <Grid VerticalAlignment="Center" ToolTip="{Binding Input.DefaultName}" Background="Transparent" Margin="4 0 0 0">
@@ -82,14 +82,14 @@
                 </DataTemplate>
               </DataGridTemplateColumn.CellTemplate>
             </DataGridTemplateColumn>
-            <DataGridTemplateColumn Width="60" SortMemberPath="IsVisible" Header="Visible">
+            <DataGridTemplateColumn Width="60" SortMemberPath="IsVisible" Header="{x:Static g:AppStrings.Xaml_1fe59390}">
               <DataGridTemplateColumn.CellTemplate>
                 <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputAxleItem}">
                   <CheckBox IsChecked="{Binding IsVisible, UpdateSourceTrigger=PropertyChanged}" Margin="0 2 0 0" />
                 </DataTemplate>
               </DataGridTemplateColumn.CellTemplate>
             </DataGridTemplateColumn>
-            <DataGridTemplateColumn Width="80" SortMemberPath="ShortName" Header="Short">
+            <DataGridTemplateColumn Width="80" SortMemberPath="ShortName" Header="{x:Static g:AppStrings.Xaml_0fe7d82f}">
               <DataGridTemplateColumn.CellTemplate>
                 <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputAxleItem}">
                   <mui:BetterComboBox Text="{Binding ShortName, UpdateSourceTrigger=PropertyChanged}" Placeholder="{Binding DefaultShortName}"
@@ -109,14 +109,14 @@
           </DataGrid.Columns>
         </DataGrid>
 
-        <TextBlock Text="POVs:" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_87506f2e}" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <mui:Switch Value="{Binding Povs.Count}" Margin="0 0 0 20" DockPanel.Dock="Top">
-          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="No POV inputs detected" />
+          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="{x:Static g:AppStrings.Xaml_399bf12f}" />
           <DataGrid ItemsSource="{Binding Povs}" Style="{StaticResource DataGrid.Lite}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
               ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Visible" VirtualizingStackPanel.CacheLength="1,1" Padding="8 0 0 0"
               Margin="-8 0 0 0" CanUserSortColumns="False" CellStyle="{StaticResource DataGridCell.Transparent}">
             <DataGrid.Columns>
-              <DataGridTemplateColumn Width="180" Header="Input">
+              <DataGridTemplateColumn Width="180" Header="{x:Static g:AppStrings.Xaml_b568d47f}">
                 <DataGridTemplateColumn.CellTemplate>
                   <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputPovItem}">
                     <mui:Cell Height="24" Margin="4 0 4 0" Background="Transparent">
@@ -156,7 +156,7 @@
                   </DataTemplate>
                 </DataGridTemplateColumn.CellTemplate>
               </DataGridTemplateColumn>
-              <DataGridTemplateColumn Width="80" SortMemberPath="ShortName" Header="Short">
+              <DataGridTemplateColumn Width="80" SortMemberPath="ShortName" Header="{x:Static g:AppStrings.Xaml_0fe7d82f}">
                 <DataGridTemplateColumn.CellTemplate>
                   <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputPovItem}">
                     <mui:BetterComboBox Text="{Binding ShortName, UpdateSourceTrigger=PropertyChanged}" Placeholder="{Binding DefaultShortName}"
@@ -179,15 +179,15 @@
       </DockPanel>
 
       <DockPanel Width="340">
-        <TextBlock Text="Buttons:" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_58918afe}" Style="{StaticResource Heading2}" Margin="0 0 0 8" DockPanel.Dock="Top" />
         <mui:Switch Value="{Binding Buttons.Count}" Margin="0 0 0 42" DockPanel.Dock="Top">
-          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="No buttons detected" />
+          <mui:PlaceholderTextBlock mui:Switch.When="0" Placeholder="{x:Static g:AppStrings.Xaml_c5024f69}" />
 
           <DataGrid ItemsSource="{Binding Buttons}" Style="{StaticResource DataGrid.Lite}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
               ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Visible" VirtualizingStackPanel.CacheLength="1,1" Padding="8 0 0 0"
               Margin="-8 0 0 0" CanUserSortColumns="False" CellStyle="{StaticResource DataGridCell.Transparent}">
             <DataGrid.Columns>
-              <DataGridTemplateColumn Width="80" Header="Preview" SortMemberPath="Input.DefaultName">
+              <DataGridTemplateColumn Width="80" Header="{x:Static g:AppStrings.Xaml_f1fbb2b4}" SortMemberPath="Input.DefaultName">
                 <DataGridTemplateColumn.CellTemplate>
                   <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputButtonItem}">
                     <mui:Cell Height="24" Margin="4 0 4 0" ToolTip="{Binding Input.DefaultName}" Background="Transparent">
@@ -209,14 +209,14 @@
                   </DataTemplate>
                 </DataGridTemplateColumn.CellTemplate>
               </DataGridTemplateColumn>
-              <DataGridTemplateColumn Width="60" SortMemberPath="IsVisible" Header="Visible">
+              <DataGridTemplateColumn Width="60" SortMemberPath="IsVisible" Header="{x:Static g:AppStrings.Xaml_1fe59390}">
                 <DataGridTemplateColumn.CellTemplate>
                   <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputButtonItem}">
                     <CheckBox IsChecked="{Binding IsVisible, UpdateSourceTrigger=PropertyChanged}" Margin="0 3 0 0" />
                   </DataTemplate>
                 </DataGridTemplateColumn.CellTemplate>
               </DataGridTemplateColumn>
-              <DataGridTemplateColumn Width="80" SortMemberPath="ShortName" Header="Short">
+              <DataGridTemplateColumn Width="80" SortMemberPath="ShortName" Header="{x:Static g:AppStrings.Xaml_0fe7d82f}">
                 <DataGridTemplateColumn.CellTemplate>
                   <DataTemplate DataType="{x:Type di:ControllerDefinitionsDialog+InputButtonItem}">
                     <mui:BetterComboBox Text="{Binding ShortName, UpdateSourceTrigger=PropertyChanged}" Placeholder="{Binding DefaultShortName}"

@@ -152,12 +152,12 @@ namespace AcManager.Tools.GameProperties {
             if (!SettingsHolder.Drive.RhmIntegration) return false;
 
             if (string.IsNullOrWhiteSpace(SettingsHolder.Drive.RhmLocation)) {
-                NonfatalError.Notify(ToolsStrings.RhmService_CannotStart, "You forgot to specify its location.");
+                NonfatalError.Notify(ToolsStrings.RhmService_CannotStart, ToolsStrings.Code_078a08a0);
                 return false;
             }
 
             if (!File.Exists(SettingsHolder.Drive.RhmLocation)) {
-                NonfatalError.Notify(ToolsStrings.RhmService_CannotStart, "You forgot to specify its location.");
+                NonfatalError.Notify(ToolsStrings.RhmService_CannotStart, ToolsStrings.Code_078a08a0);
                 return false;
             }
 
@@ -223,7 +223,7 @@ namespace AcManager.Tools.GameProperties {
                     await Task.Delay(50);
                 }
 
-                NonfatalError.Notify("Can’t find app’s window");
+                NonfatalError.Notify(ToolsStrings.Code_65ac2825);
                 EnsureStopped();
                 return false;
             } catch (Exception e) {
@@ -267,7 +267,7 @@ namespace AcManager.Tools.GameProperties {
             if (!CheckSettings()) return;
 
             if (NonCmInstanceRunned()) {
-                NonfatalError.Notify("Can’t show RHM settings", "Real Head Motion already started, but not by CM.");
+                NonfatalError.Notify(ToolsStrings.Code_0e330f82, ToolsStrings.Code_0c1ac606);
                 return;
             }
 

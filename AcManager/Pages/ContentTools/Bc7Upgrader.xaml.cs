@@ -216,7 +216,7 @@ namespace AcManager.Pages.ContentTools {
             var input = FileRelatedDialogs.OpenMultiple(new OpenDialogParams {
                 DirectorySaveKey = "bc7origin",
                 Filters = { DialogFilterPiece.Kn5Files, DialogFilterPiece.AllFiles },
-                Title = "Select KN5 with textures to upgrade",
+                Title = AppStrings.Code_507d0414,
             });
             foreach (var s in input ?? new string[0]) {
                 if (KnownEntries.Any(x => x.Origin == s)) continue;

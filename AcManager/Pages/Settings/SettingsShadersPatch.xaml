@@ -17,14 +17,14 @@
   <mui:Switch Value="{Binding MainModel.Mode}">
     <DockPanel mui:Switch.When="{x:Static t:PatchSettingsModel+PatchMode.NoShadersPatch}" HorizontalAlignment="Center" VerticalAlignment="Center"
         Margin="{StaticResource ContentMarginWithPadding}" Width="480">
-      <TextBlock Text="Custom Shaders Patch is not installed" TextWrapping="Wrap" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_836adc89}" TextWrapping="Wrap" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
       <mui:SpacingUniformGrid Rows="1" Columns="2" HorizontalSpacing="20">
         <Button Margin="0 8 0 0" Command="{Binding MainModel.InstallPatchCommand}" Style="{StaticResource Go.Button}">
           <DockPanel IsHitTestVisible="False">
             <Path Data="{StaticResource DownloadIconData}" Width="10" Height="10"
                 Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left" Margin="0 0 4 0"
                 VerticalAlignment="Center" SnapsToDevicePixels="True" />
-            <TextBlock Text="Install" />
+            <TextBlock Text="{x:Static g:AppStrings.DownloadList_Install}" />
           </DockPanel>
         </Button>
         <Button Margin="0 8 0 0" Command="mui:LinkCommands.NavigateLink" CommandParameter="https://acstuff.club/patch">
@@ -32,7 +32,7 @@
             <Path Data="{StaticResource WebIconData}" Width="10" Height="10"
                 Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left" Margin="0 0 4 0"
                 VerticalAlignment="Center" SnapsToDevicePixels="True" />
-            <TextBlock Text="What is it?" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_89511a76}" />
           </DockPanel>
         </Button>
       </mui:SpacingUniformGrid>
@@ -40,14 +40,14 @@
 
     <DockPanel mui:Switch.When="{x:Static t:PatchSettingsModel+PatchMode.NoConfigs}" HorizontalAlignment="Center" VerticalAlignment="Center"
         Margin="{StaticResource ContentMarginWithPadding}" Width="480">
-      <TextBlock Text="Configs for Custom Shaders Patch are missing. Reinstall?" TextWrapping="Wrap" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_71140f6d}" TextWrapping="Wrap" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
       <mui:SpacingUniformGrid Rows="1" Columns="2" HorizontalSpacing="20">
         <Button Margin="0 8 0 0" Command="{Binding MainModel.InstallPatchCommand}" Style="{StaticResource Go.Button}">
           <DockPanel IsHitTestVisible="False">
             <Path Data="{StaticResource DownloadIconData}" Width="10" Height="10"
                 Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left" Margin="0 0 4 0"
                 VerticalAlignment="Center" SnapsToDevicePixels="True" />
-            <TextBlock Text="Yes, please" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_c422c202}" />
           </DockPanel>
         </Button>
         <Button Margin="0 8 0 0" Command="mui:LinkCommands.NavigateLink" CommandParameter="https://acstuff.club/patch">
@@ -55,7 +55,7 @@
             <Path Data="{StaticResource WebIconData}" Width="10" Height="10"
                 Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left" Margin="0 0 4 0"
                 VerticalAlignment="Center" SnapsToDevicePixels="True" />
-            <TextBlock Text="What is Custom Shaders Patch?" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_d18b3c3a}" />
           </DockPanel>
         </Button>
       </mui:SpacingUniformGrid>
@@ -165,7 +165,7 @@
         <mui:Cell.RenderTransform>
           <TranslateTransform />
         </mui:Cell.RenderTransform>
-        <TextBlock Text="No page selected" Foreground="{DynamicResource WindowTextReadOnly}" Style="{StaticResource Small}"
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_d332c15f}" Foreground="{DynamicResource WindowTextReadOnly}" Style="{StaticResource Small}"
             Visibility="{Binding MainModel.SelectedPage, Converter={StaticResource NullToVisibilityConverter}}" />
         <mui:Cell Visibility="{Binding MainModel.SelectedPage, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
           <mui:ModernFrame x:Name="PageFrame"
@@ -173,7 +173,7 @@
               Navigated="OnFrameNavigated" />
           <DockPanel Visibility="{Binding MainModel.SelectedPage.Source, Converter={StaticResource NullToVisibilityConverter}}">
             <!--<c:MessageBlock DockPanel.Dock="Bottom" Margin="0 8 0 0">
-              <mui:BbCodeBlock Text="Changed will be saved automatically." />
+              <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_3c1b0cfa}" />
             </c:MessageBlock>-->
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 20 0 0">
               <c:UserPresetsControl x:Name="PresetsControl" UserPresetable="{Binding MainModel.Presets}" MinWidth="300" Margin="0 0 4 0" />

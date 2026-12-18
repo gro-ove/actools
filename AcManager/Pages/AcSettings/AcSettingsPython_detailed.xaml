@@ -30,10 +30,10 @@
                     BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                   <DockPanel x:Name="containerGrid">
                     <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="2" DockPanel.Dock="Bottom" Margin="0 2 -4 0">
-                      <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="First desktop" />
-                      <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="Second desktop" />
-                      <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="Third desktop" />
-                      <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="Fourth desktop" />
+                      <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_1a8a5dc6}" />
+                      <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_86689658}" />
+                      <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_716fd2a8}" />
+                      <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_0f3a1462}" />
                     </mui:SpacingUniformGrid>
                     <Path x:Name="SortArrow" DockPanel.Dock="Right" HorizontalAlignment="Center" VerticalAlignment="Center" Width="8" Height="6" Margin="4 0"
                         Stretch="Fill" Opacity="0.5" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.4" Visibility="Hidden"
@@ -101,35 +101,35 @@
         <Label Content="{x:Static g:AppStrings.AcSettings_System_DeveloperApps}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding SaveDevAppsInAppsPresets, Source={x:Static t:SettingsHolder.Drive}}">
-        <Label Content="Keep developer apps flag with apps presets" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Python_KeepDeveloperAppsFlagWithAppsPresets}" />
       </CheckBox>
     </StackPanel>
 
     <DockPanel Grid.Row="1">
       <mui:SpacingStackPanel DockPanel.Dock="Bottom" Margin="0 20 20 0">
-        <Label Margin="0 0 0 8" Content="Scale apps:" DockPanel.Dock="Top" />
+        <Label Margin="0 0 0 8" Content="{x:Static g:AppStrings.Xaml_8ceadba4}" DockPanel.Dock="Top" />
         <DockPanel>
-          <Button Content="Set scale" Command="{Binding SetScaleCommand}" DockPanel.Dock="Right" Margin="8 0 0 0" />
-          <Button Content="Multiply scale" Command="{Binding MultiplyScaleCommand}" DockPanel.Dock="Right" Margin="8 0 0 0" />
+          <Button Content="{x:Static g:AppStrings.Xaml_798274fd}" Command="{Binding SetScaleCommand}" DockPanel.Dock="Right" Margin="8 0 0 0" />
+          <Button Content="{x:Static g:AppStrings.Xaml_da839ff9}" Command="{Binding MultiplyScaleCommand}" DockPanel.Dock="Right" Margin="8 0 0 0" />
           <mui:ValueLabel Value="{Binding ScaleValue, Converter={StaticResource PercentageConverter}}" mui:BetterTextBox.Mode="Integer" Postfix="%"
-              Content="Value" DockPanel.Dock="Top" Margin="0 0 0 4" />
+              Content="{x:Static g:AppStrings.LiveryIcon_NumberValue}" DockPanel.Dock="Top" Margin="0 0 0 4" />
           <Slider Minimum="0" Maximum="200" Value="{Binding ScaleValue, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
               TickFrequency="20" TickPlacement="BottomRight" />
         </DockPanel>
         <c:MessageBlock CloseKey="only-ac-apps" Margin="0 8 0 0">
           <TextBlock>
-            <TextBlock.Text>Sadly, scaling works only for Kunos apps. At least for now.</TextBlock.Text>
+            <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_9bc25614" /></TextBlock.Text>
           </TextBlock>
         </c:MessageBlock>
       </mui:SpacingStackPanel>
 
       <DockPanel Margin="0 0 20 8" DockPanel.Dock="Top">
-        <mui:ValueLabel Value="{Binding Forms.SelectedDesktop}" mui:BetterTextBox.Mode="Integer" Content="Selected desktop in-game" DockPanel.Dock="Left"
+        <mui:ValueLabel Value="{Binding Forms.SelectedDesktop}" mui:BetterTextBox.Mode="Integer" Content="{x:Static g:AppStrings.Xaml_fd0c6f50}" DockPanel.Dock="Left"
             Margin="0 0 20 0" Padding="0" Width="200" />
         <Slider Minimum="1" Maximum="4" Value="{Binding Forms.SelectedDesktop}" TickFrequency="1" TickPlacement="BottomRight" />
       </DockPanel>
 
-      <Label Margin="0 0 0 8" Content="{x:Static g:AppStrings.AcSettings_Apps_FormsLabel}" ContentStringFormat="{}{0} (per desktop)" DockPanel.Dock="Top" />
+      <Label Margin="0 0 0 8" Content="{x:Static g:AppStrings.AcSettings_Apps_FormsLabel}" ContentStringFormat="{x:Static g:AppStrings.Xaml_b1e9a8ac}" DockPanel.Dock="Top" />
       <DataGrid x:Name="FormsDataGrid" ItemsSource="{Binding Forms.Entries, IsAsync=True}" Style="{StaticResource DataGrid.Lite}"
           ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True" VerticalScrollBarVisibility="Visible"
           VirtualizingStackPanel.CacheLength="1,1" mui:FancyScroll.InvertLocation="True" Padding="8 0 0 0" Margin="-8 0 0 0">
@@ -151,7 +151,7 @@
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
-          <DataGridTemplateColumn x:Name="PositionColumn" Width="504" Header="Position" SortMemberPath="First.Position"
+          <DataGridTemplateColumn x:Name="PositionColumn" Width="504" Header="{x:Static g:AppStrings.Xaml_cf1c85ad}" SortMemberPath="First.Position"
               CellStyle="{StaticResource DataGridCell.RightAlignment}">
             <DataGridTemplateColumn.HeaderStyle>
               <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource DesktopsGridColumn.LeftAlignment}">
@@ -164,10 +164,10 @@
                             BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                           <DockPanel x:Name="containerGrid">
                             <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" DockPanel.Dock="Bottom" Margin="0 2 -4 0">
-                              <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="First desktop" />
-                              <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="Second desktop" />
-                              <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="Third desktop" />
-                              <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="Fourth desktop" />
+                              <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_1a8a5dc6}" />
+                              <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_86689658}" />
+                              <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_716fd2a8}" />
+                              <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_0f3a1462}" />
                             </mui:SpacingUniformGrid>
                             <Path x:Name="SortArrow" DockPanel.Dock="Right" HorizontalAlignment="Center" VerticalAlignment="Center" Width="8" Height="6"
                                 Margin="4 0" Stretch="Fill" Opacity="0.5" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.4"
@@ -219,7 +219,7 @@
                           <TextBlock Text="X:" />
                           <mui:BetterTextBox Text="{Binding PosX}" Mode="Integer" Placeholder="?" Style="{StaticResource Borderless.White}"
                               TextAlignment="Right" Width="40" />
-                          <TextBlock Text=", Y:" />
+                          <TextBlock Text="{x:Static g:AppStrings.Xaml_9775182b}" />
                           <mui:BetterTextBox Text="{Binding PosY}" Mode="Integer" Placeholder="?" Style="{StaticResource Borderless.White}"
                               TextAlignment="Right" Width="40" />
                         </StackPanel>
@@ -230,7 +230,7 @@
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
-          <DataGridTemplateColumn x:Name="ScaleColumn" Width="158" Header="Scale" SortMemberPath="First.Scale"
+          <DataGridTemplateColumn x:Name="ScaleColumn" Width="158" Header="{x:Static g:AppStrings.Xaml_a29f0256}" SortMemberPath="First.Scale"
               CellStyle="{StaticResource DataGridCell.RightAlignment}">
             <DataGridTemplateColumn.HeaderStyle>
               <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource DesktopsGridColumn.LeftAlignment}">
@@ -243,10 +243,10 @@
                             BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                           <DockPanel x:Name="containerGrid">
                             <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="2" DockPanel.Dock="Bottom" Margin="0 2 5 0">
-                              <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="First desktop" />
-                              <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="Second desktop" />
-                              <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="Third desktop" />
-                              <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="Fourth desktop" />
+                              <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_1a8a5dc6}" />
+                              <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_86689658}" />
+                              <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_716fd2a8}" />
+                              <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_0f3a1462}" />
                             </mui:SpacingUniformGrid>
                             <Path x:Name="SortArrow" DockPanel.Dock="Right" HorizontalAlignment="Center" VerticalAlignment="Center" Width="8" Height="6"
                                 Margin="4 0" Stretch="Fill" Opacity="0.5" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.4"
@@ -352,8 +352,8 @@
     <mui:SpacingStackPanel Spacing="4" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right"
         Margin="0 20 20 20">
       <c:UserPresetsControl x:Name="UserPresetsControl" UserPresetable="{Binding Presets}" />
-      <Button Content="Combine presets to multi-desktop preset" Command="{Binding CombinePresetsCommand}"
-          ToolTip="Use it if you want to switch between several presets during the race. But keep in mind that all used apps will be enabled and loaded." />
+      <Button Content="{x:Static g:AppStrings.Xaml_f5082000}" Command="{Binding CombinePresetsCommand}"
+          ToolTip="{x:Static g:AppStrings.Xaml_76ac1098}" />
     </mui:SpacingStackPanel>
   </Grid>
 </UserControl>

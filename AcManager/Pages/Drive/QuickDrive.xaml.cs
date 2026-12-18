@@ -348,7 +348,7 @@ namespace AcManager.Pages.Drive {
             if (mode != null) {
                 WindowsHelper.ViewDirectory(mode.Location);
             } else {
-                NonfatalError.Notify($"Failed to find mode “{id ?? "?"}”");
+                NonfatalError.Notify(string.Format(AppStrings.Code_e7e1bb45, id ?? "?"));
             }
         });
 
@@ -357,7 +357,7 @@ namespace AcManager.Pages.Drive {
             if (mode != null) {
                 await PythonAppConfigPluginInfo.PackGenericPluginAsync(mode.Id, mode.DisplayName, mode.Version, mode.Author, mode.Location);
             } else {
-                NonfatalError.Notify($"Failed to find mode “{id ?? "?"}”");
+                NonfatalError.Notify(string.Format(AppStrings.Code_e7e1bb45, id ?? "?"));
             }
         });
 
@@ -430,7 +430,7 @@ namespace AcManager.Pages.Drive {
                         try {
                             SelectedModeViewModel = new QuickDrive_Custom.ViewModel(value.GetQueryParam("Id"), !_skipLoading);
                         } catch (Exception e) {
-                            NonfatalError.Notify("Failed to configure custom mode", e);
+                            NonfatalError.Notify(AppStrings.Code_b958da77, e);
                             SelectedMode = ModePractice;
                         }
                     } else {
@@ -859,7 +859,7 @@ namespace AcManager.Pages.Drive {
                                 return true;
                             }
                         } catch (Exception e) {
-                            NonfatalError.NotifyBackground($"Can’t load settings for {p.PresetableKey}: {e}");
+                            NonfatalError.NotifyBackground(string.Format(AppStrings.Code_3fa2af55, p.PresetableKey, e));
                         }
                         return false;
                     }
@@ -1031,7 +1031,7 @@ namespace AcManager.Pages.Drive {
 
             private static TrackDoesNotFitRespond ShowTrackDoesNotFitMessage(string message) {
                 switch (MessageDialog.Show(
-                        $"Most likely, track won’t work with selected mode: {message.ToSentenceMember()}. Are you sure you want to continue?",
+                        string.Format(AppStrings.Code_6ffef92b, message.ToSentenceMember()),
                         ToolsStrings.Common_Warning, new MessageDialogButton {
                             [MessageBoxResult.Yes] = UiStrings.Yes,
                             [MessageBoxResult.OK] = AppStrings.Drive_Quick_YesAndFixIt,

@@ -41,7 +41,7 @@ namespace FirstFloor.ModernUI.Helpers {
 
         public NonfatalErrorSolution([CanBeNull] string displayName, [CanBeNull] Func<CancellationToken, Task> execute,
                 [Localizable(false)] string iconKey = null) : base(() => Task.Delay(0), () => execute != null) {
-            DisplayName = displayName ?? "Fix it";
+            DisplayName = displayName ?? UiStrings.Code_4c45f9d8;
             IconKey = iconKey;
             _execute = execute;
         }
@@ -59,7 +59,7 @@ namespace FirstFloor.ModernUI.Helpers {
             } catch (Exception e) when (e.IsCanceled()) {
                 return;
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t solve the issue", e);
+                NonfatalError.Notify(UiStrings.Code_562030b5, e);
                 return;
             }
 

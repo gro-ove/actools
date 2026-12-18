@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:t="http://acstuff.club/app/tools" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
     xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d">
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" xmlns:g="clr-namespace:AcManager">
   <ResourceDictionary.MergedDictionaries>
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Assets/SettingsSpecific.xaml" />
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Assets/IconData.xaml" />
@@ -10,7 +10,7 @@
   <sys:Int32 x:Key="NumberOne">1</sys:Int32>
 
   <DataTemplate x:Key="InstalledColumnTemplate" DataType="{x:Type t:PatchDataEntry}">
-    <TextBlock x:Name="PART_Text" Text="No" Foreground="{DynamicResource WindowTextReadOnly}" Style="{StaticResource Small}" Margin="0 4 0 -4" />
+    <TextBlock x:Name="PART_Text" Text="{x:Static g:AppStrings.Xaml_816c52fd}" Foreground="{DynamicResource WindowTextReadOnly}" Style="{StaticResource Small}" Margin="0 4 0 -4" />
     <DataTemplate.Triggers>
       <DataTrigger Binding="{Binding IsInstalled, Mode=OneWay}" Value="True">
         <Setter TargetName="PART_Text" Property="Text" Value="Older" />
@@ -44,7 +44,7 @@
         TextTrimming="CharacterEllipsis" Style="{StaticResource Small}" Margin="0 4 0 -4" />
   </DataTemplate>
 
-  <DataGridTemplateColumn x:Key="SizeColumn" x:Shared="False" Width="80" Header="Size" SortMemberPath="Size" CellTemplate="{StaticResource SizeColumnTemplate}" />
+  <DataGridTemplateColumn x:Key="SizeColumn" x:Shared="False" Width="80" Header="{x:Static g:AppStrings.ContentTools_FilesCompressor_Original}" SortMemberPath="Size" CellTemplate="{StaticResource SizeColumnTemplate}" />
 
   <DataTemplate x:Key="AuthorColumnTemplate" DataType="{x:Type t:PatchTrackDataEntry}">
     <mui:PlaceholderTextBlock x:Name="PART_Text" Text="{Binding Author, Mode=OneTime}" ToolTip="{Binding Author, Mode=OneTime}" Placeholder="?"
@@ -64,13 +64,13 @@
                       Command="{Binding ShowUnavailableEntriesCommand}"
                       Visibility="{Binding UnavailableCount, Converter={StaticResource MoreToVisibilityConverter}}" />
                   <Separator Visibility="{Binding UnavailableCount, Converter={StaticResource MoreToVisibilityConverter}}" />
-                  <MenuItem IsChecked="{Binding InstallAutomatically.Value}" IsCheckable="True" Header="Fetch automatically (recommended)"
+                  <MenuItem IsChecked="{Binding InstallAutomatically.Value}" IsCheckable="True" Header="{x:Static g:AppStrings.Xaml_2fbdae8b}"
                       IsEnabled="{Binding DownloadMissingData.Value, Source={x:Static t:PatchUpdater.Instance}}" 
-                      ToolTip="To enable or disable automatic fetching for all categories of content, check “About &amp; Updates” section" />
+                      ToolTip="{x:Static g:AppStrings.Xaml_eee06273}" />
                   <MenuItem Command="{Binding InstallEverythingCommand}"
                       Header="{Binding AvailableToInstall, Converter={StaticResource PluralizingConverter}, ConverterParameter='{}Fetch {0} {entry}'}"
                       Visibility="{Binding AvailableToInstall, Converter={StaticResource MoreToVisibilityConverter}}" />
-                  <MenuItem Command="{Binding ViewInExplorerCommand}" Header="View in Explorer" />
+                  <MenuItem Command="{Binding ViewInExplorerCommand}" Header="{x:Static g:AppStrings.ContentTools_FilesCompressor_ViewInExplorer}" />
                 </ContextMenu>
               </mui:ContextMenuButton>
               <TextBlock Style="{StaticResource Heading2}" Text="{Binding Title}" DockPanel.Dock="Top" />
@@ -105,13 +105,13 @@
     <Setter Property="ContextMenu">
       <Setter.Value>
         <ContextMenu>
-          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{}Latest version: {0}" StaysOpenOnClick="True" />
-          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{}Installed version: {0}" StaysOpenOnClick="True"
+          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_49e74453}" StaysOpenOnClick="True" />
+          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_3b5e1942}" StaysOpenOnClick="True"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
           <Separator />
-          <MenuItem Header="Install now" Command="{Binding InstallCommand}"
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_8607e4ba}" Command="{Binding InstallCommand}"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />
-          <MenuItem Header="Reinstall" Command="{Binding InstallCommand}" CommandParameter="force"
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_b08a8859}" Command="{Binding InstallCommand}" CommandParameter="force"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
         </ContextMenu>
       </Setter.Value>
@@ -129,23 +129,23 @@
     <Setter Property="ContextMenu">
       <Setter.Value>
         <ContextMenu>
-          <MenuItem Header="Features" StaysOpenOnClick="True">
-            <MenuItem Header="Visually adjustable wings" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasAdjustableWings, Mode=OneTime}" />
-            <MenuItem Header="Deforming mesh" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasDeformingMesh, Mode=OneTime}" />
-            <MenuItem Header="Extra indicators" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasExtraIndicators, Mode=OneTime}" />
-            <MenuItem Header="Odometer" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasOdometer, Mode=OneTime}" />
-            <MenuItem Header="Turning signals" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasTurnSignals, Mode=OneTime}" />
-            <MenuItem Header="Tyres textures" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasTyresTextures, Mode=OneTime}" />
-            <MenuItem Header="{Binding DisplayTextures, Mode=OneTime}" HeaderStringFormat="{}Used textures: {0}" IsCheckable="False" StaysOpenOnClick="True"
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_fc338f87}" StaysOpenOnClick="True">
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_6006e1e3}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasAdjustableWings, Mode=OneTime}" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_c715881a}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasDeformingMesh, Mode=OneTime}" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_dd5a6523}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasExtraIndicators, Mode=OneTime}" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_8ca2cb92}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasOdometer, Mode=OneTime}" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_c6f84bcb}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasTurnSignals, Mode=OneTime}" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_0517f85b}" IsCheckable="False" StaysOpenOnClick="True" IsChecked="{Binding HasTyresTextures, Mode=OneTime}" />
+            <MenuItem Header="{Binding DisplayTextures, Mode=OneTime}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_6764c9e9}" IsCheckable="False" StaysOpenOnClick="True"
                 Visibility="{Binding HasTyresTextures, Mode=OneTime, Converter={StaticResource BooleanToVisibilityConverter}}" />
           </MenuItem>
-          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{}Latest version: {0}" StaysOpenOnClick="True" />
-          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{}Installed version: {0}" StaysOpenOnClick="True"
+          <MenuItem Header="{Binding LatestVersion, Mode=OneTime}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_49e74453}" StaysOpenOnClick="True" />
+          <MenuItem Header="{Binding InstalledVersion}" HeaderStringFormat="{x:Static g:AppStrings.Xaml_3b5e1942}" StaysOpenOnClick="True"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
           <Separator />
-          <MenuItem Header="Install now" Command="{Binding InstallCommand}"
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_8607e4ba}" Command="{Binding InstallCommand}"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />
-          <MenuItem Header="Reinstall" Command="{Binding InstallCommand}" CommandParameter="force"
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_b08a8859}" Command="{Binding InstallCommand}" CommandParameter="force"
               Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
         </ContextMenu>
       </Setter.Value>
@@ -157,7 +157,7 @@
     </Style.Triggers>
   </Style>
 
-  <Border x:Key="HeaderInstallContent" x:Shared="False" Background="Transparent" ToolTip="Is downloaded">
+  <Border x:Key="HeaderInstallContent" x:Shared="False" Background="Transparent" ToolTip="{x:Static g:AppStrings.Xaml_8bdf7553}">
     <Path Width="10" Height="10" Margin="0 2 0 0" Stretch="Uniform" Data="{StaticResource DownloadIconData}" VerticalAlignment="Center"
         Fill="{Binding Path=(Control.Foreground), RelativeSource={RelativeSource Self}}" HorizontalAlignment="Center" />
   </Border>

@@ -663,7 +663,7 @@ namespace AcManager.Tools.Data {
         private DelegateCommand _ViewChangelogCommand;
 
         public DelegateCommand ViewChangelogCommand => _ViewChangelogCommand ?? (_ViewChangelogCommand = new DelegateCommand(() => {
-            ModernDialog.ShowMessage(Changelog, $"Changelog for {Version}", MessageBoxButton.OK);
+            ModernDialog.ShowMessage(Changelog, string.Format(ToolsStrings.Code_1981b191, Version), MessageBoxButton.OK);
         }, () => !string.IsNullOrWhiteSpace(Changelog)));
 
         public static event EventHandler NewPreviewBuild;
@@ -694,7 +694,7 @@ namespace AcManager.Tools.Data {
                 }
                 return result;
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t load list of patch versions", ToolsStrings.ContentSyncronizer_CannotLoadContent_Commentary, e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_5e893c66, ToolsStrings.ContentSyncronizer_CannotLoadContent_Commentary, e);
                 return new List<PatchVersionInfo>();
             }
         }

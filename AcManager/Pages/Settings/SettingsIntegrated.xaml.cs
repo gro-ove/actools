@@ -64,11 +64,11 @@ namespace AcManager.Pages.Settings {
             public AsyncCommand ImportStereoOdometerCommand =>
                     _importStereoOdometerCommand ?? (_importStereoOdometerCommand = new AsyncCommand(async () => {
                         try {
-                            using (WaitingDialog.Create("Importing…")) {
+                            using (WaitingDialog.Create(AppStrings.Code_820599da)) {
                                 await Task.Run(() => StereoOdometerHelper.ImportAll());
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t import", e);
+                            NonfatalError.Notify(AppStrings.Code_9829ec12, e);
                         }
                     }));
 
@@ -77,11 +77,11 @@ namespace AcManager.Pages.Settings {
             public AsyncCommand ImportSidekickOdometerCommand =>
                     _importSidekickOdometerCommand ?? (_importSidekickOdometerCommand = new AsyncCommand(async () => {
                         try {
-                            using (WaitingDialog.Create("Importing…")) {
+                            using (WaitingDialog.Create(AppStrings.Code_820599da)) {
                                 await Task.Run(() => SidekickHelper.OdometerImportAll());
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t import", e);
+                            NonfatalError.Notify(AppStrings.Code_9829ec12, e);
                         }
                     }));
 
@@ -131,8 +131,8 @@ namespace AcManager.Pages.Settings {
 
             public DelegateCommand FullIntegrationCommand => _switchToSteamStarterCommand ?? (_switchToSteamStarterCommand = new DelegateCommand(() => {
                 if (ModernDialog.ShowMessage(
-                    "With full integration, Content Manager will replace original launcher. Don’t worry, if needed, original launcher can still be accessed from Content Manager using a link in the top right corner. To revert it back, just move Content Manager somewhere else and rename “AssettoCorsa_original.exe” back to “AssettoCorsa.exe”, or run Steam integrity check.",
-                    "Switch to full integration?", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                    AppStrings.Code_8d990261,
+                    AppStrings.Code_6792f8f4, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                 try {
                     var acLauncher = AcPaths.GetAcLauncherFilename(AcRootDirectory.Instance.RequireValue);
                     if (File.Exists(acLauncher)) {
@@ -145,13 +145,13 @@ namespace AcManager.Pages.Settings {
                     }
                     File.Copy(MainExecutingFile.Location, acLauncher, true);
                     if (!TryDisableAdminCompatibilitySettings(acLauncher)) {
-                        NonfatalError.Notify("Failed to move Content Manager executable", "First, disable “Run this program as administrator” compatibility option of original Assetto Corsa launcher.");
+                        NonfatalError.Notify(AppStrings.Code_1ce2f267, AppStrings.Code_10baf162);
                         return;
                     }
                     ProcessExtension.Start(acLauncher, new[] { @"--restart", @"--move-app=" + MainExecutingFile.Location });
                     Environment.Exit(0);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to move Content Manager executable", "I’m afraid you’ll have to do it manually.", e);
+                    NonfatalError.Notify(AppStrings.Code_1ce2f267, AppStrings.Code_c7d72b3d, e);
                 }
             }
             }, () => !SteamStarter.IsFullyIntegrated));

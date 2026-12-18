@@ -1,10 +1,10 @@
-<mui:ModernDialog x:Class="AcManager.Pages.Dialogs.ServerCommunityRating" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<mui:ModernDialog x:Class="AcManager.Pages.Dialogs.ServerCommunityRating" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:AcManager.Pages.Dialogs"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d"
     Title="{Binding Entry.DisplayName, StringFormat='Community rating: {0}'}" d:DataContext="{d:DesignInstance local:ServerCommunityRating+ViewModel}"
     LocationAndSizeKey="ServerCommunityRating_LS" ResizeMode="CanResizeWithGrip" MinWidth="200" MinHeight="200" MaxWidth="99999" MaxHeight="99999"
-    SizeToContent="Manual" Width="400" Height="600">
+    SizeToContent="Manual" Width="400" Height="600" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -21,10 +21,10 @@
   <DockPanel>
     <StackPanel DockPanel.Dock="Top">
       <TextBlock Style="{StaticResource Heading1}" Text="{Binding Entry.DisplayVotes, StringFormat='{}Rating: {0}'}"
-          ToolTip="All servers get 50% by default. Votes shift them closer to 100% or to 0%." />
+          ToolTip="{x:Static g:AppStrings.Xaml_ea886e7b}" />
       <ProgressBar Value="{Binding Entry.VotesRating, Mode=OneWay}" Minimum="0" Maximum="1" Height="4" Margin="0 4 0 0"></ProgressBar>
       <mui:SpacingUniformGrid Rows="1" Columns="3" HorizontalSpacing="4" Margin="0 4 0 0">
-        <mui:AsyncButton Command="{Binding RateCommand}" CommandParameter="1" ToolTip="I recommend this server">
+        <mui:AsyncButton Command="{Binding RateCommand}" CommandParameter="1" ToolTip="{x:Static g:AppStrings.Xaml_e911c434}">
           <mui:AsyncButton.Style>
             <Style TargetType="{x:Type mui:AsyncButton}" BasedOn="{StaticResource {x:Type mui:AsyncButton}}">
               <Style.Triggers>
@@ -42,7 +42,7 @@
             </DockPanel>
           </mui:AsyncButton.Content>
         </mui:AsyncButton>
-        <mui:AsyncButton Command="{Binding RateCommand}" CommandParameter="-1" ToolTip="I don’t recommend this server"
+        <mui:AsyncButton Command="{Binding RateCommand}" CommandParameter="-1" ToolTip="{x:Static g:AppStrings.Xaml_c21c742c}"
             Tag="{Binding Entry.OwnVote, Converter={StaticResource LessToBooleanConverter}, ConverterParameter=0}">
           <mui:AsyncButton.Style>
             <Style TargetType="{x:Type mui:AsyncButton}" BasedOn="{StaticResource {x:Type mui:AsyncButton}}">
@@ -61,32 +61,32 @@
             </DockPanel>
           </mui:AsyncButton.Content>
         </mui:AsyncButton>
-        <mui:AsyncButton Command="{Binding RateCommand}" CommandParameter="0" ToolTip="I want to erase my vote">
+        <mui:AsyncButton Command="{Binding RateCommand}" CommandParameter="0" ToolTip="{x:Static g:AppStrings.Xaml_ed7c621d}">
           <mui:AsyncButton.Content>
             <DockPanel>
               <Path Data="{StaticResource CloseIconData}" Width="14" Height="14" Stretch="Uniform"
                   Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}" Margin="0 0 4 0" />
-              <TextBlock Text="Clear" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_719ea396}" />
             </DockPanel>
           </mui:AsyncButton.Content>
         </mui:AsyncButton>
       </mui:SpacingUniformGrid>
-      <TextBlock Text="Comments:" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_e4ed7f96}" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
     </StackPanel>
     <mui:FallbackSwitch>
       <mui:ModernProgressRing mui:FallbackSwitch.Value="{Binding Loading}" Width="80" Height="80" VerticalAlignment="Center" HorizontalAlignment="Center"
           IsActive="True" />
-      <mui:PlaceholderTextBlock mui:FallbackSwitch.Value="{Binding Comments.Count}" mui:FallbackSwitch.When="0" Placeholder="No comments yet." />
+      <mui:PlaceholderTextBlock mui:FallbackSwitch.Value="{Binding Comments.Count}" mui:FallbackSwitch.When="0" Placeholder="{x:Static g:AppStrings.Xaml_207b24fc}" />
       <ItemsControl ItemsSource="{Binding Comments}" Style="{StaticResource VirtualizingItemsControl}" mui:FancyScroll.Outside="True">
         <ItemsControl.ItemTemplate>
           <DataTemplate>
             <DockPanel Margin="0 8 0 0" x:Name="PART_Panel">
-              <Rectangle x:Name="PART_Mark" Width="4" Margin="0 0 8 0" Fill="{DynamicResource Go}" ToolTip="Positive review" />
+              <Rectangle x:Name="PART_Mark" Width="4" Margin="0 0 8 0" Fill="{DynamicResource Go}" ToolTip="{x:Static g:AppStrings.Xaml_53851a76}" />
               <mui:BetterImage Filename="{Binding Avatar}" Height="28" Width="28" DockPanel.Dock="Left" Margin="0 4 12 0" AsyncDecode="True"
                   VerticalAlignment="Top" />
               <DockPanel Dock="Top" Margin="0 0 0 4">
-                <mui:PlaceholderTextBlock Text="{Binding Username}" Placeholder="Anonymous" FontWeight="Bold" />
-                <TextBlock x:Name="PART_You" Visibility="Collapsed" Text=" (you)" FontWeight="Bold" Foreground="{DynamicResource Accent}" />
+                <mui:PlaceholderTextBlock Text="{Binding Username}" Placeholder="{x:Static g:AppStrings.Xaml_9bed5104}" FontWeight="Bold" />
+                <TextBlock x:Name="PART_You" Visibility="Collapsed" Text="{x:Static g:AppStrings.Xaml_1647df12}" FontWeight="Bold" Foreground="{DynamicResource Accent}" />
                 <TextBlock Text="{Binding Date}" Margin="8 0 0 0" Foreground="{DynamicResource WindowTextReadOnly}" FontSize="{DynamicResource SmallFontSize}"
                     VerticalAlignment="Bottom" />
               </DockPanel>
@@ -99,7 +99,7 @@
                     <DockPanel>
                       <Path Data="{StaticResource AlertIconData}" Width="12" Height="12"
                           Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}" Stretch="Uniform" />
-                      <TextBlock Text="Report" FontSize="{DynamicResource SmallFontSize}" Margin="4 0 0 0" ToolTip="Reported comments will be hidden" />
+                      <TextBlock Text="{x:Static g:AppStrings.Xaml_ee45c303}" FontSize="{DynamicResource SmallFontSize}" Margin="4 0 0 0" ToolTip="{x:Static g:AppStrings.Xaml_d3f0abfd}" />
                     </DockPanel>
                   </Button>
                 </mui:BooleanSwitch.False>
@@ -108,7 +108,7 @@
                     <DockPanel>
                       <Path Data="{StaticResource EditIconData}" Width="12" Height="12"
                           Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}" Stretch="Uniform" />
-                      <TextBlock Text="Edit" FontSize="{DynamicResource SmallFontSize}" Margin="4 0 0 0" ToolTip="Change or erase comment" />
+                      <TextBlock Text="{x:Static g:AppStrings.Xaml_5301648d}" FontSize="{DynamicResource SmallFontSize}" Margin="4 0 0 0" ToolTip="{x:Static g:AppStrings.Xaml_8ccc980d}" />
                     </DockPanel>
                   </Button>
                 </mui:BooleanSwitch.True>

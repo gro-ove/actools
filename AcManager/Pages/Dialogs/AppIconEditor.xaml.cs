@@ -41,14 +41,14 @@ namespace AcManager.Pages.Dialogs {
 
         public static async Task RunAsync([NotNull] PythonAppObject app) {
             IReadOnlyList<PythonAppWindow> list;
-            using (WaitingDialog.Create("Searching for app windows…")) {
+            using (WaitingDialog.Create(AppStrings.Code_f03ea766)) {
                 list = await app.Windows.GetValueAsync();
             }
 
             if (list == null || list.Count == 0) {
                 ShowMessage(
-                        "No app windows found. You can add lines like “# app window: Window Name” to your code to help CM figure out their names.",
-                        "No app windows found", MessageBoxButton.OK);
+                        AppStrings.Code_bc69a78f,
+                        AppStrings.Code_baaa264c, MessageBoxButton.OK);
                 return;
             }
 
@@ -113,7 +113,7 @@ namespace AcManager.Pages.Dialogs {
                     try {
                         JsonConvert.PopulateObject(ValuesStorage.Get<string>(_key), this);
                     } catch (Exception e) {
-                        NonfatalError.NotifyBackground("Can’t load previous values", e);
+                        NonfatalError.NotifyBackground(AppStrings.Code_7e897331, e);
                     }
                 }
             }

@@ -222,13 +222,13 @@ namespace AcManager.Tools.Helpers {
 
                 public LiveServiceEntry([NotNull] string s) {
                     var obj = JObject.Parse(s);
-                    DisplayName = obj.GetStringValueOnly("name") ?? throw new Exception("Missing: name");
+                    DisplayName = obj.GetStringValueOnly("name") ?? throw new Exception(ToolsStrings.Code_659a54ac);
                     Url = obj.GetStringValueOnly("url") ?? throw new Exception("Missing: URL");
                     HighlightColor = obj.GetStringValueOnly("color")?.ToColor();
                 }
 
                 public LiveServiceEntry([NotNull] string url, [NotNull] string name, [CanBeNull] string color) {
-                    DisplayName = name ?? throw new Exception("Missing: name");
+                    DisplayName = name ?? throw new Exception(ToolsStrings.Code_659a54ac);
                     Url = url ?? throw new Exception("Missing: URL");
                     HighlightColor = color?.ToColor();
                 }

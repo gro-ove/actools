@@ -143,7 +143,7 @@ namespace AcManager.Pages.Lists {
             public DelegateCommand JsgmeChangeCommand => _jsgmeChangeCommand ?? (_jsgmeChangeCommand = new DelegateCommand(() => {
                 var dialog = new OpenFileDialog {
                     Filter = "JSGME|JSGME.exe|Applications (*.exe)|*.exe|All files (*.*)|*.*",
-                    Title = "Select JSGME executable"
+                    Title = AppStrings.Code_af9d8a00
                 };
 
                 if (dialog.ShowDialog() == true) {

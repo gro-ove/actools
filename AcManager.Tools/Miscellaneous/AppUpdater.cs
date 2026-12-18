@@ -220,8 +220,8 @@ namespace AcManager.Tools.Miscellaneous {
 
         public DelegateCommand UpdateManuallyCommand => _updateManuallyCommand ?? (_updateManuallyCommand = new DelegateCommand(() => {
             if (ModernDialog.ShowMessage(
-                    "Now, CM will open a folder, in which you’ll have to delete CM’s file and replace it with the file with “.update” in its name.",
-                    "Manual update", MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
+                    ToolsStrings.Code_bfdf6f18,
+                    ToolsStrings.Code_38cafffe, MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
 
             WindowsHelper.ViewFile(MainExecutingFile.Location);
             Environment.Exit(0);
@@ -363,10 +363,46 @@ namespace AcManager.Tools.Miscellaneous {
             }
         }
 
+        /// <summary>
+        /// Localized fork builds are compiled as loose assemblies sitting next to the executable, while the
+        /// official update package is a single self-contained (Costura-packed) executable embedding its own
+        /// copies of those assemblies. If the loose assemblies stay in place, the fresh official executable
+        /// would load them instead of its embedded ones and fail on resources it does not have. So before
+        /// handing over to the updater, move our loose assemblies aside.
+        /// </summary>
+        private static void DetachLooseAssembliesBeforeUpdate() {
+            try {
+                var directory = Path.GetDirectoryName(MainExecutingFile.Location);
+                if (string.IsNullOrEmpty(directory)) return;
+
+                var files = Directory.GetFiles(directory, "*.dll");
+                if (files.Length == 0) return;
+
+                var backup = Path.Combine(directory, @"_l10n_assemblies");
+                Directory.CreateDirectory(backup);
+                var moved = 0;
+                foreach (var file in files) {
+                    try {
+                        var destination = Path.Combine(backup, Path.GetFileName(file));
+                        if (File.Exists(destination)) File.Delete(destination);
+                        File.Move(file, destination);
+                        moved++;
+                    } catch (Exception e) {
+                        Logging.Warning("Update: failed to move loose assembly " + Path.GetFileName(file) + ": " + e.Message);
+                    }
+                }
+
+                Logging.Write($"{moved} loose assemblies moved to “{backup}” for a clean handover");
+            } catch (Exception e) {
+                Logging.Warning("Update: failed to move loose assemblies: " + e.Message);
+            }
+        }
+
         private static void RunUpdateExeAndExitIfExists() {
             var updateLocation = UpdateLocation;
             if (!File.Exists(updateLocation)) return;
             CheckSignature(updateLocation);
+            DetachLooseAssembliesBeforeUpdate();
             Logging.Write($"Starting “{updateLocation}”…");
             ProcessExtension.Start(updateLocation, Environment.GetCommandLineArgs().Skip(1));
             Environment.Exit(0);

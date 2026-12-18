@@ -63,11 +63,11 @@
                   <DockPanel Margin="0">
                     <DockPanel.ToolTip>
                       <c:PropertiesGrid Columns="1" Margin="0 0 12 0">
-                        <TextBlock c:PropertiesGrid.Label="Average:"
+                        <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Main_FPS_Average}"
                             Text="{Binding Video.LastSessionPerformanceData.AverageFps, StringFormat='{}{0:F1} frames per second'}" />
-                        <TextBlock c:PropertiesGrid.Label="Minimum:"
+                        <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Main_FPS_Minimum}"
                             Text="{Binding Video.LastSessionPerformanceData.MinimumFps, StringFormat='{}{0:F1} frames per second', TargetNullValue='?'}" />
-                        <TextBlock c:PropertiesGrid.Label="Taken:"
+                        <TextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Main_FPS_Taken}"
                             Text="{Binding Video.LastSessionPerformanceData.SamplesTaken, Converter={StaticResource PluralizingConverter}, ConverterParameter='{}{0} sample'}" />
                       </c:PropertiesGrid>
                     </DockPanel.ToolTip>
@@ -91,7 +91,7 @@
 
           <c:MessageBlock CloseKey="oculusRiftWarningBlock" Margin="0 0 0 8">
             <mui:BbCodeBlock
-                Text="[b]Important note:[/b] Oculus Rift might not work properly with Content Manager in AC root folder. It’s better to move it somewhere else to avoid potential issues." />
+                Text="{x:Static g:AppStrings.Xaml_bdbaf70f}" />
           </c:MessageBlock>
 
           <CheckBox IsChecked="{Binding Video.Fullscreen}" Margin="0 20 0 8">
@@ -105,7 +105,7 @@
           </DockPanel>
 
           <CheckBox IsChecked="{Binding FixResolutionAutomatically, Source={x:Static t:SettingsHolder.Common}}" IsEnabled="{Binding Video.Fullscreen}">
-            <CheckBox.ToolTip>Automatically switch resolution before starting race if it’s not on the list (only if fullscreen mode is enabled)</CheckBox.ToolTip>
+            <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_da085798" /></CheckBox.ToolTip>
             <Label Content="{x:Static g:AppStrings.AcSettings_Video_FixResolutionAutomatically}" />
           </CheckBox>
 
@@ -128,8 +128,8 @@
             <Label Content="{x:Static g:AppStrings.AcSettings_Video_VerticalSyncronization}" />
           </CheckBox>
 
-          <CheckBox IsChecked="{Binding Video.TripleBuffer}" ToolTip="Smoothes out FPS, but increases input lag by about 15 ms">
-            <Label Content="Triple buffering" />
+          <CheckBox IsChecked="{Binding Video.TripleBuffer}" ToolTip="{x:Static g:AppStrings.Xaml_db83091b}">
+            <Label Content="{x:Static g:AppStrings.Xaml_da101a5b}" />
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Video.FramerateLimitEnabled}">
@@ -143,14 +143,14 @@
           </DockPanel>
 
           <DockPanel c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureWindowPosition}"
-              ToolTip="Requires Custom Shaders Patch, available only without fullscreen mode" ToolTipService.ShowOnDisabled="True">
+              ToolTip="{x:Static g:AppStrings.Xaml_7ef82e32}" ToolTipService.ShowOnDisabled="True">
             <DockPanel.IsEnabled>
               <MultiBinding Converter="{StaticResource OrConverter}">
                 <Binding Path="Video.Fullscreen" Converter="{StaticResource InvertBooleanConverter}" />
                 <Binding Path="InclusiveFullscreenSupported" />
               </MultiBinding>
             </DockPanel.IsEnabled>
-            <Label Content="Show on screen:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_7b39ddee}" />
             <mui:BetterComboBox ItemsSource="{Binding Screens}" SelectedItem="{Binding ForceScreen, Mode=TwoWay}" Nullable="True" IsEditable="False">
               <mui:BetterComboBox.ItemTemplate>
                 <DataTemplate>
@@ -198,8 +198,8 @@
 
           <CheckBox x:Name="PatchAcToDisableShadows" IsChecked="{Binding PatchAcToDisableShadows, Source={x:Static t:SettingsHolder.Drive}}"
               set:Search.Keywords="drive events;video;graphics;shadows"
-              ToolTip="If needed, backup will be saved as “acs_backup_shadows.exe”. More information in “Settings/Content Manager/Drive” section. Not recommended if you’re using Custom Shaders Patch, it can take care of it as well">
-            <Label Content="If shadows are disabled, patch AC to fully disable them (global)" />
+              ToolTip="{x:Static g:AppStrings.Xaml_df6ed66f}">
+            <Label Content="{x:Static g:AppStrings.Xaml_3b15cb42}" />
           </CheckBox>
 
           <DockPanel>
@@ -342,7 +342,7 @@
                 TickPlacement="BottomRight" />
           </DockPanel>
           <CheckBox IsChecked="{Binding Oculus.MirrorTexture}">
-            <Label Content="Mirror texture" />
+            <Label Content="{x:Static g:AppStrings.Xaml_03377247}" />
           </CheckBox>
 
           <!-- System -->

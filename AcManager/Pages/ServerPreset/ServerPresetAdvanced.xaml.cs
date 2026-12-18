@@ -65,7 +65,7 @@ namespace AcManager.Pages.ServerPreset {
             if ((sender as FrameworkElement)?.DataContext is ServerPresetObject.SetupItem item) {
                 var car = CarsManager.Instance.GetById(item.CarId);
                 if (car == null) {
-                    MessageDialog.Show($"Car with ID {item.CarId} is missing");
+                    MessageDialog.Show(string.Format(AppStrings.Code_93de616c, item.CarId));
                     return;
                 }
                 QuickDrive.RunAsync(CarsManager.Instance.GetById(item.CarId), track: Model?.Track, carSetupFilename: item.Filename).Ignore();

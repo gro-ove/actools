@@ -46,11 +46,11 @@ namespace AcManager.Pages.Selected {
 
         public static async Task FixLightingAsync(ShowroomObject showroom) {
             try {
-                using (WaitingDialog.Create("Updating model…")) {
+                using (WaitingDialog.Create(AppStrings.Code_968a54e8)) {
                     await Task.Run(() => FixLighting(showroom));
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t update model", e);
+                NonfatalError.Notify(AppStrings.Code_5c7d7ad7, e);
             }
         }
 

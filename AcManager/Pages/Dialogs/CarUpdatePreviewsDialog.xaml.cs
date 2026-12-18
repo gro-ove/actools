@@ -168,8 +168,8 @@ namespace AcManager.Pages.Dialogs {
         }
 
         public static SettingEntry[] Modes { get; } = {
-            new SettingEntry("Default", "Default Mode (Using Original Showroom)"),
-            new SettingEntry("GT5-like", "Style similar to Gran Turismo 5"),
+            new SettingEntry("Default", AppStrings.Code_f667ab86),
+            new SettingEntry(AppStrings.Code_a418dd87, AppStrings.Code_4e8eb171),
         };
 
         public AcEnabledOnlyCollection<ShowroomObject> Showrooms => ShowroomsManager.Instance.Enabled;

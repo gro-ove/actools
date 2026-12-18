@@ -45,9 +45,9 @@ namespace AcManager.Tools.Objects {
         private AsyncCommand _clearStatsCommand;
 
         public AsyncCommand ClearStatsCommand => _clearStatsCommand ?? (_clearStatsCommand = new AsyncCommand(async () => {
-            if (MessageDialog.Show("Are you sure you want to delete all sessions with this car from stats?", "Careful, please", MessageDialogButton.YesNo)
+            if (MessageDialog.Show(ToolsStrings.Code_be18063c, ToolsStrings.Code_d7dc66cd, MessageDialogButton.YesNo)
                     != MessageBoxResult.Yes) return;
-            using (WaitingDialog.Create("Clearing and rebuilding…")) {
+            using (WaitingDialog.Create(ToolsStrings.Code_73c5ef3d)) {
                 await PlayerStatsManager.Instance.RemoveCarAsync(Id);
                 RaiseTotalDrivenDistanceChanged();
                 RaiseMaxSpeedAchievedChanged();

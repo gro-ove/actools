@@ -80,14 +80,14 @@ namespace AcManager.CustomShowroom {
                     modelsFilename = null;
                     kn5Filename = Path.Combine(track.Location, track.Id + ".kn5");
                     if (!File.Exists(kn5Filename)) {
-                        ModernDialog.ShowMessage("Model not found");
+                        ModernDialog.ShowMessage(AppStrings.Code_b7366351);
                         return;
                     }
                 }
             } else {
                 aiLaneFilename = track.AiLaneFastFilename;
                 if (!File.Exists(aiLaneFilename)) {
-                    ModernDialog.ShowMessage("AI lane not found");
+                    ModernDialog.ShowMessage(AppStrings.Code_dc3909b8);
                     return;
                 }
             }
@@ -96,10 +96,10 @@ namespace AcManager.CustomShowroom {
 
             TrackMapPreparationRenderer renderer = null;
             try {
-                using (WaitingDialog.Create("Loading model…")) {
+                using (WaitingDialog.Create(AppStrings.Code_6b9aee9b)) {
                     renderer = aiLaneFilename == null ?
                             modelsFilename == null ?
-                                    new TrackMapPreparationRenderer(await Task.Run(() => Kn5.FromFile(kn5Filename ?? throw new Exception("KN5 filename is not set")))) :
+                                    new TrackMapPreparationRenderer(await Task.Run(() => Kn5.FromFile(kn5Filename ?? throw new Exception(AppStrings.Code_32fd8be1)))) :
                                     new TrackMapPreparationRenderer(await Task.Run(() => TrackComplexModelDescription.CreateLoaded(modelsFilename))) :
                             new TrackMapPreparationRenderer(await Task.Run(() => AiSpline.FromFile(aiLaneFilename)),
                                     await Task.Run(() => {
@@ -116,7 +116,7 @@ namespace AcManager.CustomShowroom {
                 wrapper.Form.Icon = AppIconService.GetAppIcon();
                 wrapper.Run();
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t update map", e);
+                NonfatalError.Notify(AppStrings.Code_015f6e5f, e);
             } finally {
                 renderer?.Dispose();
             }

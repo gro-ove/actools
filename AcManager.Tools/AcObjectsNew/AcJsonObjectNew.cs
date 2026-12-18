@@ -245,7 +245,7 @@ namespace AcManager.Tools.AcObjectsNew {
                     try {
                         File.WriteAllText(JsonFilename, json.ToString());
                     } catch (Exception e) {
-                        NonfatalError.NotifyBackground($"Failed to save {JsonFilename}: {e.Message}", e);
+                        NonfatalError.NotifyBackground(string.Format(ToolsStrings.Code_1293c7b2, JsonFilename, e.Message), e);
                     }
                 }
                 Changed = false;

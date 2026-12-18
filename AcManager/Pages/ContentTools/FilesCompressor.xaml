@@ -49,18 +49,18 @@
       <DockPanel>
         <Border DockPanel.Dock="Top" Height="100">
           <c:PropertiesGrid Columns="1" VerticalAlignment="Top" LabelWidth="100">
-            <mui:BetterTextBox c:PropertiesGrid.Label="Uncompressed:" Style="{StaticResource Borderless}" IsReadOnly="True"
+            <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_813d69f6}" Style="{StaticResource Borderless}" IsReadOnly="True"
                 Text="{Binding DecompressedCount, Converter={StaticResource PluralizingConverter}, ConverterParameter='{}{0} {file}', Mode=OneWay}"
                 Visibility="{Binding DecompressedCount, Converter={StaticResource MoreToVisibilityConverter}}" />
-            <mui:BetterTextBox c:PropertiesGrid.Label="Compressed:" Style="{StaticResource Borderless}" IsReadOnly="True"
+            <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_a3d483b2}" Style="{StaticResource Borderless}" IsReadOnly="True"
                 Text="{Binding CompressedCount, Converter={StaticResource PluralizingConverter}, ConverterParameter='{}{0} {file}', Mode=OneWay}"
                 Visibility="{Binding CompressedCount, Converter={StaticResource MoreToVisibilityConverter}}" />
-            <mui:BetterTextBox c:PropertiesGrid.Label="Size:" Style="{StaticResource Borderless}" IsReadOnly="True"
+            <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.AcObject_SizeLabel}" Style="{StaticResource Borderless}" IsReadOnly="True"
                 Text="{Binding TotalSize, Converter={StaticResource FileSizeConverter}, Mode=OneWay}" />
-            <mui:BetterTextBox c:PropertiesGrid.Label="On disk:" Style="{StaticResource Borderless}" IsReadOnly="True"
+            <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_b698febd}" Style="{StaticResource Borderless}" IsReadOnly="True"
                 Text="{Binding CompressedSize, Converter={StaticResource FileSizeConverter}, Mode=OneWay}"
                 Visibility="{Binding CompressedCount, Converter={StaticResource MoreToVisibilityConverter}}" />
-            <mui:BetterTextBox c:PropertiesGrid.Label="Ratio:" Style="{StaticResource Borderless}" IsReadOnly="True"
+            <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_47191023}" Style="{StaticResource Borderless}" IsReadOnly="True"
                 Text="{Binding TotalRatio, Converter={StaticResource PercentageConverter}, StringFormat='{}{0:F1}%', Mode=OneWay}"
                 Visibility="{Binding CompressedCount, Converter={StaticResource MoreToVisibilityConverter}}" />
           </c:PropertiesGrid>

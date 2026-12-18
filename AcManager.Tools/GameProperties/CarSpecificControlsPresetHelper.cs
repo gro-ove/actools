@@ -23,7 +23,7 @@ namespace AcManager.Tools.GameProperties {
                 try {
                     GetSteerLockSetter(ini)?.Apply(originalLock.Value, true, out _);
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Failed to apply hardware lock", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Code_c054aa13, e);
                 }
             }
 
@@ -93,7 +93,7 @@ namespace AcManager.Tools.GameProperties {
 
                         Logging.Warning("Failed to apply hardware lock");
                     } catch (Exception e) {
-                        NonfatalError.NotifyBackground("Failed to apply hardware lock", e);
+                        NonfatalError.NotifyBackground(ToolsStrings.Code_c054aa13, e);
                     }
                 }
 

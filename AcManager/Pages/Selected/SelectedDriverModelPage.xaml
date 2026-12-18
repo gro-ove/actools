@@ -12,7 +12,7 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Reload}" ToolTip="{x:Static g:AppStrings.Toolbar_Reload_Tooltip}"
             Command="{Binding SelectedObject.ReloadCommand}" CommandParameter="full" />
         <Separator />
-        <mui:ButtonWithComboBox Content="CM Showroom" ButtonToolTip="View driver model in custom CM showroom (Alt+H)"
+        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Selected_CarSkinPage_CMShowroom}" ButtonToolTip="{x:Static g:AppStrings.Xaml_fa10ceb2}"
             Command="{Binding OpenInCustomShowroomCommand}" />
         <Button Content="{x:Static g:AppStrings.Toolbar_RescanUsings}" Command="{Binding UsingsRescanCommand}"
             ToolTip="{x:Static g:AppStrings.Toolbar_RescanUsings_Tooltip}" />

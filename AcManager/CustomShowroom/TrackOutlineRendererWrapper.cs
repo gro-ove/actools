@@ -61,7 +61,7 @@ namespace AcManager.CustomShowroom {
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static async Task RunInner(TrackObjectBase track) {
             if (!File.Exists(track.MapImage)) {
-                ModernDialog.ShowMessage("Map not found");
+                ModernDialog.ShowMessage(AppStrings.Code_4f6741a2);
                 return;
             }
 
@@ -75,7 +75,7 @@ namespace AcManager.CustomShowroom {
                     wrapper.Run();
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t update outline", e);
+                NonfatalError.Notify(AppStrings.Code_34d53396, e);
             }
         }
 
@@ -91,12 +91,12 @@ namespace AcManager.CustomShowroom {
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static async Task UpdateAsyncInner(TrackObjectBase track) {
             if (!File.Exists(track.MapImage)) {
-                ModernDialog.ShowMessage("Map not found");
+                ModernDialog.ShowMessage(AppStrings.Code_4f6741a2);
                 return;
             }
 
             try {
-                using (WaitingDialog.Create("Saving…")) {
+                using (WaitingDialog.Create(AppStrings.Code_56a2285c)) {
                     var maps = track.MainTrackObject.MultiLayouts?.Select(x => x.MapImage).ToArray() ?? new[] { track.MapImage };
                     await Task.Run(() => {
                         using (var renderer = new TrackOutlineRenderer(maps, track.MapImage, track.PreviewImage) {
@@ -114,7 +114,7 @@ namespace AcManager.CustomShowroom {
                     });
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t update outline", e);
+                NonfatalError.Notify(AppStrings.Code_34d53396, e);
             }
         }
     }

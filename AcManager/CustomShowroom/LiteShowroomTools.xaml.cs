@@ -204,7 +204,7 @@ namespace AcManager.CustomShowroom {
                     }
 
                     if (value == Mode.Skin && SkinItems == null && !PluginsManager.Instance.IsPluginEnabled(KnownPlugins.Magick)) {
-                        NonfatalError.Notify("Can’t edit skins without Magick.NET plugin", "Please, go to Settings/Plugins and install it first.");
+                        NonfatalError.Notify(AppStrings.Code_1ca7764b, AppStrings.Code_dc965ede);
                         value = Mode.Main;
                     }
 
@@ -598,11 +598,11 @@ namespace AcManager.CustomShowroom {
             public static readonly SettingEntry ShotFormatJpeg = new SettingEntry((int)RendererShotFormat.Jpeg, "JPEG");
 
             public static readonly SettingEntry ShotFormatPng = new SettingEntry((int)RendererShotFormat.Png, "PNG") {
-                Tag = "Without showroom selected, will produce a semi-transparent screenshot"
+                Tag = AppStrings.Code_025c3c19
             };
 
-            public static readonly SettingEntry ShotFormatHdrExr = new SettingEntry((int)RendererShotFormat.HdrExr, "HDR (OpenEXR)") {
-                Tag = "Tone mapping, color mapping and dithering don’t work in HDR mode. Resolution multiplier is not available."
+            public static readonly SettingEntry ShotFormatHdrExr = new SettingEntry((int)RendererShotFormat.HdrExr, AppStrings.Code_977e2c8b) {
+                Tag = AppStrings.Code_d5b76a17
             };
 
             public SettingEntry[] ShotFormats { get; } = {
@@ -810,7 +810,7 @@ namespace AcManager.CustomShowroom {
                     var dialog = new OpenFileDialog {
                         InitialDirectory = showroomPresetsDirectory,
                         Filter = string.Format(ToolsStrings.Presets_FileFilter, PresetsCategory.DefaultFileExtension),
-                        Title = "Select Custom Showroom or Custom Previews preset",
+                        Title = AppStrings.Code_6e252261,
                         CustomPlaces = {
                             new FileDialogCustomPlace(showroomPresetsDirectory),
                             new FileDialogCustomPlace(previewsPresetsDirectory),
@@ -821,7 +821,7 @@ namespace AcManager.CustomShowroom {
                         Settings?.LoadCamera(File.ReadAllText(dialog.FileName));
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load camera from preset", e);
+                    NonfatalError.Notify(AppStrings.Code_3f8bd263, e);
                 }
             }, () => Settings != null));
 
@@ -1029,7 +1029,7 @@ namespace AcManager.CustomShowroom {
                 var kn5 = renderer?.CarNode?.GetCurrentLodKn5();
                 if (kn5 == null) return;
 
-                using (WaitingDialog.Create("Updating model…")) {
+                using (WaitingDialog.Create(AppStrings.Code_968a54e8)) {
                     renderer.CarNode.UpdateCurrentLodKn5Values();
                     await kn5.UpdateKn5(_renderer, _skin);
                 }
@@ -1039,8 +1039,8 @@ namespace AcManager.CustomShowroom {
 
             public DelegateCommand ResetDataMovedCommand => _resetDataMovedCommand ?? (_resetDataMovedCommand = new DelegateCommand(() => {
                 if (ModernDialog.ShowMessage(
-                        "All moved points will be reset to values set in data, and all changes will be lost. Are you sure?",
-                        "Reset changes?", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+                        AppStrings.Code_38268291,
+                        AppStrings.Code_6bd8bd0f, MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
                 Renderer?.CarNode?.ResetMovedDataObjects();
             }));
 
@@ -1155,7 +1155,7 @@ namespace AcManager.CustomShowroom {
                     await attached.AttachAndWaitAsync("Kn5ObjectDialog",
                             new Kn5ObjectDialog(Renderer, Car, Skin, kn5, obj));
                 } catch (Exception e) {
-                    NonfatalError.Notify("Unexpected exception", e);
+                    NonfatalError.Notify(AppStrings.Code_9e2bb474, e);
                 }
             }, () => Renderer?.SelectedObject != null && Renderer?.GetKn5(Renderer.SelectedObject)?.IsEditable == true));
 
@@ -1198,7 +1198,7 @@ namespace AcManager.CustomShowroom {
                 }
 
                 ShowMessage(sb.ToString(), material.Name, d => new[] {
-                    d.CreateCloseDialogButton("Change values", false, false, MessageBoxResult.OK, ChangeMaterialCommand)
+                    d.CreateCloseDialogButton(AppStrings.Code_94706597, false, false, MessageBoxResult.OK, ChangeMaterialCommand)
                 });
             }, () => Renderer?.SelectedMaterial != null && Renderer?.GetKn5(Renderer.SelectedObject)?.IsEditable == true));
 
@@ -1220,7 +1220,7 @@ namespace AcManager.CustomShowroom {
                         await attached.AttachAndWaitAsync("Kn5MaterialDialog", dialog);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Unexpected exception", e);
+                    NonfatalError.Notify(AppStrings.Code_9e2bb474, e);
                 }
             }, () => Renderer?.GetKn5(Renderer.SelectedObject)?.IsEditable == true));
 
@@ -1237,11 +1237,11 @@ namespace AcManager.CustomShowroom {
 
                         selected.OriginalNode.IsTransparent = !selected.OriginalNode.IsTransparent;
                         selected.SetTransparent(selected.OriginalNode.IsTransparent);
-                        using (WaitingDialog.Create("Updating model…")) {
+                        using (WaitingDialog.Create(AppStrings.Code_968a54e8)) {
                             await kn5.UpdateKn5(_renderer, _skin);
                         }
                     } catch (Exception e) {
-                        NonfatalError.Notify("Unexpected exception", e);
+                        NonfatalError.Notify(AppStrings.Code_9e2bb474, e);
                     }
                 }, () => Renderer?.GetKn5(Renderer.SelectedObject)?.IsEditable == true));
 
@@ -1257,11 +1257,11 @@ namespace AcManager.CustomShowroom {
 
                     selected.OriginalNode.CastShadows = !selected.OriginalNode.CastShadows;
                     selected.SetTransparent(selected.OriginalNode.IsTransparent);
-                    using (WaitingDialog.Create("Updating model…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_968a54e8)) {
                         await kn5.UpdateKn5(_renderer, _skin);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Unexpected exception", e);
+                    NonfatalError.Notify(AppStrings.Code_9e2bb474, e);
                 }
             }, () => Renderer?.GetKn5(Renderer.SelectedObject)?.IsEditable == true));
 
@@ -1280,7 +1280,7 @@ namespace AcManager.CustomShowroom {
                                 new Kn5TextureDialog(Renderer, Car, Skin, kn5, o.TextureName,
                                         Renderer.SelectedObject?.OriginalNode.MaterialId ?? uint.MaxValue, o.SlotName));
                     } catch (Exception e) {
-                        NonfatalError.Notify("Unexpected exception", e);
+                        NonfatalError.Notify(AppStrings.Code_9e2bb474, e);
                     }
                 }, o => o != null));
             #endregion

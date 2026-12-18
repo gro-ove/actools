@@ -966,4 +966,676 @@
   <data name="Common_Rating" xml:space="preserve">
     <value>评分：</value>
   </data>
+  <data name="AcObject_ErrorsHeader" xml:space="preserve">
+    <value>{错误}:</value>
+  </data>
+  <data name="CustomShowroom_Stats_MaterialLabel" xml:space="preserve">
+    <value>材质:</value>
+  </data>
+  <data name="AcObject_UrlLabel" xml:space="preserve">
+    <value>URL:</value>
+  </data>
+  <data name="Common_CelsiusFormat" xml:space="preserve">
+    <value>{0:F0} °C</value>
+  </data>
+  <data name="TableHeader_Ai" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="TableHeader_X" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="TableHeader_Y" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="Online_Item_MissingTrackInformation" xml:space="preserve">
+    <value>无信息</value>
+  </data>
+  <data name="Online_Source_Favourite" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="Online_Source_Hidden" xml:space="preserve">
+    <value>已隐藏</value>
+  </data>
+  <data name="Online_Source_RecentlyUsed" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
+  <data name="Online_Source_Lan" xml:space="preserve">
+    <value>局域网</value>
+  </data>
+  <data name="Online_PingTooltip_Format" xml:space="preserve">
+    <value>延迟: {0}</value>
+  </data>
+  <data name="Online_PingTooltip_Missing" xml:space="preserve">
+    <value>尚未检测</value>
+  </data>
+  <data name="Online_Item_ActualServerName" xml:space="preserve">
+    <value>实际名称: {0}</value>
+  </data>
+  <data name="Online_Item_UnavailableServer" xml:space="preserve">
+    <value>服务器不可用</value>
+  </data>
+  <data name="Online_Item_Booked_Tooltip" xml:space="preserve">
+    <value>已为你预留了位置</value>
+  </data>
+  <data name="Online_Item_Friend_Tooltip" xml:space="preserve">
+    <value>你的好友在这里</value>
+  </data>
+  <data name="Online_Item_CspForcedOff_Tooltip" xml:space="preserve">
+    <value>此服务器不支持 Custom Shaders Patch</value>
+  </data>
+  <data name="Online_Item_CspForcedOn_Tooltip" xml:space="preserve">
+    <value>此服务器必须使用 Custom Shaders Patch</value>
+  </data>
+  <data name="SelectDialog_RatingTitle" xml:space="preserve">
+    <value>{0} 星</value>
+  </data>
+  <data name="RaceResults_TrackIsMissing" xml:space="preserve">
+    <value>赛道缺失</value>
+  </data>
+  <data name="Plugin_ObsoleteMessage" xml:space="preserve">
+    <value>该插件已过时，无法在当前版本的 CM 中正常工作。</value>
+  </data>
+  <data name="ContentList_CreateNewItem_Tooltip" xml:space="preserve">
+    <value>新建一个（Ctrl+Shift+N）</value>
+  </data>
+  <data name="ContentList_CreateNewItem" xml:space="preserve">
+    <value>新建一个</value>
+  </data>
+  <data name="ContentList_NothingToDisplay" xml:space="preserve">
+    <value>没有可显示的内容</value>
+  </data>
+  <data name="CustomShowroom_Stats_MaterialsLabel" xml:space="preserve">
+    <value>材质数:</value>
+  </data>
+  <data name="GameDialog_SavedReplayAs" xml:space="preserve">
+    <value>已保存为“{0}”</value>
+  </data>
+  <data name="GameDialog_SuggestedReplayName" xml:space="preserve">
+    <value>建议回放名称: “{0}”</value>
+  </data>
+  <data name="GameDialog_SaveReplayAs" xml:space="preserve">
+    <value>回放另存为:</value>
+  </data>
+  <data name="GameDialog_ReplayName" xml:space="preserve">
+    <value>回放名称</value>
+  </data>
+  <data name="GameDialog_ReplayNameSuggested" xml:space="preserve">
+    <value>回放名称: </value>
+  </data>
+  <data name="GameDialog_ShareReplay" xml:space="preserve">
+    <value>分享回放</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults" xml:space="preserve">
+    <value>• 平均帧率: [b]{0:F1}[/b]（[b]{1:F3}[/b] 毫秒）;
+• 最低帧率: {2};
+• 采样数: [b]{3}[/b];
+• 测试时长: [b]{4}[/b]。</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults_Samples" xml:space="preserve">
+    <value>{0} 个采样</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults_MinFps" xml:space="preserve">
+    <value>[b]{0:F1}[/b]（[b]{1:F3}[/b] 毫秒）</value>
+  </data>
+  <data name="GameDialog_BenchmarkResults_Na" xml:space="preserve">
+    <value>[b]N/A[/b]</value>
+  </data>
+  <data name="Settings_Drive_SharedMemory" xml:space="preserve">
+    <value>AC 共享内存:</value>
+  </data>
+  <data name="Settings_Drive_SessionFormat" xml:space="preserve">
+    <value> {场比赛}</value>
+  </data>
+  <data name="Settings_Drive_FixControllersOrder" xml:space="preserve">
+    <value>比赛开始前自动检查并修正控制器顺序</value>
+  </data>
+  <data name="Settings_Drive_RhmKeepAlive" xml:space="preserve">
+    <value>保持运行:</value>
+  </data>
+  <data name="Settings_Drive_RhmKeepAlive_ToolTip" xml:space="preserve">
+    <value>比赛结束后 RHM 继续运行的时长（避免反复重启）</value>
+  </data>
+  <data name="Settings_Drive_CMLaunch" xml:space="preserve">
+    <value>CM 启动事件命令:</value>
+  </data>
+  <data name="AcSettings_System_OrbitMode" xml:space="preserve">
+    <value>F5 镜头的环绕模式</value>
+  </data>
+  <data name="Weather_Group_ByType" xml:space="preserve">
+    <value>按类型</value>
+  </data>
+  <data name="WeatherSelection_Category_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="WeatherSelection_Label_Dynamic" xml:space="preserve">
+    <value>动态:</value>
+  </data>
+  <data name="WeatherSelection_Controller" xml:space="preserve">
+    <value>控制器</value>
+  </data>
+  <data name="Xaml_fcddf422" xml:space="preserve">
+    <value>对于带压力传感器刹车的新款方向盘，gamma 应设为 100%</value>
+  </data>
+  <data name="Xaml_8889c011" xml:space="preserve">
+    <value>启用此选项后，Content Manager 将调整 [mono]STEER/SCALE[/mono] 数值，确保虚拟方向盘与控制器同步。[br][br]唯一缺点：转弯半径会增大，因为虚拟方向盘无法转到超出你方向盘量程的角度。</value>
+  </data>
+  <data name="Xaml_ac436d1c" xml:space="preserve">
+    <value>自动调整行程以匹配车辆的方向盘锁止角度</value>
+  </data>
+  <data name="Xaml_99a99cec" xml:space="preserve">
+    <value>方向盘按键（辅助；需绑定键盘按键）</value>
+  </data>
+  <data name="Xaml_202297df" xml:space="preserve">
+    <value>速度快得多，但浏览器无法半透明，因此你可能需要为 SRS 使用一些自定义 CSS 来修复</value>
+  </data>
+  <data name="Xaml_2fdb92f9" xml:space="preserve">
+    <value>WinForms 模式（可能需要重启）</value>
+  </data>
+  <data name="Xaml_ebe51bc7" xml:space="preserve">
+    <value>请注意，大部分广告会被过滤掉，而 [b]广告是人们为服务器付费的来源[/b]。另一方面，这种 Chromium 到 WPF 的集成比普通 Chromium 浏览器慢好几倍，因此在某些情况下可能仍是必要的。</value>
+  </data>
+  <data name="Xaml_b6c6b797" xml:space="preserve">
+    <value>过滤第三方脚本（不推荐，可能导致部分功能异常，但在遇到性能问题时或许有帮助）</value>
+  </data>
+  <data name="Xaml_59c20c82" xml:space="preserve">
+    <value>启用 SSLR 或 SSAO 时用于平滑各分块</value>
+  </data>
+  <data name="Xaml_cbc3efc4" xml:space="preserve">
+    <value>如果你要制作超大尺寸截图，合并分块可能需要相当多的内存——例如生成 30720×17280 的图片需要 4 GB 内存。你可以在这里指定 ImageMagick 允许使用的内存上限，以及内存不足时临时文件的存放位置，以便继续处理。</value>
+  </data>
+  <data name="Xaml_39af8d86" xml:space="preserve">
+    <value>CM Workshop 目前不可用</value>
+  </data>
+  <data name="Xaml_1d271dd7" xml:space="preserve">
+    <value>此账户尚未完成注册，需要先设置密码</value>
+  </data>
+  <data name="Xaml_6a99d921" xml:space="preserve">
+    <value>要引用捕获的文本，请使用“\1”语法（数字为组号）</value>
+  </data>
+  <data name="Xaml_62468f55" xml:space="preserve">
+    <value>你本不该看到这个页面，说明出了严重错误</value>
+  </data>
+  <data name="Xaml_ee20297a" xml:space="preserve">
+    <value>应用会尝试按升序排列涂装，同时遵守筛选条件，并在需要时保持随机打乱</value>
+  </data>
+  <data name="Xaml_e49000cd" xml:space="preserve">
+    <value>无预览图</value>
+  </data>
+  <data name="Xaml_a29f0256" xml:space="preserve">
+    <value>缩放</value>
+  </data>
+  <data name="Xaml_3f0526b3" xml:space="preserve">
+    <value>手柄按钮</value>
+  </data>
+  <data name="Xaml_f3ec9956" xml:space="preserve">
+    <value>在资源管理器中查看</value>
+  </data>
+  <data name="Xaml_152a5035" xml:space="preserve">
+    <value>打包</value>
+  </data>
+  <data name="Xaml_ef2cbacb" xml:space="preserve">
+    <value>设置单圈计时</value>
+  </data>
+  <data name="Xaml_968b6288" xml:space="preserve">
+    <value>开始单圈计时</value>
+  </data>
+  <data name="Xaml_1ac300ac" xml:space="preserve">
+    <value>获取成绩链接</value>
+  </data>
+  <data name="Xaml_18ffc873" xml:space="preserve">
+    <value>移除条目</value>
+  </data>
+  <data name="Xaml_c81deede" xml:space="preserve">
+    <value>Minorating 服务器</value>
+  </data>
+  <data name="Xaml_9a10fcfb" xml:space="preserve">
+    <value>自定义大厅</value>
+  </data>
+  <data name="Xaml_c5402b58" xml:space="preserve">
+    <value>LAN 局域网服务器</value>
+  </data>
+  <data name="Xaml_c405b653" xml:space="preserve">
+    <value>Kunos 列表中的服务器</value>
+  </data>
+  <data name="Xaml_4d9c9d36" xml:space="preserve">
+    <value>收藏的服务器</value>
+  </data>
+  <data name="Xaml_eefe027d" xml:space="preserve">
+    <value>隐藏的服务器</value>
+  </data>
+  <data name="Xaml_c76112b5" xml:space="preserve">
+    <value>最近使用的服务器</value>
+  </data>
+  <data name="Xaml_1c6cf456" xml:space="preserve">
+    <value>没有已连接的车手</value>
+  </data>
+  <data name="Xaml_4e2aa54d" xml:space="preserve">
+    <value>添加到最近 &amp; 快捷方式</value>
+  </data>
+  <data name="Xaml_a1b3342d" xml:space="preserve">
+    <value>以流畅的 60 帧每秒运行</value>
+  </data>
+  <data name="Xaml_f0a5137b" xml:space="preserve">
+    <value>显存缓存大小</value>
+  </data>
+  <data name="Xaml_0aaf1c4b" xml:space="preserve">
+    <value>内存限制</value>
+  </data>
+  <data name="Xaml_66766e30" xml:space="preserve">
+    <value>临时文件位置：</value>
+  </data>
+  <data name="Xaml_60104406" xml:space="preserve">
+    <value>有新版本可用！</value>
+  </data>
+  <data name="Xaml_816c52fd" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Xaml_5397e058" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Xaml_0e5d0292" xml:space="preserve">
+    <value>最近更新：</value>
+  </data>
+  <data name="Xaml_160ae178" xml:space="preserve">
+    <value>未发现更新</value>
+  </data>
+  <data name="Xaml_131d1b1c" xml:space="preserve">
+    <value>新版本：</value>
+  </data>
+  <data name="Xaml_3c136226" xml:space="preserve">
+    <value>分享链接</value>
+  </data>
+  <data name="Xaml_bb9dbf0a" xml:space="preserve">
+    <value>请检查你的网络连接。</value>
+  </data>
+  <data name="Xaml_eab5b19a" xml:space="preserve">
+    <value>Steam ID：</value>
+  </data>
+  <data name="Xaml_be81ab98" xml:space="preserve">
+    <value>密码：</value>
+  </data>
+  <data name="Xaml_5c4bc97e" xml:space="preserve">
+    <value>重置密码</value>
+  </data>
+  <data name="Xaml_f7c400ed" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Xaml_787aa161" xml:space="preserve">
+    <value>错误：</value>
+  </data>
+  <data name="Xaml_94408e41" xml:space="preserve">
+    <value>设置密码</value>
+  </data>
+  <data name="Xaml_9bc2575c" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Xaml_5301648d" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Xaml_f6fdbe48" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Xaml_6c2bb735" xml:space="preserve">
+    <value>回复</value>
+  </data>
+  <data name="Xaml_ee45c303" xml:space="preserve">
+    <value>举报</value>
+  </data>
+  <data name="Xaml_e4ed7f96" xml:space="preserve">
+    <value>评论：</value>
+  </data>
+  <data name="Xaml_b439a062" xml:space="preserve">
+    <value>更多涂装：</value>
+  </data>
+  <data name="Xaml_a36ca907" xml:space="preserve">
+    <value>暂无自定义涂装。</value>
+  </data>
+  <data name="Xaml_c691bb31" xml:space="preserve">
+    <value>更多调校：</value>
+  </data>
+  <data name="Xaml_5087ed59" xml:space="preserve">
+    <value>暂无自定义调校。</value>
+  </data>
+  <data name="Xaml_fd6c3ebf" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="Xaml_09ca55ca" xml:space="preserve">
+    <value>分享</value>
+  </data>
+  <data name="Xaml_99d17454" xml:space="preserve">
+    <value>创建者：</value>
+  </data>
+  <data name="Xaml_b1784aab" xml:space="preserve">
+    <value>添加作者</value>
+  </data>
+  <data name="Xaml_0dc5ed30" xml:space="preserve">
+    <value>视频设置：</value>
+  </data>
+  <data name="Xaml_d860ed00" xml:space="preserve">
+    <value>需要 CSP v0.1.78 或更新版本</value>
+  </data>
+  <data name="Xaml_ff3fa2d5" xml:space="preserve">
+    <value>使用 CSP 展厅</value>
+  </data>
+  <data name="Xaml_b9b9293f" xml:space="preserve">
+    <value>一键安装：</value>
+  </data>
+  <data name="Xaml_ac0d4b0d" xml:space="preserve">
+    <value>同时包含：</value>
+  </data>
+  <data name="Xaml_de047910" xml:space="preserve">
+    <value>图片加载失败</value>
+  </data>
+  <data name="Xaml_77dfd213" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Xaml_89744365" xml:space="preserve">
+    <value>作为新内容安装</value>
+  </data>
+  <data name="Xaml_2405d44f" xml:space="preserve">
+    <value>共享标签：</value>
+  </data>
+  <data name="Xaml_decb46b2" xml:space="preserve">
+    <value>清理标签</value>
+  </data>
+  <data name="Xaml_3be4ea18" xml:space="preserve">
+    <value>标签排序</value>
+  </data>
+  <data name="Xaml_9724d3c7" xml:space="preserve">
+    <value>查找：</value>
+  </data>
+  <data name="Xaml_2e26f7f8" xml:space="preserve">
+    <value>替换：</value>
+  </data>
+  <data name="Xaml_2048ca74" xml:space="preserve">
+    <value>忽略大小写</value>
+  </data>
+  <data name="Xaml_b6bdceee" xml:space="preserve">
+    <value>使用正则表达式</value>
+  </data>
+  <data name="Xaml_c59e466b" xml:space="preserve">
+    <value>移除评分</value>
+  </data>
+  <data name="Xaml_ed3d9108" xml:space="preserve">
+    <value>单独打包</value>
+  </data>
+  <data name="Xaml_2b769f12" xml:space="preserve">
+    <value>全部保存（Ctrl+Shift+S）</value>
+  </data>
+  <data name="Xaml_5f156a6f" xml:space="preserve">
+    <value>已过时！</value>
+  </data>
+  <data name="Xaml_7f93ca7e" xml:space="preserve">
+    <value>平滑</value>
+  </data>
+  <data name="Xaml_58d888c0" xml:space="preserve">
+    <value>随机</value>
+  </data>
+  <data name="Xaml_a861b6b4" xml:space="preserve">
+    <value>允许的轮胎：</value>
+  </data>
+  <data name="Xaml_2f9e4915" xml:space="preserve">
+    <value>油箱容量</value>
+  </data>
+  <data name="Xaml_af74c869" xml:space="preserve">
+    <value>最高速度：</value>
+  </data>
+  <data name="Xaml_20063ad9" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Xaml_24d3e4fd" xml:space="preserve">
+    <value>强度</value>
+  </data>
+  <data name="Xaml_3d124fd2" xml:space="preserve">
+    <value>激进程度</value>
+  </data>
+  <data name="Xaml_9a9965d2" xml:space="preserve">
+    <value>AI 限制</value>
+  </data>
+  <data name="Xaml_25fa9b57" xml:space="preserve">
+    <value>按顺序挑选涂装</value>
+  </data>
+  <data name="Xaml_3938d4ad" xml:space="preserve">
+    <value>赛道状态：</value>
+  </data>
+  <data name="Xaml_6b5eab91" xml:space="preserve">
+    <value>起步抓地力：</value>
+  </data>
+  <data name="Xaml_98b6b435" xml:space="preserve">
+    <value>抓地力转移：</value>
+  </data>
+  <data name="Xaml_33fbbb8a" xml:space="preserve">
+    <value>随机性</value>
+  </data>
+  <data name="Xaml_9cf8fadc" xml:space="preserve">
+    <value>禁用 Dropbox 通知</value>
+  </data>
+  <data name="Xaml_b5a10d42" xml:space="preserve">
+    <value>静音上传</value>
+  </data>
+  <data name="Xaml_6e78c91f" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="Xaml_ada2e9e9" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Xaml_b61bb042" xml:space="preserve">
+    <value>目标位置：</value>
+  </data>
+  <data name="Xaml_57cb579c" xml:space="preserve">
+    <value>文件夹：</value>
+  </data>
+  <data name="Xaml_fb91e24f" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Xaml_4473e595" xml:space="preserve">
+    <value>点击“更新”以刷新文件夹列表</value>
+  </data>
+  <data name="Xaml_15141eab" xml:space="preserve">
+    <value>编辑资料</value>
+  </data>
+  <data name="Code_bf7560e8" xml:space="preserve">
+    <value>保持批量操作面板打开</value>
+  </data>
+  <data name="Code_aa6c968c" xml:space="preserve">
+    <value>批量处理失败</value>
+  </data>
+  <data name="Code_b2ca6c46" xml:space="preserve">
+    <value>展厅预设</value>
+  </data>
+  <data name="Code_21e6c755" xml:space="preserve">
+    <value>自定义展厅预设</value>
+  </data>
+  <data name="Code_f1528b19" xml:space="preserve">
+    <value>无法加载预设</value>
+  </data>
+  <data name="Code_cd4fc839" xml:space="preserve">
+    <value>无法保存预设</value>
+  </data>
+  <data name="Code_608d167f" xml:space="preserve">
+    <value>静态：</value>
+  </data>
+  <data name="Code_4cfc8709" xml:space="preserve">
+    <value>无法解析样式</value>
+  </data>
+  <data name="Code_913afff1" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="Code_d69ecf2a" xml:space="preserve">
+    <value>在默认浏览器中打开页面</value>
+  </data>
+  <data name="Code_57abf38f" xml:space="preserve">
+    <value>显示开发人员工具</value>
+  </data>
+  <data name="Code_144ac4d0" xml:space="preserve">
+    <value>初始化浏览器引擎失败</value>
+  </data>
+  <data name="Code_3d45856a" xml:space="preserve">
+    <value>无法添加新对象</value>
+  </data>
+  <data name="Code_8b6b049f" xml:space="preserve">
+    <value>允许轮胎</value>
+  </data>
+  <data name="Code_878cd332" xml:space="preserve">
+    <value>无法生成车辆的 AI 专用版本</value>
+  </data>
+  <data name="Code_c40e4cb0" xml:space="preserve">
+    <value>由天气指定赛道状态；若天气未指定，则为 Green</value>
+  </data>
+  <data name="Code_0cd97312" xml:space="preserve">
+    <value>无法退出登录</value>
+  </data>
+  <data name="Code_cec0ce85" xml:space="preserve">
+    <value>无法登录</value>
+  </data>
+  <data name="Code_8f64ba5a" xml:space="preserve">
+    <value>无法加载目录列表</value>
+  </data>
+  <data name="Code_40c31daa" xml:space="preserve">
+    <value>排序方式…</value>
+  </data>
+  <data name="Code_45dd74f2" xml:space="preserve">
+    <value>复制 ID</value>
+  </data>
+  <data name="Code_15b4ed5f" xml:space="preserve">
+    <value>复制标签</value>
+  </data>
+  <data name="Code_a0549e1c" xml:space="preserve">
+    <value>选择多项…</value>
+  </data>
+  <data name="Code_ddf72ba6" xml:space="preserve">
+    <value>或者，按住 Ctrl 或 Shift 后再点击列表中的第二项</value>
+  </data>
+  <data name="Xaml_f85306ef" xml:space="preserve">
+    <value>空槽位</value>
+  </data>
+  <data name="Xaml_b5b7f6b7" xml:space="preserve">
+    <value>车手：</value>
+  </data>
+  <data name="Xaml_45362135" xml:space="preserve">
+    <value>车队：</value>
+  </data>
+  <data name="Xaml_73089985" xml:space="preserve">
+    <value>车号：</value>
+  </data>
+  <data name="Xaml_179578fe" xml:space="preserve">
+    <value>时间：</value>
+  </data>
+  <data name="Xaml_322444d3" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="Xaml_18ddacb6" xml:space="preserve">
+    <value>系数：</value>
+  </data>
+  <data name="Xaml_9aca4f67" xml:space="preserve">
+    <value>温度：</value>
+  </data>
+  <data name="Xaml_93039e60" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="Xaml_8e093bc4" xml:space="preserve">
+    <value>已安装版本：</value>
+  </data>
+  <data name="Xaml_3159fe42" xml:space="preserve">
+    <value>空</value>
+  </data>
+  <data name="Xaml_b3eeb716" xml:space="preserve">
+    <value>撰写评论…</value>
+  </data>
+  <data name="Xaml_84c29015" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Xaml_63ea79cb" xml:space="preserve">
+    <value>发布于：</value>
+  </data>
+  <data name="Xaml_702cad2f" xml:space="preserve">
+    <value>更新于：</value>
+  </data>
+  <data name="Xaml_1ecc73c8" xml:space="preserve">
+    <value>更新说明：</value>
+  </data>
+  <data name="Xaml_3b081a28" xml:space="preserve">
+    <value>涂装：</value>
+  </data>
+  <data name="Xaml_0bbe5c82" xml:space="preserve">
+    <value>调校：</value>
+  </data>
+  <data name="Xaml_b7f6d94f" xml:space="preserve">
+    <value>下载量：</value>
+  </data>
+  <data name="Xaml_b5114c3b" xml:space="preserve">
+    <value>收藏数：</value>
+  </data>
+  <data name="Xaml_c3f104d1" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Xaml_2726c8f1" xml:space="preserve">
+    <value>优先干净安装：</value>
+  </data>
+  <data name="Xaml_e1be34d7" xml:space="preserve">
+    <value>作者：</value>
+  </data>
+  <data name="Xaml_3028ef5d" xml:space="preserve">
+    <value>更多信息见：</value>
+  </data>
+  <data name="Xaml_6eef6648" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Xaml_e3c008bf" xml:space="preserve">
+    <value>难度：</value>
+  </data>
+  <data name="Xaml_9c3befe7" xml:space="preserve">
+    <value>备注：</value>
+  </data>
+  <data name="Xaml_338823e7" xml:space="preserve">
+    <value>总驾驶：</value>
+  </data>
+  <data name="Xaml_d3a36bca" xml:space="preserve">
+    <value>达到极速：</value>
+  </data>
+  <data name="Xaml_734f8b6d" xml:space="preserve">
+    <value>转向锁角：</value>
+  </data>
+  <data name="Xaml_c614ba7c" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Xaml_9c6f2744" xml:space="preserve">
+    <value>你的配重：</value>
+  </data>
+  <data name="Xaml_36589254" xml:space="preserve">
+    <value>你的限流器：</value>
+  </data>
+  <data name="Xaml_1f647f3d" xml:space="preserve">
+    <value>随机涂装筛选：</value>
+  </data>
+  <data name="Xaml_0d01e2e8" xml:space="preserve">
+    <value>电子邮箱</value>
+  </data>
+  <data name="Xaml_8be3c943" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Xaml_4e5a2893" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Xaml_8d5f268f" xml:space="preserve">
+    <value>未设置名称</value>
+  </data>
+  <data name="Code_db0ad285" xml:space="preserve">
+    <value>链接已复制到剪贴板：[br]{0}</value>
+  </data>
+  <data name="Code_0e7851b2" xml:space="preserve">
+    <value>链接在这里：[br]{0}</value>
+  </data>
+  <data name="Code_755c477c" xml:space="preserve">
+    <value>无法从“{0}”添加模式</value>
+  </data>
+  <data name="Code_1153b488" xml:space="preserve">
+    <value>无法设置 JS 桥</value>
+  </data>
+  <data name="Code_e388e2a2" xml:space="preserve">
+    <value>无法初始化浏览器引擎</value>
+  </data>
+  <data name="Code_1eda87eb" xml:space="preserve">
+    <value>无法播放文件。请确保 Windows Media Player 可用并且已安装{0}所需的编解码器{1}，或者改用 VLC 插件。</value>
+  </data>
 </root>

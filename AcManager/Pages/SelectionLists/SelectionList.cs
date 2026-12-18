@@ -32,7 +32,7 @@ namespace AcManager.Pages.SelectionLists {
 
             _contentPresenter = new TextBlock {
                 Style = (Style)FindResource("Title"),
-                Text = "Nothing found",
+                Text = AppStrings.AdditionalContent_NothingFound,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };

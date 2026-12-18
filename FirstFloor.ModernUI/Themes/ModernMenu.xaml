@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="clr-namespace:FirstFloor.ModernUI.Windows.Controls" xmlns:pr="clr-namespace:FirstFloor.ModernUI.Presentation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:a="clr-namespace:FirstFloor.ModernUI.Windows.Attached" mc:Ignorable="d">
+    xmlns:a="clr-namespace:FirstFloor.ModernUI.Windows.Attached" mc:Ignorable="d" xmlns:g="clr-namespace:FirstFloor.ModernUI">
   <ResourceDictionary.MergedDictionaries>
     <ResourceDictionary Source="/FirstFloor.ModernUI;component/Assets/Converters.xaml" />
     <ResourceDictionary Source="/FirstFloor.ModernUI;component/Assets/ListBox.xaml" />
@@ -116,10 +116,10 @@
               a:ContextMenuAdvancement.PropagateToChildren="True">
             <DockPanel.ContextMenu>
               <ContextMenu>
-                <MenuItem Header="Close tab (middle button)" Command="{Binding CloseCommand}" />
-                <MenuItem Header="Close all" Command="{Binding CloseAllCommand}" />
-                <MenuItem Header="Close others" Command="{Binding CloseOthersCommand}" />
-                <MenuItem Header="Close to the right" Command="{Binding CloseToRightCommand}" />
+                <MenuItem Header="{x:Static g:UiStrings.Xaml_a4b06b74}" Command="{Binding CloseCommand}" />
+                <MenuItem Header="{x:Static g:UiStrings.Xaml_98553cc8}" Command="{Binding CloseAllCommand}" />
+                <MenuItem Header="{x:Static g:UiStrings.Xaml_445ef4ad}" Command="{Binding CloseOthersCommand}" />
+                <MenuItem Header="{x:Static g:UiStrings.Xaml_c03be14f}" Command="{Binding CloseToRightCommand}" />
               </ContextMenu>
             </DockPanel.ContextMenu>
             <DockPanel.InputBindings>

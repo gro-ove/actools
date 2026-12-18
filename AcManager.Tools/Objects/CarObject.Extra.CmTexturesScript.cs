@@ -285,7 +285,7 @@ namespace AcManager.Tools.Objects {
 
             var state = LuaHelper.GetExtended();
             if (state == null) {
-                NonfatalError.NotifyBackground("Can’t run car textures script", "Lua interpreter failed to initialize.");
+                NonfatalError.NotifyBackground(ToolsStrings.Code_a30c87fb, ToolsStrings.Code_c8645965);
                 return;
             }
 

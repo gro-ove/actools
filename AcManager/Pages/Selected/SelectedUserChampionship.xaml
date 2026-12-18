@@ -81,7 +81,7 @@
             </mui:SpacingUniformGrid>
 
             <Button DockPanel.Dock="Right" Width="13" Height="13" Margin="20 0 8 0" VerticalAlignment="Center" RenderOptions.EdgeMode="Aliased" Padding="2"
-                Command="{Binding DeleteCommand}" ToolTip="Remove this round"
+                Command="{Binding DeleteCommand}" ToolTip="{x:Static g:AppStrings.Xaml_7e9ba34b}"
                 Visibility="{Binding DataContext.SelectedObject.ExtendedRounds.Count, ElementName=This, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter='1,hidden'}">
               <Button.Style>
                 <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
@@ -97,7 +97,7 @@
             <mui:SpacingStackPanel DockPanel.Dock="Right" Width="200" Spacing="4"
                 Visibility="{Binding ActualWidth, ElementName=This, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter=800}"
                 Margin="8 0 0 0">
-              <TextBlock Text="Description:" Style="{StaticResource Label.Padding}" />
+              <TextBlock Text="{x:Static g:AppStrings.TrackStateEditor_Description}" Style="{StaticResource Label.Padding}" />
               <mui:BetterTextBox Text="{Binding Description}" Placeholder="{Binding DisplayDescription}" AcceptsReturn="True"
                   MouseDoubleClick="OnRoundDescriptionDoubleClick" />
             </mui:SpacingStackPanel>
@@ -129,12 +129,12 @@
         <mui:SpacingStackPanel Spacing="12">
           <DockPanel Visibility="{Binding Visibility, Source={x:Reference PreviewImage}}">
             <DockPanel DockPanel.Dock="Left" Width="210">
-              <TextBlock Text="Cropped preview:" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 0 0 8" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_bc492e31}" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 0 0 8" />
               <mui:BetterImage Crop="{Binding SelectedObject.PreviewCrop}" CropUnits="Absolute" Filename="{Binding SelectedObject.PreviewImage}" Width="202"
                   Height="202" Stretch="UniformToFill" HorizontalAlignment="Left" MouseLeftButtonUp="OnCroppedPreviewClick" />
             </DockPanel>
             <DockPanel>
-              <TextBlock Text="Full preview:" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 0 0 8" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_66647ce4}" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 0 0 8" />
               <mui:BetterImage x:Name="PreviewImage" Filename="{Binding SelectedObject.PreviewImage}"
                   c:ImageViewerService.Image="{Binding SelectedObject.PreviewImage}" Width="359" Height="202" CollapseIfMissing="True"
                   HorizontalAlignment="Left" />
@@ -142,26 +142,26 @@
           </DockPanel>
 
           <c:PropertiesGrid LabelWidth="100" VerticalSpacing="4">
-            <mui:BetterTextBox c:PropertiesGrid.Label="Code:" Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Code}"
+            <mui:BetterTextBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_ca567dda}" Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Code}"
                 Placeholder="{Binding SelectedObject.DisplayCode}" />
 
-            <mui:BetterComboBox c:PropertiesGrid.Label="Difficulty:" IsEditable="True" Style="{StaticResource BetterComboBox.Borderless}"
+            <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_e3c008bf}" IsEditable="True" Style="{StaticResource BetterComboBox.Borderless}"
                 Text="{Binding SelectedObject.Difficulty}" ItemsSource="{Binding DifficultyList}" Placeholder="?" />
 
-            <DockPanel c:PropertiesGrid.Label="Win condition:">
+            <DockPanel c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_ba315abb}">
               <mui:BooleanSwitch Value="{Binding SelectedObject.ChampionshipPointsGoalType}" Margin="0 0 8 0" DockPanel.Dock="Left" Width="32">
                 <mui:BooleanSwitch.True>
                   <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.ChampionshipPointsGoal}" Placeholder="1" Mode="Integer"
-                      Minimum="1" Maximum="{x:Static mui:DpiAwareWindow.UnlimitedSize}" ToolTip="To win, you need to get this much points" />
+                      Minimum="1" Maximum="{x:Static mui:DpiAwareWindow.UnlimitedSize}" ToolTip="{x:Static g:AppStrings.Xaml_0a6a7fa2}" />
                 </mui:BooleanSwitch.True>
                 <mui:BooleanSwitch.False>
                   <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.ChampionshipRankingGoal}" Placeholder="1" Mode="Integer"
-                      Minimum="1" Maximum="{Binding SelectedObject.Drivers.Count}" ToolTip="To win, you need to get at this place in the final ranking table" />
+                      Minimum="1" Maximum="{Binding SelectedObject.Drivers.Count}" ToolTip="{x:Static g:AppStrings.Xaml_558c5c9d}" />
                 </mui:BooleanSwitch.False>
               </mui:BooleanSwitch>
               <mui:LabeledToggleButton IsChecked="{Binding SelectedObject.ChampionshipPointsGoalType}"
                   LabelChecked="{Binding SelectedObject.ChampionshipPointsGoal, Converter={StaticResource PluralizingConverter}, ConverterParameter='Point'}"
-                  LabelUnchecked="Place" Height="18" Width="60" Padding="0" HorizontalAlignment="Left" />
+                  LabelUnchecked="{x:Static g:AppStrings.Xaml_c32a0147}" Height="18" Width="60" Padding="0" HorizontalAlignment="Left" />
             </DockPanel>
 
             <mui:BbCodeBlock Text="{Binding SelectedObject.VersionInfoDisplay}" Placeholder="?" MouseUp="OnVersionInfoBlockClick"
@@ -177,10 +177,10 @@
 
           <!-- description -->
           <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap"
-              Placeholder="Description" />
+              Placeholder="{x:Static g:AppStrings.Xaml_55f8ebc8}" />
 
           <StackPanel Style="{StaticResource SettingsPanel}">
-            <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Rules:" />
+            <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_d6ae0c8a}" />
 
             <CheckBox IsChecked="{Binding SelectedObject.Rules.Penalties}">
               <Label Content="{x:Static g:AppStrings.Drive_Penalties}" />
@@ -207,7 +207,7 @@
             </DockPanel>
 
             <DockPanel>
-              <Label Content="Points:" />
+              <Label Content="{x:Static g:AppStrings.Xaml_3496d82e}" />
               <ItemsControl ItemsSource="{Binding Points}">
                 <ItemsControl.ItemsPanel>
                   <ItemsPanelTemplate>
@@ -227,12 +227,12 @@
             </DockPanel>
 
             <DockPanel>
-              <Label Content="Bonus points for the best lap:" />
+              <Label Content="{x:Static g:AppStrings.Xaml_77b48593}" />
               <mui:BetterTextBox Text="{Binding SelectedObject.PointsForBestLap}" Mode="Integer" />
             </DockPanel>
 
             <DockPanel>
-              <Label Content="Bonus points for pole position:" />
+              <Label Content="{x:Static g:AppStrings.Xaml_16397ff6}" />
               <mui:BetterTextBox Text="{Binding SelectedObject.PointsForPolePosition}" Mode="Integer" />
             </DockPanel>
           </StackPanel>
@@ -252,7 +252,7 @@
                     IsCheckable="True" />
                 <!--<MenuItem Header="{x:Static g:AppStrings.Drive_ConsiderTimezones}" IsChecked="{Binding RealConditionsTimezones}"
                                             IsCheckable="True" IsEnabled="{Binding RealConditionsManualTime, Converter={StaticResource InvertBooleanConverter}}" />
-                                    <MenuItem Header="Real lighting" IsChecked="{Binding RealConditionsLighting}" IsCheckable="True" IsEnabled="False" />-->
+                                    <MenuItem Header="{x:Static g:AppStrings.Xaml_737febc9}" IsChecked="{Binding RealConditionsLighting}" IsCheckable="True" IsEnabled="False" />-->
               </ContextMenu>
             </mui:ContextMenuButton>
             <CheckBox IsChecked="{Binding SelectedObject.RealConditions}">
@@ -261,7 +261,7 @@
           </DockPanel>
 
           <CheckBox IsChecked="{Binding SelectedObject.CoherentTime}" IsEnabled="{Binding ShowTimeControls}">
-            <Label Content="Sheduled rounds" />
+            <Label Content="{x:Static g:AppStrings.Xaml_04412c7f}" />
           </CheckBox>
 
           <DockPanel>
@@ -460,19 +460,19 @@
                                     <StackPanel Style="{StaticResource SettingsPanel}" Margin="0">
                                         <DockPanel
                                                 IsEnabled="{Binding RaceGridViewModel.AiLevelArrangeRandom, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠1'}">
-                                            <Label Content="AI arrange order:"
-                                                    ToolTip="Set to Ascending if you want smartest bot to start in the end of starting grid" />
-                                            <mui:LabeledToggleButton LabelChecked="Ascending" LabelUnchecked="Descending"
+                                            <Label Content="{x:Static g:AppStrings.Drive_AiArrangeOrder}"
+                                                    ToolTip="{x:Static g:AppStrings.Drive_AiArrangeOrder_Tooltip}" />
+                                            <mui:LabeledToggleButton LabelChecked="{x:Static g:AppStrings.Xaml_2b226c79}" LabelUnchecked="{x:Static g:AppStrings.Xaml_36377adf}"
                                                     IsChecked="{Binding RaceGridViewModel.AiLevelArrangeReverse}" />
                                         </DockPanel>
 
                                         <DockPanel>
-                                            <Label Content="Randomization:" />
+                                            <Label Content="{x:Static g:AppStrings.Xaml_e4efaf8e}" />
                                             <Slider Minimum="0" Maximum="100" TickFrequency="20" TickPlacement="BottomRight"
                                                     Value="{Binding RaceGridViewModel.AiLevelArrangeRandom, Converter={StaticResource PercentageConverter}}" />
                                         </DockPanel>
 
-                                        <TextBlock Text="Global:" Style="{StaticResource SettingsPanel.Heading2}" />
+                                        <TextBlock Text="{x:Static g:AppStrings.Xaml_be1a37f2}" Style="{StaticResource SettingsPanel.Heading2}" />
                                         <CheckBox IsChecked="{Binding RaceGridViewModel.AiLevelInDriverName, Mode=TwoWay}" Margin="0">
                                             <Label Content="{x:Static g:AppStrings.Drive_AiLevelInDriverName}" />
                                         </CheckBox>
@@ -493,7 +493,7 @@
           <!--<DockPanel Visibility="{Binding SelectedObject.IsStarted, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}"
                                 Stretch="Uniform" x:Name="ErrorIcon" Margin="0 0 8 0" VerticalAlignment="Center" />
-                        <TextBlock Text="Can't apply change: competion is in process. Please, restart championship to get an updated grid."
+                        <TextBlock Text="{x:Static g:AppStrings.Xaml_fa851f32}"
                                 VerticalAlignment="Center" TextWrapping="Wrap" />
                     </DockPanel>-->
 
@@ -505,7 +505,7 @@
                 </mui:ModernProgressRing.RenderTransform>
               </mui:ModernProgressRing>
             </Canvas>
-            <TextBlock Text="Converting to original format…" VerticalAlignment="Center" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_78f4a8c6}" VerticalAlignment="Center" />
           </DockPanel>
         </mui:SpacingStackPanel>
 
@@ -522,10 +522,10 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Reload}" ToolTip="{x:Static g:AppStrings.Toolbar_Reload_Tooltip}"
             Command="{Binding SelectedObject.ReloadCommand}" CommandParameter="full" />
         <Separator />
-        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="Clone championship (Ctrl+Shift+D)" />
+        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="{x:Static g:AppStrings.Xaml_e2bdf79d}" />
         <Separator />
-        <Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="Share championship (Ctrl+Page Up)" />
-        <!--<Button Content="{x:Static g:AppStrings.Toolbar_Test}" Command="{Binding TestCommand}" ToolTip="Test filter in showroom (Ctrl+G)" />-->
+        <Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Xaml_69dc54f7}" />
+        <!--<Button Content="{x:Static g:AppStrings.Toolbar_Test}" Command="{Binding TestCommand}" ToolTip="{x:Static g:AppStrings.Toolbar_Test_FilterTooltip}" />-->
       </ToolBar>
       <!--<ToolBar Band="0" BandIndex="0">
                 <Button>
@@ -551,23 +551,23 @@
       <ToolBar Band="1" BandIndex="1"
           Visibility="{Binding SelectedSource, Source={x:Reference Tab}, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='Rules'}">
         <Button Content="{x:Static g:AppStrings.Toolbar_UpdatePreview}" Command="{Binding UpdatePreviewDirectCommand}">
-          <Button.ToolTip>Update championship’s preview (Ctrl+P)</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_d453a4ad" /></Button.ToolTip>
         </Button>
-        <Button Content="Set crop params" Command="{Binding SetCropParamsCommand}" ToolTip="Set offset and size for cropped square version of preview" />
+        <Button Content="{x:Static g:AppStrings.Xaml_bb358bb2}" Command="{Binding SetCropParamsCommand}" ToolTip="{x:Static g:AppStrings.Xaml_73c058d3}" />
       </ToolBar>
       <ToolBar Band="1" BandIndex="1"
           Visibility="{Binding SelectedSource, Source={x:Reference Tab}, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='Rounds'}"
           IsEnabled="{Binding SelectedObject.IsStarted, Converter={StaticResource InvertBooleanConverter}}">
-        <Button Content="Add new round" ToolTip="Add a new round (Ctrl+N)" Command="{Binding AddNewRoundCommand}" />
+        <Button Content="{x:Static g:AppStrings.Xaml_156ec1d6}" ToolTip="{x:Static g:AppStrings.Xaml_c38d5df8}" Command="{Binding AddNewRoundCommand}" />
       </ToolBar>
     </ac:AcObjectBase.ToolBars>
 
     <mui:Cell>
       <mui:ModernTab x:Name="Tab" mui:ModernFrame.KeepContentAlive="True" SaveKey=".selectedUserChampionship:editing" LinksMargin="0" FrameMargin="0 28 0 0">
         <mui:ModernTab.Links>
-          <mui:Link DisplayName="Rules &amp; information" Key="Rules" />
-          <mui:Link DisplayName="Rounds" Key="Rounds" />
-          <mui:Link DisplayName="Cars" Key="Cars" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_6ec9354a}" Key="Rules" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_ceeac4ac}" Key="Rounds" />
+          <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_6e31539a}" Key="Cars" />
         </mui:ModernTab.Links>
         <mui:ModernTab.ContentLoader>
           <mui:DirectContentLoader>
@@ -585,7 +585,7 @@
           <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
               Margin="0 0 8 0" VerticalAlignment="Center" />
           <TextBlock VerticalAlignment="Center" TextWrapping="Wrap">
-            <TextBlock.Text>Can’t modify: competion is in process. Please, reset championship progress to get an updated grid.</TextBlock.Text>
+            <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_5b791920" /></TextBlock.Text>
           </TextBlock>
         </DockPanel>
       </Border>

@@ -53,7 +53,7 @@ namespace AcManager.Tools.Objects {
                 try {
                     _acdData = await Task.Run(() => DataWrapper.FromCarDirectory(Location)).ConfigureAwait(false);
                 } catch (Exception e) {
-                    NonfatalError.NotifyBackground("Can’t read data", e);
+                    NonfatalError.NotifyBackground(ToolsStrings.Common_CannotReadData, e);
                     _acdDataRead = true;
                     return null;
                 }

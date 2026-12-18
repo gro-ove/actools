@@ -150,8 +150,8 @@ namespace AcManager.Tools.Helpers.AcSettings {
             new SettingEntry("2048", @"2048×2048"),
             new SettingEntry("3072", @"3072×3072"),
             new SettingEntry("4096", @"4096×4096"),
-            new SettingEntry("6144", @"6144×6144 (not recommended)"),
-            new SettingEntry("8192", @"8192×8192 (not recommended)"),
+            new SettingEntry("6144", ToolsStrings.Code_6594dd0a),
+            new SettingEntry("8192", ToolsStrings.Code_49b431fa),
         };
 
         public SettingEntry[] WorldDetailsLevels { get; } = {
@@ -234,7 +234,7 @@ namespace AcManager.Tools.Helpers.AcSettings {
                     return AcVideoModes.GetResolutionEntries().ToList();
                 } catch (AccessViolationException e) {
                     NonfatalError.NotifyBackground(ToolsStrings.AcSettings_CannotGetResolutions,
-                            "Assetto Corsa library acVideoModes.dll refuses to work properly.", e);
+                            ToolsStrings.Code_2aaa75ff, e);
                 } catch (Exception e) {
                     NonfatalError.NotifyBackground(ToolsStrings.AcSettings_CannotGetResolutions, e);
                 }
@@ -678,7 +678,7 @@ namespace AcManager.Tools.Helpers.AcSettings {
                     Reload();
                 }
             } catch (Exception e) {
-                NonfatalError.NotifyBackground("Can’t ensure used resolution is valid", e);
+                NonfatalError.NotifyBackground(ToolsStrings.Code_8795a2cb, e);
             }
         }
 

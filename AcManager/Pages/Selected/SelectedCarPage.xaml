@@ -38,7 +38,7 @@
             </MenuItem.ItemsSource>
           </MenuItem>
         </mui:ButtonWithComboBox>
-        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Selected_CarSkinPage_CMShowroom}" ButtonToolTip="View car in custom CM showroom (Alt+H)" Command="{Binding OpenInCustomShowroomCommand}"
+        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Selected_CarSkinPage_CMShowroom}" ButtonToolTip="{x:Static g:AppStrings.Xaml_f491ff58}" Command="{Binding OpenInCustomShowroomCommand}"
             PreviewMouseDown="OnCustomShowroomButtonMouseDown" MenuItems="{Binding CustomShowroomPresets}" />
         <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_Drive}" ButtonToolTip="{x:Static g:AppStrings.Toolbar_Drive_CarTooltip}"
             Command="{Binding DriveCommand}" PreviewMouseDown="OnQuickDriveButtonMouseDown" Style="{StaticResource Go.ToolBarButtonWithComboBox}">
@@ -203,7 +203,7 @@
               </ContextMenu>
             </DockPanel.ContextMenu>
             <TextBlock Text="{x:Static c:ControlsStrings.AcObject_CarClassLabel}">
-              <TextBlock.ToolTip>Car class (such as “race” or “street”) in lowercase</TextBlock.ToolTip>
+              <TextBlock.ToolTip><x:Static Member="g:AppStrings.Xaml_f378421d" /></TextBlock.ToolTip>
             </TextBlock>
             <mui:BetterComboBox Text="{Binding SelectedObject.CarClass, UpdateSourceTrigger=LostFocus}"
                 ItemsSource="{x:Static t:SuggestionLists.CarClassesListView}" />

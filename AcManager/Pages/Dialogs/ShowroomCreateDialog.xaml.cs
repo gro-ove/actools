@@ -168,7 +168,7 @@ namespace AcManager.Pages.Dialogs {
                         kn5.Save(Path.Combine(location, ResultId + ".kn5"));
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t create showroom", e);
+                    NonfatalError.Notify(AppStrings.Code_17c23bb9, e);
                 }
             }
         }

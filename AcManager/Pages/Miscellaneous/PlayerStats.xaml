@@ -23,7 +23,7 @@
           ToolTip="{x:Static g:AppStrings.Miscellaneous_PlayerStats_RemoveAllSessionsWithMissingContent_Tooltip}"
           Content="{x:Static g:AppStrings.Miscellaneous_PlayerStats_RemoveMissing}" Margin="4 0 0 0" />
       <mui:BbCodeBlock TextWrapping="Wrap" VerticalAlignment="Center">
-        <mui:BbCodeBlock.Text>Press Recalculate button if numbers will get weird.</mui:BbCodeBlock.Text>
+        <mui:BbCodeBlock.Text><x:Static Member="g:AppStrings.Xaml_e2f79f57" /></mui:BbCodeBlock.Text>
       </mui:BbCodeBlock>
     </c:MessageBlock>
 

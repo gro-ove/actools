@@ -95,7 +95,7 @@ namespace FirstFloor.ModernUI.Windows.Controls {
                             }
                         }
                     } catch (Exception e) when (e.IsCanceled()) { } catch (Exception e) {
-                        NonfatalError.Notify("Unhandled error", e);
+                        NonfatalError.Notify(UiStrings.Code_1d4396b3, e);
                     } finally {
                         _cancellation = null;
                         SetValue(IsProcessingPropertyKey, false);

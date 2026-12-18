@@ -42,7 +42,7 @@ namespace AcManager.Tools.Helpers.LodGeneratorServices {
                     DialogFilterPiece.Applications,
                     DialogFilterPiece.AllFiles,
                 },
-                Title = "Select Simplygon Batch tool",
+                Title = AppStrings.Code_f649bd62,
                 DefaultFileName = Path.GetFileName(currentLocation),
             });
         }

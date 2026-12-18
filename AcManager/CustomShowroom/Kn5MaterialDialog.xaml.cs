@@ -66,7 +66,7 @@ namespace AcManager.CustomShowroom {
                         await Model.UpdateKn5AndClose(false);
                     } catch (Exception e) {
                         _dispose = d;
-                        NonfatalError.Notify("Can’t save material", e);
+                        NonfatalError.Notify(AppStrings.Code_ced72caf, e);
                     }
                 }, () => Model.IsChanged).ListenOn(Model, nameof(Model.IsChanged)), true) : null,
                 CancelButton
@@ -75,7 +75,7 @@ namespace AcManager.CustomShowroom {
 
         protected override void OnClosingOverride(CancelEventArgs e) {
             if (_dispose != null && Model.IsChanged && ShowMessage(
-                    "Some values are changed. Are you sure you want to dismiss changes?", "Some values are changed", MessageBoxButton.YesNo) !=
+                    AppStrings.Code_3577c603, AppStrings.Code_12ac93c0, MessageBoxButton.YesNo) !=
                     MessageBoxResult.Yes) {
                 e.Cancel = true;
                 return;
@@ -494,7 +494,7 @@ namespace AcManager.CustomShowroom {
                     Material.Name = newName;
                     await UpdateKn5AndClose(true);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t rename material", e);
+                    NonfatalError.Notify(AppStrings.Code_cc5d70f7, e);
                 }
             }, () => Material != null && _kn5.IsEditable));
 
@@ -515,7 +515,7 @@ namespace AcManager.CustomShowroom {
                         throw new InformativeException("Can’t fork material", "Name’s already taken.");
                     }
 
-                    using (WaitingDialog.Create("Forking…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_9ba3ee90)) {
                         var newMaterialId = (uint)_kn5.Materials.Count;
                         var newMaterial = material.Clone();
                         newMaterial.Name = newName;
@@ -524,7 +524,7 @@ namespace AcManager.CustomShowroom {
                         await UpdateKn5AndClose(true);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t fork material", e);
+                    NonfatalError.Notify(AppStrings.Code_75206448, e);
                 }
             }, () => Material != null && _kn5.IsEditable));
 
@@ -547,7 +547,7 @@ namespace AcManager.CustomShowroom {
                         throw new InformativeException("Can’t change material", "Material with that name not found.");
                     }
 
-                    using (WaitingDialog.Create("Changing…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_a6eb2aeb)) {
                         selectedObject.OriginalNode.MaterialId = (uint)index;
 
                         var usedElsewhere = _kn5.Nodes.Any(n => n.MaterialId == _materialId);
@@ -558,7 +558,7 @@ namespace AcManager.CustomShowroom {
                         await UpdateKn5AndClose(true);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t change material", e);
+                    NonfatalError.Notify(AppStrings.Code_2131c868, e);
                 }
             }, () => Material != null && _kn5.IsEditable));
 

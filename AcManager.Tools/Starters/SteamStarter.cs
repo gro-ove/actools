@@ -93,13 +93,13 @@ namespace AcManager.Tools.Starters {
 
             if (!initialized) {
                 if (!IsFullyIntegrated) {
-                    MessageBox.Show("Failed to initialize Steam. Make sure Steam is running, or change the starter in Drive settings to something else.",
-                            "Steam in not responding", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                    MessageBox.Show(ToolsStrings.Code_5f221e0f,
+                            ToolsStrings.Code_5e8841c6, MessageBoxButtons.OK, MessageBoxIcon.Hand);
                 } else {
                     Logging.Write("Still not initialized, asking Steam to restart AC…");
                     if (!SteamAPI.RestartAppIfNecessary(new AppId_t(244210u))) {
-                        MessageBox.Show("Failed to initialize Steam. Make sure Steam is running, or change the starter in Drive settings to something else.",
-                                "Steam in not responding", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        MessageBox.Show(ToolsStrings.Code_5f221e0f,
+                                ToolsStrings.Code_5e8841c6, MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                 }
                 Logging.Write("Steam failed to initialize, existing.");
@@ -454,7 +454,7 @@ namespace AcManager.Tools.Starters {
                     WorkingDirectory = _acRoot
                 });
             } else {
-                MessageDialog.Show("Please, save original launcher as “AssettoCorsa_original.exe” in AC root folder");
+                MessageDialog.Show(ToolsStrings.Code_6e17a0c2);
             }
         }
     }

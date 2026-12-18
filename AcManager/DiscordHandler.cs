@@ -66,7 +66,7 @@ namespace AcManager {
                     Logging.Debug($"{ip}:{port}");
                     await ArgumentsHandler.JoinInvitation(ip, port, password);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t join invitation", e);
+                    NonfatalError.Notify(AppStrings.Code_5e33aa64, e);
                 }
             });
         }

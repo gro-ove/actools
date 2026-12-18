@@ -172,7 +172,7 @@ namespace AcManager.Tools.Objects {
                     WindowsHelper.ViewFile(destination);
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t pack plugin", e);
+                NonfatalError.Notify(ToolsStrings.Code_e0ca86be, e);
             }
         }
 

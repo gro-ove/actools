@@ -4,7 +4,7 @@
     xmlns:forward="clr-namespace:AcTools.Render.Forward;assembly=AcTools.Render"
     xmlns:lights="clr-namespace:AcTools.Render.Kn5SpecificForwardDark.Lights;assembly=AcTools.Render" xmlns:cs="clr-namespace:AcManager.CustomShowroom"
     xmlns:system="clr-namespace:System;assembly=mscorlib"
-    xmlns:materials="clr-namespace:AcTools.Render.Kn5SpecificForwardDark.Materials;assembly=AcTools.Render" mc:Ignorable="d">
+    xmlns:materials="clr-namespace:AcTools.Render.Kn5SpecificForwardDark.Materials;assembly=AcTools.Render" mc:Ignorable="d" xmlns:g="clr-namespace:AcManager">
   <ResourceDictionary.MergedDictionaries>
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Assets/IconData.xaml" />
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Themes/UserPresetsControl.xaml" />
@@ -61,20 +61,17 @@
       </Grid>
 
       <CheckBox IsChecked="{Binding SoftwareDownsize}">
-        <Label Content="Software downsize" ToolTip="About two times slower, but looks a bit more sharp" />
+        <Label Content="{x:Static g:AppStrings.Xaml_40c55857}" ToolTip="{x:Static g:AppStrings.Xaml_0351a1c4}" />
       </CheckBox>
 
       <c:MessageBlock CloseKey="cm-previews-size">
         <mui:BbCodeBlock Style="{StaticResource Small}">
-          <mui:BbCodeBlock.Text>
-            I recommend to keep the original size (1022×575) — this way, CM will load previews faster, consume less memory, be able to
-            keep more of them in cache and also, UI definitely won’t go off.
-          </mui:BbCodeBlock.Text>
+          <mui:BbCodeBlock.Text><x:Static Member="g:AppStrings.Xaml_8b44b931" /></mui:BbCodeBlock.Text>
         </mui:BbCodeBlock>
       </c:MessageBlock>
 
-      <DockPanel Style="{StaticResource DockPanel}" ToolTip="Use “.png” extension to generate previews with transparent backgrounds">
-        <Label Content="File name:" />
+      <DockPanel Style="{StaticResource DockPanel}" ToolTip="{x:Static g:AppStrings.Xaml_abf21397}">
+        <Label Content="{x:Static g:AppStrings.Xaml_67bfc9d5}" />
         <mui:HistoricalTextBox Text="{Binding FileName}" Placeholder="preview.jpg" SaveKey="_customPreviewNames">
           <mui:HistoricalTextBox.DefaultItems>
             <system:String>preview.jpg</system:String>
@@ -83,16 +80,16 @@
         </mui:HistoricalTextBox>
       </DockPanel>
 
-      <Button Content="Reset" Margin="0 20 0 0" Command="{Binding ResetSizeCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 20 0 0" Command="{Binding ResetSizeCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 
   <ScrollViewer x:Key="VisualSettings.Previews.Camera" d:DataContext="{d:DesignInstance cs:CmPreviewsSettings}" mui:FancyScroll.Outside="True"
       Margin="0 0 -12 0" Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Style="{StaticResource Heading2}" Margin="0 0 0 0" Text="Parameters:" />
+      <TextBlock Style="{StaticResource Heading2}" Margin="0 0 0 0" Text="{x:Static g:AppStrings.Xaml_381c7755}" />
 
-      <Label Content="Position:" />
+      <Label Content="{x:Static g:AppStrings.Xaml_e164c5f0}" />
       <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0" Rows="1" DataContext="{Binding CameraPosition}">
         <DockPanel>
           <mui:ValueLabel Value="{Binding X, StringFormat='{}{0:F2}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="X" Postfix=" m" />
@@ -108,7 +105,7 @@
         </DockPanel>
       </mui:SpacingUniformGrid>
 
-      <Label Content="Look at:" />
+      <Label Content="{x:Static g:AppStrings.CarPreviews_LookAtLabel}" />
       <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0" Rows="1" DataContext="{Binding CameraLookAt}">
         <DockPanel>
           <mui:ValueLabel Value="{Binding X, StringFormat='{}{0:F2}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="X" Postfix=" m" />
@@ -125,63 +122,63 @@
       </mui:SpacingUniformGrid>
 
       <DockPanel>
-        <mui:ValueLabel Value="{Binding CameraTilt, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Tilt" Postfix="°" />
+        <mui:ValueLabel Value="{Binding CameraTilt, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_e7f61791}" Postfix="°" />
         <Slider Minimum="-45" Maximum="45" Value="{Binding CameraTilt, StringFormat='{}{0:F1}'}" TickFrequency="9" TickPlacement="BottomRight" />
       </DockPanel>
 
       <DockPanel>
-        <mui:ValueLabel Value="{Binding CameraFov, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="View angle"
+        <mui:ValueLabel Value="{Binding CameraFov, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_9956a027}"
             Postfix="°" />
         <Slider Minimum="1.8" Maximum="90" Value="{Binding CameraFov, StringFormat='{}{0:F1}'}" TickFrequency="8.82" TickPlacement="BottomRight" />
       </DockPanel>
 
       <CheckBox IsChecked="{Binding LockCamera}">
-        <Label Content="Lock camera in preview window" />
+        <Label Content="{x:Static g:AppStrings.Xaml_1bde7874}" />
       </CheckBox>
 
-      <TextBlock Text="Alignment:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_62713169}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <CheckBox IsChecked="{Binding AlignCar}">
-        <Label Content="In world-space" />
+        <Label Content="{x:Static g:AppStrings.Xaml_67266ad9}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding AlignCameraHorizontally}">
-        <Label Content="In screen-space horizontally" />
+        <Label Content="{x:Static g:AppStrings.Xaml_b84fc678}" />
       </CheckBox>
 
       <DockPanel IsEnabled="{Binding AlignCameraHorizontally}">
         <CheckBox IsChecked="{Binding AlignCameraHorizontallyOffsetRelative}" DockPanel.Dock="Left" Width="60">
-          <Label Content="Rel." />
+          <Label Content="{x:Static g:AppStrings.Xaml_7c6cab8d}" />
         </CheckBox>
 
         <mui:ValueLabel Value="{Binding AlignCameraHorizontallyOffset, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Offset" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_ce667716}" Postfix="%" />
         <Slider Minimum="-100" Maximum="100"
             Value="{Binding AlignCameraHorizontallyOffset, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" TickFrequency="20"
             TickPlacement="BottomRight" />
       </DockPanel>
 
       <CheckBox IsChecked="{Binding AlignCameraVertically}">
-        <Label Content="In screen-space vertically" />
+        <Label Content="{x:Static g:AppStrings.Xaml_aeb0711d}" />
       </CheckBox>
 
       <DockPanel IsEnabled="{Binding AlignCameraVertically}">
         <CheckBox IsChecked="{Binding AlignCameraVerticallyOffsetRelative}" DockPanel.Dock="Left" Width="60">
-          <Label Content="Rel." />
+          <Label Content="{x:Static g:AppStrings.Xaml_7c6cab8d}" />
         </CheckBox>
 
         <mui:ValueLabel Value="{Binding AlignCameraVerticallyOffset, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Offset" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_ce667716}" Postfix="%" />
         <Slider Minimum="-100" Maximum="100"
             Value="{Binding AlignCameraVerticallyOffset, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" TickFrequency="20"
             TickPlacement="BottomRight" />
       </DockPanel>
 
       <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0 20 0 0" Rows="1">
-        <Button Content="Copy" Command="{Binding CopyCameraCommand}" Margin="0" />
-        <Button Content="Paste" Command="{Binding PasteCameraCommand}" Margin="0" />
+        <Button Content="{x:Static g:AppStrings.Xaml_af74f7c5}" Command="{Binding CopyCameraCommand}" Margin="0" />
+        <Button Content="{x:Static g:AppStrings.Xaml_db248300}" Command="{Binding PasteCameraCommand}" Margin="0" />
       </mui:SpacingUniformGrid>
-      <Button Content="Reset" Margin="0 4 0 0" Command="{Binding ResetCameraCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 4 0 0" Command="{Binding ResetCameraCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 
@@ -189,7 +186,7 @@
       Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
       <DockPanel>
-        <mui:ValueLabel Value="{Binding SteerDeg, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Steer" Postfix="°" />
+        <mui:ValueLabel Value="{Binding SteerDeg, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_02f4a3c6}" Postfix="°" />
         <Slider Minimum="-30" Maximum="30" Value="{Binding SteerDeg, StringFormat='{}{0:F1}'}" TickFrequency="10" TickPlacement="BottomRight" />
       </DockPanel>
 
@@ -198,16 +195,16 @@
           <Label Content="{x:Static c:ControlsStrings.CustomShowroom_Control_Lights}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding BrakeLightsEnabled}">
-          <Label Content="Brake lights" />
+          <Label Content="{x:Static g:AppStrings.Xaml_250dcb19}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
 
       <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0" Rows="1">
         <CheckBox IsChecked="{Binding LeftDoorOpen}">
-          <Label Content="Left door" />
+          <Label Content="{x:Static g:AppStrings.Xaml_1bb12628}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding RightDoorOpen}">
-          <Label Content="Right door" />
+          <Label Content="{x:Static g:AppStrings.Xaml_97de48c9}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
 
@@ -229,50 +226,50 @@
 
       <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0" Rows="1">
         <CheckBox IsChecked="{Binding ShowDriver}">
-          <Label Content="Show driver" />
+          <Label Content="{x:Static g:AppStrings.Xaml_eab0c21d}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding ShowSeatbelt}">
-          <Label Content="Active seatbelt" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3ea14146}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
 
       <CheckBox IsChecked="{Binding ShowBlurredRims}">
-        <Label Content="Blurred rims" />
+        <Label Content="{x:Static g:AppStrings.Xaml_30481d59}" />
       </CheckBox>
 
       <Button Margin="0 20 0 0" Command="{Binding ChangeCarCommand}">
         <Button.Content>
           <mui:Cell>
-            <TextBlock Text="Change car" />
+            <TextBlock Text="{x:Static g:AppStrings.QuickDrive_ChangeCar_Tooltip}" />
             <ProgressBar IsIndeterminate="True" VerticalAlignment="Bottom"
                 Visibility="{Binding ChangeCarCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />
           </mui:Cell>
         </Button.Content>
       </Button>
-      <Button Content="Reset" Margin="0 0 0 0" Command="{Binding ResetCarCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 0 0 0" Command="{Binding ResetCarCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 
   <ScrollViewer x:Key="VisualSettings.Scene" d:DataContext="{d:DesignInstance cs:DarkRendererSettings}" mui:FancyScroll.Outside="True" Margin="0 0 -12 0"
       Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Text="Background:" Style="{StaticResource Heading2}" />
+      <TextBlock Text="{x:Static g:AppStrings.Settings_Appearance_Background}" Style="{StaticResource Heading2}" />
 
       <mui:ColorPicker Color="{Binding BackgroundColor}" />
       <DockPanel DataContext="{Binding Renderer}">
         <mui:ValueLabel Value="{Binding BackgroundBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
         <Slider Minimum="0" Maximum="300" Value="{Binding BackgroundBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="30" TickPlacement="BottomRight" />
       </DockPanel>
 
-      <TextBlock Text="Light:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_e888d858}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <mui:ColorPicker Color="{Binding LightColor}" />
       <DockPanel DataContext="{Binding Renderer}">
         <mui:ValueLabel Value="{Binding LightBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
         <Slider Minimum="0" Maximum="300" Value="{Binding LightBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="30" TickPlacement="BottomRight" />
       </DockPanel>
@@ -287,24 +284,24 @@
         </DockPanel>
       </mui:SpacingUniformGrid>
 
-      <TextBlock Text="Ambient:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_f5ca27d1}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Top:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_088caafd}" />
         <mui:ColorPicker Color="{Binding AmbientUpColor}" />
       </DockPanel>
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Bottom:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_77d5898d}" />
         <mui:ColorPicker Color="{Binding AmbientDownColor}" />
       </DockPanel>
       <DockPanel DataContext="{Binding Renderer}">
         <mui:ValueLabel Value="{Binding AmbientBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
         <Slider Minimum="0" Maximum="300" Value="{Binding AmbientBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="30" TickPlacement="BottomRight" />
       </DockPanel>
 
-      <TextBlock Text="Scene:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_b4933933}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <ListBox Style="{StaticResource VirtualizingListBox}" SelectedItem="{Binding Showroom}" Margin="0 0 4 0" Height="200"
           ItemTemplate="{StaticResource VisualSettings.ShowroomItem}" mui:FancyScroll.Outside="True">
@@ -319,19 +316,19 @@
       <mui:SpacingStackPanel Spacing="4" Margin="0 20 0 0"
           Visibility="{Binding Showroom, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='null'}">
         <CheckBox IsChecked="{Binding Renderer.AnyGround}">
-          <Label Content="Draw ground" />
+          <Label Content="{x:Static g:AppStrings.Xaml_d50694ef}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Renderer.FlatMirror}">
-          <Label Content="Mirror" />
+          <Label Content="{x:Static g:AppStrings.Xaml_74adc578}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Renderer.FlatMirrorBlurred}" IsEnabled="{Binding Renderer.FlatMirror}">
-          <Label Content="Blurred mirror" />
+          <Label Content="{x:Static g:AppStrings.Xaml_4d634112}" />
         </CheckBox>
 
         <DockPanel DataContext="{Binding Renderer}" IsEnabled="{Binding FlatMirrorBlurred}">
-          <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Blur multiplier" Postfix="%"
+          <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_c2c420eb}" Postfix="%"
               Value="{Binding FlatMirrorBlurMuiltiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1, StringFormat='{}{0:F1}'}" />
           <Slider Minimum="0.1" Maximum="1.6" TickFrequency="0.15" TickPlacement="BottomRight"
               Value="{Binding FlatMirrorBlurMuiltiplier, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
@@ -339,12 +336,12 @@
 
         <Border IsEnabled="{Binding Renderer.FlatMirrorBlurred, Converter={StaticResource InvertBooleanConverter}}">
           <CheckBox IsChecked="{Binding Renderer.FlatMirrorReflectedLight}" IsEnabled="{Binding Renderer.FlatMirror}">
-            <Label Content="Reflected light" />
+            <Label Content="{x:Static g:AppStrings.Xaml_3ca83dba}" />
           </CheckBox>
         </Border>
 
         <DockPanel DataContext="{Binding Renderer}" IsEnabled="{Binding FlatMirror}">
-          <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Reflectiveness" Postfix="%"
+          <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_90d8c1cc}" Postfix="%"
               Value="{Binding FlatMirrorReflectiveness, Converter={StaticResource PercentageConverter}, ConverterParameter=1, StringFormat='{}{0:F1}'}" />
           <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight"
               Value="{Binding FlatMirrorReflectiveness, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
@@ -355,34 +352,34 @@
           Visibility="{Binding Showroom, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠null'}">
         <DockPanel DataContext="{Binding Renderer}">
           <mui:ValueLabel Value="{Binding CubemapAmbient, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-              mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Ambient from showroom" Postfix="%" />
+              mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_b16920ab}" Postfix="%" />
           <Slider Minimum="0" Maximum="100" Value="{Binding CubemapAmbient, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
               TickFrequency="10" TickPlacement="BottomRight" />
         </DockPanel>
 
         <CheckBox IsChecked="{Binding Renderer.CubemapAmbientWhite}"
             IsEnabled="{Binding Renderer.CubemapAmbient, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠0'}">
-          <Label Content="White ambient as neutral" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0b3ed7ad}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Renderer.ReflectionCubemapAtCamera}">
-          <Label Content="Reflections at camera position">
-            <Label.ToolTip>AC behaves this way, but I’m not sure if it’s acceptable for showroom</Label.ToolTip>
+          <Label Content="{x:Static g:AppStrings.Xaml_daa7e153}">
+            <Label.ToolTip><x:Static Member="g:AppStrings.Xaml_ac4c1cd0" /></Label.ToolTip>
           </Label>
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Renderer.ReflectionsWithShadows}">
-          <Label Content="Reflections with shadows">
-            <Label.ToolTip>AC doesn’t draw shadows for reflections</Label.ToolTip>
+          <Label Content="{x:Static g:AppStrings.Xaml_50130b32}">
+            <Label.ToolTip><x:Static Member="g:AppStrings.Xaml_0488ad4c" /></Label.ToolTip>
           </Label>
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Renderer.ReflectionsWithMultipleLights}">
-          <Label Content="Reflections with multiple lights" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b7af16f5}" />
         </CheckBox>
 
         <DockPanel Style="{StaticResource DockPanel}">
-          <Label Content="Car shadows:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_62eaf21f}" />
           <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding CarAmbientShadowsMode}"
               ItemsSource="{x:Static cs:DarkRendererSettings.CarAmbientShadowsModes}">
             <mui:BetterComboBox.ItemTemplate>
@@ -396,7 +393,7 @@
 
       <DockPanel DataContext="{Binding Renderer}">
         <mui:ValueLabel Value="{Binding CarShadowsOpacity, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Car shadows multiplier" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_98f10745}" Postfix="%" />
         <Slider Minimum="0" Maximum="150" Value="{Binding CarShadowsOpacity, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="15" TickPlacement="BottomRight" />
       </DockPanel>
@@ -410,45 +407,45 @@
         </mui:SpacingStackPanel.Visibility>
         <DockPanel DataContext="{Binding Renderer}">
           <mui:ValueLabel Value="{Binding CubemapAmbient, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-              mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Ambient from surroundings" Postfix="%" />
+              mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_4411c00e}" Postfix="%" />
           <Slider Minimum="0" Maximum="100" Value="{Binding CubemapAmbient, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
               TickFrequency="10" TickPlacement="BottomRight" />
         </DockPanel>
 
         <CheckBox IsChecked="{Binding Renderer.CubemapAmbientWhite}"
             IsEnabled="{Binding Renderer.CubemapAmbient, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠0'}">
-          <Label Content="White ambient as neutral" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0b3ed7ad}" />
         </CheckBox>
       </mui:SpacingStackPanel>
 
       <mui:SpacingStackPanel Spacing="4" Margin="0 20 0 0"
           Visibility="{Binding Showroom, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='null'}">
         <DockPanel Margin="0">
-          <TextBlock Style="{StaticResource Heading2}" Text="Custom reflections:" />
+          <TextBlock Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.Xaml_7a3ddd57}" />
           <!--<Button Style="{StaticResource MoreDetailsSuperscript}" CommandParameter="/Pages/About/ImportantTipsPage.xaml?Key=colorGrading" />-->
         </DockPanel>
 
         <CheckBox IsChecked="{Binding Renderer.UseCustomReflectionCubemap}">
-          <Label Content="Enabled" />
+          <Label Content="{x:Static g:AppStrings.AcSettings_PresetsPerMode_Enabled}" />
         </CheckBox>
-        <Button Content="Set custom reflections texture" Command="{Binding SetReflectionsTextureCommand}" />
+        <Button Content="{x:Static g:AppStrings.Xaml_a3426116}" Command="{Binding SetReflectionsTextureCommand}" />
 
         <DockPanel DataContext="{Binding Renderer}">
           <mui:ValueLabel Value="{Binding CustomReflectionBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-              mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+              mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
           <Slider Minimum="30" Maximum="280" Value="{Binding CustomReflectionBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
               TickFrequency="25" TickPlacement="BottomRight" />
         </DockPanel>
       </mui:SpacingStackPanel>
 
-      <Button Content="Reset" Margin="0 20 0 0" Command="{Binding ResetSceneCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 20 0 0" Command="{Binding ResetSceneCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 
   <DataTemplate x:Key="CarSlotWrappedTemplate" DataType="cs:CarSlotWrapped">
     <DockPanel Background="Transparent" Margin="0 0 0 12">
       <Button DockPanel.Dock="Right" Width="13" Height="13" Margin="8 0 0 0" VerticalAlignment="Center" RenderOptions.EdgeMode="Aliased" Padding="2"
-          Command="{Binding DeleteCommand}" ToolTip="Remove this car"
+          Command="{Binding DeleteCommand}" ToolTip="{x:Static g:AppStrings.Xaml_aa58d2e4}"
           Visibility="{Binding MainCar, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
         <Button.Style>
           <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
@@ -462,7 +459,7 @@
       </Button>
       <mui:ReferenceSwitch Value="{Binding Car}">
         <mui:ReferenceSwitch.Null>
-          <TextBlock Text="Car slot is empty" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_b33a631b}" />
         </mui:ReferenceSwitch.Null>
         <mui:ReferenceSwitch.NonNull>
           <DockPanel>
@@ -511,7 +508,7 @@
           </mui:SpacingStackPanel.Resources>
 
           <DockPanel Style="{StaticResource DockPanel}">
-            <Label Content="Type:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_ee3fb11d}" />
             <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding Type}" ItemsSource="{x:Static cs:DarkRendererSettings.LightTypes}">
               <mui:BetterComboBox.ItemTemplate>
                 <DataTemplate>
@@ -523,31 +520,31 @@
 
           <DockPanel Style="{StaticResource DockPanel}">
             <mui:ValueLabel Value="{Binding Brightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-                DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+                DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
             <Slider Minimum="0" Maximum="300" Value="{Binding Brightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
                 TickFrequency="30" TickPlacement="None" />
           </DockPanel>
 
           <DockPanel Style="{StaticResource DockPanel}">
-            <Label Content="Color:" />
+            <Label Content="{x:Static g:AppStrings.Common_ColorLabel}" />
             <mui:ColorPicker Color="{Binding Color, Converter={StaticResource DrawingToColorConverter}}" />
           </DockPanel>
 
           <mui:Switch Value="{Binding Tag}">
             <mui:SpacingStackPanel Spacing="4" mui:Switch.When="{x:Static lights:DarkLightTag.Car}">
               <DockPanel Style="{StaticResource DockPanel}">
-                <Label Content="Attach to:" />
+                <Label Content="{x:Static g:AppStrings.Xaml_620fabc2}" />
                 <ToggleButton DockPanel.Dock="Right" Margin="4 0 0 0" Padding="4 2" IsChecked="{Binding AttachedToSelect}">
                   <Path Fill="{Binding (TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
                       Data="F1 M 54.25,34L 42,34L 42,21.75L 46,17.75L 46,26.75L 54,18.75L 57.25,22L 49.25,30L 58.25,30L 54.25,34 Z M 34,21.75L 34,34L 21.75,34L 17.75,30L 26.75,30L 18.75,22L 22,18.75L 30,26.75L 30,17.75L 34,21.75 Z M 21.75,42L 34,42L 34,54.25L 30,58.25L 30,49.25L 22,57.25L 18.75,54L 26.75,46L 17.75,46L 21.75,42 Z M 42,54.25L 42,42L 54.25,42L 58.25,46L 49.25,46L 57.25,54L 54,57.25L 46,49.25L 46,58.25L 42,54.25 Z"
                       Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" />
                 </ToggleButton>
-                <mui:BetterTextBox Text="{Binding AttachedTo}" Placeholder="None" />
+                <mui:BetterTextBox Text="{Binding AttachedTo}" Placeholder="{x:Static g:AppStrings.Xaml_6eef6648}" />
               </DockPanel>
               <DockPanel Visibility="{Binding ActAsBrakeLight, Converter={StaticResource BooleanToVisibilityConverter}}"
-                  ToolTip="Apart from being enabled with brake lights, also work with headlights, using provided multiplier">
+                  ToolTip="{x:Static g:AppStrings.Xaml_8266d797}">
                 <mui:ValueLabel Value="{Binding AsHeadlightMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-                    mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="As headlights" Postfix="%" />
+                    mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_7c1ac3bf}" Postfix="%" />
                 <Slider Minimum="0" Maximum="100" Value="{Binding AsHeadlightMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
                     TickFrequency="10" TickPlacement="None" />
               </DockPanel>
@@ -555,27 +552,27 @@
           </mui:Switch>
 
           <CheckBox IsChecked="{Binding UseSpeculars}">
-            <Label Content="Speculars" />
+            <Label Content="{x:Static g:AppStrings.Xaml_37444726}" />
           </CheckBox>
 
           <CheckBox IsChecked="{Binding UseShadows}" Visibility="{Binding ShadowsAvailable, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <Label Content="Shadows" />
+            <Label Content="{x:Static g:AppStrings.Xaml_446d99fc}" />
           </CheckBox>
 
           <CheckBox IsChecked="{Binding UseHighQualityShadows}" IsEnabled="{Binding UseShadows}"
               Visibility="{Binding HighQualityShadowsAvailable, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <Label Content="Shadows filtering" />
+            <Label Content="{x:Static g:AppStrings.Xaml_7288f886}" />
           </CheckBox>
 
           <DockPanel Visibility="{Binding UseHighQualityShadows, Converter={StaticResource BooleanToVisibilityConverter}}">
             <mui:ValueLabel Value="{Binding ShadowsBlurMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-                mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Shadows blurring" Postfix="%" />
+                mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_cb5fcd91}" Postfix="%" />
             <Slider Minimum="50" Maximum="350" Value="{Binding ShadowsBlurMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
                 TickFrequency="30" TickPlacement="None" />
           </DockPanel>
 
           <DockPanel IsEnabled="{Binding UseShadows}" Style="{StaticResource DockPanel}">
-            <Label Content="Resolution:" />
+            <Label Content="{x:Static g:AppStrings.AcSettings_Video_ResolutionLabel}" />
             <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding ShadowsResolution}"
                 ItemsSource="{x:Static cs:DarkRendererSettings.ExtraShadowResolutionsValues}">
               <mui:BetterComboBox.ItemTemplate>
@@ -592,7 +589,7 @@
               <DataTemplate DataType="{x:Type lights:DarkDirectionalLight}">
                 <mui:SpacingStackPanel Spacing="4">
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Shadow size" Postfix=" m"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_bae493c6}" Postfix=" m"
                         Value="{Binding ShadowsSize, StringFormat='{}{0:F1}'}" />
                     <Slider Minimum="2" Maximum="100" Value="{Binding ShadowsSize}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
@@ -603,7 +600,7 @@
               <DataTemplate DataType="{x:Type lights:DarkPointLight}">
                 <mui:SpacingStackPanel Spacing="4">
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Range" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a16c5bbe}" Postfix=" cm"
                         Value="{Binding Range, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="10" Value="{Binding Range}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
@@ -614,17 +611,17 @@
               <DataTemplate DataType="{x:Type lights:DarkSpotLight}">
                 <mui:SpacingStackPanel Spacing="4">
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Range" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a16c5bbe}" Postfix=" cm"
                         Value="{Binding Range, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="10" Value="{Binding Range}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Angle" Postfix="°"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_1fd70473}" Postfix="°"
                         Value="{Binding Angle, Converter={StaticResource MultiplyConverter}, ConverterParameter=114.591, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="1.047" Value="{Binding Angle}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Blurness" Postfix="%"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a844d1b9}" Postfix="%"
                         Value="{Binding SpotFocus, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" />
                     <Slider Minimum="0" Maximum="1" Value="{Binding SpotFocus, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}"
                         TickFrequency="1" TickPlacement="None" />
@@ -636,7 +633,7 @@
               <DataTemplate DataType="{x:Type lights:DarkPlaneLight}">
                 <mui:SpacingStackPanel Spacing="4">
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Range" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a16c5bbe}" Postfix=" cm"
                         Value="{Binding Range, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="10" Value="{Binding Range}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
@@ -647,17 +644,17 @@
               <DataTemplate DataType="{x:Type lights:DarkAreaSphereLight}">
                 <mui:SpacingStackPanel Spacing="4">
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Range" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a16c5bbe}" Postfix=" cm"
                         Value="{Binding Range, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="10" Value="{Binding Range}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Radius" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_e5aaeaac}" Postfix=" cm"
                         Value="{Binding Radius, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="1" Value="{Binding Radius}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
                   <CheckBox IsChecked="{Binding VisibleLight}">
-                    <Label Content="Visible" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_1fe59390}" />
                   </CheckBox>
                 </mui:SpacingStackPanel>
               </DataTemplate>
@@ -666,22 +663,22 @@
               <DataTemplate DataType="{x:Type lights:DarkAreaTubeLight}">
                 <mui:SpacingStackPanel Spacing="4">
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Range" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a16c5bbe}" Postfix=" cm"
                         Value="{Binding Range, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="10" Value="{Binding Range}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Radius" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_e5aaeaac}" Postfix=" cm"
                         Value="{Binding Radius, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="1" Value="{Binding Radius}" TickFrequency="0.1" TickPlacement="None" />
                   </DockPanel>
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Length" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_3bade34e}" Postfix=" cm"
                         Value="{Binding Length, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="4" Value="{Binding Length}" TickFrequency="0.4" TickPlacement="None" />
                   </DockPanel>
                   <CheckBox IsChecked="{Binding VisibleLight}">
-                    <Label Content="Visible" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_1fe59390}" />
                   </CheckBox>
                 </mui:SpacingStackPanel>
               </DataTemplate>
@@ -690,28 +687,28 @@
               <DataTemplate DataType="{x:Type lights:DarkLtcPlaneLight}">
                 <mui:SpacingStackPanel Spacing="4">
                   <!--<DockPanel>
-                      <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Range" Postfix=" cm"
+                      <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a16c5bbe}" Postfix=" cm"
                               Value="{Binding Range, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                       <Slider Minimum="0" Maximum="10" Value="{Binding Range}" TickFrequency="1" TickPlacement="None" />
                   </DockPanel>-->
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Width" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a58ddf50}" Postfix=" cm"
                         Value="{Binding Width, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="4" Value="{Binding Width}" TickFrequency="0.4" TickPlacement="None" />
                   </DockPanel>
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Height" Postfix=" cm"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_3f608b49}" Postfix=" cm"
                         Value="{Binding Height, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="4" Value="{Binding Height}" TickFrequency="0.4" TickPlacement="None" />
                   </DockPanel>
                   <CheckBox IsChecked="{Binding DoubleSide}">
-                    <Label Content="Double-sided" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_8a0ee5cc}" />
                   </CheckBox>
                   <CheckBox IsChecked="{Binding VisibleLight}">
-                    <Label Content="Visible" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_1fe59390}" />
                   </CheckBox>
                   <DockPanel>
-                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Visual brightness multiplier" Postfix="%"
+                    <mui:ValueLabel mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_1364c550}" Postfix="%"
                         Value="{Binding VisibleBrightnessMultiplier, Converter={StaticResource MultiplyConverter}, ConverterParameter=100, StringFormat='{}{0:F0}'}" />
                     <Slider Minimum="0" Maximum="2" Value="{Binding VisibleBrightnessMultiplier}" TickFrequency="0.2" TickPlacement="None" />
                   </DockPanel>
@@ -730,7 +727,7 @@
         <CheckBox IsChecked="{Binding Enabled}" DockPanel.Dock="Left" Margin="4 0" />
       </mui:Switch>
       <Button DockPanel.Dock="Right" Width="13" Height="13" Margin="8 0 0 0" VerticalAlignment="Center" RenderOptions.EdgeMode="Aliased" Padding="2"
-          Command="{Binding DeleteCommand}" ToolTip="Remove this light">
+          Command="{Binding DeleteCommand}" ToolTip="{x:Static g:AppStrings.Xaml_d3d9f5cc}">
         <Button.Style>
           <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
@@ -753,19 +750,19 @@
   <ScrollViewer x:Key="VisualSettings.Lights" d:DataContext="{d:DesignInstance cs:DarkRendererSettings}" mui:FancyScroll.Outside="True" Margin="0 0 -12 0"
       Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Text="Main light:" Style="{StaticResource Heading2}" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_2c5c4dcd}" Style="{StaticResource Heading2}" />
 
       <mui:ColorPicker Color="{Binding LightColor}" />
       <DockPanel DataContext="{Binding Renderer}">
         <mui:ValueLabel Value="{Binding LightBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
         <Slider Minimum="0" Maximum="300" Value="{Binding LightBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="30" TickPlacement="BottomRight" />
       </DockPanel>
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <CheckBox IsChecked="{Binding Renderer.EnableShadows}">
-          <Label Content="Shadows" />
+          <Label Content="{x:Static g:AppStrings.Xaml_446d99fc}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Renderer.UsePcss}" IsEnabled="{Binding Renderer.EnableShadows}">
           <Label Content="PCSS" />
@@ -773,72 +770,69 @@
       </mui:SpacingUniformGrid>
 
       <DockPanel IsEnabled="{Binding Renderer.EnableShadows}" Style="{StaticResource DockPanel}">
-        <Label Content="Resolution:" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Video_ResolutionLabel}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding ShadowMapSize}" ItemsSource="{x:Static cs:DarkRendererSettings.ShadowResolutions}"
             DisplayMemberPath="DisplayName" />
       </DockPanel>
 
-      <TextBlock Text="Extra lights:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_818213e2}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
       <ItemsControl mui:Draggable.Destination="{x:Type lights:DarkLightBase}" mui:Draggable.Enabled="True" ItemsSource="{Binding ExtraLights}"
           ItemTemplate="{StaticResource LightItemDataTemplate}" Background="Transparent" Padding="0 0 0 12" />
 
       <c:MessageBlock CloseKey="t-for-movement">
         <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          <TextBlock.Text>Press “T” in showroom window to toggle movement mode.</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_759263f6" /></TextBlock.Text>
         </TextBlock>
       </c:MessageBlock>
 
-      <Button Content="Add new light" Command="{Binding AddLightCommand}" ToolTip="Add new extra light to the scene (Ctrl+Shift+Alt+A)" />
+      <Button Content="{x:Static g:AppStrings.Xaml_d9e636fd}" Command="{Binding AddLightCommand}" ToolTip="{x:Static g:AppStrings.Xaml_064794e6}" />
 
       <TextBlock Style="{StaticResource Heading2}" Margin="0 20 0 0">
-        <TextBlock.Text>Car’s lights:</TextBlock.Text>
+        <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_15d68286" /></TextBlock.Text>
       </TextBlock>
       <ItemsControl mui:Draggable.Destination="{x:Type lights:DarkLightBase}" mui:Draggable.Enabled="True" ItemsSource="{Binding CarLights}"
           ItemTemplate="{StaticResource LightItemDataTemplate}" Background="Transparent" Padding="0 0 0 12" />
 
       <c:MessageBlock CloseKey="move-lights-between-lists">
         <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          <TextBlock.Text>To assign a light to a car or showroom, simply move it to the specific list.</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_a1849304" /></TextBlock.Text>
         </TextBlock>
       </c:MessageBlock>
 
       <c:MessageBlock CloseKey="dont-forget-to-save-car-lights">
-        <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          Don’t forget to save car’s and showrooms’s lights: each has its own set, so they won’t be
-          saved with a scene preset!
-        </TextBlock>
+        <TextBlock  Style="{StaticResource Small}" TextWrapping="Wrap" Text="{x:Static g:AppStrings.Xaml_bca14770}" />
       </c:MessageBlock>
 
       <CheckBox IsChecked="{Binding TryToGuessCarLights}" IsEnabled="{Binding Renderer.EnableShadows}">
-        <CheckBox.ToolTip>Try to guess lights based on entries from lights.ini and their meshes</CheckBox.ToolTip>
-        <Label Content="Guess lights" />
+        <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_124f1b21" /></CheckBox.ToolTip>
+        <Label Content="{x:Static g:AppStrings.Xaml_02cb8fb8}" />
       </CheckBox>
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <Button Command="{Binding SaveCarLightsCommand}">
-          <Button.ToolTip>Save car’s lights to “cm_lights.json” as car-specific</Button.ToolTip>
-          <Button.Content>Save</Button.Content>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_3090f264" /></Button.ToolTip>
+          <Button.Content><x:Static Member="g:AppStrings.Toolbar_Save" /></Button.Content>
         </Button>
         <Button Command="{Binding LoadCarLightsCommand}">
-          <Button.ToolTip>Reload car’s lights from “cm_lights.json”</Button.ToolTip>
-          <Button.Content>Reset</Button.Content>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_a7e84494" /></Button.ToolTip>
+          <Button.Content><x:Static Member="g:AppStrings.Xaml_44c57abd" /></Button.Content>
         </Button>
       </mui:SpacingUniformGrid>
 
       <TextBlock Style="{StaticResource Heading2}" Margin="0 20 0 0">
-        <TextBlock.Text>Showroom’s lights:</TextBlock.Text>
+        <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_6177201d" /></TextBlock.Text>
       </TextBlock>
       <ItemsControl mui:Draggable.Destination="{x:Type lights:DarkLightBase}" mui:Draggable.Enabled="True" ItemsSource="{Binding ShowroomLights}"
           ItemTemplate="{StaticResource LightItemDataTemplate}" Background="Transparent" Padding="0 0 0 12" />
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <Button Command="{Binding SaveShowroomLightsCommand}">
-          <Button.ToolTip>Save showroom’s lights to “cm_lights.json” as showroom-specific</Button.ToolTip>
-          <Button.Content>Save</Button.Content>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_573dc834" /></Button.ToolTip>
+          <Button.Content><x:Static Member="g:AppStrings.Toolbar_Save" /></Button.Content>
         </Button>
         <Button Command="{Binding LoadShowroomLightsCommand}">
-          <Button.ToolTip>Reload showroom’s lights from “cm_lights.json”</Button.ToolTip>
-          <Button.Content>Reset</Button.Content>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_2dd909d9" /></Button.ToolTip>
+          <Button.Content><x:Static Member="g:AppStrings.Xaml_44c57abd" /></Button.Content>
         </Button>
       </mui:SpacingUniformGrid>
     </mui:SpacingStackPanel>
@@ -847,19 +841,19 @@
   <ScrollViewer x:Key="VisualSettings.Previews.Lights" d:DataContext="{d:DesignInstance cs:DarkRendererSettings}" mui:FancyScroll.Outside="True"
       Margin="0 0 -12 0" Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Text="Main light:" Style="{StaticResource Heading2}" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_2c5c4dcd}" Style="{StaticResource Heading2}" />
 
       <mui:ColorPicker Color="{Binding LightColor}" />
       <DockPanel DataContext="{Binding Renderer}">
         <mui:ValueLabel Value="{Binding LightBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
         <Slider Minimum="0" Maximum="300" Value="{Binding LightBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="30" TickPlacement="BottomRight" />
       </DockPanel>
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <CheckBox IsChecked="{Binding Renderer.EnableShadows}">
-          <Label Content="Shadows" />
+          <Label Content="{x:Static g:AppStrings.Xaml_446d99fc}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Renderer.UsePcss}" IsEnabled="{Binding Renderer.EnableShadows}">
           <Label Content="PCSS" />
@@ -867,26 +861,26 @@
       </mui:SpacingUniformGrid>
 
       <DockPanel IsEnabled="{Binding Renderer.EnableShadows}" Style="{StaticResource DockPanel}">
-        <Label Content="Resolution:" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Video_ResolutionLabel}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding ShadowMapSize}" ItemsSource="{x:Static cs:DarkRendererSettings.ShadowResolutions}"
             DisplayMemberPath="DisplayName" />
       </DockPanel>
 
-      <TextBlock Text="Extra lights:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_818213e2}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
       <ItemsControl mui:Draggable.Destination="{x:Type lights:DarkLightBase}" mui:Draggable.Enabled="True" ItemsSource="{Binding ExtraLights}"
           ItemTemplate="{StaticResource LightItemDataTemplate}" Background="Transparent" Padding="0 0 0 12" />
 
       <c:MessageBlock CloseKey="t-for-movement">
         <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-          <TextBlock.Text>Press “T” in showroom window to toggle movement mode.</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_759263f6" /></TextBlock.Text>
         </TextBlock>
       </c:MessageBlock>
 
-      <Button Content="Add new light" Command="{Binding AddLightCommand}" ToolTip="Add new extra light to the scene (Ctrl+Shift+Alt+A)" />
+      <Button Content="{x:Static g:AppStrings.Xaml_d9e636fd}" Command="{Binding AddLightCommand}" ToolTip="{x:Static g:AppStrings.Xaml_064794e6}" />
 
       <CheckBox IsChecked="{Binding Renderer.LoadCarLights}" Margin="0 20 0 0">
         <TextBlock Style="{StaticResource Heading2}">
-          <TextBlock.Text>Car’s lights:</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_15d68286" /></TextBlock.Text>
         </TextBlock>
       </CheckBox>
 
@@ -897,37 +891,34 @@
 
         <c:MessageBlock CloseKey="move-lights-between-lists">
           <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-            <TextBlock.Text>To assign a light to a car or showroom, simply move it to the specific list.</TextBlock.Text>
+            <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_a1849304" /></TextBlock.Text>
           </TextBlock>
         </c:MessageBlock>
 
         <c:MessageBlock CloseKey="dont-forget-to-save-car-lights">
-          <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap">
-            Don’t forget to save car’s and showrooms’s lights: each has its own set, so they won’t be
-            saved with a scene preset!
-          </TextBlock>
+          <TextBlock  Style="{StaticResource Small}" TextWrapping="Wrap" Text="{x:Static g:AppStrings.Xaml_bca14770}" />
         </c:MessageBlock>
 
         <CheckBox IsChecked="{Binding TryToGuessCarLights}" IsEnabled="{Binding Renderer.EnableShadows}">
-          <CheckBox.ToolTip>Try to guess lights based on entries from lights.ini and their meshes</CheckBox.ToolTip>
-          <Label Content="Guess lights" />
+          <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_124f1b21" /></CheckBox.ToolTip>
+          <Label Content="{x:Static g:AppStrings.Xaml_02cb8fb8}" />
         </CheckBox>
 
         <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
           <Button Command="{Binding SaveCarLightsCommand}">
-            <Button.ToolTip>Save car’s lights to “cm_lights.json” as car-specific</Button.ToolTip>
-            <Button.Content>Save</Button.Content>
+            <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_3090f264" /></Button.ToolTip>
+            <Button.Content><x:Static Member="g:AppStrings.Toolbar_Save" /></Button.Content>
           </Button>
           <Button Command="{Binding LoadCarLightsCommand}">
-            <Button.ToolTip>Reload car’s lights from “cm_lights.json”</Button.ToolTip>
-            <Button.Content>Reset</Button.Content>
+            <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_a7e84494" /></Button.ToolTip>
+            <Button.Content><x:Static Member="g:AppStrings.Xaml_44c57abd" /></Button.Content>
           </Button>
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>
 
       <CheckBox IsChecked="{Binding Renderer.LoadShowroomLights}" Margin="0 4 0 0">
         <TextBlock Style="{StaticResource Heading2}">
-          <TextBlock.Text>Showroom’s lights:</TextBlock.Text>
+          <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_6177201d" /></TextBlock.Text>
         </TextBlock>
       </CheckBox>
 
@@ -937,12 +928,12 @@
 
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="4">
         <Button Command="{Binding SaveShowroomLightsCommand}">
-          <Button.ToolTip>Save showroom’s lights to “cm_lights.json” as showroom-specific</Button.ToolTip>
-          <Button.Content>Save</Button.Content>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_573dc834" /></Button.ToolTip>
+          <Button.Content><x:Static Member="g:AppStrings.Toolbar_Save" /></Button.Content>
         </Button>
         <Button Command="{Binding LoadShowroomLightsCommand}">
-          <Button.ToolTip>Reload showroom’s lights from “cm_lights.json”</Button.ToolTip>
-          <Button.Content>Reset</Button.Content>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_2dd909d9" /></Button.ToolTip>
+          <Button.Content><x:Static Member="g:AppStrings.Xaml_44c57abd" /></Button.Content>
         </Button>
       </mui:SpacingUniformGrid>
     </mui:SpacingStackPanel>
@@ -951,7 +942,7 @@
   <ScrollViewer x:Key="VisualSettings.Quality" d:DataContext="{d:DesignInstance cs:DarkRendererSettings}" mui:FancyScroll.Outside="True" Margin="0 0 -12 0"
       Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Text="Antialiasing:" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_1afaef5f}" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
 
       <DockPanel Style="{StaticResource DockPanel}">
         <Label Content="MSAA:" />
@@ -959,7 +950,7 @@
             DisplayMemberPath="DisplayName" />
       </DockPanel>
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Pixel density:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_5fcc009f}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding SsaaMode}" ItemsSource="{x:Static cs:DarkRendererSettings.SsaaModes}"
             DisplayMemberPath="DisplayName" />
       </DockPanel>
@@ -969,33 +960,33 @@
       </CheckBox>
 
       <c:MessageBlock>
-        <TextBlock TextWrapping="Wrap" Style="{StaticResource Small}">MSAA is not compatible with FXAA or SSLR yet. Please, don’t use them together (FXAA+SSLR is fine though).</TextBlock>
+        <TextBlock  TextWrapping="Wrap" Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_46d005df}" />
       </c:MessageBlock>
 
       <c:MessageBlock CloseKey="aa-check-out-misc-tab">
-        <TextBlock TextWrapping="Wrap" Style="{StaticResource Small}">Want to get the best AA? Check out acculumation DOF at Misc tab.</TextBlock>
+        <TextBlock  TextWrapping="Wrap" Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_5b252a69}" />
       </c:MessageBlock>
 
       <!--<CheckBox IsChecked="{Binding Renderer.UseSmaa}" IsEnabled="{Binding Renderer.IsSmaaAvailable}">
                 <Label Content="SMAA" />
             </CheckBox>-->
 
-      <TextBlock Text="Quality:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.AcSettings_Replays_QualityLabel}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <CheckBox IsChecked="{Binding Renderer.UseBloom}">
         <Label Content="HDR" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UseSslr}">
-        <Label Content="SSLR (local reflections)" />
+        <Label Content="{x:Static g:AppStrings.Xaml_878226d8}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UseAo}">
-        <Label Content="AO (ambient occlusion)" />
+        <Label Content="{x:Static g:AppStrings.Xaml_ae6d0337}" />
       </CheckBox>
 
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Type of AO:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_2ea44e84}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding Renderer.AoType}" ItemsSource="{x:Static cs:DarkRendererSettings.AoTypes}">
           <mui:BetterComboBox.ItemTemplate>
             <DataTemplate>
@@ -1005,45 +996,45 @@
         </mui:BetterComboBox>
       </DockPanel>
 
-      <TextBlock Text="Shadows:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_cf65e81f}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <CheckBox IsChecked="{Binding Renderer.EnableShadows}">
-        <Label Content="Shadows" />
+        <Label Content="{x:Static g:AppStrings.Xaml_446d99fc}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UsePcss}" IsEnabled="{Binding Renderer.EnableShadows}">
-        <Label Content="PCSS (blurred shadows)" />
+        <Label Content="{x:Static g:AppStrings.Xaml_8c848235}" />
       </CheckBox>
 
       <DockPanel IsEnabled="{Binding Renderer.EnableShadows}" Style="{StaticResource DockPanel}">
-        <Label Content="Resolution:" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Video_ResolutionLabel}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding ShadowMapSize}" ItemsSource="{x:Static cs:DarkRendererSettings.ShadowResolutions}"
             DisplayMemberPath="DisplayName" />
       </DockPanel>
 
-      <TextBlock Text="Reflections:" Style="{StaticResource Heading2}" Margin="0 20 0 0" ToolTip="Only in showroom" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_2b5ec6b9}" Style="{StaticResource Heading2}" Margin="0 20 0 0" ToolTip="{x:Static g:AppStrings.Xaml_e010cb6e}" />
 
       <DockPanel IsEnabled="{Binding Renderer.IsCubemapReflectionActive}" Style="{StaticResource DockPanel}">
-        <Label Content="Resolution:" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Video_ResolutionLabel}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding CubemapReflectionMapSize}"
             ItemsSource="{x:Static cs:DarkRendererSettings.CubemapReflectionResolutions}" DisplayMemberPath="DisplayName" />
       </DockPanel>
 
       <DockPanel IsEnabled="{Binding Renderer.IsCubemapReflectionActive}" Style="{StaticResource DockPanel}">
-        <mui:ValueLabel mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Faces per frame"
+        <mui:ValueLabel mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_abbf8705}"
             Value="{Binding Renderer.CubemapReflectionFacesPerFrame}" />
         <Slider Minimum="1" Maximum="6" Value="{Binding Renderer.CubemapReflectionFacesPerFrame}" TickFrequency="1" TickPlacement="BottomRight"
             IsSnapToTickEnabled="True" />
       </DockPanel>
 
-      <Button Content="Reset" Margin="0 20 0 0" Command="{Binding ResetQualityCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 20 0 0" Command="{Binding ResetQualityCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 
   <ScrollViewer x:Key="VisualSettings.Previews.Quality" d:DataContext="{d:DesignInstance cs:CmPreviewsSettings}" mui:FancyScroll.Outside="True"
       Margin="0 0 -12 0" Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Text="Antialiasing:" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_1afaef5f}" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
 
       <DockPanel Style="{StaticResource DockPanel}">
         <Label Content="MSAA:" />
@@ -1052,14 +1043,14 @@
       </DockPanel>
 
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Pixel density:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_5fcc009f}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding SsaaMode}" ItemsSource="{x:Static cs:CmPreviewsSettings.SsaaModesExtended}"
             DisplayMemberPath="DisplayName" />
       </DockPanel>
 
       <CheckBox IsChecked="{Binding HighQualityPreview, Converter={StaticResource InvertBooleanConverter}}">
-        <Label Content="Limit pixel density in editing mode"
-            ToolTip="Limits the pixel density to 4x while adjusting the settings. Actual previews will still render at the setting you choose." />
+        <Label Content="{x:Static g:AppStrings.Xaml_a6464d08}"
+            ToolTip="{x:Static g:AppStrings.Xaml_b694f934}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UseFxaa}">
@@ -1070,22 +1061,22 @@
                 <Label Content="SMAA" />
             </CheckBox>-->
 
-      <TextBlock Text="Quality:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.AcSettings_Replays_QualityLabel}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <CheckBox IsChecked="{Binding Renderer.UseBloom}">
         <Label Content="HDR" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UseSslr}">
-        <Label Content="SSLR (local reflections)" />
+        <Label Content="{x:Static g:AppStrings.Xaml_878226d8}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UseAo}">
-        <Label Content="AO (ambient occlusion)" />
+        <Label Content="{x:Static g:AppStrings.Xaml_ae6d0337}" />
       </CheckBox>
 
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Type of AO:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_2ea44e84}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding Renderer.AoType}" ItemsSource="{x:Static cs:DarkRendererSettings.AoTypes}">
           <mui:BetterComboBox.ItemTemplate>
             <DataTemplate>
@@ -1095,48 +1086,48 @@
         </mui:BetterComboBox>
       </DockPanel>
 
-      <TextBlock Text="Shadows:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_cf65e81f}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <CheckBox IsChecked="{Binding Renderer.EnableShadows}">
-        <Label Content="Shadows" />
+        <Label Content="{x:Static g:AppStrings.Xaml_446d99fc}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.UsePcss}" IsEnabled="{Binding Renderer.EnableShadows}">
-        <Label Content="PCSS (blurred shadows)" />
+        <Label Content="{x:Static g:AppStrings.Xaml_8c848235}" />
       </CheckBox>
 
       <DockPanel IsEnabled="{Binding Renderer.EnableShadows}" Style="{StaticResource DockPanel}">
-        <Label Content="Resolution:" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Video_ResolutionLabel}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding ShadowMapSize}" ItemsSource="{x:Static cs:DarkRendererSettings.ShadowResolutions}"
             DisplayMemberPath="DisplayName" />
       </DockPanel>
 
-      <TextBlock Text="Reflections:" Style="{StaticResource Heading2}" Margin="0 20 0 0" ToolTip="Only in showroom" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_2b5ec6b9}" Style="{StaticResource Heading2}" Margin="0 20 0 0" ToolTip="{x:Static g:AppStrings.Xaml_e010cb6e}" />
 
       <DockPanel IsEnabled="{Binding Renderer.IsCubemapReflectionActive}" Style="{StaticResource DockPanel}">
-        <Label Content="Resolution:" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Video_ResolutionLabel}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding CubemapReflectionMapSize}"
             ItemsSource="{x:Static cs:DarkRendererSettings.CubemapReflectionResolutions}" DisplayMemberPath="DisplayName" />
       </DockPanel>
 
       <!--<DockPanel IsEnabled="{Binding Renderer.IsCubemapReflectionActive}">
-        <mui:ValueLabel mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Faces per frame"
+        <mui:ValueLabel mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_abbf8705}"
             Value="{Binding Renderer.CubemapReflectionFacesPerFrame}" />
         <Slider Minimum="1" Maximum="6" Value="{Binding Renderer.CubemapReflectionFacesPerFrame}" TickFrequency="1" TickPlacement="BottomRight"
             IsSnapToTickEnabled="True" />
       </DockPanel>-->
 
-      <Button Content="Reset" Margin="0 20 0 0" Command="{Binding ResetQualityCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 20 0 0" Command="{Binding ResetQualityCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 
   <ScrollViewer x:Key="VisualSettings.Hdr" d:DataContext="{d:DesignInstance cs:DarkRendererSettings}" mui:FancyScroll.Outside="True" Margin="0 0 -12 0"
       Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Text="Tone mapping:" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_3534f7ad}" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
 
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Type:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_ee3fb11d}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding Renderer.ToneMapping}" ItemsSource="{x:Static cs:DarkRendererSettings.ToneMappings}">
           <mui:BetterComboBox.ItemTemplate>
             <DataTemplate>
@@ -1154,60 +1145,60 @@
       <DockPanel DataContext="{Binding Renderer}"
           IsEnabled="{Binding ToneMapping, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠None'}">
         <mui:ValueLabel Value="{Binding ToneExposure, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="Exposure" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_862ee3b1}" Postfix="%" />
         <Slider Minimum="50" Maximum="250" Value="{Binding ToneExposure, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="20" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel DataContext="{Binding Renderer}"
           IsEnabled="{Binding ToneMapping, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠None'}">
         <mui:ValueLabel Value="{Binding ToneGamma, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="Gamma" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_cba508b1}" Postfix="%" />
         <Slider Minimum="50" Maximum="250" Value="{Binding ToneGamma, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" TickFrequency="20"
             TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel DataContext="{Binding Renderer}"
           IsEnabled="{Binding ToneMapping, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠None'}">
         <mui:ValueLabel Value="{Binding ToneWhitePoint, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="White point" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_fb87ddd9}" Postfix="%" />
         <Slider Minimum="100" Maximum="400" Value="{Binding ToneWhitePoint, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="30" TickPlacement="BottomRight" />
       </DockPanel>
 
-      <CheckBox IsChecked="{Binding Renderer.UseDither}" ToolTip="Helps to avoid banding">
-        <Label Content="Dithering" />
+      <CheckBox IsChecked="{Binding Renderer.UseDither}" ToolTip="{x:Static g:AppStrings.Xaml_752ddc71}">
+        <Label Content="{x:Static g:AppStrings.Xaml_67c0f24f}" />
       </CheckBox>
 
       <DockPanel Margin="0 20 0 0">
-        <TextBlock Style="{StaticResource Heading2}" Text="Color grading:" />
+        <TextBlock Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.Xaml_10f0b849}" />
         <Button Style="{StaticResource MoreDetailsSuperscript}" CommandParameter="/Pages/About/ImportantTipsPage.xaml?Key=colorGrading" />
       </DockPanel>
 
       <CheckBox IsChecked="{Binding Renderer.UseColorGrading}"
           IsEnabled="{Binding Renderer.ColorGradingData, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-        <Label Content="Enabled" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_PresetsPerMode_Enabled}" />
       </CheckBox>
-      <Button Content="Set color grading texture" Command="{Binding SetColorGradingTextureCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_bca7417d}" Command="{Binding SetColorGradingTextureCommand}" />
 
-      <Button Content="Reset" Margin="0 20 0 0" Command="{Binding ResetHdrCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 20 0 0" Command="{Binding ResetHdrCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 
   <ScrollViewer x:Key="VisualSettings.Extra" d:DataContext="{d:DesignInstance cs:DarkRendererSettings}" mui:FancyScroll.Outside="True" Margin="0 0 -12 0"
       Padding="0 0 12 0" x:Shared="False">
     <mui:SpacingStackPanel Spacing="4">
-      <TextBlock Text="Wireframe &amp; Mesh:" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_d340b91c}" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
 
       <CheckBox IsChecked="{Binding Renderer.MeshDebug}">
-        <Label Content="Debug mesh" />
+        <Label Content="{x:Static g:AppStrings.Xaml_670ab2fa}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Renderer.MeshDebugWithEmissive}"
           Visibility="{Binding Renderer.MeshDebug, Converter={StaticResource BooleanToVisibilityConverter}}">
-        <Label Content="Debug mesh with emissive maps" />
+        <Label Content="{x:Static g:AppStrings.Xaml_29d2a90c}" />
       </CheckBox>
 
       <DockPanel Style="{StaticResource DockPanel}">
-        <Label Content="Mode:" />
+        <Label Content="{x:Static g:AppStrings.AcSettings_Controls_Wheel_ForceFeedback_PostProcessingMode}" />
         <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding Renderer.WireframeMode}" ItemsSource="{x:Static cs:DarkRendererSettings.WireframeModes}">
           <mui:BetterComboBox.ItemTemplate>
             <DataTemplate>
@@ -1219,7 +1210,7 @@
 
       <CheckBox IsChecked="{Binding Renderer.IsWireframeColored}"
           Visibility="{Binding Renderer.WireframeMode, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter={x:Static materials:WireframeMode.Filled}}">
-        <Label Content="Colored wireframe" />
+        <Label Content="{x:Static g:AppStrings.Xaml_195f762d}" />
       </CheckBox>
 
       <mui:ColorPicker Color="{Binding WireframeColor}" IsEnabled="{Binding Renderer.IsWireframeColored}"
@@ -1227,53 +1218,53 @@
       <DockPanel DataContext="{Binding Renderer}"
           Visibility="{Binding WireframeMode, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter={x:Static materials:WireframeMode.Filled}}">
         <mui:ValueLabel Value="{Binding WireframeBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Brightness" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.WeatherEdit_Brightness}" Postfix="%" />
         <Slider Minimum="0" Maximum="300" Value="{Binding WireframeBrightness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="30" TickPlacement="BottomRight" />
       </DockPanel>
 
-      <TextBlock Text="PCSS params:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_0c0c3266}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <DockPanel DataContext="{Binding Renderer}" IsEnabled="{Binding UsePcss}">
         <mui:ValueLabel Value="{Binding PcssSceneScale, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Scene scale" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_292b7328}" Postfix="%" />
         <Slider Minimum="5" Maximum="75" Value="{Binding PcssSceneScale, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
             TickFrequency="10" TickPlacement="BottomRight" />
       </DockPanel>
 
       <DockPanel DataContext="{Binding Renderer}" IsEnabled="{Binding UsePcss}">
         <mui:ValueLabel Value="{Binding PcssLightScale, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Light scale" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_38a42346}" Postfix="%" />
         <Slider Minimum="20" Maximum="720" Value="{Binding PcssLightScale, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
             TickFrequency="70" TickPlacement="BottomRight" />
       </DockPanel>
 
-      <TextBlock Text="Miscellaneous:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.Controls_Miscellaneous}" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <DockPanel DataContext="{Binding Renderer}" IsEnabled="{Binding UseBloom}">
         <mui:ValueLabel Value="{Binding BloomRadiusMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Bloom" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_3ef84d55}" Postfix="%" />
         <Slider Minimum="0" Maximum="200" Value="{Binding BloomRadiusMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="20" TickPlacement="BottomRight" />
       </DockPanel>
 
       <DockPanel DataContext="{Binding Renderer}" IsEnabled="{Binding UseAo}">
         <mui:ValueLabel Value="{Binding AoOpacity, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="AO opacity" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_2270153e}" Postfix="%" />
         <Slider Minimum="0" Maximum="200" Value="{Binding AoOpacity, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" TickFrequency="20"
             TickPlacement="BottomRight" />
       </DockPanel>
 
       <DockPanel DataContext="{Binding Renderer}" IsEnabled="{Binding UseAo}">
         <mui:ValueLabel Value="{Binding AoRadius, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-            DockPanel.Dock="Top" Content="AO radius" Postfix="%" />
+            DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_baf06105}" Postfix="%" />
         <Slider Minimum="70" Maximum="130" Value="{Binding AoRadius, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" TickFrequency="6"
             TickPlacement="BottomRight" />
       </DockPanel>
 
       <DockPanel DataContext="{Binding Renderer}">
         <mui:ValueLabel Value="{Binding MaterialsReflectiveness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Reflectiveness" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_90d8c1cc}" Postfix="%" />
         <Slider Minimum="50" Maximum="250" Value="{Binding MaterialsReflectiveness, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="20" TickPlacement="BottomRight" />
       </DockPanel>
@@ -1281,30 +1272,30 @@
       <TextBlock Text="DOF:" Style="{StaticResource Heading2}" Margin="0 20 0 0" />
 
       <CheckBox IsChecked="{Binding Renderer.UseDof}">
-        <Label Content="Enable" />
+        <Label Content="{x:Static g:AppStrings.Solution_Enable}" />
       </CheckBox>
 
       <mui:SpacingStackPanel IsEnabled="{Binding UseDof}" DataContext="{Binding Renderer}" Spacing="4">
         <DockPanel>
-          <mui:ValueLabel Value="{Binding DofFocusPlane, StringFormat='{}{0:F2}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Focus plane"
+          <mui:ValueLabel Value="{Binding DofFocusPlane, StringFormat='{}{0:F2}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_c388d016}"
               Postfix="m" />
           <Slider Minimum="0" Maximum="5" Value="{Binding DofFocusPlane}" TickFrequency="1" TickPlacement="BottomRight" />
         </DockPanel>
 
         <DockPanel>
           <mui:ValueLabel Value="{Binding DofScale, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" mui:BetterTextBox.Mode="Number"
-              DockPanel.Dock="Top" Content="Scale" Postfix="%" />
+              DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a29f0256}" Postfix="%" />
           <Slider Minimum="0" Maximum="200" Value="{Binding DofScale, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" TickFrequency="20"
               TickPlacement="BottomRight" />
         </DockPanel>
 
         <mui:SpacingStackPanel Spacing="4" Margin="0 4 0 0">
           <CheckBox IsChecked="{Binding UseAccumulationDof}">
-            <Label Content="Accumulation DOF" />
+            <Label Content="{x:Static g:AppStrings.Xaml_78f87b68}" />
           </CheckBox>
 
           <CheckBox IsChecked="{Binding AccumulationDofBokeh}">
-            <Label Content="Accumulation bokeh (experimental)" />
+            <Label Content="{x:Static g:AppStrings.Xaml_38fef165}" />
           </CheckBox>
 
           <DockPanel IsEnabled="{Binding UseAccumulationDof}">
@@ -1315,7 +1306,7 @@
 
           <DockPanel IsEnabled="{Binding UseAccumulationDof}">
             <mui:ValueLabel Value="{Binding AccumulationDofApertureSize, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
-                mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Aperture size" Postfix=" cm" />
+                mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_f0f698fc}" Postfix=" cm" />
             <Slider Minimum="0" Maximum="2"
                 Value="{Binding AccumulationDofApertureSize, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}" TickFrequency="0.2"
                 TickPlacement="BottomRight" />
@@ -1325,14 +1316,14 @@
 
       <c:MessageBlock>
         <mui:BbCodeBlock LinkNavigator="{Binding}" Style="{StaticResource Small}"
-            Text="[b]Want to get the best AA?[/b] Enable accumulation DOF and set aperture size to 0, 20–50 iterations would be more than enough. Also, with this approach, it’s better to disable MSAA, FXAA and increased pixel density at all.[br][br]To enable it quickly, click [url=&quot;cmd://setAccumulationAa&quot;]here[/url]." />
+            Text="{x:Static g:AppStrings.Xaml_1912c399}" />
       </c:MessageBlock>
 
       <c:MessageBlock CloseKey="autofocus-note">
-        <mui:BbCodeBlock LinkNavigator="{Binding}" Style="{StaticResource Small}" Text="Hold Ctrl and click somewhere to focus on that object." />
+        <mui:BbCodeBlock LinkNavigator="{Binding}" Style="{StaticResource Small}" Text="{x:Static g:AppStrings.Xaml_00bdb202}" />
       </c:MessageBlock>
 
-      <Button Content="Reset" Margin="0 20 0 0" Command="{Binding ResetExtraCommand}" />
+      <Button Content="{x:Static g:AppStrings.Xaml_44c57abd}" Margin="0 20 0 0" Command="{Binding ResetExtraCommand}" />
     </mui:SpacingStackPanel>
   </ScrollViewer>
 </ResourceDictionary>

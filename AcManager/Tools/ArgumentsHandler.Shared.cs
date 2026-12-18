@@ -158,7 +158,7 @@ namespace AcManager.Tools {
                     LocalSource = filename
                 }, false);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load CM preset", e);
+                NonfatalError.Notify(AppStrings.Code_9fa95fc4, e);
                 return ArgumentHandleResult.Failed;
             }
         }

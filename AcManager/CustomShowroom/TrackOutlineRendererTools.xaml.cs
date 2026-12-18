@@ -180,7 +180,7 @@ namespace AcManager.CustomShowroom {
                         Renderer.Shot(holder.Filename);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t save image", e);
+                    NonfatalError.Notify(AppStrings.Code_70b9c835, e);
                 }
             }));
         }

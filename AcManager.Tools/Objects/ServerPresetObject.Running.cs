@@ -672,13 +672,13 @@ namespace AcManager.Tools.Objects {
             if (log == null) return;
 
             if (log.Any(x => x.EndsWith(@"LOBBY COULD NOT BE RACHED, SHUTTING SERVER DOWN")) && log.Any(x => x.EndsWith(@"CHECK YOUR PORT FORWARDING SETTINGS"))) {
-                MessageDialog.Show("It seems like the lobby couldn’t reach your server to verify if it’s accessible or not. Possible solutions:\n"
-                        + "• Make sure you have a public IP address (some ISPs sell it as an extra option);\n"
+                MessageDialog.Show(ToolsStrings.Code_20a8ccea
+                        + ToolsStrings.Code_98468dcb
                         + "• Verify ports forwarding parameters in your router settings (usually you can find them [url=\"http://192.168.1.1\"]here[/url]);\n"
                         + $"• Add TCP ({HttpPort}, {TcpPort}) and UDP ({UdpPort}) ports in Windows Firewall exceptions.\n\n"
                         + "Alternatively, for a private server you can try services like Hamachi or Radmin to set a LAN Assetto Corsa server "
                         + "(make sure to uncheck “Public server (show in the lobby)” option for it to work).",
-                        "Failed to register server to the lobby", MessageDialogButton.OK, @".serverFailure.lobby");
+                        ToolsStrings.Code_e63ab237, MessageDialogButton.OK, @".serverFailure.lobby");
             } else if (log.Any(x => x.EndsWith(@"invalid memory address or nil pointer dereference")) && log.Any(x => x.Contains(@".ReadFromUDP("))
                     || log.Any(x => x.EndsWith(@"HTTP port is busy"))) {
                 try {
@@ -688,8 +688,8 @@ namespace AcManager.Tools.Objects {
                         var takenBy = conflicting.Count == 1
                                 ? $"a different process ({GetProcessName(conflicting[0])})"
                                 : $"different processes ({conflicting.Select(GetProcessName).JoinToReadableString()})";
-                        if (MessageDialog.Show($"Selected ports are already taken by {takenBy}. Kill those processes and try again?",
-                                "Failed to start a server", MessageDialogButton.YesNo, @".serverFailure.port") == MessageBoxResult.Yes) {
+                        if (MessageDialog.Show(string.Format(ToolsStrings.Code_1ca6dc0d, takenBy),
+                                ToolsStrings.Code_4414e812, MessageDialogButton.YesNo, @".serverFailure.port") == MessageBoxResult.Yes) {
                             await conflicting.Select(x => ProcessExtension.Start("taskkill", new[] { "/F", "/PID", x.ToInvariantString() }).WaitForExitAsync())
                                     .WhenAll();
                             await Task.Delay(500);

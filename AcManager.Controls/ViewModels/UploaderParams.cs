@@ -128,9 +128,9 @@ namespace AcManager.Controls.ViewModels {
             try {
                 await SelectedUploader.ResetAsync(c ?? default);
             } catch (Exception e) when (e.IsCancelled()) { } catch (WebException e) {
-                NonfatalError.Notify("Can’t log out", ToolsStrings.Common_MakeSureInternetWorks, e);
+                NonfatalError.Notify(ControlsStrings.Code_0cd97312, ToolsStrings.Common_MakeSureInternetWorks, e);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t log out", e);
+                NonfatalError.Notify(ControlsStrings.Code_0cd97312, e);
             }
 
             _signInCommand?.RaiseCanExecuteChanged();
@@ -144,9 +144,9 @@ namespace AcManager.Controls.ViewModels {
             try {
                 await SelectedUploader.SignInAsync(c ?? default);
             } catch (Exception e) when (e.IsCancelled()) { } catch (WebException e) {
-                NonfatalError.Notify("Can’t sign in", ToolsStrings.Common_MakeSureInternetWorks, e);
+                NonfatalError.Notify(ControlsStrings.Code_cec0ce85, ToolsStrings.Common_MakeSureInternetWorks, e);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t sign in", e);
+                NonfatalError.Notify(ControlsStrings.Code_cec0ce85, e);
             }
 
             _signInCommand?.RaiseCanExecuteChanged();
@@ -163,7 +163,7 @@ namespace AcManager.Controls.ViewModels {
                     UploaderDirectories = await SelectedUploader.GetDirectoriesAsync(c ?? default);
                     UploaderDirectory = UploaderDirectories.GetChildByIdOrDefault(SelectedUploader.DestinationDirectoryId);
                 } catch (NotSupportedException) { } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load list of directories", ToolsStrings.Common_MakeSureInternetWorks, e);
+                    NonfatalError.Notify(ControlsStrings.Code_8f64ba5a, ToolsStrings.Common_MakeSureInternetWorks, e);
                 } finally {
                     IsBusy--;
                 }

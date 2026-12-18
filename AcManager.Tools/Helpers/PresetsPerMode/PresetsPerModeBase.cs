@@ -288,14 +288,14 @@ namespace AcManager.Tools.Helpers.PresetsPerMode {
                                     Logging.Debug($"Preset {name} updated");
                                 }
                             } catch (Exception e) {
-                                NonfatalError.NotifyBackground("Can’t update preset", e);
+                                NonfatalError.NotifyBackground(ToolsStrings.Code_08168e53, e);
                             }
                         });
                     } else {
                         presetable.ImportFromPresetData(data);
                     }
                 } else {
-                    NonfatalError.NotifyBackground($"Can’t load {name} preset", $"File “{entry.Name}” is missing.");
+                    NonfatalError.NotifyBackground(string.Format(ToolsStrings.Code_e520f97b, name), string.Format(ToolsStrings.Code_08a68c92, entry.Name));
                 }
             }
 
@@ -322,7 +322,7 @@ namespace AcManager.Tools.Helpers.PresetsPerMode {
                     cfg["__EXTRA_CM"].Set("PRESET_OVERRIDE", entry.Filename);
                     cfg.Save();
                 } else {
-                    NonfatalError.NotifyBackground($"Can’t load {name} preset", $"File “{entry.Name}” is missing.");
+                    NonfatalError.NotifyBackground(string.Format(ToolsStrings.Code_e520f97b, name), string.Format(ToolsStrings.Code_08a68c92, entry.Name));
                 }
             }
         }

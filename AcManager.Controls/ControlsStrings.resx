@@ -1127,4 +1127,529 @@ Depth mode: [b]{4}[/b]</value>
   <data name="WeatherSelection_Controller" xml:space="preserve">
       <value>Controllers</value>
   </data>
+  <data name="Xaml_fcddf422" xml:space="preserve">
+      <value>With newer steering wheels with load cells for brakes, gamma should be set to 100%</value>
+  </data>
+  <data name="Xaml_8889c011" xml:space="preserve">
+      <value>With this option enabled, Content Manager will adjust [mono]STEER/SCALE[/mono] value to ensure virtual steering wheel is in sync with the controller.[br][br]The only drawback: turning radius will increase, since you won’t be able to put virtual steering wheel to angles beyond your steering wheel’s capacity.</value>
+  </data>
+  <data name="Xaml_ac436d1c" xml:space="preserve">
+      <value>Auto-adjust scale to match car’s steer lock</value>
+  </data>
+  <data name="Xaml_99a99cec" xml:space="preserve">
+      <value>Steering wheel button (secondary; binded keyboard button is required)</value>
+  </data>
+  <data name="Xaml_202297df" xml:space="preserve">
+      <value>Much, much faster, but browser can’t be semi-transparent, so you might want to use some custom CSS for SRS to fix it</value>
+  </data>
+  <data name="Xaml_2fdb92f9" xml:space="preserve">
+      <value>WinForms mode (restart might be required)</value>
+  </data>
+  <data name="Xaml_ebe51bc7" xml:space="preserve">
+      <value>Please, keep in mind most ads will be filtered out, and [b]ads are needed so people can pay for servers[/b]. On the other hand, that Chromium-to-WPF integration is several times slower than regular Chromium-based browser, so it might be necessary in some cases.</value>
+  </data>
+  <data name="Xaml_b6c6b797" xml:space="preserve">
+      <value>Filter third-party scripts (not recommended, might break some things, but might help if you’re experiencing performance issues)</value>
+  </data>
+  <data name="Xaml_59c20c82" xml:space="preserve">
+      <value>Used for smoothing pieces if SSLR or SSAO is enabled</value>
+  </data>
+  <data name="Xaml_cbc3efc4" xml:space="preserve">
+      <value>If you’re going to create huge screenshots, it might require quite a lot of memory to combine the piecese — for example, creating 30720×17280 image takes 4 GB of RAM. Here, you can specify how much of RAM ImageMagick is allowed to use, and, if it won’t be enough, where it should store temporary files to keep going.</value>
+  </data>
+  <data name="Xaml_39af8d86" xml:space="preserve">
+      <value>CM Workshop is not available at the moment</value>
+  </data>
+  <data name="Xaml_1d271dd7" xml:space="preserve">
+      <value>This account is not fully registered, you need to set a password first</value>
+  </data>
+  <data name="Xaml_6a99d921" xml:space="preserve">
+      <value>To refer to captured text, use “\1” syntax (number is the group number)</value>
+  </data>
+  <data name="Xaml_62468f55" xml:space="preserve">
+      <value>You weren’t supposed to see this, something’ve gone terribly wrong</value>
+  </data>
+  <data name="Xaml_ee20297a" xml:space="preserve">
+      <value>App will try to arrange skins in ascending order, while respecting filter and keeping everything shuffled if needed</value>
+  </data>
+  <data name="Xaml_e49000cd" xml:space="preserve">
+      <value>No preview</value>
+  </data>
+  <data name="Xaml_a29f0256" xml:space="preserve">
+      <value>Scale</value>
+  </data>
+  <data name="Xaml_3f0526b3" xml:space="preserve">
+      <value>Controller button</value>
+  </data>
+  <data name="Xaml_f3ec9956" xml:space="preserve">
+      <value>View in Explorer</value>
+  </data>
+  <data name="Xaml_152a5035" xml:space="preserve">
+      <value>Pack</value>
+  </data>
+  <data name="Xaml_ef2cbacb" xml:space="preserve">
+      <value>Setup hotlap</value>
+  </data>
+  <data name="Xaml_968b6288" xml:space="preserve">
+      <value>Start hotlap</value>
+  </data>
+  <data name="Xaml_1ac300ac" xml:space="preserve">
+      <value>Get link to result</value>
+  </data>
+  <data name="Xaml_18ffc873" xml:space="preserve">
+      <value>Remove entry</value>
+  </data>
+  <data name="Xaml_c81deede" xml:space="preserve">
+      <value>Minorating server</value>
+  </data>
+  <data name="Xaml_9a10fcfb" xml:space="preserve">
+      <value>Custom lobby</value>
+  </data>
+  <data name="Xaml_c5402b58" xml:space="preserve">
+      <value>Server from LAN</value>
+  </data>
+  <data name="Xaml_c405b653" xml:space="preserve">
+      <value>Server from Kunos list</value>
+  </data>
+  <data name="Xaml_4d9c9d36" xml:space="preserve">
+      <value>Favourite server</value>
+  </data>
+  <data name="Xaml_eefe027d" xml:space="preserve">
+      <value>Hidden server</value>
+  </data>
+  <data name="Xaml_c76112b5" xml:space="preserve">
+      <value>Recently used server</value>
+  </data>
+  <data name="Xaml_1c6cf456" xml:space="preserve">
+      <value>No drivers connected</value>
+  </data>
+  <data name="Xaml_4e2aa54d" xml:space="preserve">
+      <value>Add to Recent &amp; Shortcuts</value>
+  </data>
+  <data name="Xaml_a1b3342d" xml:space="preserve">
+      <value>Work in glorious 60 frames per second</value>
+  </data>
+  <data name="Xaml_f0a5137b" xml:space="preserve">
+      <value>VRAM cache size</value>
+  </data>
+  <data name="Xaml_0aaf1c4b" xml:space="preserve">
+      <value>RAM limitation</value>
+  </data>
+  <data name="Xaml_66766e30" xml:space="preserve">
+      <value>Temporary files location:</value>
+  </data>
+  <data name="Xaml_60104406" xml:space="preserve">
+      <value>New version is available!</value>
+  </data>
+  <data name="Xaml_816c52fd" xml:space="preserve">
+      <value>No</value>
+  </data>
+  <data name="Xaml_5397e058" xml:space="preserve">
+      <value>Yes</value>
+  </data>
+  <data name="Xaml_0e5d0292" xml:space="preserve">
+      <value>Recent changes:</value>
+  </data>
+  <data name="Xaml_160ae178" xml:space="preserve">
+      <value>No update found</value>
+  </data>
+  <data name="Xaml_131d1b1c" xml:space="preserve">
+      <value>New version:</value>
+  </data>
+  <data name="Xaml_3c136226" xml:space="preserve">
+      <value>Share link</value>
+  </data>
+  <data name="Xaml_bb9dbf0a" xml:space="preserve">
+      <value>Please, check your internet connection.</value>
+  </data>
+  <data name="Xaml_eab5b19a" xml:space="preserve">
+      <value>Steam ID:</value>
+  </data>
+  <data name="Xaml_be81ab98" xml:space="preserve">
+      <value>Password:</value>
+  </data>
+  <data name="Xaml_5c4bc97e" xml:space="preserve">
+      <value>Reset password</value>
+  </data>
+  <data name="Xaml_f7c400ed" xml:space="preserve">
+      <value>Log in</value>
+  </data>
+  <data name="Xaml_787aa161" xml:space="preserve">
+      <value>Error:</value>
+  </data>
+  <data name="Xaml_94408e41" xml:space="preserve">
+      <value>Set password</value>
+  </data>
+  <data name="Xaml_9bc2575c" xml:space="preserve">
+      <value>Send</value>
+  </data>
+  <data name="Xaml_5301648d" xml:space="preserve">
+      <value>Edit</value>
+  </data>
+  <data name="Xaml_f6fdbe48" xml:space="preserve">
+      <value>Delete</value>
+  </data>
+  <data name="Xaml_6c2bb735" xml:space="preserve">
+      <value>Reply</value>
+  </data>
+  <data name="Xaml_ee45c303" xml:space="preserve">
+      <value>Report</value>
+  </data>
+  <data name="Xaml_e4ed7f96" xml:space="preserve">
+      <value>Comments:</value>
+  </data>
+  <data name="Xaml_b439a062" xml:space="preserve">
+      <value>More skins:</value>
+  </data>
+  <data name="Xaml_a36ca907" xml:space="preserve">
+      <value>No custom skins yet.</value>
+  </data>
+  <data name="Xaml_c691bb31" xml:space="preserve">
+      <value>More setups:</value>
+  </data>
+  <data name="Xaml_5087ed59" xml:space="preserve">
+      <value>No custom setups yet.</value>
+  </data>
+  <data name="Xaml_fd6c3ebf" xml:space="preserve">
+      <value>Install</value>
+  </data>
+  <data name="Xaml_09ca55ca" xml:space="preserve">
+      <value>Share</value>
+  </data>
+  <data name="Xaml_99d17454" xml:space="preserve">
+      <value>Created by:</value>
+  </data>
+  <data name="Xaml_b1784aab" xml:space="preserve">
+      <value>Add an author</value>
+  </data>
+  <data name="Xaml_0dc5ed30" xml:space="preserve">
+      <value>Video settings:</value>
+  </data>
+  <data name="Xaml_d860ed00" xml:space="preserve">
+      <value>Requires CSP v0.1.78 or newer</value>
+  </data>
+  <data name="Xaml_ff3fa2d5" xml:space="preserve">
+      <value>Use CSP showroom</value>
+  </data>
+  <data name="Xaml_b9b9293f" xml:space="preserve">
+      <value>Install in one click:</value>
+  </data>
+  <data name="Xaml_ac0d4b0d" xml:space="preserve">
+      <value>Also included:</value>
+  </data>
+  <data name="Xaml_de047910" xml:space="preserve">
+      <value>Image failed to load</value>
+  </data>
+  <data name="Xaml_77dfd213" xml:space="preserve">
+      <value>Cancel</value>
+  </data>
+  <data name="Xaml_89744365" xml:space="preserve">
+      <value>Install as new</value>
+  </data>
+  <data name="Xaml_2405d44f" xml:space="preserve">
+      <value>Shared tags:</value>
+  </data>
+  <data name="Xaml_decb46b2" xml:space="preserve">
+      <value>Clean up tags</value>
+  </data>
+  <data name="Xaml_3be4ea18" xml:space="preserve">
+      <value>Sort tags</value>
+  </data>
+  <data name="Xaml_9724d3c7" xml:space="preserve">
+      <value>Find:</value>
+  </data>
+  <data name="Xaml_2e26f7f8" xml:space="preserve">
+      <value>Replace:</value>
+  </data>
+  <data name="Xaml_2048ca74" xml:space="preserve">
+      <value>Ignore case</value>
+  </data>
+  <data name="Xaml_b6bdceee" xml:space="preserve">
+      <value>Use regular expression</value>
+  </data>
+  <data name="Xaml_c59e466b" xml:space="preserve">
+      <value>Remove rating</value>
+  </data>
+  <data name="Xaml_ed3d9108" xml:space="preserve">
+      <value>Pack separately</value>
+  </data>
+  <data name="Xaml_2b769f12" xml:space="preserve">
+      <value>Save all (Ctrl+Shift+S)</value>
+  </data>
+  <data name="Xaml_5f156a6f" xml:space="preserve">
+      <value>Outdated!</value>
+  </data>
+  <data name="Xaml_7f93ca7e" xml:space="preserve">
+      <value>Smooth</value>
+  </data>
+  <data name="Xaml_58d888c0" xml:space="preserve">
+      <value>Random</value>
+  </data>
+  <data name="Xaml_a861b6b4" xml:space="preserve">
+      <value>Allowed tyres:</value>
+  </data>
+  <data name="Xaml_2f9e4915" xml:space="preserve">
+      <value>Fuel tank size</value>
+  </data>
+  <data name="Xaml_af74c869" xml:space="preserve">
+      <value>Maximum speed:</value>
+  </data>
+  <data name="Xaml_20063ad9" xml:space="preserve">
+      <value>Enable</value>
+  </data>
+  <data name="Xaml_24d3e4fd" xml:space="preserve">
+      <value>Strength</value>
+  </data>
+  <data name="Xaml_3d124fd2" xml:space="preserve">
+      <value>Aggression</value>
+  </data>
+  <data name="Xaml_9a9965d2" xml:space="preserve">
+      <value>AI limitations</value>
+  </data>
+  <data name="Xaml_25fa9b57" xml:space="preserve">
+      <value>Pick skins sequentially</value>
+  </data>
+  <data name="Xaml_3938d4ad" xml:space="preserve">
+      <value>Track state:</value>
+  </data>
+  <data name="Xaml_6b5eab91" xml:space="preserve">
+      <value>Grip at the start:</value>
+  </data>
+  <data name="Xaml_98b6b435" xml:space="preserve">
+      <value>Grip transfer:</value>
+  </data>
+  <data name="Xaml_33fbbb8a" xml:space="preserve">
+      <value>Randomness</value>
+  </data>
+  <data name="Xaml_9cf8fadc" xml:space="preserve">
+      <value>Disable Dropbox notification</value>
+  </data>
+  <data name="Xaml_b5a10d42" xml:space="preserve">
+      <value>Mute upload</value>
+  </data>
+  <data name="Xaml_6e78c91f" xml:space="preserve">
+      <value>Log out</value>
+  </data>
+  <data name="Xaml_ada2e9e9" xml:space="preserve">
+      <value>Sign in</value>
+  </data>
+  <data name="Xaml_b61bb042" xml:space="preserve">
+      <value>Destination:</value>
+  </data>
+  <data name="Xaml_57cb579c" xml:space="preserve">
+      <value>Folder:</value>
+  </data>
+  <data name="Xaml_fb91e24f" xml:space="preserve">
+      <value>Update</value>
+  </data>
+  <data name="Xaml_4473e595" xml:space="preserve">
+      <value>Press “Update” to reload list of folders</value>
+  </data>
+  <data name="Xaml_15141eab" xml:space="preserve">
+      <value>Edit profile</value>
+  </data>
+  <data name="Code_bf7560e8" xml:space="preserve">
+      <value>Keep batch actions panel open</value>
+  </data>
+  <data name="Code_aa6c968c" xml:space="preserve">
+      <value>Batch processing failed</value>
+  </data>
+  <data name="Code_b2ca6c46" xml:space="preserve">
+      <value>Showroom presets</value>
+  </data>
+  <data name="Code_21e6c755" xml:space="preserve">
+      <value>Custom showroom presets</value>
+  </data>
+  <data name="Code_f1528b19" xml:space="preserve">
+      <value>Can’t load preset</value>
+  </data>
+  <data name="Code_cd4fc839" xml:space="preserve">
+      <value>Can’t save preset</value>
+  </data>
+  <data name="Code_608d167f" xml:space="preserve">
+      <value>Static:</value>
+  </data>
+  <data name="Code_4cfc8709" xml:space="preserve">
+      <value>Can’t parse style</value>
+  </data>
+  <data name="Code_913afff1" xml:space="preserve">
+      <value>Select all</value>
+  </data>
+  <data name="Code_d69ecf2a" xml:space="preserve">
+      <value>Open page in default browser</value>
+  </data>
+  <data name="Code_57abf38f" xml:space="preserve">
+      <value>Show developer tools</value>
+  </data>
+  <data name="Code_144ac4d0" xml:space="preserve">
+      <value>Failed to initialize browser engine</value>
+  </data>
+  <data name="Code_3d45856a" xml:space="preserve">
+      <value>Can’t add a new object</value>
+  </data>
+  <data name="Code_8b6b049f" xml:space="preserve">
+      <value>Allowed tyres</value>
+  </data>
+  <data name="Code_878cd332" xml:space="preserve">
+      <value>Can’t make AI-specific version of a car</value>
+  </data>
+  <data name="Code_c40e4cb0" xml:space="preserve">
+      <value>Track state specified by weather, or Green, in case weather doesn’t specify track state</value>
+  </data>
+  <data name="Code_0cd97312" xml:space="preserve">
+      <value>Can’t log out</value>
+  </data>
+  <data name="Code_cec0ce85" xml:space="preserve">
+      <value>Can’t sign in</value>
+  </data>
+  <data name="Code_8f64ba5a" xml:space="preserve">
+      <value>Can’t load list of directories</value>
+  </data>
+  <data name="Code_40c31daa" xml:space="preserve">
+      <value>Sort by…</value>
+  </data>
+  <data name="Code_45dd74f2" xml:space="preserve">
+      <value>Copy IDs</value>
+  </data>
+  <data name="Code_15b4ed5f" xml:space="preserve">
+      <value>Copy tags</value>
+  </data>
+  <data name="Code_a0549e1c" xml:space="preserve">
+      <value>Select multiple…</value>
+  </data>
+  <data name="Code_ddf72ba6" xml:space="preserve">
+      <value>Alternatively, you can hold Ctrl or Shift and click a second item in the list</value>
+  </data>
+  <data name="Xaml_f85306ef" xml:space="preserve">
+      <value>Empty slot</value>
+  </data>
+  <data name="Xaml_b5b7f6b7" xml:space="preserve">
+      <value>Driver:</value>
+  </data>
+  <data name="Xaml_45362135" xml:space="preserve">
+      <value>Team:</value>
+  </data>
+  <data name="Xaml_73089985" xml:space="preserve">
+      <value>Number:</value>
+  </data>
+  <data name="Xaml_179578fe" xml:space="preserve">
+      <value>Time:</value>
+  </data>
+  <data name="Xaml_322444d3" xml:space="preserve">
+      <value>Any</value>
+  </data>
+  <data name="Xaml_18ddacb6" xml:space="preserve">
+      <value>Coefficient:</value>
+  </data>
+  <data name="Xaml_9aca4f67" xml:space="preserve">
+      <value>Temperature:</value>
+  </data>
+  <data name="Xaml_93039e60" xml:space="preserve">
+      <value>Not set</value>
+  </data>
+  <data name="Xaml_8e093bc4" xml:space="preserve">
+      <value>Installed version:</value>
+  </data>
+  <data name="Xaml_3159fe42" xml:space="preserve">
+      <value>Empty</value>
+  </data>
+  <data name="Xaml_b3eeb716" xml:space="preserve">
+      <value>Write comment…</value>
+  </data>
+  <data name="Xaml_84c29015" xml:space="preserve">
+      <value>Username</value>
+  </data>
+  <data name="Xaml_63ea79cb" xml:space="preserve">
+      <value>Posted:</value>
+  </data>
+  <data name="Xaml_702cad2f" xml:space="preserve">
+      <value>Updated:</value>
+  </data>
+  <data name="Xaml_1ecc73c8" xml:space="preserve">
+      <value>Change notes:</value>
+  </data>
+  <data name="Xaml_3b081a28" xml:space="preserve">
+      <value>Skins:</value>
+  </data>
+  <data name="Xaml_0bbe5c82" xml:space="preserve">
+      <value>Setups:</value>
+  </data>
+  <data name="Xaml_b7f6d94f" xml:space="preserve">
+      <value>Downloads:</value>
+  </data>
+  <data name="Xaml_b5114c3b" xml:space="preserve">
+      <value>Favourites:</value>
+  </data>
+  <data name="Xaml_c3f104d1" xml:space="preserve">
+      <value>Role</value>
+  </data>
+  <data name="Xaml_2726c8f1" xml:space="preserve">
+      <value>Prefer clean installation:</value>
+  </data>
+  <data name="Xaml_e1be34d7" xml:space="preserve">
+      <value>Made by:</value>
+  </data>
+  <data name="Xaml_3028ef5d" xml:space="preserve">
+      <value>More information at:</value>
+  </data>
+  <data name="Xaml_6eef6648" xml:space="preserve">
+      <value>None</value>
+  </data>
+  <data name="Xaml_e3c008bf" xml:space="preserve">
+      <value>Difficulty:</value>
+  </data>
+  <data name="Xaml_9c3befe7" xml:space="preserve">
+      <value>Notes:</value>
+  </data>
+  <data name="Xaml_338823e7" xml:space="preserve">
+      <value>Total driven:</value>
+  </data>
+  <data name="Xaml_d3a36bca" xml:space="preserve">
+      <value>Speed achieved:</value>
+  </data>
+  <data name="Xaml_734f8b6d" xml:space="preserve">
+      <value>Steer lock:</value>
+  </data>
+  <data name="Xaml_c614ba7c" xml:space="preserve">
+      <value>Auto</value>
+  </data>
+  <data name="Xaml_9c6f2744" xml:space="preserve">
+      <value>Your ballast:</value>
+  </data>
+  <data name="Xaml_36589254" xml:space="preserve">
+      <value>Your restrictor:</value>
+  </data>
+  <data name="Xaml_1f647f3d" xml:space="preserve">
+      <value>Random skins filter:</value>
+  </data>
+  <data name="Xaml_0d01e2e8" xml:space="preserve">
+      <value>E-mail</value>
+  </data>
+  <data name="Xaml_8be3c943" xml:space="preserve">
+      <value>Password</value>
+  </data>
+  <data name="Xaml_4e5a2893" xml:space="preserve">
+      <value>Login</value>
+  </data>
+  <data name="Xaml_8d5f268f" xml:space="preserve">
+      <value>Name is not set</value>
+  </data>
+  <data name="Code_db0ad285" xml:space="preserve">
+      <value>Link has been copied to the clipboard:[br]{0}</value>
+  </data>
+  <data name="Code_0e7851b2" xml:space="preserve">
+      <value>Here is the link:[br]{0}</value>
+  </data>
+  <data name="Code_755c477c" xml:space="preserve">
+      <value>Can’t add modes from “{0}”</value>
+  </data>
+  <data name="Code_1153b488" xml:space="preserve">
+      <value>Can’t set JS bridge</value>
+  </data>
+  <data name="Code_e388e2a2" xml:space="preserve">
+      <value>Can’t initialize browser engine</value>
+  </data>
+  <data name="Code_1eda87eb" xml:space="preserve">
+      <value>Can’t play file. Make sure Windows Media Player is available and {0}required codec is installed{1}, or enable VLC plugin instead.</value>
+  </data>
 </root>

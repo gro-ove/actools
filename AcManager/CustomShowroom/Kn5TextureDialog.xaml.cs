@@ -242,7 +242,7 @@ namespace AcManager.CustomShowroom {
 
                 if (filename == null) return;
                 try {
-                    using (WaitingDialog.Create("Saving…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_56a2285c)) {
                         await FileUtils.WriteAllBytesAsync(filename, Data);
                     }
                 } catch (Exception e) {
@@ -272,23 +272,23 @@ namespace AcManager.CustomShowroom {
                 try {
                     var info = new FileInfo(dialog.FileName);
                     if (!string.Equals(info.Extension, ".dds", StringComparison.OrdinalIgnoreCase)) {
-                        if (ShowMessage("Texture is not in DDS format. Are you sure you want to use it?", "Wrong format", MessageBoxButton.YesNo)
+                        if (ShowMessage(AppStrings.Code_a3d7431f, AppStrings.Code_ba4b55bc, MessageBoxButton.YesNo)
                                 != MessageBoxResult.Yes) {
                             return;
                         }
                     } else if (info.Length > 30e6) {
-                        if (ShowMessage("Texture is way too big. Are you sure you want to use it?", "Way too big", MessageBoxButton.YesNo)
+                        if (ShowMessage(AppStrings.Code_d44dd8f9, AppStrings.Code_d2f25ce6, MessageBoxButton.YesNo)
                                 != MessageBoxResult.Yes) {
                             return;
                         }
                     }
 
-                    using (WaitingDialog.Create("Replacing…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_302fcd0f)) {
                         _kn5.TexturesData[TextureName] = await FileUtils.ReadAllBytesAsync(dialog.FileName);
                         await UpdateKn5AndClose(true);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t replace texture", e);
+                    NonfatalError.Notify(AppStrings.Code_e1b122f7, e);
                 }
             }, () => _kn5.IsEditable));
 
@@ -303,7 +303,7 @@ namespace AcManager.CustomShowroom {
                         throw new InformativeException("Can’t rename texture", "Name’s already taken.");
                     }
 
-                    using (WaitingDialog.Create("Renaming…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_39e7d8a5)) {
                         _kn5.TexturesData[newName] = _kn5.TexturesData[TextureName];
                         _kn5.Textures[newName] = _kn5.Textures[TextureName];
                         _kn5.Textures[newName].Name = newName;
@@ -321,7 +321,7 @@ namespace AcManager.CustomShowroom {
                         await UpdateKn5AndClose(true);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t rename texture", e);
+                    NonfatalError.Notify(AppStrings.Code_c37f1bbc, e);
                 }
             }, () => _kn5.IsEditable));
 
@@ -339,7 +339,7 @@ namespace AcManager.CustomShowroom {
                         throw new InformativeException("Can’t fork texture", "Name’s already taken.");
                     }
 
-                    using (WaitingDialog.Create("Forking…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_9ba3ee90)) {
                         var usedElsewhere = _kn5.Materials.Values.ApartFrom(material).Any(m =>
                                 m.TextureMappings.Any(slot => string.Equals(slot.Texture, TextureName, StringComparison.OrdinalIgnoreCase)));
 
@@ -356,7 +356,7 @@ namespace AcManager.CustomShowroom {
                         await UpdateKn5AndClose(true);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t fork texture", e);
+                    NonfatalError.Notify(AppStrings.Code_91a633f6, e);
                 }
             }, () => _kn5.IsEditable));
 
@@ -375,7 +375,7 @@ namespace AcManager.CustomShowroom {
                         throw new InformativeException("Can’t change texture", "Texture with that name not found.");
                     }
 
-                    using (new WaitingDialog("Changing…")) {
+                    using (new WaitingDialog(AppStrings.Code_a6eb2aeb)) {
                         var usedElsewhere = _kn5.Materials.Values.ApartFrom(material).Any(m =>
                                 m.TextureMappings.Any(slot => string.Equals(slot.Texture, TextureName, StringComparison.OrdinalIgnoreCase)));
 
@@ -388,7 +388,7 @@ namespace AcManager.CustomShowroom {
                         await UpdateKn5AndClose(true);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t change texture", e);
+                    NonfatalError.Notify(AppStrings.Code_d30d9adb, e);
                 }
             }, () => _kn5.IsEditable));
         }

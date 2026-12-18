@@ -45,8 +45,8 @@ namespace AcManager.Pages.Settings {
 
             public DelegateCommand DeleteSelectedServiceCommand => _deleteSelectedServiceCommand ?? (_deleteSelectedServiceCommand
                     = new DelegateCommand(() => {
-                        if (ModernDialog.ShowMessage($"Are you sure to remove {SelectedLiveService.DisplayName}?",
-                                "Remove service", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                        if (ModernDialog.ShowMessage(string.Format(AppStrings.Code_cca441f8, SelectedLiveService.DisplayName),
+                                AppStrings.Code_ed3ce98e, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                             return;
                         }
                         Live.UserEntries = Live.UserEntries.ApartFrom(SelectedLiveService).ToList();
@@ -72,12 +72,12 @@ namespace AcManager.Pages.Settings {
                 if (url == null) return;
 
                 if (Live.UserEntries.Any(x => x.Url == url)) {
-                    MessageDialog.Show("Service with this URL is already added", "Can’t add new service", MessageDialogButton.OK);
+                    MessageDialog.Show(AppStrings.Code_e83be3e3, AppStrings.Code_e2d3fe03, MessageDialogButton.OK);
                     return;
                 }
 
                 string title;
-                using (WaitingDialog.Create("Checking URL…")) {
+                using (WaitingDialog.Create(AppStrings.Code_426f9cc5)) {
                     title = await PageTitleFinder.GetPageTitle(url);
                 }
 

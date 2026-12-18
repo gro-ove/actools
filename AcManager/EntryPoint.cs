@@ -54,7 +54,7 @@ namespace AcManager {
         private static void Main(string[] a) {
             if (Type.GetType("System.Web.HttpResponse, System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a")?
                     .GetMethod("AddOnSendingHeaders") == null
-                    && MessageBox.Show("It appears that .NET 4.5.2 is not installed. Would you like to download it first?", "Error",
+                    && MessageBox.Show(AppStrings.Code_abe87859, AppStrings.Code_7f2f6a15,
                             MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk) == DialogResult.Yes) {
                 Process.Start("https://www.microsoft.com/net/download/dotnet-framework-runtime/net452");
                 return;

@@ -16,7 +16,7 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Reload}" ToolTip="{x:Static g:AppStrings.Toolbar_Reload_Tooltip}"
             Command="{Binding SelectedObject.ReloadCommand}" CommandParameter="full" />
         <Separator />
-        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="Clone PP filter (Ctrl+Shift+D)" />
+        <Button Content="{x:Static g:AppStrings.Toolbar_Clone}" Command="{Binding CloneCommand}" ToolTip="{x:Static g:AppStrings.Xaml_9f9e00fb}" />
         <Separator />
         <Button Content="{x:Static g:AppStrings.Common_Share}" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Toolbar_Share_FilterTooltip}" />
         <Button Content="{x:Static g:AppStrings.Common_Test}" Command="{Binding TestCommand}" ToolTip="{x:Static g:AppStrings.Toolbar_Test_FilterTooltip}" />
@@ -41,13 +41,13 @@
         <mui:BooleanSwitch.False>
           <c:MessageBlock CloseKey="csp-info" Margin="0 0 0 20">
             <mui:BbCodeBlock
-                Text="With [url=&quot;https://acstuff.club/patch/&quot;]Custom Shaders Patch[/url] you can create and edit filters in-game, seeing changes live." />
+                Text="{x:Static g:AppStrings.Xaml_f48a3925}" />
           </c:MessageBlock>
         </mui:BooleanSwitch.False>
         <mui:BooleanSwitch.True>
           <c:MessageBlock CloseKey="kunos-pp-filter" Margin="0 0 0 20">
             <mui:BbCodeBlock
-                Text="This is one of built-in PP-filters. Instead of editing it, please consider making a copy and editing it." />
+                Text="{x:Static g:AppStrings.Xaml_1dc85258}" />
           </c:MessageBlock>
         </mui:BooleanSwitch.True>
       </mui:BooleanSwitch>

@@ -98,7 +98,7 @@ namespace AcManager.Pages.ContentTools {
                     Aspects.ReplaceEverythingBy(list);
                     UpdateLeftUnsolved();
                 } catch (Exception e) {
-                    NonfatalError.Notify($"Can’t check {Car.DisplayName}", e);
+                    NonfatalError.Notify(string.Format(AppStrings.Code_4c93de37, Car.DisplayName), e);
                 }
             }));
 
@@ -698,7 +698,7 @@ All found similarities:
                             entries.Add(details);
                         }
                     } catch (Exception e) {
-                        NonfatalError.Notify($"Can’t check {car.DisplayName}", e);
+                        NonfatalError.Notify(string.Format(AppStrings.Code_4c93de37, car.DisplayName), e);
                     }
                 }
 

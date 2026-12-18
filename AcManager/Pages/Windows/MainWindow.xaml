@@ -1,4 +1,4 @@
-<mui:ModernWindow x:Class="AcManager.Pages.Windows.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<mui:ModernWindow x:Class="AcManager.Pages.Windows.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:w="clr-namespace:AcManager.Pages.Windows" xmlns:g="clr-namespace:AcManager" xmlns:t="http://acstuff.club/app/tools"
@@ -314,7 +314,7 @@
           <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center">
             <Path Width="8" Height="8" DockPanel.Dock="Left" Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
                 Stretch="Uniform" Margin="0 0 4 0" VerticalAlignment="Center" Data="{StaticResource PlayIconData}" />
-            <TextBlock Text="Races" FontSize="{StaticResource SmallFontSize}"></TextBlock>
+            <TextBlock Text="{x:Static g:AppStrings.Main_Challenges_Races}" FontSize="{StaticResource SmallFontSize}"></TextBlock>
           </DockPanel>
         </ToggleButton>
       </mui:Cell>
@@ -558,7 +558,7 @@
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_Challenges_Drags}" Source="/Pages/Drive/SpecialEvents.xaml?Filter=type:drag&amp;Special=1" />
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_Challenges_TimeAttacks}"
             Source="/Pages/Drive/SpecialEvents.xaml?Filter=type:time attack&amp;Special=1" />
-        <mui:Link DisplayName="Rarest to be won" Source="/Pages/Drive/SpecialEvents.xaml?Filter=rare+&amp;Special=1" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_3d1db886}" Source="/Pages/Drive/SpecialEvents.xaml?Filter=rare+&amp;Special=1" />
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_Challenges_NotPassedYet}" Source="/Pages/Drive/SpecialEvents.xaml?Filter=passed-&amp;Special=1" />
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_Challenges_SomethingToImprove}"
             Source="/Pages/Drive/SpecialEvents.xaml?Filter=improvable+&amp;Special=1" />
@@ -572,7 +572,7 @@
         <mui:Link x:Name="RsrLink" DisplayName="{x:Static g:AppStrings.Main_Rsr}" Source="/Pages/Drive/Rsr.xaml" />
         <mui:Link x:Name="Srs2Link" DisplayName="{x:Static g:AppStrings.Main_Srs}" Source="/Pages/Drive/Srs2.xaml" />
         <mui:Link x:Name="WorldSimSeriesLink" DisplayName="World Sim Series" Source="/Pages/Drive/WorldSimSeries.xaml" />
-        <mui:Link DisplayName="Configure" Source="/Pages/Settings/SettingsLive.xaml?Separate=True">
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_792c81a4}" Source="/Pages/Settings/SettingsLive.xaml?Separate=True">
           <mui:Link.Icon>
             <Path Width="8" Height="8" Stretch="Uniform" Data="{StaticResource GearIconData}" Fill="{DynamicResource WindowText}" />
           </mui:Link.Icon>
@@ -581,7 +581,7 @@
     </mui:LinkGroup>
     <!--<mui:LinkGroup x:Name="RaceUGroup" GroupKey="drive" DisplayName="RaceU" IsShown="False">
       <mui:LinkGroup.Links>
-        <mui:Link DisplayName="Main" Source="/Pages/Drive/RaceU.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_62bce942}" Source="/Pages/Drive/RaceU.xaml" />
       </mui:LinkGroup.Links>
     </mui:LinkGroup>-->
     <mui:LinkGroupFilterable x:Name="OnlineGroup" GroupKey="drive" DisplayName="{x:Static g:AppStrings.Main_Online}" AddAllLink="False"
@@ -613,7 +613,7 @@
       </mui:LinkGroupFilterable.FixedLinks>
     </mui:LinkGroupFilterable>
     <mui:LinkGroupFilterable GroupKey="stats" DisplayName="{x:Static g:AppStrings.Main_Stats_MostUsed}" Source="/Pages/Miscellaneous/MostUsed.xaml" />
-    <mui:LinkGroupFilterable GroupKey="stats" DisplayName="Top Speed" Source="/Pages/Miscellaneous/MostSpeed.xaml" />
+    <mui:LinkGroupFilterable GroupKey="stats" DisplayName="{x:Static g:AppStrings.Xaml_dbb5d483}" Source="/Pages/Miscellaneous/MostSpeed.xaml" />
 
     <!-- Media -->
     <mui:LinkGroupFilterable GroupKey="media" DisplayName="{x:Static g:AppStrings.Main_Screenshots}" Source="/Pages/Lists/ScreenshotsListPage.xaml"
@@ -625,18 +625,18 @@
     <!--<mui:LinkGroupFilterable GroupKey="workshop" DisplayName="{x:Static g:AppStrings.Main_Cars}" Source="/Pages/Workshop/WorkshopContentMain.xaml?Content=cars"
         FilterHint="{x:Static c:FilterHints.Cars}" AddAllLink="False">
       <mui:LinkGroupFilterable.FixedLinks>
-        <mui:Link DisplayName="Brands" Source="/Pages/Workshop/WorkshopCarBrandsHorizonal.xaml?Content=cars&amp;Category=car-brands&amp;SearchBy=carBrand" />
-        <mui:Link DisplayName="Countries" Source="/Pages/Workshop/WorkshopCarBrandsHorizonal.xaml?Content=cars&amp;Category=car-countries&amp;SearchBy=country" />
-        <mui:Link DisplayName="Tags" Source="/Pages/Workshop/WorkshopContentTags.xaml?Content=cars&amp;Category=car-tags" />
-        <mui:Link DisplayName="Latest" Source="/Pages/Workshop/WorkshopContentMain.xaml?Content=cars" />
-        ~1~<mui:Link DisplayName="My" Source="/Pages/Miscellaneous/CarsMy" />@1@
+        <mui:Link DisplayName="{x:Static g:AppStrings.Select_Brands}" Source="/Pages/Workshop/WorkshopCarBrandsHorizonal.xaml?Content=cars&amp;Category=car-brands&amp;SearchBy=carBrand" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Select_Countries}" Source="/Pages/Workshop/WorkshopCarBrandsHorizonal.xaml?Content=cars&amp;Category=car-countries&amp;SearchBy=country" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_848eed0f}" Source="/Pages/Workshop/WorkshopContentTags.xaml?Content=cars&amp;Category=car-tags" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_decd7ca8}" Source="/Pages/Workshop/WorkshopContentMain.xaml?Content=cars" />
+        ~1~<mui:Link DisplayName="{x:Static g:AppStrings.Xaml_6e92a15d}" Source="/Pages/Miscellaneous/CarsMy" />@1@
       </mui:LinkGroupFilterable.FixedLinks>
     </mui:LinkGroupFilterable>
-    <mui:LinkGroupFilterable GroupKey="workshop" DisplayName="Car skins" Source="/Pages/Workshop/WorkshopCarSkins.xaml"
+    <mui:LinkGroupFilterable GroupKey="workshop" DisplayName="{x:Static g:AppStrings.Xaml_94c46aa0}" Source="/Pages/Workshop/WorkshopCarSkins.xaml"
         FilterHint="{x:Static c:FilterHints.CarSkins}" />
     <mui:LinkGroupFilterable GroupKey="workshop" DisplayName="{x:Static g:AppStrings.Main_Tracks}" Source="/Pages/Workshop/WorkshopTracks.xaml"
         FilterHint="{x:Static c:FilterHints.Tracks}" />
-    <mui:LinkGroupFilterable GroupKey="workshop" DisplayName="Track skins" Source="/Pages/Workshop/WorkshopTrackSkins.xaml"
+    <mui:LinkGroupFilterable GroupKey="workshop" DisplayName="{x:Static g:AppStrings.Xaml_81bba031}" Source="/Pages/Workshop/WorkshopTrackSkins.xaml"
         FilterHint="{x:Static c:FilterHints.TrackSkins}" />
     <mui:LinkGroup GroupKey="workshop" DisplayName="{x:Static g:AppStrings.Main_Miscellaneous}">
       <mui:LinkGroup.Links>
@@ -648,7 +648,7 @@
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_Weather}" Source="/Pages/Workshop/WorkshopWeather.xaml" />
       </mui:LinkGroup.Links>
     </mui:LinkGroup>
-    <mui:LinkGroup GroupKey="workshop" DisplayName="Community" />-->
+    <mui:LinkGroup GroupKey="workshop" DisplayName="{x:Static g:AppStrings.Xaml_bfd58ee3}" />-->
 
     <!-- Content -->
     <mui:LinkGroupFilterable GroupKey="content" DisplayName="{x:Static g:AppStrings.Main_Cars}" Source="/Pages/Lists/CarsListPage.xaml"
@@ -667,17 +667,17 @@
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_Weather}" Source="/Pages/Lists/WeatherListPage.xaml" />
       </mui:LinkGroup.Links>
     </mui:LinkGroup>
-    <!--<mui:LinkGroupFilterable GroupKey="content" DisplayName="Shaders Patch" Source="/Pages/ShadersPatch/ShadersMainPage.xaml" />-->
+    <!--<mui:LinkGroupFilterable GroupKey="content" DisplayName="{x:Static g:AppStrings.Xaml_48072396}" Source="/Pages/ShadersPatch/ShadersMainPage.xaml" />-->
     <mui:LinkGroupFilterable GroupKey="content" DisplayName="{x:Static g:AppStrings.Main_Mods}" Source="/Pages/Lists/GenericModsListPage.xaml" />
     <mui:LinkGroup GroupKey="content" DisplayName="{x:Static g:AppStrings.Main_Tools}">
       <mui:LinkGroup.Links>
-        <mui:Link DisplayName="Collector tools" Source="/Pages/Lists/ToolsListPage.xaml" />
-        <mui:Link DisplayName="Creator tools" Source="/Pages/Lists/ToolsCreatorListPage.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_9bbdd499}" Source="/Pages/Lists/ToolsListPage.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_62fbe232}" Source="/Pages/Lists/ToolsCreatorListPage.xaml" />
       </mui:LinkGroup.Links>
     </mui:LinkGroup>
-    <!--<mui:LinkGroup x:Name="WorkshopLinkGroup" GroupKey="content" DisplayName="Workshop">
+    <!--<mui:LinkGroup x:Name="WorkshopLinkGroup" GroupKey="content" DisplayName="{x:Static g:AppStrings.Main_Workshop}">
       <mui:LinkGroup.Links>
-        <mui:Link DisplayName="Creator Zone" Source="/Pages/Workshop/WorkshopManage.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.Xaml_dac1bbfe}" Source="/Pages/Workshop/WorkshopManage.xaml" />
       </mui:LinkGroup.Links>
     </mui:LinkGroup>-->
     <mui:LinkGroup x:Name="BrowserLinkGroup" GroupKey="content" DisplayName="{x:Static g:AppStrings.Main_GetNewMods}">
@@ -696,14 +696,14 @@
     <!-- Server Source="/Pages/Lists/ServerPresetsListPage.xaml" -->
     <mui:LinkGroupFilterable GroupKey="server" DisplayName="{x:Static g:AppStrings.Main_ServerPresets}" Source="/Pages/Lists/ServerPresetsListPage.xaml"
         FilterHint="{x:Static c:FilterHints.ServerPresets}" />
-    <mui:LinkGroupFilterable GroupKey="server" DisplayName="Banned drivers" Source="/Pages/Lists/ServerBannedListPage.xaml" />
+    <mui:LinkGroupFilterable GroupKey="server" DisplayName="{x:Static g:AppStrings.Xaml_7185102d}" Source="/Pages/Lists/ServerBannedListPage.xaml" />
 
     <!-- Settings -->
     <mui:LinkGroupFilterable GroupKey="settings" DisplayName="{x:Static g:AppStrings.Main_Settings}" AddAllLink="False" Source="/Pages/Settings/Search.xaml">
       <mui:LinkGroupFilterable.FixedLinks>
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_ContentManager}" Source="/Pages/Settings/SettingsPage.xaml" />
         <mui:Link DisplayName="{x:Static g:AppStrings.Main_AssettoCorsa}" Source="/Pages/AcSettings/AcSettingsPage.xaml" />
-        <mui:Link DisplayName="Custom Shaders Patch" Source="/Pages/Settings/SettingsShadersPatch.xaml" />
+        <mui:Link DisplayName="{x:Static g:AppStrings.AcSettings_PresetsPerMode_CSP_Tooltip}" Source="/Pages/Settings/SettingsShadersPatch.xaml" />
       </mui:LinkGroupFilterable.FixedLinks>
     </mui:LinkGroupFilterable>
 
@@ -796,10 +796,10 @@
           <ContextMenu>
             <MenuItem Header="{x:Static g:AppStrings.Main_Cars}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Workshop/WorkshopCars.xaml" />
-            <MenuItem Header="Car skins" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopCarSkins.xaml" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_94c46aa0}" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopCarSkins.xaml" />
             <MenuItem Header="{x:Static g:AppStrings.Main_Tracks}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Workshop/WorkshopTracks.xaml" />
-            <MenuItem Header="Track skins" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopTrackSkins.xaml" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_81bba031}" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopTrackSkins.xaml" />
             <Separator />
             <MenuItem Header="{x:Static g:AppStrings.Main_Apps}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Workshop/WorkshopPythonApps.xaml" />
@@ -867,7 +867,7 @@
                 CommandParameter="/Pages/Settings/SettingsPage.xaml" />
             <MenuItem Header="{x:Static g:AppStrings.Main_AssettoCorsa}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/AcSettings/AcSettingsPage.xaml" />
-            <MenuItem Header="Custom Shaders Patch" Command="mui:LinkCommands.NavigateLinkMainWindow"
+            <MenuItem Header="{x:Static g:AppStrings.AcSettings_PresetsPerMode_CSP_Tooltip}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Settings/SettingsShadersPatch.xaml" />
           </ContextMenu>
         </TextBlock.ContextMenu>

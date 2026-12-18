@@ -301,7 +301,7 @@ namespace AcManager.CustomShowroom {
                     break;
             }
 
-            using (var waiting = new WaitingDialog(reportValue: "Rendering…") {
+            using (var waiting = new WaitingDialog(reportValue: AppStrings.Code_f388457e) {
                 Topmost = false,
                 ShowProgressBar = true
             }) {
@@ -419,7 +419,7 @@ namespace AcManager.CustomShowroom {
                     });
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t create AO map", e);
+                NonfatalError.Notify(AppStrings.Code_71f46b76, e);
             }
         }));
         #endregion

@@ -87,7 +87,7 @@ namespace AcManager.Pages.Windows {
 
         public static readonly Uri OriginalLauncherUrl = new Uri("cmd://originalLauncher");
         public static readonly Uri EnterKeyUrl = new Uri("cmd://enterKey");
-        public static object EnterKeyLabel = "switch to full version";
+        public static object EnterKeyLabel = AppStrings.Code_c935214c;
         public static bool EnterKeyAccent = true;
 
         private readonly bool _cancelled;
@@ -473,14 +473,14 @@ namespace AcManager.Pages.Windows {
             }
             if (SettingsHolder.Live.TrackTitanEnabled) {
                 LiveGroup.Links.AddSorted(new Link {
-                    DisplayName = "Track Titan",
+                    DisplayName = AppStrings.Code_c7d864e6,
                     Source = new Uri("/Pages/Drive/UserLiveService.xaml", UriKind.Relative).AddQueryParam("url", "https://www.unitedracingdata.com/"),
                     Tag = "user"
                 }, LinkComparer.Instance);
             }
             if (SettingsHolder.Live.UnitedRacingDataEnabled) {
                 LiveGroup.Links.AddSorted(new Link {
-                    DisplayName = "United Racing Data",
+                    DisplayName = AppStrings.Code_714d887a,
                     Source = new Uri("/Pages/Drive/UserLiveService.xaml", UriKind.Relative).AddQueryParam("url", "https://www.tracktitan.io/"),
                     Tag = "user"
                 }, LinkComparer.Instance);
@@ -771,17 +771,17 @@ namespace AcManager.Pages.Windows {
                 if (ServerPresetsManager.Instance.IsScanned) {
                     var running = ServerPresetsManager.Instance.Loaded.Where(x => x.IsRunning).ToList();
                     if (running.Count > 0 && ModernDialog.ShowMessage(
-                            $@"{"If you’ll close app, running servers will be stopped as well. Are you sure?"}{Environment.NewLine}{Environment.NewLine}{
-                                    running.Select(x => $@" • {BbCodeBlock.Encode(x.DisplayName)}").JoinToString(Environment.NewLine)}",
-                            "Some servers are running", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                            AppStrings.Code_ca59a95c + Environment.NewLine + Environment.NewLine +
+                                    running.Select(x => $"\u2003• {BbCodeBlock.Encode(x.DisplayName)}").JoinToString(Environment.NewLine),
+                            AppStrings.Code_87611398, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                         e.Cancel = true;
                         return;
                     }
                 }
 
                 if (ContentInstallationManager.Instance.HasUnfinishedItems && ModernDialog.ShowMessage(
-                        "If you’ll close app, installation will be terminated. Are you sure?",
-                        "Something is being installed", MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
+                        AppStrings.Code_b2b83382,
+                        AppStrings.Code_7239663e, MessageBoxButton.YesNo) != MessageBoxResult.Yes) {
                     e.Cancel = true;
                     return;
                 }
@@ -789,8 +789,8 @@ namespace AcManager.Pages.Windows {
                 var unsaved = Superintendent.Instance.UnsavedChanges();
                 if (unsaved.Count > 0) {
                     switch (ModernDialog.ShowMessage(
-                            $@"{AppStrings.Main_UnsavedChanges}{Environment.NewLine}{Environment.NewLine}{
-                                    unsaved.OrderBy(x => x).Select(x => $@" • {x}").JoinToString(Environment.NewLine)}",
+                            AppStrings.Main_UnsavedChanges + Environment.NewLine + Environment.NewLine +
+                                    unsaved.OrderBy(x => x).Select(x => $"\u2003• {x}").JoinToString(Environment.NewLine),
                             AppStrings.Main_UnsavedChangesHeader, MessageBoxButton.YesNoCancel)) {
                                 case MessageBoxResult.Yes:
                                     _postponeShutdown = true;

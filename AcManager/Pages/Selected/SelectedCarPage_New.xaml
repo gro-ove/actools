@@ -51,7 +51,7 @@
             </MenuItem.ItemsSource>
           </MenuItem>
         </mui:ButtonWithComboBox>
-        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Selected_CarSkinPage_CMShowroom}" ButtonToolTip="View car in custom CM showroom (Alt+H)" Command="{Binding OpenInCustomShowroomCommand}"
+        <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Selected_CarSkinPage_CMShowroom}" ButtonToolTip="{x:Static g:AppStrings.Xaml_f491ff58}" Command="{Binding OpenInCustomShowroomCommand}"
             PreviewMouseDown="OnCustomShowroomButtonMouseDown" MenuItems="{Binding CustomShowroomPresets}" />
         <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_Drive}" ButtonToolTip="{x:Static g:AppStrings.Toolbar_Drive_CarTooltip}"
             Command="{Binding DriveCommand}" PreviewMouseDown="OnDriveButtonMouseDown" Style="{StaticResource Go.ToolBarButtonWithComboBox}">
@@ -69,13 +69,13 @@
       </ToolBar>
       <ToolBar Band="0" BandIndex="0">
         <Button Content="{x:Static g:AppStrings.Toolbar_Analyze}" Command="{Binding CarAnalyzerCommand}">
-          <Button.ToolTip>Check for some common issues and fix them immediately (Alt+A)</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_be9d202d" /></Button.ToolTip>
         </Button>
         <Button Content="{x:Static g:AppStrings.Selected_CarPage_ReplaceTyres}" Command="{Binding ReplaceTyresCommand}">
-          <Button.ToolTip>Replace sets of tyres by some tyres from Kunos (Alt+T)</Button.ToolTip>
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_92124e2b" /></Button.ToolTip>
         </Button>
-        <Button Content="Generate LODs" Command="{Binding GenerateLodsCommand}">
-          <Button.ToolTip>Improve performance by generating LODs</Button.ToolTip>
+        <Button Content="{x:Static g:AppStrings.Xaml_2f289f33}" Command="{Binding GenerateLodsCommand}">
+          <Button.ToolTip><x:Static Member="g:AppStrings.Xaml_38e6432e" /></Button.ToolTip>
         </Button>
       </ToolBar>
       <ToolBar Band="1" BandIndex="1">
@@ -119,11 +119,11 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_UnpackData}" Command="{Binding ReadDataCommand}"
             ToolTip="{x:Static g:AppStrings.Toolbar_UnpackData_Tooltip}"
             Visibility="{Binding DeveloperMode, Source={x:Static t:SettingsHolder.Common}, Converter={StaticResource BooleanToVisibilityConverter}}" />
-        <Button Content="Extract sound" Command="{Binding ExtractSoundCommand}" ToolTip="For development purposes only"
+        <Button Content="{x:Static g:AppStrings.Xaml_2baa2466}" Command="{Binding ExtractSoundCommand}" ToolTip="{x:Static g:AppStrings.Xaml_b57e64d8}"
             Visibility="{Binding ExtractSoundCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}" />
         <Separator
             Visibility="{Binding UploadToWorkshopCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}" />
-        <Button Content="Upload to Workshop" Command="{Binding UploadToWorkshopCommand}" ToolTip="For development purposes only"
+        <Button Content="{x:Static g:AppStrings.Xaml_43738a66}" Command="{Binding UploadToWorkshopCommand}" ToolTip="{x:Static g:AppStrings.Xaml_b57e64d8}"
             Visibility="{Binding UploadToWorkshopCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}}" />
       </ToolBar>
     </c:AcObjectBase.ToolBars>
@@ -274,7 +274,7 @@
                 <mui:BetterComboBox c:PropertiesGrid.Label="{x:Static c:ControlsStrings.AcObject_CarClassLabel}"
                     Text="{Binding SelectedObject.CarClass, UpdateSourceTrigger=LostFocus}" ItemsSource="{x:Static t:SuggestionLists.CarClassesListView}"
                     Style="{StaticResource BetterComboBox.Borderless}" mui:ContextMenuAdvancement.PropagateToChildren="True" Placeholder="?">
-                  <FrameworkElement.ToolTip>Car class (such as “race” or “street”) in lowercase</FrameworkElement.ToolTip>
+                  <FrameworkElement.ToolTip><x:Static Member="g:AppStrings.Xaml_f378421d" /></FrameworkElement.ToolTip>
                   <FrameworkElement.ContextMenu>
                     <ContextMenu>
                       <MenuItem Header="{x:Static g:AppStrings.Filter_ByClass}" Command="{Binding Path=FilterCommand}" CommandParameter="class" />
@@ -443,7 +443,7 @@
             <StackPanel
                 Visibility="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter=800}">
               <c:PropertiesGrid Columns="1" LabelPadding="0 1 0 0" LabelWidth="100">
-                <c:NotesBlock c:PropertiesGrid.Label="Notes:" AcObject="{Binding SelectedObject}">
+                <c:NotesBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Code_9c3befe7}" AcObject="{Binding SelectedObject}">
                   <FrameworkElement.ContextMenu>
                     <ContextMenu>
                       <MenuItem Header="{x:Static g:AppStrings.Selected_FilterByHavingNotes}" Command="{Binding Path=FilterCommand}" CommandParameter="notes" />
@@ -453,7 +453,7 @@
                   </FrameworkElement.ContextMenu>
                 </c:NotesBlock>
 
-                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Total driven:" Placeholder="…"
+                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_338823e7}" Placeholder="…"
                     Text="{Binding SelectedObject.TotalDrivenDistanceKm, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.DistanceFormat}}">
                   <FrameworkElement.ContextMenu>
                     <ContextMenu>
@@ -464,7 +464,7 @@
                   </FrameworkElement.ContextMenu>
                 </mui:PlaceholderTextBlock>
 
-                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Last used:" Placeholder="…"
+                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_0f2cd127}" Placeholder="…"
                     Text="{Binding SelectedObject.LastUsedAt, StringFormat='{}{0:dd/MM/yyyy hh:mm tt}'}"
                     Visibility="{Binding SelectedObject.LastUsedSet, Converter={StaticResource BooleanToVisibilityConverter}}">
                   <FrameworkElement.ContextMenu>
@@ -474,7 +474,7 @@
                   </FrameworkElement.ContextMenu>
                 </mui:PlaceholderTextBlock>
 
-                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Speed achieved:" Placeholder="…"
+                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_d3a36bca}" Placeholder="…"
                     Text="{Binding SelectedObject.MaxSpeedAchieved, Converter={StaticResource MultiplyConverter}, ConverterParameter={x:Static t:SettingsHolder+CommonSettings.DistanceMultiplier}, StringFormat={x:Static t:SettingsHolder+CommonSettings.SpeedFormat}}"
                     Visibility="{Binding SelectedObject.MaxSpeedAchieved, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter='≠0'}">
                   <FrameworkElement.ContextMenu>
@@ -486,11 +486,11 @@
                   </FrameworkElement.ContextMenu>
                 </mui:PlaceholderTextBlock>
 
-                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="Steer lock:" Placeholder="…"
+                <mui:PlaceholderTextBlock c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_734f8b6d}" Placeholder="…"
                     Text="{Binding SelectedObject.SteerLock, StringFormat='{}{0:F0}°'}"
                     Visibility="{Binding DisplaySteerLock, Converter={StaticResource BooleanToVisibilityConverter}, Source={x:Static t:SettingsHolder.Content}}" />
 
-                <DockPanel c:PropertiesGrid.Label="Sound:" Background="Transparent" PreviewMouseLeftButtonUp="OnSoundBlockClick"
+                <DockPanel c:PropertiesGrid.Label="{x:Static g:AppStrings.Xaml_e72b6731}" Background="Transparent" PreviewMouseLeftButtonUp="OnSoundBlockClick"
                     Visibility="{Binding SelectedObject.SoundDonorId, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
                   <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                       Margin="2 2 4 0" VerticalAlignment="Center"
