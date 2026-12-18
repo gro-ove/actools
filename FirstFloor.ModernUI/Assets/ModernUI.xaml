@@ -10,6 +10,8 @@
     <ResourceDictionary Source="ColorPicker.xaml" />
     <ResourceDictionary Source="ComboBox.xaml" />
     <ResourceDictionary Source="ContextMenu.xaml" />
+    <!-- Default corner radii (square); overridden at runtime by CornerRadius.Win11.xaml on Windows 11 -->
+    <ResourceDictionary Source="CornerRadius.xaml" />
 
     <ResourceDictionary Source="DataGrid.Base.xaml" />
     <ResourceDictionary Source="DataGrid.Cells.xaml" />

@@ -17,7 +17,7 @@
               Fill="#FFDC000C" x:Name="ErrorIcon" Margin="4 0" Height="10" Width="10" />
         </controls:Cell>
       </Border>
-      <Border x:Name="PART_ErrorBorder" Background="#FFDC000C" Margin="-2 2 -2 0" Opacity="0" CornerRadius="0" IsHitTestVisible="False" MinHeight="24"
+      <Border x:Name="PART_ErrorBorder" Background="#FFDC000C" Margin="-2 2 -2 0" Opacity="0" CornerRadius="{DynamicResource CornerRadiusControl}" IsHitTestVisible="False" MinHeight="24"
           HorizontalAlignment="Right">
         <TextBlock Text="{Binding ElementName=PART_Adorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}" Foreground="White" Margin="8 2 8 3"
             TextWrapping="Wrap" MaxWidth="{Binding ActualWidth, Converter={StaticResource SumConverter}, ConverterParameter=-14, ElementName=PART_Adorner}" />
@@ -55,7 +55,7 @@
         <Path Data="{StaticResource AlertIconData}" SnapsToDevicePixels="True" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Center"
             Fill="#FFDC000C" x:Name="ErrorIcon" Margin="4 0" Height="10" Width="10" />
       </controls:Cell>
-      <Border x:Name="PART_ErrorBorder" Background="#FFDC000C" Margin="-3 2 -3 0" Opacity="0" CornerRadius="0" IsHitTestVisible="False" MinHeight="24"
+      <Border x:Name="PART_ErrorBorder" Background="#FFDC000C" Margin="-3 2 -3 0" Opacity="0" CornerRadius="{DynamicResource CornerRadiusControl}" IsHitTestVisible="False" MinHeight="24"
           HorizontalAlignment="Right">
         <TextBlock Text="{Binding ElementName=PART_Adorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}" Foreground="White" Margin="8 2 8 3"
             TextWrapping="Wrap" MaxWidth="{Binding ActualWidth, Converter={StaticResource SumConverter}, ConverterParameter=-14, ElementName=PART_Adorner}" />
@@ -93,7 +93,7 @@
         <Path Data="{StaticResource AlertIconData}" SnapsToDevicePixels="True" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Center"
             Fill="#FFDC000C" x:Name="ErrorIcon" Margin="4 0 20 0" Height="10" Width="10" />
       </controls:Cell>
-      <Border x:Name="PART_ErrorBorder" Background="#FFDC000C" Margin="-3 2 -3 0" Opacity="0" CornerRadius="0" IsHitTestVisible="False" MinHeight="24"
+      <Border x:Name="PART_ErrorBorder" Background="#FFDC000C" Margin="-3 2 -3 0" Opacity="0" CornerRadius="{DynamicResource CornerRadiusControl}" IsHitTestVisible="False" MinHeight="24"
           HorizontalAlignment="Right">
         <TextBlock Text="{Binding ElementName=PART_Adorner, Path=AdornedElement.(Validation.Errors)[0].ErrorContent}" Foreground="White" Margin="8 2 8 3"
             TextWrapping="Wrap" MaxWidth="{Binding ActualWidth, Converter={StaticResource SumConverter}, ConverterParameter=-14, ElementName=PART_Adorner}" />
@@ -148,7 +148,8 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type TextBoxBase}">
           <Border x:Name="Bd" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"
-              Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+              Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="{DynamicResource CornerRadiusControl}"
+              SnapsToDevicePixels="True">
             <ScrollViewer x:Name="PART_ContentHost" RenderOptions.ClearTypeHint="Enabled" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
           </Border>
           <ControlTemplate.Triggers>

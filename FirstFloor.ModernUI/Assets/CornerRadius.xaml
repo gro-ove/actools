@@ -1,0 +1,23 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Default values for the adaptive corner radii: square corners.
+
+    On Windows 11, CornerRadius.Win11.xaml is merged by AppearanceManager at runtime and
+    overrides these values, so Windows 10/8.1/7 keep their original square appearance and
+    behave exactly as before.
+
+    To tune the radii, edit these two dictionaries — no need to touch the control templates.
+  -->
+
+  <!-- Windows / dialogs / large containers -->
+  <CornerRadius x:Key="CornerRadiusWindow">0</CornerRadius>
+
+  <!-- Popups: menus, drop-downs, tooltips -->
+  <CornerRadius x:Key="CornerRadiusPopup">0</CornerRadius>
+
+  <!-- Regular controls: buttons, text boxes, list items -->
+  <CornerRadius x:Key="CornerRadiusControl">0</CornerRadius>
+
+  <!-- Small elements: check boxes, progress bars, scrollbars -->
+  <CornerRadius x:Key="CornerRadiusSmall">0</CornerRadius>
+</ResourceDictionary>

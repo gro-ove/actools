@@ -1,0 +1,21 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Corner radii for Windows 11 (build 22000+), following the usual Fluent values.
+    Merged at runtime only when WindowsVersionHelper.IsWindows11OrGreater is true.
+
+    Note: only CornerRadius keys are defined here — no colors or brushes — so the
+    currently selected theme is not affected.
+  -->
+
+  <!-- Windows / dialogs / large containers: match the 8px corners of Windows 11 windows -->
+  <CornerRadius x:Key="CornerRadiusWindow">8</CornerRadius>
+
+  <!-- Popups: menus, drop-downs, tooltips -->
+  <CornerRadius x:Key="CornerRadiusPopup">8</CornerRadius>
+
+  <!-- Regular controls: buttons, text boxes, list items -->
+  <CornerRadius x:Key="CornerRadiusControl">4</CornerRadius>
+
+  <!-- Small elements: check boxes, progress bars, scrollbars -->
+  <CornerRadius x:Key="CornerRadiusSmall">2</CornerRadius>
+</ResourceDictionary>

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using FirstFloor.ModernUI.Helpers;
+using FirstFloor.ModernUI.Win32;
 using FirstFloor.ModernUI.Windows.Controls;
 using JetBrains.Annotations;
 
@@ -37,8 +38,45 @@ namespace FirstFloor.ModernUI.Presentation {
 
         private AppearanceManager() {}
 
+        public static readonly Uri RoundedCornersSource = new Uri("/FirstFloor.ModernUI;component/Assets/CornerRadius.Win11.xaml",
+                UriKind.Relative);
+
+        private static bool? _roundedCorners;
+
+        /// <summary>
+        /// Adaptive corner radii: on Windows 11 the rounded dictionary is appended to the
+        /// application resources (later dictionaries win, so it overrides the square defaults);
+        /// on Windows 10 and earlier nothing is done and corners stay square.
+        /// </summary>
+        public static bool RoundedCorners {
+            get => _roundedCorners ?? false;
+            set {
+                if (_roundedCorners == value) return;
+
+                var dictionaries = Application.Current?.Resources.MergedDictionaries;
+                if (dictionaries == null) return;
+
+                if (!value) {
+                    for (var i = dictionaries.Count - 1; i >= 0; i--) {
+                        if (dictionaries[i].Source == RoundedCornersSource) {
+                            dictionaries.RemoveAt(i);
+                        }
+                    }
+                } else {
+                    dictionaries.Add(new ResourceDictionary { Source = RoundedCornersSource });
+                }
+
+                _roundedCorners = value;
+            }
+        }
+
         public void Initialize() {
             Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = BaseValuesSource });
+
+            // Merge the rounded dictionary on Windows 11 only; Windows 10 keeps square corners
+            if (WindowsVersionHelper.IsWindows11OrGreater) {
+                RoundedCorners = true;
+            }
         }
 
         private ResourceDictionary _currentThemeDictionary;

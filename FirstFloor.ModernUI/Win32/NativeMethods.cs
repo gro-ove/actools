@@ -76,6 +76,34 @@ namespace FirstFloor.ModernUI.Win32 {
         [DllImport("dwmapi.dll")]
         public static extern int DwmExtendFrameIntoClientArea(IntPtr hWnd, ref Margins pMargins);
 
+        #region Window corners (Windows 11+)
+        /// <summary>
+        /// DWMWA_WINDOW_CORNER_PREFERENCE, supported on Windows 11 (build 22000+) only.
+        /// </summary>
+        public const int DwmwaWindowCornerPreference = 33;
+
+        public enum DwmWindowCornerPreference {
+            /// <summary>Let the system decide based on window state (maximized windows are square).</summary>
+            Default = 0,
+
+            /// <summary>Force square corners.</summary>
+            DoNotRound = 1,
+
+            /// <summary>Rounded corners (standard 8px).</summary>
+            Round = 2,
+
+            /// <summary>Small rounded corners (4px).</summary>
+            RoundSmall = 3
+        }
+
+        /// <summary>
+        /// PreserveSig = true on purpose: the attribute does not exist on Windows 10 and returns
+        /// E_INVALIDARG there; checking the return value is cleaner than catching an exception.
+        /// </summary>
+        [DllImport("dwmapi.dll", PreserveSig = true)]
+        public static extern int DwmSetWindowAttribute(IntPtr hWnd, int dwAttribute, ref int pvAttribute, int cbAttribute);
+        #endregion
+
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         public static extern int MoveWindow(IntPtr hwnd, int x, int y, int width, int height, [MarshalAs(UnmanagedType.Bool)] bool repaint);
 

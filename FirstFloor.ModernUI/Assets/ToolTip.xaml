@@ -28,7 +28,7 @@
                   ScaleY="{Binding AppScale, Source={x:Static mui:AppearanceManager.Instance}, Mode=OneTime}" />
             </c:Cell.LayoutTransform>
             <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"
-                Padding="{TemplateBinding Padding}" CornerRadius="0">
+                Padding="{TemplateBinding Padding}" CornerRadius="{DynamicResource CornerRadiusControl}">
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             </Border>

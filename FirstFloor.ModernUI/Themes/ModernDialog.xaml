@@ -51,7 +51,7 @@
           <Border Background="{TemplateBinding Background}" Margin="{Binding Source={x:Static SystemParameters.WindowNonClientFrameThickness}}">
             <c:Cell>
               <AdornerDecorator a:FancyHintsService.HintsDecorator="True">
-                <Border x:Name="PART_Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                <Border x:Name="PART_Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource CornerRadiusWindow}">
                   <c:Cell>
                     <!-- window background content -->
                     <ContentControl Content="{TemplateBinding BackgroundContent}" />
@@ -99,7 +99,7 @@
                 </Border>
               </AdornerDecorator>
               <Border x:Name="PART_BorderActive" BorderBrush="{DynamicResource WindowBorderActive}" BorderThickness="{TemplateBinding BorderThickness}"
-                  Visibility="{Binding IsActive, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                  Visibility="{Binding IsActive, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BooleanToVisibilityConverter}}" CornerRadius="{DynamicResource CornerRadiusWindow}" />
             </c:Cell>
           </Border>
           <ControlTemplate.Triggers>
