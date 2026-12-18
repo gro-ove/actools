@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:di="clr-namespace:AcManager.Controls.Dialogs" xmlns:pr="clr-namespace:AcManager.Controls.Presentation"
     xmlns:sys="clr-namespace:System;assembly=mscorlib" mc:Ignorable="d" Title="{Binding Current.DisplayName}" MouseUp="OnMouseUp" KeyDown="OnKeyDown"
-    KeyUp="OnKeyUp" Loaded="OnLoaded" d:DataContext="{d:DesignInstance di:ImageViewer+ViewModel}" PreviewMouseRightButtonUp="OnMouseRightButtonUp">
+    KeyUp="OnKeyUp" Loaded="OnLoaded" d:DataContext="{d:DesignInstance di:ImageViewer+ViewModel}" PreviewMouseRightButtonUp="OnMouseRightButtonUp" xmlns:g="clr-namespace:AcManager.Controls">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -326,7 +326,7 @@
     <mui:BooleanSwitch Value="{Binding Current.IsFailedToLoad}" IsHitTestVisible="False">
       <mui:BooleanSwitch.True>
         <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-          <TextBlock Text="Image failed to load" Style="{StaticResource Title}" Margin="0 0 0 8" DockPanel.Dock="Top" />
+          <TextBlock Text="{x:Static g:ControlsStrings.Xaml_de047910}" Style="{StaticResource Title}" Margin="0 0 0 8" DockPanel.Dock="Top" />
           <TextBlock Text="{Binding Current.ErrorMessage}" Style="{StaticResource Small}" />
         </DockPanel>
       </mui:BooleanSwitch.True>

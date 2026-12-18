@@ -61,36 +61,36 @@ namespace AcManager.Tools.Profile {
         private LapTimesManager() {
             _sources = new[] {
                 new LapTimesSource(CmSourceId,
-                        "Own CM storage", "Filled using shared memory or, if disabled, race results file.",
+                        ToolsStrings.Code_f3f6e7b9, ToolsStrings.Code_4029c1a6,
                         "Settings.LapTimesSettings.SourceCm", true, true,
                         null, null),
                 new LapTimesSource(AcNewSourceId,
-                        "New AC storage", "Used by the original launcher. Much faster and more stable.",
+                        ToolsStrings.Code_a361b5d7, ToolsStrings.Code_6fe69918,
                         "Settings.LapTimesSettings.SourceAcNew", true, true,
                         () => new AcLapTimesNewReader(AcPaths.GetDocumentsDirectory(), this), () => TracksManager.Instance.EnsureLoadedAsync()),
 #if AC_OLD_DB
                 new LapTimesSource(AcOldSourceId,
-                        "Old AC database", "Used by the original launcher. Reading is quite wobbly, so I recommend to keep it disabled.",
+                        ToolsStrings.Code_c572560c, ToolsStrings.Code_d31dd16c,
                         "Settings.LapTimesSettings.SourceAcDb", false, false,
                         () => new AcLapTimesReader(FileUtils.GetDocumentsDirectory()), null),
 #endif
                 new LapTimesSource(SidekickSourceId,
-                        "Sidekick", "Very good source of lap times, accurate and reliable.",
+                        ToolsStrings.Code_db9f9ded, ToolsStrings.Code_a9a6b062,
                         "Settings.LapTimesSettings.SourceSidekick", true, false,
                         () => new SidekickLapTimesReader(GetSidekickDirectory(), this), () => TracksManager.Instance.EnsureLoadedAsync()) {
                             DetailsUrl = "http://www.racedepartment.com/downloads/sidekick.11007/",
                             ExtraTools = { CreateSidekickFixTool(GetSidekickDirectory) }
                         },
                 new LapTimesSource(RaceEssentialsSourceId,
-                        "Race Essentials", "Quite good source of lap times as well.",
+                        ToolsStrings.Code_f74cd59a, ToolsStrings.Code_1b8b67ae,
                         "Settings.LapTimesSettings.SourceRaceEssentials", true, false,
                         () => new SidekickLapTimesReader(GetRaceEssentialsDirectory(), this), () => TracksManager.Instance.EnsureLoadedAsync()) {
                             DetailsUrl = "http://www.racedepartment.com/downloads/sidekick.11007/",
                             ExtraTools = { CreateSidekickFixTool(GetRaceEssentialsDirectory) }
                         },
                 new LapTimesSource(Ov1InfoSourceId,
-                        "Rivali OV1 Info",
-                        "Sadly, there is no information about entries date. If you need a patch for 64-bit AC or layouts support, you can get it [url=\"https://acstuff.club/f/d/15-rivali-ov1-info\"]here[/url].",
+                        ToolsStrings.Code_e9bd2893,
+                        ToolsStrings.Code_1147a5ac,
                         "Settings.LapTimesSettings.SourceOv1Info", false, false,
                         () => new Ov1InfoLapTimesReader(
                                 Path.Combine(AcPaths.GetPythonAppsDirectory(AcRootDirectory.Instance.RequireValue), "OV1Info"),
@@ -101,12 +101,12 @@ namespace AcManager.Tools.Profile {
         }
 
         private static LapTimesExtraTool CreateSidekickFixTool(Func<string> appDirectoryCallback) {
-            return new LapTimesExtraTool("Fix lap times",
-                    "Older CM versions could break some records, sorry about it. But now, you can use this button to quickly fix them!",
+            return new LapTimesExtraTool(ToolsStrings.Code_a983c9f9,
+                    ToolsStrings.Code_734002af,
                     new AsyncCommand(async () => {
                         try {
                             var fixedCount = 0;
-                            using (var waiting = WaitingDialog.Create("Fixing values")) {
+                            using (var waiting = WaitingDialog.Create(ToolsStrings.Code_527ffcdb)) {
                                 var directory = Path.Combine(appDirectoryCallback(), "personal_best");
                                 if (Directory.Exists(directory)) {
                                     var files = await Task.Run(() => new DirectoryInfo(directory).GetFiles("*_pb.ini"));
@@ -133,10 +133,10 @@ namespace AcManager.Tools.Profile {
                                 }
                             }
 
-                            Toast.Show("Records fixed",
+                            Toast.Show(ToolsStrings.Code_b19119f9,
                                     fixedCount > 0 ? PluralizingConverter.PluralizeExt(fixedCount, "{0} error") + " fixed" : "No errors found");
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t fix records", e);
+                            NonfatalError.Notify(ToolsStrings.Code_08d6b6ba, e);
                         }
                     }));
         }
@@ -313,9 +313,9 @@ namespace AcManager.Tools.Profile {
 
         public async Task RemoveEntryAsync(LapTimeEntry entry) {
             if (EnabledSources.Any(x => x.ReadOnly)) {
-                NonfatalError.Notify("Can’t remove entry from read-only sources",
+                NonfatalError.Notify(ToolsStrings.Code_bc4667b3,
                         $"Please, disable {EnabledSources.Where(x => x.ReadOnly).Select(x => x.DisplayName).JoinToReadableString()}.", solutions: new[] {
-                            new NonfatalErrorSolution("Disable read-only sources", token => {
+                            new NonfatalErrorSolution(ToolsStrings.Code_4580cde7, token => {
                                 foreach (var source in EnabledSources) {
                                     source.IsEnabled = false;
                                 }
@@ -329,11 +329,11 @@ namespace AcManager.Tools.Profile {
 
             var car = CarsManager.Instance.GetById(entry.CarId)?.DisplayName ?? entry.CarId;
             var track = TracksManager.Instance.GetLayoutByKunosId(entry.TrackId)?.LayoutName ?? entry.TrackId;
-            if (ModernDialog.ShowMessage($"Are you sure you want to remove {car} on {track} lap time?", "Remove lap time",
+            if (ModernDialog.ShowMessage($"Are you sure you want to remove {car} on {track} lap time?", ToolsStrings.Code_4ee06cdf,
                     MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
 
             try {
-                using (WaitingDialog.Create("Deleting…")) {
+                using (WaitingDialog.Create(ToolsStrings.Code_c7ac551e)) {
                     var changed = false;
 
                     foreach (var source in EnabledSources) {
@@ -346,7 +346,7 @@ namespace AcManager.Tools.Profile {
                     }
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t remove entry", e);
+                NonfatalError.Notify(ToolsStrings.Code_03c5f7ee, e);
             }
         }
 

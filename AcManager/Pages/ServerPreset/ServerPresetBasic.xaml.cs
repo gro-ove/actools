@@ -31,7 +31,7 @@ namespace AcManager.Pages.ServerPreset {
                 AvalonExtension.SetMode(editor, AvalonEditMode.Ini);
                 editor.Document = new TextDocument(viewModel.SelectedObject.CspExtraConfig ?? "");
                 var dialog = new ModernDialog {
-                    Title = "Edit CSP config",
+                    Title = AppStrings.Code_99b9a305,
                     SizeToContent = SizeToContent.Manual,
                     ResizeMode = ResizeMode.CanResizeWithGrip,
                     LocationAndSizeKey = ".serverCspConfigEditor",

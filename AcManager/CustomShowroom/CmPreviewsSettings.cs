@@ -230,7 +230,7 @@ namespace AcManager.CustomShowroom {
 
                 return new SaveableData().ToPreviewsOptions(true);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load preset", e);
+                NonfatalError.Notify(AppStrings.Code_f1528b19, e);
                 toWarnWith = null;
                 warningMessage = null;
                 return null;

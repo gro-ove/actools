@@ -122,7 +122,7 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="ac:AcObjectBase">
-              <TextBlock Margin="20" FontSize="30" Foreground="Red" Text="Outdated!">
+              <TextBlock Margin="20" FontSize="30" Foreground="Red" Text="{x:Static ac:ControlsStrings.Xaml_5f156a6f}">
                 <TextBlock.ToolTip><x:Static Member="ac:ControlsStrings.Xaml_62468f55" /></TextBlock.ToolTip>
               </TextBlock>
             </ControlTemplate>

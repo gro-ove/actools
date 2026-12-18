@@ -164,7 +164,7 @@ namespace AcManager.Tools {
 
             public string Id { get; }
 
-            public string DisplayName => "Temporary source";
+            public string DisplayName => AppStrings.Code_10677280;
 
             public event EventHandler Obsolete {
                 add { }
@@ -303,7 +303,7 @@ namespace AcManager.Tools {
                     if (allowedTracks.Count == 0) {
                         allowedTracks = null;
                     }
-                    using (WaitingDialog.Create("Loading tracks…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_5ed3b022)) {
                         await TracksManager.Instance.EnsureLoadedAsync();
                     }
                 }
@@ -353,7 +353,7 @@ namespace AcManager.Tools {
                     if (allowedCars.Count == 0) {
                         allowedCars = null;
                     }
-                    using (WaitingDialog.Create("Loading cars…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_cfbcbe53)) {
                         await CarsManager.Instance.EnsureLoadedAsync();
                     }
                 }

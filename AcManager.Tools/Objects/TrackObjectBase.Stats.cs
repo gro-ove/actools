@@ -32,9 +32,9 @@ namespace AcManager.Tools.Objects {
         private AsyncCommand _clearStatsCommand;
 
         public AsyncCommand ClearStatsCommand => _clearStatsCommand ?? (_clearStatsCommand = new AsyncCommand(async () => {
-            if (MessageDialog.Show("Are you sure you want to delete all sessions with this layout from stats?", "Careful, please", MessageDialogButton.YesNo)
+            if (MessageDialog.Show(ToolsStrings.Code_4764bb04, ToolsStrings.Code_d7dc66cd, MessageDialogButton.YesNo)
                     != MessageBoxResult.Yes) return;
-            using (WaitingDialog.Create("Clearing and rebuilding…")) {
+            using (WaitingDialog.Create(ToolsStrings.Code_73c5ef3d)) {
                 await PlayerStatsManager.Instance.RemoveTrackLayoutAsync(IdWithLayout);
                 RaiseTotalDrivenDistanceChanged();
                 RaiseLastUsedChanged();
@@ -44,9 +44,9 @@ namespace AcManager.Tools.Objects {
         private AsyncCommand _clearStatsAllCommand;
 
         public AsyncCommand ClearStatsAllCommand => _clearStatsAllCommand ?? (_clearStatsAllCommand = new AsyncCommand(async () => {
-            if (MessageDialog.Show("Are you sure you want to delete all sessions with layouts of this track from stats?", "Careful, please", MessageDialogButton.YesNo)
+            if (MessageDialog.Show(ToolsStrings.Code_baa4d524, ToolsStrings.Code_d7dc66cd, MessageDialogButton.YesNo)
                     != MessageBoxResult.Yes) return;
-            using (WaitingDialog.Create("Clearing and rebuilding…")) {
+            using (WaitingDialog.Create(ToolsStrings.Code_73c5ef3d)) {
                 await PlayerStatsManager.Instance.RemoveTrackAsync(Id);
                 RaiseTotalDrivenDistanceChanged();
                 RaiseLastUsedChanged();

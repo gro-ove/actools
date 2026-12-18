@@ -281,7 +281,7 @@ namespace AcManager.PaintShop {
                                         }
                                     }
                                 } catch (Exception e) {
-                                    NonfatalError.Notify("Can’t generate number plate", e);
+                                    NonfatalError.Notify(AppStrings.Code_e7684af0, e);
                                 } finally {
                                     _dirty = false;
                                 }
@@ -292,7 +292,7 @@ namespace AcManager.PaintShop {
                         }
                     }
                 } catch (ThreadAbortException) { } catch (Exception e) {
-                    NonfatalError.Notify("Can’t keep License Plates Generator thread running", e);
+                    NonfatalError.Notify(AppStrings.Code_80a1b3c0, e);
                 }
             }) {
                 Name = "License Plates Generator",

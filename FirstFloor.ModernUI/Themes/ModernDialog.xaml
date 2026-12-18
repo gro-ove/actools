@@ -182,15 +182,15 @@
                   <TextBlock Text="{x:Static dialogs:FatalErrorMessage.ErrorHeader}" Style="{StaticResource Heading1}" FontSize="50" Margin="0 0 0 20" />
                   <TextBlock Text="{x:Static mui:UiStrings.FatalError_Message}" Style="{StaticResource Light}" Margin="0 0 0 20" TextWrapping="Wrap" />
 
-                  <TextBlock Text="Detailed information:" Style="{StaticResource Light}" Margin="0 0 0 8" />
+                  <TextBlock Text="{x:Static mui:UiStrings.Xaml_ce20e043}" Style="{StaticResource Light}" Margin="0 0 0 8" />
                   <ScrollViewer HorizontalScrollBarVisibility="Disabled" Margin="0 0 0 20" MaxHeight="200">
                     <TextBlock Text="{TemplateBinding StackTrace}" Style="{StaticResource Monospace}" Margin="0 0 0 8" TextWrapping="Wrap" FontSize="11" />
                   </ScrollViewer>
 
                   <c:SpacingStackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
-                    <Button Content="Copy to clipboard" Command="{Binding CopyCommand, RelativeSource={RelativeSource TemplatedParent}}" />
-                    <Button Content="Restart" Command="{Binding RestartCommand, RelativeSource={RelativeSource TemplatedParent}}" />
-                    <Button Content="Close" Command="{Binding ExitCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Button Content="{x:Static mui:UiStrings.Xaml_d8f482ed}" Command="{Binding CopyCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Button Content="{x:Static mui:UiStrings.Xaml_b134bd55}" Command="{Binding RestartCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Button Content="{x:Static mui:UiStrings.Close}" Command="{Binding ExitCommand, RelativeSource={RelativeSource TemplatedParent}}" />
                   </c:SpacingStackPanel>
                 </StackPanel>
               </AdornerDecorator>

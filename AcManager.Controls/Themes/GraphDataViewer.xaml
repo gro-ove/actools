@@ -99,7 +99,7 @@
     <Setter Property="ContextMenu">
       <Setter.Value>
         <ContextMenu>
-          <MenuItem Header="Smooth" IsCheckable="True" IsChecked="{Binding SmoothCurves, Source={x:Static t:SettingsHolder.Content}}" />
+          <MenuItem Header="{x:Static ac:ControlsStrings.Xaml_7f93ca7e}" IsCheckable="True" IsChecked="{Binding SmoothCurves, Source={x:Static t:SettingsHolder.Content}}" />
         </ContextMenu>
       </Setter.Value>
     </Setter>

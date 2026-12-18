@@ -115,12 +115,12 @@ namespace AcManager {
 
             _trayIcon.DoubleClick += OnTrayIconDoubleClick;
 
-            var patchSettings = SettingsShadersPatch.IsCustomShadersPatchInstalled() ? new MenuItem { Text = "Custom Shaders Patch settings" } : null;
+            var patchSettings = SettingsShadersPatch.IsCustomShadersPatchInstalled() ? new MenuItem { Text = AppStrings.Code_f397e275 } : null;
             if (patchSettings != null) {
                 patchSettings.Click += (sender, args) => SettingsShadersPatch.GetShowSettingsCommand().Execute(null);
             }
 
-            var rhm = RhmService.Instance.Active ? new MenuItem { Text = "RHM settings" } : null;
+            var rhm = RhmService.Instance.Active ? new MenuItem { Text = AppStrings.Code_171133d7 } : null;
             if (rhm != null) {
                 rhm.Click += (sender, args) => RhmService.Instance.ShowSettingsCommand.ExecuteAsync().Ignore();
             }

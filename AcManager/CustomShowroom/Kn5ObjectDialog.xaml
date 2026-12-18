@@ -1,9 +1,9 @@
 ﻿<mui:ModernDialog x:Class="AcManager.CustomShowroom.Kn5ObjectDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
-    xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" xmlns:uc="clr-namespace:AcManager.UserControls" mc:Ignorable="d" Title="Mesh object"
+    xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" xmlns:uc="clr-namespace:AcManager.UserControls" mc:Ignorable="d" Title="{x:Static g:AppStrings.Xaml_ef27bfc3}"
     d:DataContext="{d:DesignInstance customShowroom:Kn5ObjectDialog+ViewModel}" Loaded="OnLoaded" Unloaded="OnUnloaded" WindowStartupLocation="CenterScreen"
-    MaxWidth="1200" MaxHeight="1200" Topmost="False">
+    MaxWidth="1200" MaxHeight="1200" Topmost="False" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -29,31 +29,31 @@
     <Grid Grid.Row="1">
       <StackPanel VerticalAlignment="Top">
         <DockPanel>
-          <Label DockPanel.Dock="Left" Width="100" Content="Path:" />
+          <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_df395b45}" />
           <mui:SelectableTextBlock Text="{Binding ParentObjectPath, Mode=OneWay}" Placeholder="?" />
         </DockPanel>
         <DockPanel>
-          <Label DockPanel.Dock="Left" Width="100" Content="Material:" />
+          <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_4fc3129e}" />
           <mui:SelectableTextBlock Text="{Binding Material.Name, Mode=OneWay}" Placeholder="?" />
         </DockPanel>
         <DockPanel>
-          <Label DockPanel.Dock="Left" Width="100" Content="Shader:" />
+          <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_4914fa0a}" />
           <mui:SelectableTextBlock Text="{Binding Material.ShaderName, Mode=OneWay}" Placeholder="?" />
         </DockPanel>
         <DockPanel>
-          <Label DockPanel.Dock="Left" Width="100" Content="Main texture:" />
+          <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_20649cd7}" />
           <mui:SelectableTextBlock Text="{Binding TextureDimensions, Mode=OneWay}" Placeholder="?" />
         </DockPanel>
         <DockPanel>
-          <Label DockPanel.Dock="Left" Width="100" Content="Triangles:" />
+          <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_11c40782}" />
           <mui:SelectableTextBlock Text="{Binding TrianglesCount, Mode=OneWay}" Placeholder="?" />
         </DockPanel>
         <DockPanel>
-          <Label DockPanel.Dock="Left" Width="100" Content="Vertices:" />
+          <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_7f4199a1}" />
           <mui:SelectableTextBlock Text="{Binding VerticesCount, Mode=OneWay}" Placeholder="?" />
         </DockPanel>
         <DockPanel>
-          <Label DockPanel.Dock="Left" Width="100" Content="Flags:" />
+          <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_2a476f86}" />
           <mui:SelectableTextBlock Text="{Binding Flags, Mode=OneWay}" Placeholder="?" />
         </DockPanel>
 
@@ -76,15 +76,15 @@
         </mui:ButtonWithComboBox.MenuItems>
       </mui:ButtonWithComboBox>
 
-      <mui:ButtonWithComboBox Content="Calculate AO" Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="-1">
+      <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Xaml_dcb0fa3e}" Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="-1">
         <mui:ButtonWithComboBox.ButtonToolTip>Generate AO map</mui:ButtonWithComboBox.ButtonToolTip>
         <mui:ButtonWithComboBox.MenuItems>
-          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="512" Header="Calculate 512×512 Map" />
-          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="1024" Header="Calculate 1024×1024 Map" />
-          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="2048" Header="Calculate 2048×2048 Map" />
-          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="custom" Header="Calculate map of custom size" />
+          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="512" Header="{x:Static g:AppStrings.Xaml_27f560e4}" />
+          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="1024" Header="{x:Static g:AppStrings.Xaml_c5a90348}" />
+          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="2048" Header="{x:Static g:AppStrings.Xaml_39a571fb}" />
+          <MenuItem Command="{Binding BakedShadows.CalculateAoCommand}" CommandParameter="custom" Header="{x:Static g:AppStrings.Xaml_ee3edfd4}" />
           <Separator />
-          <MenuItem x:Name="ShowOptionsItem" IsCheckable="True" IsChecked="{mui:Stored .BakedShadows.ShowOptions}" Header="Show options" />
+          <MenuItem x:Name="ShowOptionsItem" IsCheckable="True" IsChecked="{mui:Stored .BakedShadows.ShowOptions}" Header="{x:Static g:AppStrings.Xaml_c1dfbd6f}" />
         </mui:ButtonWithComboBox.MenuItems>
       </mui:ButtonWithComboBox>
     </mui:SpacingStackPanel>

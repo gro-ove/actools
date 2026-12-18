@@ -261,7 +261,7 @@
                     <mui:BbCodeBlock Text="{Binding Message}" VerticalAlignment="Center" />
                     <ContentControl ContentTemplate="{StaticResource DataGridCell.DriverName}" Content="{Binding Player}" VerticalAlignment="Center"
                         TextBlock.FontWeight="Bold" />
-                    <TextBlock Text=" in " VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Static g:AppStrings.Xaml_af10ef20}" VerticalAlignment="Center" />
                     <ContentControl ContentTemplate="{StaticResource DataGridCell.Car}" Content="{Binding Player}" VerticalAlignment="Center" />
                   </DockPanel>
                 </DataTemplate>

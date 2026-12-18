@@ -41,7 +41,7 @@ namespace AcManager.CustomShowroom {
                 [CanBeNull] IReadOnlyList<ToUpdatePreview> toUpdate, [CanBeNull] string presetFilename) {
             var carKn5 = AcPaths.GetMainCarFilename(car.Location, car.AcdData, true);
             if (carKn5 == null || !File.Exists(carKn5)) {
-                ModernDialog.ShowMessage("Model not found");
+                ModernDialog.ShowMessage(AppStrings.Code_b7366351);
                 return null;
             }
 

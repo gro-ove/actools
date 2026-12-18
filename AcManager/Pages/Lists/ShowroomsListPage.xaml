@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:li="clr-namespace:AcManager.Pages.Lists" xmlns:c="http://acstuff.club/app/controls"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:t="http://acstuff.club/app/tools" mc:Ignorable="d" Loaded="OnLoaded" Unloaded="OnUnloaded"
     Margin="{StaticResource ContentMargin}" d:DataContext="{d:DesignInstance li:ShowroomsListPage+ViewModel}" ItemsSource="{Binding MainList}"
-    SaveScrollKey="ShowroomsListPage.Scroll">
+    SaveScrollKey="ShowroomsListPage.Scroll" xmlns:g="clr-namespace:AcManager">
   <c:AcListPage.Resources>
     <DataTemplate x:Key="Batch.AddTag" DataType="{x:Type t:CommonBatchActions+BatchAction_AddTag}">
       <DataTemplate.Resources>
@@ -11,15 +11,15 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" SuggestionsSource="{x:Static t:SuggestionLists.ShowroomTagsListView}" />
         </DockPanel>
         <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding CleanUp}">
-            <Label Content="Clean up tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_CleanUp}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SortTags}">
-            <Label Content="Sort tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_Sort}" />
           </CheckBox>
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>

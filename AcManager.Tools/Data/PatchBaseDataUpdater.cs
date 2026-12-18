@@ -319,7 +319,7 @@ namespace AcManager.Tools.Data {
         private AsyncCommand _installEverythingCommand;
 
         public AsyncCommand InstallEverythingCommand => _installEverythingCommand ?? (_installEverythingCommand = new AsyncCommand(async () => {
-            using (var waiting = WaitingDialog.Create("Downloading…")) {
+            using (var waiting = WaitingDialog.Create(ToolsStrings.Code_c177e4b0)) {
                 var cancellationToken = waiting.CancellationToken;
                 var secondaryProgress = new Progress<AsyncProgressEntry>(v => waiting.ReportSecondary(v));
                 waiting.SetSecondary(true);

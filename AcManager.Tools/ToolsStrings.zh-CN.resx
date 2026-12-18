@@ -1859,4 +1859,487 @@
   <data name="Settings_Drive_SessionClass_NewModes" xml:space="preserve">
     <value>新模式（由 CSP 添加）</value>
   </data>
+  <data name="Code_31141006" xml:space="preserve">
+    <value>无法重新加载</value>
+  </data>
+  <data name="Code_9c1c8035" xml:space="preserve">
+    <value>确定要继续吗？</value>
+  </data>
+  <data name="Code_fa5d4f06" xml:space="preserve">
+    <value>正在打包…</value>
+  </data>
+  <data name="Code_2c3614fa" xml:space="preserve">
+    <value>无法打包</value>
+  </data>
+  <data name="Code_6531d6b4" xml:space="preserve">
+    <value>缺少键 “name”</value>
+  </data>
+  <data name="Code_0e738348" xml:space="preserve">
+    <value>已复制到剪贴板</value>
+  </data>
+  <data name="Code_750779d6" xml:space="preserve">
+    <value>源引用已复制到剪贴板</value>
+  </data>
+  <data name="Code_1b0a3583" xml:space="preserve">
+    <value>无法加载 Kunos 生涯进度</value>
+  </data>
+  <data name="Code_c177e4b0" xml:space="preserve">
+    <value>正在下载…</value>
+  </data>
+  <data name="Code_4b523c6c" xml:space="preserve">
+    <value>自动更新到最新预览版</value>
+  </data>
+  <data name="Code_1684e9b2" xml:space="preserve">
+    <value>自动更新到推荐版本</value>
+  </data>
+  <data name="Code_f0aef6c7" xml:space="preserve">
+    <value>仅自动更新到经过充分测试的版本</value>
+  </data>
+  <data name="Code_41ffeb85" xml:space="preserve">
+    <value>不自动更新</value>
+  </data>
+  <data name="Code_2698f0a6" xml:space="preserve">
+    <value>无法加载锦标赛进度</value>
+  </data>
+  <data name="Code_078a08a0" xml:space="preserve">
+    <value>你忘记指定它的位置了。</value>
+  </data>
+  <data name="Code_65ac2825" xml:space="preserve">
+    <value>找不到应用窗口</value>
+  </data>
+  <data name="Code_0e330f82" xml:space="preserve">
+    <value>无法显示 RHM 设置</value>
+  </data>
+  <data name="Code_0c1ac606" xml:space="preserve">
+    <value>Real Head Motion 已启动，但并非由 CM 启动。</value>
+  </data>
+  <data name="Code_2bf5b24e" xml:space="preserve">
+    <value>无法替换文件</value>
+  </data>
+  <data name="Code_a15fb5d8" xml:space="preserve">
+    <value>用临时文件替换后无法还原原始文件</value>
+  </data>
+  <data name="Code_408f7ccc" xml:space="preserve">
+    <value>无法使用正则表达式</value>
+  </data>
+  <data name="Code_954f7757" xml:space="preserve">
+    <value>压缩文件</value>
+  </data>
+  <data name="Code_690794c8" xml:space="preserve">
+    <value>无法读取 Paint Shop 资源</value>
+  </data>
+  <data name="Code_d460954a" xml:space="preserve">
+    <value>修复 FTH 问题失败</value>
+  </data>
+  <data name="Code_affba141" xml:space="preserve">
+    <value>已禁用（不推荐，共享链接将无法使用）</value>
+  </data>
+  <data name="Code_1d686227" xml:space="preserve">
+    <value>仅使用内容管理器协议（用于共享链接）</value>
+  </data>
+  <data name="Code_567ed2a3" xml:space="preserve">
+    <value>完整集成（协议与文件）</value>
+  </data>
+  <data name="Code_22a74f2f" xml:space="preserve">
+    <value>按 ID 排序</value>
+  </data>
+  <data name="Code_d3b65f5c" xml:space="preserve">
+    <value>按名称排序</value>
+  </data>
+  <data name="Code_89a1ee2b" xml:space="preserve">
+    <value>按编号排序</value>
+  </data>
+  <data name="Code_10f44bec" xml:space="preserve">
+    <value>重量功率比（kg/cv）</value>
+  </data>
+  <data name="Code_6e8de7df" xml:space="preserve">
+    <value>功率重量比（hp/kg）</value>
+  </data>
+  <data name="Code_c214ff29" xml:space="preserve">
+    <value>功率重量比（hp/吨）</value>
+  </data>
+  <data name="Code_94faad7a" xml:space="preserve">
+    <value>Simplygon（每年 $42000）</value>
+  </data>
+  <data name="Code_84ac5d3b" xml:space="preserve">
+    <value>最初曾有一个免费版本，效果尚可（虽然速度较慢），但几年前已停止维护。</value>
+  </data>
+  <data name="Code_54b61680" xml:space="preserve">
+    <value>Polygon Cruncher（$529，或每年 $239）</value>
+  </data>
+  <data name="Code_bebbdbcd" xml:space="preserve">
+    <value>生成的网格整洁干净，但此工具往往会产生过多三角形。你可能需要调整滑块，使三角形数量更接近预期。</value>
+  </data>
+  <data name="Code_6375f687" xml:space="preserve">
+    <value>MeshLab（免费，需安装 Python）</value>
+  </data>
+  <data name="Code_dbcf3123" xml:space="preserve">
+    <value>生成的几何体往往略显杂乱，但可用且免费。使用此工具时，可能需要增加三角形数量作为补偿，或者事后手动稍微清理一下生成的模型。</value>
+  </data>
+  <data name="Code_094f3530" xml:space="preserve">
+    <value>Blender（免费）</value>
+  </data>
+  <data name="Code_275774e6" xml:space="preserve">
+    <value>结果整洁干净，但有时部分几何体容易出问题，可能需要手动清理。此外法线会被重新计算：Blender 无法在优化网格的同时保持表面原样。</value>
+  </data>
+  <data name="Code_7eb84201" xml:space="preserve">
+    <value>MeshOptimizer（免费，内置）</value>
+  </data>
+  <data name="Code_d287bdc8" xml:space="preserve">
+    <value>效果出色，得益于 meshoptimizer 库。无需安装任何内容（但首次使用时 CM 需要下载一个小扩展）。</value>
+  </data>
+  <data name="Code_c8173e23" xml:space="preserve">
+    <value>选择 Real Head Motion 程序</value>
+  </data>
+  <data name="Code_c454e0ca" xml:space="preserve">
+    <value>选择 Real Head Motion 设置</value>
+  </data>
+  <data name="Code_5c06c5b0" xml:space="preserve">
+    <value>选择 D-BOX 程序</value>
+  </data>
+  <data name="Code_121b1a20" xml:space="preserve">
+    <value>无法切换 D-BOX 模式</value>
+  </data>
+  <data name="Code_659a54ac" xml:space="preserve">
+    <value>缺少：名称</value>
+  </data>
+  <data name="Code_174950f0" xml:space="preserve">
+    <value>开头字母 “A”</value>
+  </data>
+  <data name="Code_122dd6e1" xml:space="preserve">
+    <value>彻底清理</value>
+  </data>
+  <data name="Code_d73d6278" xml:space="preserve">
+    <value>仅原始内容</value>
+  </data>
+  <data name="Code_3d23fd50" xml:space="preserve">
+    <value>原始与移植版</value>
+  </data>
+  <data name="Code_c7f30a9c" xml:space="preserve">
+    <value>看起来应用无法加载原生库，尽管它已安装</value>
+  </data>
+  <data name="Code_f821bac8" xml:space="preserve">
+    <value>看起来应用无法加载原生库</value>
+  </data>
+  <data name="Code_774b713b" xml:space="preserve">
+    <value>包已安装。现在需要重启应用。是否立即重启？</value>
+  </data>
+  <data name="Code_7fd125bd" xml:space="preserve">
+    <value>包已安装</value>
+  </data>
+  <data name="Code_54e7e3cc" xml:space="preserve">
+    <value>无法下载该包</value>
+  </data>
+  <data name="Code_705d9609" xml:space="preserve">
+    <value>无法打开链接</value>
+  </data>
+  <data name="Code_664b52db" xml:space="preserve">
+    <value>第一相机</value>
+  </data>
+  <data name="Code_15782196" xml:space="preserve">
+    <value>第二相机</value>
+  </data>
+  <data name="Code_8634b0b0" xml:space="preserve">
+    <value>左摇杆</value>
+  </data>
+  <data name="Code_c56cbfe6" xml:space="preserve">
+    <value>右摇杆</value>
+  </data>
+  <data name="Code_27e85ba4" xml:space="preserve">
+    <value>鼠标左键</value>
+  </data>
+  <data name="Code_a78cd302" xml:space="preserve">
+    <value>鼠标右键</value>
+  </data>
+  <data name="Code_48a374e7" xml:space="preserve">
+    <value>鼠标中键</value>
+  </data>
+  <data name="Code_ba98de70" xml:space="preserve">
+    <value>鼠标第四个按键</value>
+  </data>
+  <data name="Code_3181989f" xml:space="preserve">
+    <value>鼠标第五个按键</value>
+  </data>
+  <data name="Code_933e1468" xml:space="preserve">
+    <value>控制配置已修复</value>
+  </data>
+  <data name="Code_e7503ce9" xml:space="preserve">
+    <value>控制器顺序发生了变化，内容管理器已正确重新保存你的配置</value>
+  </data>
+  <data name="Code_98c6de60" xml:space="preserve">
+    <value>普通标签</value>
+  </data>
+  <data name="Code_2c3d2e8d" xml:space="preserve">
+    <value>带旗帜</value>
+  </data>
+  <data name="Code_79da065b" xml:space="preserve">
+    <value>不带旗帜</value>
+  </data>
+  <data name="Code_2f907a86" xml:space="preserve">
+    <value>PNG（需要自定义着色器补丁）</value>
+  </data>
+  <data name="Code_6594dd0a" xml:space="preserve">
+    <value>6144×6144（不推荐）</value>
+  </data>
+  <data name="Code_49b431fa" xml:space="preserve">
+    <value>8192×8192（不推荐）</value>
+  </data>
+  <data name="Code_3cb7f067" xml:space="preserve">
+    <value>ACDriftingPro.com 已变更。</value>
+  </data>
+  <data name="Code_73409c15" xml:space="preserve">
+    <value>Microsoft OneDrive 已变更。</value>
+  </data>
+  <data name="Code_2695f328" xml:space="preserve">
+    <value>无法保存更改</value>
+  </data>
+  <data name="Code_36261f5c" xml:space="preserve">
+    <value>无法保存车手列表</value>
+  </data>
+  <data name="Code_fc43ae6d" xml:space="preserve">
+    <value>已保存并扩展车手信息</value>
+  </data>
+  <data name="Code_3e6caaf0" xml:space="preserve">
+    <value>该 GUID 的车手已保存，已添加新的涂装 ID</value>
+  </data>
+  <data name="Code_f2385238" xml:space="preserve">
+    <value>车手已保存</value>
+  </data>
+  <data name="Code_509f1ae9" xml:space="preserve">
+    <value>已添加新的已保存车手条目</value>
+  </data>
+  <data name="Code_3b3814d3" xml:space="preserve">
+    <value>服务器正在运行。你想先停止它，还是取消操作？</value>
+  </data>
+  <data name="Code_b9fbbb04" xml:space="preserve">
+    <value>存在文件名相同的条目</value>
+  </data>
+  <data name="Code_587c0827" xml:space="preserve">
+    <value>无法保存列表信息</value>
+  </data>
+  <data name="Code_242754e5" xml:space="preserve">
+    <value>无法重命名列表</value>
+  </data>
+  <data name="Code_64875509" xml:space="preserve">
+    <value>无法移除列表</value>
+  </data>
+  <data name="Code_9c6d4216" xml:space="preserve">
+    <value>无法创建列表</value>
+  </data>
+  <data name="Code_32a24f3c" xml:space="preserve">
+    <value>无法安装内容，需要密码。</value>
+  </data>
+  <data name="Code_cb4656b3" xml:space="preserve">
+    <value>无法安装内容</value>
+  </data>
+  <data name="Code_7c68cb2f" xml:space="preserve">
+    <value>确定要重置服务器统计数据吗？这一步无法撤销，你懂的。</value>
+  </data>
+  <data name="Code_29352b55" xml:space="preserve">
+    <value>已上报更新</value>
+  </data>
+  <data name="Code_2ede63f5" xml:space="preserve">
+    <value>已上报更新，将被忽略。感谢你的贡献</value>
+  </data>
+  <data name="Code_e391242d" xml:space="preserve">
+    <value>来自脚本的消息</value>
+  </data>
+  <data name="Code_089f19c5" xml:space="preserve">
+    <value>正在加载数据…</value>
+  </data>
+  <data name="Code_8cdb3022" xml:space="preserve">
+    <value>无法加载车辆的纹理描述</value>
+  </data>
+  <data name="Code_45f57123" xml:space="preserve">
+    <value>源位置与目标位置相同。</value>
+  </data>
+  <data name="Code_302fcd0f" xml:space="preserve">
+    <value>正在替换…</value>
+  </data>
+  <data name="Code_be18063c" xml:space="preserve">
+    <value>确定要从统计数据中删除使用此车辆的所有比赛记录吗？</value>
+  </data>
+  <data name="Code_d7dc66cd" xml:space="preserve">
+    <value>请注意</value>
+  </data>
+  <data name="Code_73c5ef3d" xml:space="preserve">
+    <value>正在清除并重建…</value>
+  </data>
+  <data name="Code_6043c82e" xml:space="preserve">
+    <value>无法选择文件</value>
+  </data>
+  <data name="Code_811669b1" xml:space="preserve">
+    <value>无法更改数值</value>
+  </data>
+  <data name="Code_e0ca86be" xml:space="preserve">
+    <value>无法打包插件</value>
+  </data>
+  <data name="Code_c2e98476" xml:space="preserve">
+    <value>链接已复制</value>
+  </data>
+  <data name="Code_9d231ede" xml:space="preserve">
+    <value>已将 The Setup Market 的链接复制到剪贴板</value>
+  </data>
+  <data name="Code_cc71c233" xml:space="preserve">
+    <value>调校已安装</value>
+  </data>
+  <data name="Code_1807dafc" xml:space="preserve">
+    <value>无法保存车手</value>
+  </data>
+  <data name="Code_e2188c93" xml:space="preserve">
+    <value>无法保存服务器封装参数</value>
+  </data>
+  <data name="Code_e167c42d" xml:space="preserve">
+    <value>无法保存服务器封装内容描述</value>
+  </data>
+  <data name="Code_0ee2c5a9" xml:space="preserve">
+    <value>FTP 参数已通过验证</value>
+  </data>
+  <data name="Code_8890642f" xml:space="preserve">
+    <value>登录名或密码无效</value>
+  </data>
+  <data name="Code_e10d7e51" xml:space="preserve">
+    <value>验证失败</value>
+  </data>
+  <data name="Code_cb9d27ce" xml:space="preserve">
+    <value>无法验证 FTP 参数</value>
+  </data>
+  <data name="Code_5680cf55" xml:space="preserve">
+    <value>内容已上传</value>
+  </data>
+  <data name="Code_41a83f6e" xml:space="preserve">
+    <value>内容已成功上传到 FTP 服务器</value>
+  </data>
+  <data name="Code_8654d593" xml:space="preserve">
+    <value>无法将内容上传到 FTP 服务器</value>
+  </data>
+  <data name="Code_27654079" xml:space="preserve">
+    <value>无法准备配置</value>
+  </data>
+  <data name="Code_75a4a69e" xml:space="preserve">
+    <value>无法打开欢迎消息文件</value>
+  </data>
+  <data name="Code_20a8ccea" xml:space="preserve">
+    <value>大厅似乎无法连接到你的服务器以验证其是否可访问。可能的解决办法：</value>
+  </data>
+  <data name="Code_a07cd42f" xml:space="preserve">
+    <value>无法应用赛道涂装</value>
+  </data>
+  <data name="Code_4764bb04" xml:space="preserve">
+    <value>确定要从统计数据中删除使用此布局的所有比赛记录吗？</value>
+  </data>
+  <data name="Code_baa4d524" xml:space="preserve">
+    <value>确定要从统计数据中删除此赛道所有布局的比赛记录吗？</value>
+  </data>
+  <data name="Code_46c37da0" xml:space="preserve">
+    <value>无法保存数据</value>
+  </data>
+  <data name="Code_f4129167" xml:space="preserve">
+    <value>无法保存附加数据</value>
+  </data>
+  <data name="Code_527ffcdb" xml:space="preserve">
+    <value>正在修正数值</value>
+  </data>
+  <data name="Code_b19119f9" xml:space="preserve">
+    <value>记录已修正</value>
+  </data>
+  <data name="Code_08d6b6ba" xml:space="preserve">
+    <value>无法修正记录</value>
+  </data>
+  <data name="Code_bc4667b3" xml:space="preserve">
+    <value>无法从只读来源中移除条目</value>
+  </data>
+  <data name="Code_4ee06cdf" xml:space="preserve">
+    <value>移除单圈成绩</value>
+  </data>
+  <data name="Code_c7ac551e" xml:space="preserve">
+    <value>正在删除…</value>
+  </data>
+  <data name="Code_03c5f7ee" xml:space="preserve">
+    <value>无法移除条目</value>
+  </data>
+  <data name="Code_298161a0" xml:space="preserve">
+    <value>正在加载单圈成绩…</value>
+  </data>
+  <data name="Code_8586cc5c" xml:space="preserve">
+    <value>无法导出单圈成绩</value>
+  </data>
+  <data name="Code_24f40b87" xml:space="preserve">
+    <value>无法读取比赛记录</value>
+  </data>
+  <data name="Code_41f140b2" xml:space="preserve">
+    <value>确定要修改车辆数据吗？如果服务器使用原始版本，你将无法在线使用该车。</value>
+  </data>
+  <data name="Code_9e23b3f9" xml:space="preserve">
+    <value>温度已设为 10 °C</value>
+  </data>
+  <data name="Code_176ea9a4" xml:space="preserve">
+    <value>RSR 已启用，根据其规则，不允许使用低于 10 °C 的温度</value>
+  </data>
+  <data name="Code_4b7072b3" xml:space="preserve">
+    <value>踢出该车手？</value>
+  </data>
+  <data name="Code_563d814c" xml:space="preserve">
+    <value>封禁该车手？</value>
+  </data>
+  <data name="Code_403086e6" xml:space="preserve">
+    <value>加载动态条件配置失败</value>
+  </data>
+  <data name="Code_cd7237bd" xml:space="preserve">
+    <value>无法安装 UI 模块</value>
+  </data>
+  <data name="Code_97e8d8b6" xml:space="preserve">
+    <value>AC 服务已更新</value>
+  </data>
+  <data name="Code_c215536f" xml:space="preserve">
+    <value>AC 服务已安装</value>
+  </data>
+  <data name="Code_6e17a0c2" xml:space="preserve">
+    <value>请将原始启动器以 “AssettoCorsa_original.exe” 为名保存到 AC 根目录</value>
+  </data>
+  <data name="Code_f3f6e7b9" xml:space="preserve">
+    <value>CM 自有存储</value>
+  </data>
+  <data name="Code_4029c1a6" xml:space="preserve">
+    <value>通过共享内存填充；若已禁用，则使用比赛结果文件。</value>
+  </data>
+  <data name="Code_a361b5d7" xml:space="preserve">
+    <value>新版 AC 存储</value>
+  </data>
+  <data name="Code_6fe69918" xml:space="preserve">
+    <value>原始启动器使用的存储方式。速度更快、更稳定。</value>
+  </data>
+  <data name="Code_c572560c" xml:space="preserve">
+    <value>旧版 AC 数据库</value>
+  </data>
+  <data name="Code_d31dd16c" xml:space="preserve">
+    <value>原始启动器使用的存储方式。读取不太稳定，建议保持禁用。</value>
+  </data>
+  <data name="Code_db9f9ded" xml:space="preserve">
+    <value>Sidekick</value>
+  </data>
+  <data name="Code_a9a6b062" xml:space="preserve">
+    <value>非常好的单圈成绩来源，准确可靠。</value>
+  </data>
+  <data name="Code_f74cd59a" xml:space="preserve">
+    <value>Race Essentials</value>
+  </data>
+  <data name="Code_1b8b67ae" xml:space="preserve">
+    <value>同样是很不错的单圈成绩来源。</value>
+  </data>
+  <data name="Code_e9bd2893" xml:space="preserve">
+    <value>Rivali OV1 Info</value>
+  </data>
+  <data name="Code_1147a5ac" xml:space="preserve">
+    <value>遗憾的是，这里没有记录条目的日期。如果你需要 64 位 AC 补丁或布局支持，可在 [url="https://acstuff.club/f/d/15-rivali-ov1-info"]此处[/url] 获取。</value>
+  </data>
+  <data name="Code_a983c9f9" xml:space="preserve">
+    <value>修正单圈成绩</value>
+  </data>
+  <data name="Code_734002af" xml:space="preserve">
+    <value>旧版 CM 可能损坏了部分记录，对此表示抱歉。现在可以使用此按钮快速修复！</value>
+  </data>
+  <data name="Code_4580cde7" xml:space="preserve">
+    <value>禁用只读来源</value>
+  </data>
 </root>

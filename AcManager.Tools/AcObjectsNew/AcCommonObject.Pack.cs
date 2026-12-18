@@ -308,7 +308,7 @@ namespace AcManager.Tools.AcObjectsNew {
 
         public async Task<bool> TryToPack(AcCommonObjectPackerParams packerParams, AcCommonObjectPacker customPacker = null) {
             try {
-                using (var waiting = packerParams.Progress == null ? WaitingDialog.Create("Packing…") : null) {
+                using (var waiting = packerParams.Progress == null ? WaitingDialog.Create(ToolsStrings.Code_fa5d4f06) : null) {
                     var progress = waiting ?? packerParams.Progress;
                     var cancellation = waiting?.CancellationToken ?? packerParams.Cancellation;
 
@@ -330,7 +330,7 @@ namespace AcManager.Tools.AcObjectsNew {
 
                 return true;
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t pack", e);
+                NonfatalError.Notify(ToolsStrings.Code_2c3614fa, e);
                 return false;
             }
         }

@@ -14,7 +14,7 @@
 
   <StackPanel>
     <!--<DockPanel Margin="0 8 0 0">
-      <Label Content="Install in one click:" Margin="0 1 0 0" Width="160" VerticalAlignment="Top" />
+      <Label Content="{x:Static c:ControlsStrings.Xaml_b9b9293f}" Margin="0 1 0 0" Width="160" VerticalAlignment="Top" />
       <mui:BooleanSwitch c:PropertiesGrid.Label="Install in one click:" Value="{Binding CupObject.CupUpdateInformation.IsLimited}">
         <mui:BooleanSwitch.True>
           <TextBlock Foreground="{DynamicResource Error}" Text="{x:Static mui:UiStrings.No}" FontWeight="Bold" />
@@ -53,12 +53,12 @@
     </c:PropertiesGrid>
 
     <DockPanel Margin="0 4 0 0">
-      <Label Content="Also included:" Margin="0 1 0 0" Width="180" VerticalAlignment="Top" />
+      <Label Content="{x:Static c:ControlsStrings.Xaml_ac0d4b0d}" Margin="0 1 0 0" Width="180" VerticalAlignment="Top" />
       <mui:PlaceholderTextBlock Text="{Binding DisplayAlternativeIds}" Placeholder="None" MaxHeight="60" />
     </DockPanel>
 
     <DockPanel Margin="0 4 0 0">
-      <Label Content="Recent changes:" Margin="0 1 0 0" Width="180" VerticalAlignment="Top" />
+      <Label Content="{x:Static c:ControlsStrings.Xaml_0e5d0292}" Margin="0 1 0 0" Width="180" VerticalAlignment="Top" />
       <mui:PlaceholderTextBlock Text="{Binding CupObject.CupUpdateInformation.Changelog}" Placeholder="Not set" MaxHeight="60" />
     </DockPanel>
   </StackPanel>

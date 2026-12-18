@@ -41,7 +41,7 @@ namespace AcManager.Pages.Dialogs {
 
         public static async Task RunAsync([NotNull] PythonAppObject app) {
             IReadOnlyList<PythonAppWindow> list;
-            using (WaitingDialog.Create("Searching for app windows…")) {
+            using (WaitingDialog.Create(AppStrings.Code_f03ea766)) {
                 list = await app.Windows.GetValueAsync();
             }
 

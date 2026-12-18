@@ -150,7 +150,7 @@ namespace AcManager.Tools.Data {
                 try {
                     iniFile = new IniFile(_filename);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load Kunos career progress", e);
+                    NonfatalError.Notify(ToolsStrings.Code_1b0a3583, e);
                     return false;
                 }
 

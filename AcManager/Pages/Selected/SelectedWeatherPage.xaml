@@ -38,13 +38,13 @@
           <StackPanel>
             <DockPanel>
               <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_6a1bce76" /></DockPanel.ToolTip>
-              <Label Content="Temperature diapason:" />
+              <Label Content="{x:Static g:AppStrings.Xaml_1f98ac08}" />
               <mui:BetterTextBox Text="{Binding SelectedObject.TemperatureDiapason}" Placeholder="?" />
             </DockPanel>
 
             <DockPanel>
               <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_b50cfe47" /></DockPanel.ToolTip>
-              <Label Content="Time diapason:" />
+              <Label Content="{x:Static g:AppStrings.Xaml_d0e4a619}" />
               <mui:BetterTextBox Text="{Binding SelectedObject.TimeDiapason}" Placeholder="?" />
             </DockPanel>
 
@@ -53,11 +53,11 @@
             </CheckBox>
 
             <CheckBox IsChecked="{Binding SelectedObject.DisableShadows}">
-              <Label Content="Disable shadows" />
+              <Label Content="{x:Static g:AppStrings.Xaml_f315d9a8}" />
             </CheckBox>
 
             <CheckBox IsChecked="{Binding SelectedObject.DateDependent}">
-              <Label Content="Date-dependant (for procedural weathers)" />
+              <Label Content="{x:Static g:AppStrings.Xaml_e704af22}" />
             </CheckBox>
 
             <DockPanel mui:ContextMenuAdvancement.PropagateToChildren="True" ToolTip="{x:Static g:AppStrings.WeatherEdit_TemperatureCoefficient_Tooltip}">
@@ -222,7 +222,7 @@
                   <ColumnDefinition Width="2*" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{Binding DisplayName}" Style="{StaticResource Label}" />
-                <mui:ColorPicker Grid.Column="1" Color="{Binding Color}" ToolTip="Low" Margin="0 0 20 0" VerticalAlignment="Center" />
+                <mui:ColorPicker Grid.Column="1" Color="{Binding Color}" ToolTip="{x:Static g:AppStrings.Xaml_a124947c}" Margin="0 0 20 0" VerticalAlignment="Center" />
                 <mui:ValueLabel Grid.Column="2" Value="{Binding Multiplier}" Postfix="×" Content="{x:Static g:AppStrings.WeatherEdit_Multipler}" />
                 <Slider Grid.Column="3" Minimum="0" Maximum="{Binding Maximum}" Value="{Binding MultiplierRounded}" TickFrequency="{Binding Step}"
                     TickPlacement="BottomRight" />

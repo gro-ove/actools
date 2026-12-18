@@ -240,7 +240,7 @@ namespace AcManager.Pages.Settings {
                 }
 
                 if (destination == null) {
-                    NonfatalError.Notify("Can’t load base package for translation", ToolsStrings.Common_MakeSureInternetWorks);
+                    NonfatalError.Notify(AppStrings.Code_4a38157c, ToolsStrings.Common_MakeSureInternetWorks);
                 } else {
                     Locale.LoadUnpacked = true;
                     Locale.LocaleName = localeName;
@@ -261,9 +261,9 @@ namespace AcManager.Pages.Settings {
                             "Additional notes", placeholder: @"?", multiline: true);
                     if (message == null) return;
                     await Task.Run(() => AppReporter.SendUnpackedLocale(directory, message));
-                    Toast.Show("Locale sent", AppStrings.About_ReportAnIssue_Sent_Message);
+                    Toast.Show(AppStrings.Code_e7c13348, AppStrings.About_ReportAnIssue_Sent_Message);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t send unpacked locale",
+                    NonfatalError.Notify(AppStrings.Code_cbc21842,
                             "Please, try another way, like, for example, through [url=\"mailto:cm-support@assettocorsa.club\"]e-mail[/url].", e);
                 }
             }, () => Directory.Exists(FilesStorage.Instance.Combine("Locales", Locale.LocaleName)), TimeSpan.FromSeconds(3d)));

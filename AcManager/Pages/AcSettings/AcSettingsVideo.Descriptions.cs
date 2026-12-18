@@ -480,7 +480,7 @@ namespace AcManager.Pages.AcSettings {
                         }
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t show description for that option", "At first launch, some images might have to be downloaded.", e);
+                    NonfatalError.Notify(AppStrings.Code_aa22c839, AppStrings.Code_b819ddd7, e);
                 }
             }
 

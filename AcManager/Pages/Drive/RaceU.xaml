@@ -45,9 +45,9 @@
                     Text="{x:Static g:AppStrings.Xaml_5b465c98}" />
               </c:MessageBlock>
               <mui:Switch Value="{Binding RaceCombinations.Count}">
-                <TextBlock mui:Switch.When="0" Text="No combinations are detected" Style="{StaticResource Heading2}" Margin="20 20" />
+                <TextBlock mui:Switch.When="0" Text="{x:Static g:AppStrings.Xaml_d75d21a8}" Style="{StaticResource Heading2}" Margin="20 20" />
                 <DockPanel>
-                  <TextBlock Text="Detected combinations:" DockPanel.Dock="Top" Style="{StaticResource Heading2}" Margin="20 20" />
+                  <TextBlock Text="{x:Static g:AppStrings.Xaml_945d133c}" DockPanel.Dock="Top" Style="{StaticResource Heading2}" Margin="20 20" />
                   <ItemsControl Tag="RaceCombinationsPanel" ItemsSource="{Binding RaceCombinations}" Style="{StaticResource ScrollingItemsControl}"
                       ItemTemplate="{StaticResource DetectedCombination}" />
                 </DockPanel>
@@ -68,7 +68,7 @@
             <mui:SpacingStackPanel Spacing="4">
               <DockPanel mui:Switch.When="0">
                 <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-                <TextBlock Text="Plugin is required for RaceU to work:" TextWrapping="Wrap" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_b1383a61}" TextWrapping="Wrap" />
               </DockPanel>
               <ItemsControl ItemsSource="{Binding ListView}" ItemTemplate="{StaticResource PluginItemTemplate.NoOptions}" Margin="0 8 0 -12" />
             </mui:SpacingStackPanel>

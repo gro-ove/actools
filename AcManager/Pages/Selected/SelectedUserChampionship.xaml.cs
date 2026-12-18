@@ -276,7 +276,7 @@ namespace AcManager.Pages.Selected {
                         UpdatePointsArray();
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t create race grid", e);
+                    NonfatalError.Notify(AppStrings.Code_26f25c1d, e);
                 } finally {
                     if (ReferenceEquals(tokenSource, _updatingSerializedRaceGridDataTokenSource)) {
                         _updatingSerializedRaceGridDataTokenSource = null;
@@ -376,12 +376,12 @@ namespace AcManager.Pages.Selected {
                     });
 
                     if (data.Length > SharingSizeLimit) {
-                        NonfatalError.Notify("Can’t share championship",
+                        NonfatalError.Notify(AppStrings.Code_bdb084dd,
                                 string.Format(AppStrings.Weather_CannotShare_Commentary, SharingSizeLimit.ToReadableSize()));
                         return;
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t share championship", e);
+                    NonfatalError.Notify(AppStrings.Code_bdb084dd, e);
                     return;
                 }
 
@@ -555,7 +555,7 @@ namespace AcManager.Pages.Selected {
         private void OnRoundDescriptionDoubleClick(object sender, MouseButtonEventArgs e) {
             if (e.ChangedButton != MouseButton.Left) return;
             if (((FrameworkElement)sender).DataContext is UserChampionshipRoundExtended round) {
-                round.Description = Prompt.Show("Round description:", "Round Description", round.Description,
+                round.Description = Prompt.Show(AppStrings.Code_b4ab9dd4, AppStrings.Code_9a20c58f, round.Description,
                         round.Track?.Description, multiline: true) ?? round.Description;
             }
         }

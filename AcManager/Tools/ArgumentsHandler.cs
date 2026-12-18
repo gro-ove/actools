@@ -125,7 +125,7 @@ namespace AcManager.Tools {
             if (list.Count == 2 && list[0] == "+connect_lobby") {
                 list = new[] { await SteamStarter.GetLobbyInviteUrlAsync(list[1]) }.Where(x => !string.IsNullOrEmpty(x)).ToList();
                 if (list.Count == 0) {
-                    NonfatalError.Notify("Failed to get information about the Steam lobby to join",
+                    NonfatalError.Notify(AppStrings.Code_0aa72568,
                             "Make sure your Steam DLLs are not altered.");
                 }
             }

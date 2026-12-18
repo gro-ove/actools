@@ -95,7 +95,7 @@ namespace AcManager.Controls.UserControls.Web {
         public FrameworkElement GetElement([CanBeNull] DpiAwareWindow parentWindow) {
             if (_broken) {
                 return new ExceptionDetails {
-                    Title = "Failed to initialize browser engine",
+                    Title = ControlsStrings.Code_144ac4d0,
                     Exception = _exception,
                     Suggestions = GetBrokenSuggestions()
                 };

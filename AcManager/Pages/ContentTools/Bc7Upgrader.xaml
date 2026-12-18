@@ -41,7 +41,7 @@
           <mui:SpacingStackPanel Spacing="4">
             <DockPanel mui:Switch.When="0">
               <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-              <TextBlock Text="Plugin is required for the tool to work:" TextWrapping="Wrap" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_49d6f133}" TextWrapping="Wrap" />
             </DockPanel>
             <ItemsControl ItemsSource="{Binding ListView}" ItemTemplate="{StaticResource PluginItemTemplate.NoOptions}" Margin="0 8 0 -12" />
           </mui:SpacingStackPanel>
@@ -52,7 +52,7 @@
       <DockPanel>
         <mui:RememberingExpander DefaultValue="False" Key="bc7info" Style="{StaticResource Expander.Animated}" Margin="0 0 0 20" DockPanel.Dock="Top">
           <Expander.Header>
-            <Label Content="About the tool" Background="Transparent" />
+            <Label Content="{x:Static g:AppStrings.Xaml_bca6cc4b}" Background="Transparent" />
           </Expander.Header>
           <mui:SpacingStackPanel Spacing="8" Margin="16 12 0 0">
             <TextBlock TextWrapping="Wrap"
@@ -65,17 +65,17 @@
                 Text="{x:Static g:AppStrings.Xaml_2d571899}" />
           </mui:SpacingStackPanel>
         </mui:RememberingExpander>
-        <Button DockPanel.Dock="Bottom" Content="Encode textures" Command="{Binding ConvertCommand}" />
+        <Button DockPanel.Dock="Bottom" Content="{x:Static g:AppStrings.Xaml_9366aa3e}" Command="{Binding ConvertCommand}" />
         <ItemsControl ItemsSource="{Binding KnownEntries}" Style="{StaticResource VirtualizingItemsControl}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <DockPanel Margin="0 0 0 8">
                 <mui:SpacingStackPanel Spacing="4" DockPanel.Dock="Right" Margin="8 0 0 0" VerticalAlignment="Center">
-                  <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}" Content="Refresh"
+                  <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}" Content="{x:Static g:AppStrings.Toolbar_Refresh}"
                       ToolTip="{x:Static g:AppStrings.Xaml_db510ef9}" />
-                  <Button DockPanel.Dock="Right" Command="{Binding ForgetCommand}" Content="Forget"
+                  <Button DockPanel.Dock="Right" Command="{Binding ForgetCommand}" Content="{x:Static g:AppStrings.Xaml_03d5d801}"
                       ToolTip="{x:Static g:AppStrings.Xaml_e65e089f}" />
-                  <Button DockPanel.Dock="Right" Command="{Binding RevertCommand}" Content="Revert and forget"
+                  <Button DockPanel.Dock="Right" Command="{Binding RevertCommand}" Content="{x:Static g:AppStrings.Xaml_35e0e46a}"
                       ToolTip="{x:Static g:AppStrings.Xaml_e65e089f}" />
                 </mui:SpacingStackPanel>
                 <mui:FallbackSwitch Width="10" Height="10" Margin="0 0 8 0" VerticalAlignment="Center" DockPanel.Dock="Left">
@@ -107,17 +107,17 @@
 
                 <TextBlock Text="{Binding Origin, StringFormat='Model: {0}'}" DockPanel.Dock="Top" />
                 <mui:SpacingStackPanel Spacing="4" DockPanel.Dock="Top" Margin="20 8 0 8">
-                  <TextBlock Text="Settings:" Style="{StaticResource Label}" />
+                  <TextBlock Text="{x:Static g:AppStrings.Xaml_9591a3f4}" Style="{StaticResource Label}" />
                   <CheckBox IsChecked="{Binding ConvertBc}"
                       ToolTip="{x:Static g:AppStrings.Xaml_eab61f5c}">
                     <Label Content="{x:Static g:AppStrings.Xaml_563342b9}" />
                   </CheckBox>
-                  <CheckBox IsChecked="{Binding ConvertAny}" ToolTip="Use carefully, might change the look">
+                  <CheckBox IsChecked="{Binding ConvertAny}" ToolTip="{x:Static g:AppStrings.Xaml_f95beea4}">
                     <Label Content="{x:Static g:AppStrings.Xaml_ab6af941}" />
                   </CheckBox>
                   <DockPanel DockPanel.Dock="Top"
                       ToolTip="{x:Static g:AppStrings.Xaml_8d4465ee}">
-                    <Label DockPanel.Dock="Left" Width="100" Content="Resize mode:" VerticalAlignment="Center" />
+                    <Label DockPanel.Dock="Left" Width="100" Content="{x:Static g:AppStrings.Xaml_14140a6d}" VerticalAlignment="Center" />
                     <mui:BetterComboBox IsEditable="False" SelectedItem="{Binding ResizeMode}" ItemsSource="{Binding ResizeModes}">
                       <mui:BetterComboBox.ItemTemplate>
                         <DataTemplate>

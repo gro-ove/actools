@@ -116,7 +116,7 @@ namespace AcManager.Tools.Managers {
                 }
                 file.Save(DriversFilename);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t save drivers list", e);
+                NonfatalError.Notify(ToolsStrings.Code_36261f5c, e);
             }
         }
 
@@ -140,10 +140,10 @@ namespace AcManager.Tools.Managers {
             if (saved != null) {
                 saved.Extend(entry);
                 SaveDriversLater().Ignore();
-                Toast.Show("Saved driver extended", "Driver with this GUID already saved. New skin ID has been added");
+                Toast.Show(ToolsStrings.Code_fc43ae6d, ToolsStrings.Code_3e6caaf0);
             } else {
                 SavedDrivers.Add(new ServerSavedDriver(entry));
-                Toast.Show("Driver saved", "New saved driver entry added");
+                Toast.Show(ToolsStrings.Code_f2385238, ToolsStrings.Code_509f1ae9);
             }
         }
 
@@ -181,7 +181,7 @@ namespace AcManager.Tools.Managers {
             if (wrapper?.IsLoaded == true) {
                 var preset = (ServerPresetObject)wrapper.Value;
                 if (preset.IsRunning) {
-                    if (ModernDialog.ShowMessage("Server is currently running. Do you want to stop it first, or to cancel the operation?",
+                    if (ModernDialog.ShowMessage(ToolsStrings.Code_3b3814d3,
                             "Server is already running", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                         preset.StopServer();
                     } else {

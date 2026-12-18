@@ -22,8 +22,8 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Reload}" ToolTip="{x:Static g:AppStrings.Toolbar_Reload_Tooltip}"
             Command="{Binding SelectedObject.ReloadCommand}" CommandParameter="full" />
         <!--<Separator />
-        <Button Content="{x:Static g:AppStrings.Toolbar_Share}" Command="{Binding ShareCommand}" ToolTip="Share app (Ctrl+Page Up)" />
-        <Button Content="{x:Static g:AppStrings.Toolbar_Test}" Command="{Binding TestCommand}" ToolTip="Test filter in showroom (Ctrl+G)" />-->
+        <Button Content="{x:Static g:AppStrings.Toolbar_Share}" Command="{Binding ShareCommand}" ToolTip="{x:Static g:AppStrings.Xaml_7a96fb69}" />
+        <Button Content="{x:Static g:AppStrings.Toolbar_Test}" Command="{Binding TestCommand}" ToolTip="{x:Static g:AppStrings.Toolbar_Test_FilterTooltip}" />-->
       </ToolBar>
       <ToolBar Band="1" BandIndex="1">
         <Button Content="{x:Static g:AppStrings.Toolbar_Disable}" Command="{Binding SelectedObject.ToggleCommand}"
@@ -39,7 +39,7 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_Delete}" Command="{Binding SelectedObject.DeleteCommand}"
             ToolTip="{x:Static g:AppStrings.Toolbar_Delete_AppTooltip}" />
         <Separator />
-        <Button Content="Edit icons" Command="{Binding ChangeIconCommand}" ToolTip="Edit windows’ icons" />
+        <Button Content="{x:Static g:AppStrings.Xaml_90422015}" Command="{Binding ChangeIconCommand}" ToolTip="{x:Static g:AppStrings.Xaml_d3cd2a18}" />
       </ToolBar>
     </c:AcObjectBase.ToolBars>
 
@@ -49,7 +49,7 @@
       </CheckBox>
 
       <StackPanel>
-        <TextBlock Text="Windows:" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_d0a162f2}" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
         <mui:Switch Value="{Binding SelectedObject.Windows.Value.Count, FallbackValue=0}"
             ToolTip="{x:Static g:AppStrings.Xaml_38c0d4bc}" Height="27">
           <mui:BooleanSwitch Value="{Binding SelectedObject.Windows.IsSet}" mui:Switch.When="0">
@@ -80,7 +80,7 @@
           </ItemsControl>
         </mui:Switch>
 
-        <TextBlock Text="Tags:" Style="{StaticResource Label.Padding}" Margin="0 0 0 4" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_b5ddd4e8}" Style="{StaticResource Label.Padding}" Margin="0 0 0 4" />
         <mui:TagsList ItemsSource="{Binding SelectedObject.Tags}" SuggestionsSource="{x:Static t:SuggestionLists.TrackSkinTagsListView}" />
 
         <c:PropertiesGrid Columns="2" Margin="0 8 0 8">
@@ -96,7 +96,7 @@
             <FrameworkElement.ContextMenu>
               <ContextMenu>
                 <MenuItem Header="{x:Static g:AppStrings.Filter_ByAuthor}" Command="{Binding Path=FilterCommand}" CommandParameter="author" />
-                <MenuItem Header="Filter by origin" Command="{Binding Path=FilterCommand}" CommandParameter="origin" />
+                <MenuItem Header="{x:Static g:AppStrings.Selected_FilterByOrigin}" Command="{Binding Path=FilterCommand}" CommandParameter="origin" />
               </ContextMenu>
             </FrameworkElement.ContextMenu>
             <Button DockPanel.Dock="Right" Margin="4 0 0 0" Padding="4 0" Visibility="Collapsed" c:CupUi.Object="{Binding SelectedObject}">
@@ -109,7 +109,7 @@
           </DockPanel>
         </c:PropertiesGrid>
 
-        <TextBlock Text="Description:" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
+        <TextBlock Text="{x:Static g:AppStrings.TrackStateEditor_Description}" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
         <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap" Height="60"
             Placeholder="None" />
       </StackPanel>

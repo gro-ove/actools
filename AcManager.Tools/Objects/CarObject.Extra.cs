@@ -56,7 +56,7 @@ namespace AcManager.Tools.Objects {
             try {
                 return JObject.Parse(File.ReadAllText(CmTexturesJsonFilename));
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load car’s textures description", e);
+                NonfatalError.Notify(ToolsStrings.Code_8cdb3022, e);
                 return null;
             }
         }
@@ -72,7 +72,7 @@ namespace AcManager.Tools.Objects {
                 dataProvider = new ExtraDataProvider(CmTexturesScriptFilename);
                 return File.ReadAllText(CmTexturesScriptFilename);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load car’s textures description", e);
+                NonfatalError.Notify(ToolsStrings.Code_8cdb3022, e);
                 dataProvider = null;
                 return null;
             }

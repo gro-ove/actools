@@ -75,7 +75,7 @@ namespace AcManager.Pages.Miscellaneous {
             private AsyncCommand _removeMissingCommand;
 
             public AsyncCommand RemoveMissingCommand => _removeMissingCommand ?? (_removeMissingCommand = new AsyncCommand(async () => {
-                if (MessageDialog.Show("Are you sure you want to delete all sessions with missing content?", "Careful, please", MessageDialogButton.YesNo)
+                if (MessageDialog.Show(AppStrings.Code_893e2bd1, AppStrings.Code_d7dc66cd, MessageDialogButton.YesNo)
                         != MessageBoxResult.Yes) return;
                 using (var waiting = new WaitingDialog()) {
                     waiting.Report("Loading cars…");

@@ -115,12 +115,12 @@ namespace AcManager.Tools.Objects {
 
         public async Task ReplaceSound(CarObject donor) {
             if (string.Equals(donor.Id, Id, StringComparison.OrdinalIgnoreCase)) {
-                NonfatalError.Notify(ToolsStrings.Car_ReplaceSound_CannotReplace, "Source and destination are the same.");
+                NonfatalError.Notify(ToolsStrings.Car_ReplaceSound_CannotReplace, ToolsStrings.Code_45f57123);
                 return;
             }
 
             try {
-                using (WaitingDialog.Create("Replacing…")) {
+                using (WaitingDialog.Create(ToolsStrings.Code_302fcd0f)) {
                     await Task.Run(() => ReplaceSound(donor, Location));
                 }
             } catch (Exception e) {

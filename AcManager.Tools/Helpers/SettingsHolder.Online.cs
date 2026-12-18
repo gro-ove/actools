@@ -162,8 +162,8 @@ namespace AcManager.Tools.Helpers {
 
             public SettingEntry[] FixNamesModes => _fixNamesModes ?? (_fixNamesModes = new[] {
                 new SettingEntry(0, "Disabled"),
-                new SettingEntry(1, "Leading Letters “A”"),
-                new SettingEntry(2, "Thorough cleaning")
+                new SettingEntry(1, ToolsStrings.Code_174950f0),
+                new SettingEntry(2, ToolsStrings.Code_122dd6e1)
             });
 
             private SettingEntry _fixNamesMode;
@@ -372,8 +372,8 @@ namespace AcManager.Tools.Helpers {
 
             public SettingEntry[] SearchContentModes => _searchContentModes ?? (_searchContentModes = new[] {
                 new SettingEntry(0, "Disabled"),
-                new SettingEntry(1, "Original content only"),
-                new SettingEntry(2, "Original and ported")
+                new SettingEntry(1, ToolsStrings.Code_d73d6278),
+                new SettingEntry(2, ToolsStrings.Code_3d23fd50)
             });
 
             private SettingEntry _searchContentMode;

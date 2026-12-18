@@ -14,7 +14,7 @@
   <ScrollViewer mui:SaveScroll.Key="SettingsLocale">
     <StackPanel set:Search.Category="{x:Static g:AppStrings.Main_Language}" Style="{StaticResource SettingsPanel}">
       <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}">
-        <TextBlock.Text>Regional Settings:</TextBlock.Text>
+        <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_4cc257db" /></TextBlock.Text>
       </TextBlock>
 
       <DockPanel>

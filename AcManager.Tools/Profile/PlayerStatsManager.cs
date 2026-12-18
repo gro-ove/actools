@@ -79,7 +79,7 @@ namespace AcManager.Tools.Profile {
                         var data = File.ReadAllBytes(_sessionsFilename);
                         _sessions = ParseSessions(data);
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t read sessions", e);
+                        NonfatalError.Notify(ToolsStrings.Code_24f40b87, e);
                         _sessions = new List<SessionsStatsEntry>();
                     }
                 } else {
@@ -99,7 +99,7 @@ namespace AcManager.Tools.Profile {
                         var data = await FileUtils.ReadAllBytesAsync(_sessionsFilename);
                         _sessions = await Task.Run(() => ParseSessions(data));
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t read sessions", e);
+                        NonfatalError.Notify(ToolsStrings.Code_24f40b87, e);
                         _sessions = new List<SessionsStatsEntry>();
                     }
                 } else {

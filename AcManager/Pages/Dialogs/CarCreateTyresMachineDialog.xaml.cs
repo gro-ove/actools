@@ -74,7 +74,7 @@ namespace AcManager.Pages.Dialogs {
             InitializeComponent();
 
             var onTrack = new MenuItem {
-                Header = "Start race immediately",
+                Header = AppStrings.Settings_Drive_StartImmediately,
                 IsCheckable = true
             };
             onTrack.SetBinding(MenuItem.IsCheckedProperty, new Stored("/CreateTyres.TestOnTrack", true));
@@ -171,7 +171,7 @@ namespace AcManager.Pages.Dialogs {
                                                 .Select(x => x.Entry).Distinct(TyresEntry.TyresEntryComparer).Select(x => x.ToNeuralTyresEntry()).ToList();
                     GeneratedMachine = await TyresMachine.CreateAsync(tyres, options, new Progress(OnProgress), cancellation);
                 } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                    NonfatalError.Notify("Can’t create tyres machine", e);
+                    NonfatalError.Notify(AppStrings.Code_7db9de1c, e);
                 } finally {
                     IsGenerating = false;
                 }
@@ -442,7 +442,7 @@ namespace AcManager.Pages.Dialogs {
                     var backuped = toBackup.ApartFromLast(DataWrapper.PackedFileExtension) + "_cm_nt_backup"
                             + (data.IsPacked ? DataWrapper.PackedFileExtension : "");
                     if (FileUtils.Exists(toBackup) && !FileUtils.Exists(backuped)) {
-                        if (ShowMessage("Original tyres will be removed, but backup for car’s data will be made. Are you sure?", "Test tyres",
+                        if (ShowMessage(AppStrings.Code_24c327af, AppStrings.Code_03e4e329,
                                 MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
 
                         FileUtils.CopyRecursive(toBackup, backuped);
@@ -456,7 +456,7 @@ namespace AcManager.Pages.Dialogs {
                         await QuickDrive.RunAsync(c);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t test tyres", e);
+                    NonfatalError.Notify(AppStrings.Code_8dd9a8c7, e);
                 }
             }, c => c != null && GeneratedMachine?.OutputKeys.Count > 1));
 
@@ -565,7 +565,7 @@ namespace AcManager.Pages.Dialogs {
                 return null;
                 // return dialog.IsResultOk ? await dialog.Model.CreateTyresMachineAsync() : null;
             } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                NonfatalError.Notify("Can’t create new tyres machine", e);
+                NonfatalError.Notify(AppStrings.Code_24106bba, e);
             }
 
             return null;

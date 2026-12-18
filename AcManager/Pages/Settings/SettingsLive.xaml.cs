@@ -72,12 +72,12 @@ namespace AcManager.Pages.Settings {
                 if (url == null) return;
 
                 if (Live.UserEntries.Any(x => x.Url == url)) {
-                    MessageDialog.Show("Service with this URL is already added", "Can’t add new service", MessageDialogButton.OK);
+                    MessageDialog.Show(AppStrings.Code_e83be3e3, AppStrings.Code_e2d3fe03, MessageDialogButton.OK);
                     return;
                 }
 
                 string title;
-                using (WaitingDialog.Create("Checking URL…")) {
+                using (WaitingDialog.Create(AppStrings.Code_426f9cc5)) {
                     title = await PageTitleFinder.GetPageTitle(url);
                 }
 

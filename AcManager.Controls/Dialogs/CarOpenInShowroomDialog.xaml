@@ -42,7 +42,7 @@
     </StackPanel>
 
     <StackPanel Margin="0 0 8 8" Grid.Row="2" Grid.Column="0">
-      <TextBlock Text="Video settings:" Style="{StaticResource Label.Padding}" Margin="0 0 0 4" />
+      <TextBlock Text="{x:Static c:ControlsStrings.Xaml_0dc5ed30}" Style="{StaticResource Label.Padding}" Margin="0 0 0 4" />
       <mui:HierarchicalComboBox ItemsSource="{Binding VideoPresets}" SelectedItem="{Binding SelectedVideoPreset}" FixedMode="False" Margin="4 0 4 0">
         <mui:HierarchicalComboBox.SelectedContent>
           <DataTemplate>
@@ -73,9 +73,9 @@
       <Label Content="{x:Static c:ControlsStrings.Showroom_DisableSweetFx}" />
     </CheckBox>
 
-    <CheckBox Grid.Row="3" Grid.Column="0" IsChecked="{Binding UseCspShowroom}" Margin="8 0 0 0" ToolTip="Requires CSP v0.1.78 or newer"
+    <CheckBox Grid.Row="3" Grid.Column="0" IsChecked="{Binding UseCspShowroom}" Margin="8 0 0 0" ToolTip="{x:Static c:ControlsStrings.Xaml_d860ed00}"
         helpers:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureHasShowroomMode}">
-      <Label Content="Use CSP showroom" />
+      <Label Content="{x:Static c:ControlsStrings.Xaml_ff3fa2d5}" />
     </CheckBox>
   </Grid>
 

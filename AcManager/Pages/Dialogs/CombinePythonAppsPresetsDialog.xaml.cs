@@ -99,7 +99,7 @@ namespace AcManager.Pages.Dialogs {
                         return true;
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t combine presets", e);
+                    NonfatalError.Notify(AppStrings.Code_061ed5fc, e);
                 }
 
                 return false;

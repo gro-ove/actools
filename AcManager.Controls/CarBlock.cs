@@ -326,7 +326,7 @@ namespace AcManager.Controls {
             contextMenu.Items.Add(item);
 
             // presets
-            item = new MenuItem { Header = "Showroom presets" };
+            item = new MenuItem { Header = ControlsStrings.Code_b2ca6c46 };
             foreach (var menuItem in PresetsMenuHelper.GroupPresets(new PresetsCategory(CarOpenInShowroomDialog.PresetableKeyValue),
                     p => CarOpenInShowroomDialog.RunPreset(p.VirtualFilename, car, skin?.Id))) {
                 item.Items.Add(menuItem);
@@ -352,7 +352,7 @@ namespace AcManager.Controls {
             // presets
             var value = CustomShowroomWrapper?.PresetableKeyValue;
             if (value != null) {
-                item = new MenuItem { Header = "Custom showroom presets" };
+                item = new MenuItem { Header = ControlsStrings.Code_21e6c755 };
                 foreach (var menuItem in PresetsMenuHelper.GroupPresets(new PresetsCategory(value),
                         p => CustomShowroomWrapper.StartAsync(car, skin, p.VirtualFilename))) {
                     item.Items.Add(menuItem);

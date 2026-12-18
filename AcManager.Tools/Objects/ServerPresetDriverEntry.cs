@@ -297,7 +297,7 @@ namespace AcManager.Tools.Objects {
             try {
                 ServerPresetsManager.Instance.StoreDriverEntry(this);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t store driver", e);
+                NonfatalError.Notify(ToolsStrings.Code_1807dafc, e);
             }
         }, () => !string.IsNullOrWhiteSpace(Guid) && !string.IsNullOrWhiteSpace(DriverName)));
 

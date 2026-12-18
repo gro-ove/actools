@@ -400,7 +400,7 @@ namespace AcManager.Tools.Objects {
                     WelcomeMessageMissing = false;
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t open welcome message file", e);
+                NonfatalError.Notify(ToolsStrings.Code_75a4a69e, e);
                 _welcomeMessage = null;
                 _cspExtraConfig = null;
                 WelcomeMessageMissing = false;

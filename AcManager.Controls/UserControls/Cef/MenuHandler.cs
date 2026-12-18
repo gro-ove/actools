@@ -61,7 +61,7 @@ namespace AcManager.Controls.UserControls.Cef {
                 }
 
                 if (menuItems.ArrayContains(CefMenuCommand.SelectAll)) {
-                    contextMenu.Items.Add(new MenuItem { Header = "Select all", Command = chromium.SelectAllCommand });
+                    contextMenu.Items.Add(new MenuItem { Header = ControlsStrings.Code_913afff1, Command = chromium.SelectAllCommand });
                 }
 
                 if (contextMenu.Items.Count > 0) {
@@ -73,12 +73,12 @@ namespace AcManager.Controls.UserControls.Cef {
                 contextMenu.Items.Add(new MenuItem { Header = "Refresh", Command = new DelegateCommand(() => browser.Reload(true)) });
                 contextMenu.Items.Add(new Separator());
                 contextMenu.Items.Add(new MenuItem {
-                    Header = "Open page in default browser",
+                    Header = ControlsStrings.Code_d69ecf2a,
                     Command = new DelegateCommand<string>(WindowsHelper.ViewInBrowser),
                     CommandParameter = frame.Url
                 });
                 contextMenu.Items.Add(new MenuItem {
-                    Header = "Show developer tools",
+                    Header = ControlsStrings.Code_57abf38f,
                     Command = new DelegateCommand(() => browser.ShowDevTools())
                 });
 

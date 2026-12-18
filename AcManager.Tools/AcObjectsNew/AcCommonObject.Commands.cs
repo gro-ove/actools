@@ -57,7 +57,7 @@ namespace AcManager.Tools.AcObjectsNew {
                     Reload();
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t reload", e);
+                NonfatalError.Notify(ToolsStrings.Code_31141006, e);
             }
         }));
 

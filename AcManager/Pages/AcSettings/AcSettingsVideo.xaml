@@ -129,7 +129,7 @@
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Video.TripleBuffer}" ToolTip="{x:Static g:AppStrings.Xaml_db83091b}">
-            <Label Content="Triple buffering" />
+            <Label Content="{x:Static g:AppStrings.Xaml_da101a5b}" />
           </CheckBox>
 
           <CheckBox IsChecked="{Binding Video.FramerateLimitEnabled}">
@@ -150,7 +150,7 @@
                 <Binding Path="InclusiveFullscreenSupported" />
               </MultiBinding>
             </DockPanel.IsEnabled>
-            <Label Content="Show on screen:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_7b39ddee}" />
             <mui:BetterComboBox ItemsSource="{Binding Screens}" SelectedItem="{Binding ForceScreen, Mode=TwoWay}" Nullable="True" IsEditable="False">
               <mui:BetterComboBox.ItemTemplate>
                 <DataTemplate>
@@ -342,7 +342,7 @@
                 TickPlacement="BottomRight" />
           </DockPanel>
           <CheckBox IsChecked="{Binding Oculus.MirrorTexture}">
-            <Label Content="Mirror texture" />
+            <Label Content="{x:Static g:AppStrings.Xaml_03377247}" />
           </CheckBox>
 
           <!-- System -->

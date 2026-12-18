@@ -39,7 +39,7 @@
           <mui:SpacingStackPanel Spacing="4">
             <DockPanel mui:Switch.When="0">
               <Path Data="{StaticResource AlertIconData}" Fill="{DynamicResource Error}" Stretch="Uniform" Width="16" Height="16" Margin="0 0 8 0" />
-              <TextBlock Text="Plugin is required for the tool to work:" TextWrapping="Wrap" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_49d6f133}" TextWrapping="Wrap" />
             </DockPanel>
             <ItemsControl ItemsSource="{Binding ListView}" ItemTemplate="{StaticResource PluginItemTemplate.NoOptions}" Margin="0 8 0 -12" />
           </mui:SpacingStackPanel>
@@ -54,13 +54,13 @@
           <TextBlock TextWrapping="Wrap"
               Text="{x:Static g:AppStrings.Xaml_30fbe996}" />
         </mui:SpacingStackPanel>
-        <Button DockPanel.Dock="Bottom" Content="Optimize all" Command="{Binding OptimizeAllCommand}"
+        <Button DockPanel.Dock="Bottom" Content="{x:Static g:AppStrings.Xaml_30dba719}" Command="{Binding OptimizeAllCommand}"
             Visibility="{Binding Found.Count, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter=1}" />
         <ItemsControl ItemsSource="{Binding Found}" Style="{StaticResource VirtualizingItemsControl}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <DockPanel x:Name="PART_Item" Margin="0 0 0 8" Background="Transparent">
-                <Button Margin="8 0 0 0" DockPanel.Dock="Right" Command="{Binding OptimizeCommand}">Optimize</Button>
+                <Button Margin="8 0 0 0" DockPanel.Dock="Right" Command="{Binding OptimizeCommand}"><x:Static Member="g:AppStrings.Xaml_a8cdd9ea" /></Button>
                 <mui:PathTrimmingTextBlock Text="{Binding Kn5}" DockPanel.Dock="Top" Margin="0 0 0 4" />
                 <TextBlock Text="{Binding DisplayTexturesToRemove}" TextWrapping="Wrap" Style="{StaticResource Small}" />
               </DockPanel>

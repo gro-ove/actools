@@ -13,15 +13,15 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <!--<DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" />
         </DockPanel>-->
         <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding AsGeneric}">
-            <Label Content="As generic setup" />
+            <Label Content="{x:Static g:AppStrings.Xaml_fda87f9b}" />
           </CheckBox>
           <!--<CheckBox Style="{StaticResource CheckBox}" IsChecked="{Binding SortTags}">
-            <Label Content="Sort tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_Sort}" />
           </CheckBox>-->
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>

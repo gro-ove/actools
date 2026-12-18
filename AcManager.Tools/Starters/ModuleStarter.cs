@@ -30,7 +30,7 @@ namespace AcManager.Tools.Starters {
             try {
                 return InstallModule();
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t install UI module", e);
+                NonfatalError.Notify(ToolsStrings.Code_cd7237bd, e);
                 return false;
             }
         }

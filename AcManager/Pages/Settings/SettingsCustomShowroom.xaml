@@ -32,7 +32,7 @@
 
         <CheckBox IsChecked="{Binding Holder.CspPreviews}" IsEnabled="{Binding Holder.CustomShowroomPreviews}"
             c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureCarPreviews}">
-          <Label Content="Use CSP for final previews render" />
+          <Label Content="{x:Static g:AppStrings.Xaml_393135d5}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Holder.DetailedExifForPreviews}">

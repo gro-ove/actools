@@ -164,7 +164,7 @@ namespace AcManager {
 
             // Some sort of safe mode
             if (forceSoftwareRenderingMode && !softwareRenderingModeWasEnabled) {
-                Toast.Show("Safe mode", "Failed to start the last time, now CM uses software rendering", () => {
+                Toast.Show(AppStrings.Code_c730d398, AppStrings.Code_7f642d6e, () => {
                     if (MessageDialog.Show(
                             "Would you like to switch back to hardware rendering? You can always do that in Settings/Appearance. App will be restarted.",
                             "Switch back", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
@@ -188,7 +188,7 @@ namespace AcManager {
                     Thread.Sleep(100);
                 }
                 if (AppArguments.GetBool(AppFlag.OculusFixApplied)) {
-                    Toast.Show("App moved", $"App moved from AC root folder, now Oculus Rift should work better", () => {
+                    Toast.Show(AppStrings.Code_16294cd8, $"App moved from AC root folder, now Oculus Rift should work better", () => {
                         var originalRemoved = File.Exists(move) ? "failed to remove original file" : "original file removed";
                         if (MessageDialog.Show(
                                 $"New location is “{MainExecutingFile.Location}”, {originalRemoved}. Please don’t forget to recreate any shortcuts you might have created.",
@@ -555,7 +555,7 @@ namespace AcManager {
             BbCodeBlock.AddLinkCommand(new Uri("cmd://findSrsServers"), new SimpleLinkCommand(() => new ModernDialog {
                 ShowTitle = false,
                 ShowTopBlob = false,
-                Title = "Connect to SimRacingSystem",
+                Title = AppStrings.Code_5c464b51,
                 Content = new ModernFrame {
                     Source = new Uri("/Pages/Drive/Online.xaml?Filter=SimRacingSystem", UriKind.Relative)
                 },
@@ -653,7 +653,7 @@ namespace AcManager {
                 Logging.Debug("Steam is ready");
                 if (SteamStarter.IsFullyIntegrated && SettingsHolder.Drive.SelectedStarterType != SettingsHolder.DriveSettings.SteamStarterType) {
                     SettingsHolder.Drive.SelectedStarterType = SettingsHolder.DriveSettings.SteamStarterType;
-                    Toast.Show("Starter changed to replacement", "Enjoy Steam being included into CM");
+                    Toast.Show(AppStrings.Code_b30797a6, AppStrings.Code_59a082c3);
                 }
             }
 

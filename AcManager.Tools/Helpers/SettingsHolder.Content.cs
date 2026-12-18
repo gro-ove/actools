@@ -223,9 +223,9 @@ namespace AcManager.Tools.Helpers {
                     }
                 }
             }) {
-                new DefaultSettingEntry(SortId, "Sort by ID"),
-                new SettingEntry(SortName, "Sort by name"),
-                new SettingEntry(SortSkinNumber, "Sort by number"),
+                new DefaultSettingEntry(SortId, ToolsStrings.Code_22a74f2f),
+                new SettingEntry(SortName, ToolsStrings.Code_d3b65f5c),
+                new SettingEntry(SortSkinNumber, ToolsStrings.Code_89a1ee2b),
             };
 
             private bool? _carsFixSpecs;
@@ -241,26 +241,26 @@ namespace AcManager.Tools.Helpers {
             }
 
             public SettingEntryStored CarsDisplayPwRatioFormat { get; } = new SettingEntryStored("/Settings.ContentSettings.CarsProperPwRatio") {
-                new SettingEntry(0, "Weight-to-power (kg/cv)"),
-                new SettingEntry(1, "Power-to-weight (hp/kg)"),
-                new SettingEntry(2, "Power-to-weight (hp/tonne)"),
+                new SettingEntry(0, ToolsStrings.Code_10f44bec),
+                new SettingEntry(1, ToolsStrings.Code_6e8de7df),
+                new SettingEntry(2, ToolsStrings.Code_c214ff29),
             };
 
             public SettingEntryStored CarsLODGeneratorTool { get; } = new SettingEntryStored("/Settings.ContentSettings.CarsLODGeneratorTool") {
-                new SettingEntry(1, "Simplygon ($42000 per year)") {
-                    Tag = "Originally, there was a free version which would produce somewhat decent results (albeit slow), but it was discontinued a few years ago."
+                new SettingEntry(1, ToolsStrings.Code_94faad7a) {
+                    Tag = ToolsStrings.Code_84ac5d3b
                 },
-                new SettingEntry(0, "Polygon Cruncher ($529, or $239 per year)") {
-                    Tag = "Generated meshes are nice and clean, but this tool does tend to produce too many triangles. You might need to adjust sliders to get closer to your desired triangle count."
+                new SettingEntry(0, ToolsStrings.Code_54b61680) {
+                    Tag = ToolsStrings.Code_bebbdbcd
                 },
-                new SettingEntry(2, "MeshLab (free, requires installed Python)") {
-                    Tag = "Resulting geometry often seems a bit messy, but it works, and it’s free. With this one, you might need to increase number of triangles to compensate, or maybe clean up the resulting models manually afterwards a bit."
+                new SettingEntry(2, ToolsStrings.Code_6375f687) {
+                    Tag = ToolsStrings.Code_dbcf3123
                 },
-                new SettingEntry(3, "Blender (free)") {
-                    Tag = "Neat and clean results, but sometimes some geometry tends to bug out, so manual cleanup might be necessary. Also, normals are recalculated: Blender can’t optimize a mesh and leave surface as-is."
+                new SettingEntry(3, ToolsStrings.Code_094f3530) {
+                    Tag = ToolsStrings.Code_275774e6
                 },
-                new DefaultSettingEntry(4, "MeshOptimizer (free, built-in)") {
-                    Tag = "Great results, thanks to meshoptimizer library. No need to install anything (but CM will need to download a small extension first time)."
+                new DefaultSettingEntry(4, ToolsStrings.Code_7eb84201) {
+                    Tag = ToolsStrings.Code_d287bdc8
                 },
             };
 

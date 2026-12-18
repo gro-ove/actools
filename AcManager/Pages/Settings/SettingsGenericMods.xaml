@@ -18,14 +18,14 @@
         <Label Content="{x:Static g:AppStrings.Xaml_5eb68d7f}" />
       </CheckBox>
 
-      <CheckBox IsChecked="{Binding GenericMods.DetectWhileInstalling}" ToolTip="Allow to install content as a new mod">
-        <Label Content="Extend content installation" />
+      <CheckBox IsChecked="{Binding GenericMods.DetectWhileInstalling}" ToolTip="{x:Static g:AppStrings.Xaml_e2c9d082}">
+        <Label Content="{x:Static g:AppStrings.Xaml_b31c2417}" />
       </CheckBox>
 
       <DockPanel>
-        <Label Content="Mods directory:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_95103642}" />
         <Button Command="{Binding ChangeModsDirectoryCommand}" Content="{x:Static c:ControlsStrings.Common_Change}" />
-        <Button Command="{Binding OpenModsDirectoryCommand}" Content="Open" />
+        <Button Command="{Binding OpenModsDirectoryCommand}" Content="{x:Static g:AppStrings.Settings_General_Open}" />
         <mui:PathTrimmingTextBlock Text="{Binding ModsDirectory}" />
       </DockPanel>
 

@@ -41,9 +41,9 @@ namespace AcManager.Pages.Settings {
                         tracks = TracksManager.Instance.Loaded.Where(x => x.Year.HasValue).ToDictionary(x => x.Id, x => x.Year),
                         showrooms = ShowroomsManager.Instance.Loaded.Where(x => x.Year.HasValue).ToDictionary(x => x.Id, x => x.Year),
                     }, "Years"));
-                    Toast.Show("Data sent", AppStrings.About_ReportAnIssue_Sent_Message);
+                    Toast.Show(AppStrings.Code_12b25e10, AppStrings.About_ReportAnIssue_Sent_Message);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t send data", e);
+                    NonfatalError.Notify(AppStrings.Code_68077df3, e);
                 }
             }, TimeSpan.FromSeconds(3d)));
 

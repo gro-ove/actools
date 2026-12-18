@@ -1,7 +1,7 @@
 ﻿<UserControl x:Class="AcManager.UserControls.ModsWebFinder" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:l="clr-namespace:AcManager.UserControls"
-    xmlns:mui="http://firstfloorsoftware.com/ModernUI" mc:Ignorable="d" d:DataContext="{d:DesignInstance l:ModsWebFinder+ViewModel}">
+    xmlns:mui="http://firstfloorsoftware.com/ModernUI" mc:Ignorable="d" d:DataContext="{d:DesignInstance l:ModsWebFinder+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <FrameworkElement.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -13,7 +13,7 @@
     <DockPanel>
       <Label>
         <DockPanel Style="{x:Null}">
-          <TextBlock Text="Rule to start download:" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_169e3a4e}" />
           <Button Style="{StaticResource MoreDetailsSuperscript}" CommandParameter="/Pages/About/ImportantTipsPage.xaml?Key=autoClickdownloadButtons" />
         </DockPanel>
       </Label>

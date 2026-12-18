@@ -20,8 +20,8 @@
       <StackPanel Style="{StaticResource SettingsCompactPanel}">
         <!-- Left column -->
 
-        <TextBlock Text="Allowed tyres:" Style="{StaticResource SettingsPanel.Heading2.First}" />
-        <TextBlock Margin="20 0 0 0" Text="No tyres found" FontStyle="Italic"
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_a861b6b4}" Style="{StaticResource SettingsPanel.Heading2.First}" />
+        <TextBlock Margin="20 0 0 0" Text="{x:Static g:AppStrings.Xaml_552af5ee}" FontStyle="Italic"
             Visibility="{Binding SelectedObject.Tyres.Count, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter='0,inverse'}" />
         <ListBox x:Name="AllowedTyres" DataContext="{Binding SelectedObject}" ItemsSource="{Binding Tyres}" mui:ListBoxHelper.ProperMultiSelectionMode="True"
             ItemContainerStyle="{StaticResource CheckBoxListBoxItem}" Margin="20 0 0 0" DataContextChanged="AllowedTyres_OnDataContextChanged"
@@ -38,8 +38,8 @@
           </ListBox.ItemTemplate>
         </ListBox>
 
-        <TextBlock Text="Fixed setups:" Style="{StaticResource SettingsPanel.Heading2}" />
-        <TextBlock Margin="20 0 0 0" Text="No fixed setups set" FontStyle="Italic"
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_b946a65a}" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Margin="20 0 0 0" Text="{x:Static g:AppStrings.Xaml_ebc349d4}" FontStyle="Italic"
             Visibility="{Binding SelectedObject.SetupItems.Count, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter='0,inverse'}" />
         <ItemsControl x:Name="SetupItems" DataContext="{Binding SelectedObject}" ItemsSource="{Binding SetupItems}" mui:Draggable.Enabled="True"
             mui:ListBoxHelper.ProperMultiSelectionMode="True" Margin="20 0 0 8" Style="{StaticResource VirtualizingItemsControl}"
@@ -50,12 +50,12 @@
               <Border Background="Transparent" ToolTip="{Binding Filename}">
                 <Border.ContextMenu>
                   <ContextMenu>
-                    <MenuItem Header="View in folder" Command="{Binding ViewInDirectoryCommand}" />
-                    <MenuItem Header="Use as default" IsCheckable="True" IsChecked="{Binding IsDefault}" />
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_489600c7}" Command="{Binding ViewInDirectoryCommand}" />
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_a22b969d}" IsCheckable="True" IsChecked="{Binding IsDefault}" />
                     <Separator />
-                    <MenuItem Header="Test setup" Click="OnTestSetupClick" />
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_04e86a39}" Click="OnTestSetupClick" />
                     <Separator />
-                    <MenuItem Header="Delete setup" Command="{Binding DeleteCommand}" />
+                    <MenuItem Header="{x:Static g:AppStrings.Xaml_062a3166}" Command="{Binding DeleteCommand}" />
                   </ContextMenu>
                 </Border.ContextMenu>
                 <DockPanel Margin="0 0 4 2">
@@ -77,45 +77,45 @@
             <Path Data="{StaticResource AddIconData}" Width="10" Height="10"
                 Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left" Margin="0 0 4 0"
                 VerticalAlignment="Center" SnapsToDevicePixels="True" />
-            <TextBlock Text="Add setup" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_d789fbc6}" />
           </DockPanel>
         </Button>
         <c:MessageBlock CloseKey="servercheckedsetupinfo">
           <TextBlock Text="{x:Static g:AppStrings.Xaml_08d5510c}" />
         </c:MessageBlock>
 
-        <TextBlock Text="Web link:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_6ebb037e}" Style="{StaticResource SettingsPanel.Heading2}" />
         <DockPanel>
           <mui:BetterTextBox Text="{Binding SelectedObject.WebLink}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
 
-        <TextBlock Text="FTP data:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_e112119e}" Style="{StaticResource SettingsPanel.Heading2}" />
         <c:MessageBlock Margin="0 0 0 8">
           <mui:BbCodeBlock
               Text="{x:Static g:AppStrings.Xaml_f6e9339f}" />
         </c:MessageBlock>
         <DockPanel>
-          <Label Content="Host:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_95ff86a4}" />
           <mui:BetterTextBox Text="{Binding SelectedObject.FtpHost}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
         <DockPanel>
-          <Label Content="Login:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_7f7f749e}" />
           <mui:BetterTextBox Text="{Binding SelectedObject.FtpLogin}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
         <DockPanel>
-          <Label Content="Password:" />
-          <mui:AsyncButton Content="Verify connection" Command="{Binding SelectedObject.FtpVerifyConnectionCommand}" />
+          <Label Content="{x:Static g:AppStrings.Online_PasswordLabel}" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_a5073da5}" Command="{Binding SelectedObject.FtpVerifyConnectionCommand}" />
           <mui:ProperPasswordBox Password="{Binding SelectedObject.FtpPassword}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
         <DockPanel>
-          <Label Content="Folder:" />
+          <Label Content="{x:Static g:AppStrings.Settings_Sharing_BigFilesFolderLabel}" />
           <mui:BetterTextBox Text="{Binding SelectedObject.FtpDirectory}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
         <CheckBox IsChecked="{Binding SelectedObject.FtpUploadDataOnly}">
-          <Label Content="Upload data only, without executable" />
+          <Label Content="{x:Static g:AppStrings.Xaml_06828eea}" />
         </CheckBox>
         <DockPanel IsEnabled="{Binding SelectedObject.FtpUploadDataOnly, Converter={StaticResource InvertBooleanConverter}}">
-          <Label Content="Target:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_652ac2cb}" />
           <mui:BetterComboBox IsEditable="False" ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedObject.FtpMode}">
             <mui:BetterComboBox.ItemTemplate>
               <DataTemplate>
@@ -125,41 +125,41 @@
           </mui:BetterComboBox>
         </DockPanel>
         <CheckBox IsChecked="{Binding SelectedObject.FtpClearBeforeUpload}">
-          <Label Content="Clear folder before upload" TextBlock.Foreground="{DynamicResource Error}" />
+          <Label Content="{x:Static g:AppStrings.Xaml_9aa8f531}" TextBlock.Foreground="{DynamicResource Error}" />
         </CheckBox>
-        <mui:AsyncButton Content="Upload content" Command="{Binding SelectedObject.FtpUploadContentCommand}" />
+        <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_4765c075}" Command="{Binding SelectedObject.FtpUploadContentCommand}" />
 
       </StackPanel>
       <StackPanel Style="{StaticResource SettingsCompactPanel}">
         <!-- Right column -->
 
 
-        <TextBlock Text="Server plugin:" Style="{StaticResource SettingsPanel.Heading2.First}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_e66eb29b}" Style="{StaticResource SettingsPanel.Heading2.First}" />
         <DockPanel>
-          <Label Content="Address:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_303d9813}" />
           <mui:BetterTextBox Text="{Binding SelectedObject.PluginUdpAddress}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
         <DockPanel>
-          <Label Content="Local port:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0aae533c}" />
           <mui:BetterTextBox Text="{Binding SelectedObject.PluginUdpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
               Maximum="65535" />
         </DockPanel>
         <DockPanel Visibility="{Binding SelectedObject.UseCmPlugin, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-          <Label Content="Auth:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_37beddbc}" />
           <mui:BetterTextBox Text="{Binding SelectedObject.PluginAuthAddress}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
         </DockPanel>
 
-        <TextBlock Text="CM plugin:" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_3089720d}" Style="{StaticResource SettingsPanel.Heading2}" />
         <CheckBox IsChecked="{Binding SelectedObject.UseCmPlugin}">
           <CheckBox.ToolTip>
             <TextBlock MaxWidth="400" TextWrapping="Wrap"
                 Text="{x:Static g:AppStrings.Xaml_7fda465c}" />
           </CheckBox.ToolTip>
-          <Label Content="Use Content Manager as server plugin" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b31f5f87}" />
         </CheckBox>
         <DockPanel Visibility="{Binding SelectedObject.UseCmPlugin, Converter={StaticResource BooleanToVisibilityConverter}}">
-          <Label Content="Extra plugins:" />
-          <Button DockPanel.Dock="Right" Margin="8 0 0 0" Content="Add new plugin" Command="{Binding SelectedObject.AddPluginEntryCommand}"
+          <Label Content="{x:Static g:AppStrings.Xaml_96682cbd}" />
+          <Button DockPanel.Dock="Right" Margin="8 0 0 0" Content="{x:Static g:AppStrings.Xaml_ac283d62}" Command="{Binding SelectedObject.AddPluginEntryCommand}"
               VerticalAlignment="Top" />
           <mui:BooleanSwitch Value="{Binding SelectedObject.PluginEntries.Count, Converter={StaticResource MoreConverter}}">
             <mui:BooleanSwitch.False>
@@ -183,7 +183,7 @@
                       <mui:BetterTextBox Text="{Binding Address}" Placeholder="Address" />
                       <mui:BetterTextBox Grid.Column="1" Text="{Binding UdpPort}" Placeholder="Local port" Mode="Integer" Minimum="1" Maximum="65535"
                           Margin="4 0 0 0" />
-                      <Button Grid.Column="2" Content="Remove plugin entry" Command="{Binding DeleteCommand}" Margin="4 0 0 0" VerticalAlignment="Top" />
+                      <Button Grid.Column="2" Content="{x:Static g:AppStrings.Xaml_78752b4f}" Command="{Binding DeleteCommand}" Margin="4 0 0 0" VerticalAlignment="Top" />
                     </Grid>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -193,9 +193,9 @@
         </DockPanel>
 
         <StackPanel DataContext="{Binding SelectedObject}" Visibility="{Binding UseCmPlugin, Converter={StaticResource BooleanToVisibilityConverter}}">
-          <TextBlock Text="Live conditions:" Style="{StaticResource SettingsPanel.Heading2}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2642630f}" Style="{StaticResource SettingsPanel.Heading2}" />
           <CheckBox IsChecked="{Binding CmPluginLiveConditions}">
-            <Label Content="Active" />
+            <Label Content="{x:Static g:AppStrings.Xaml_a733b809}" />
           </CheckBox>
           <StackPanel Style="{StaticResource SettingsPanel}" IsEnabled="{Binding CmPluginLiveConditions}"
               Visibility="{Binding CmPluginLiveConditions, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -204,16 +204,16 @@
                   Text="{x:Static g:AppStrings.Xaml_c91e347a}" />
             </c:MessageBlock>
 
-            <TextBlock Text="Time:" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
+            <TextBlock Text="{x:Static g:AppStrings.Online_TimeLabel}" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
             <StackPanel Margin="12 0 0 0" DataContext="{Binding CmPluginLiveConditionsParams}">
 
               <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_c7102bdd}">
-                <Label Content="Mode:" />
+                <Label Content="{x:Static g:AppStrings.AcSettings_Controls_Wheel_ForceFeedback_PostProcessingMode}" />
                 <mui:LabeledToggleButton LabelChecked="Fixed time" LabelUnchecked="Live time" IsChecked="{Binding UseFixedStartingTime}" />
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseFixedStartingTime, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Label Content="Date:" />
+                <Label Content="{x:Static g:AppStrings.AcObject_DateLabel}" />
                 <DatePicker Margin="8 0 0 0" SelectedDate="{Binding FixedStartingDateValue}" c:AcDateLimiter.After1970Only="True" />
               </DockPanel>
 
@@ -225,7 +225,7 @@
 
               <DockPanel Visibility="{Binding UseFixedStartingTime, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
                   ToolTip="{x:Static g:AppStrings.Xaml_f886459a}">
-                <mui:ValueLabel Value="{Binding TimeOffsetHours}" Content="Offset"
+                <mui:ValueLabel Value="{Binding TimeOffsetHours}" Content="{x:Static g:AppStrings.Xaml_ce667716}"
                     Postfix="{Binding TimeOffsetHours, Converter={StaticResource PluralizingConverter}, ConverterParameter={x:Static g:AppStrings.Common_SliderPostfix_Hours}}" />
                 <Slider Minimum="-24" Maximum="24" TickFrequency="12" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding TimeOffsetHours, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
@@ -246,17 +246,17 @@
 
             </StackPanel>
 
-            <TextBlock Text="Weather:" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
+            <TextBlock Text="{x:Static g:AppStrings.AcObject_WeatherLabel}" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
             <StackPanel Margin="12 0 0 0" DataContext="{Binding CmPluginLiveConditionsParams}">
 
               <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_8c96d74f}">
-                <Label Content="Mode:" />
+                <Label Content="{x:Static g:AppStrings.AcSettings_Controls_Wheel_ForceFeedback_PostProcessingMode}" />
                 <mui:LabeledToggleButton LabelChecked="Real conditions" LabelUnchecked="Randomized" IsChecked="{Binding UseRealConditions}" />
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseRealConditions, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
                   ToolTip="{x:Static g:AppStrings.Xaml_8b3bae2a}">
-                <mui:ValueLabel Value="{Binding WeatherTypeChangePeriod, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Change period"
+                <mui:ValueLabel Value="{Binding WeatherTypeChangePeriod, Converter={StaticResource TimeSpanHhMmConverter}}" Content="{x:Static g:AppStrings.Xaml_aaa8974b}"
                     Postfix=" min" />
                 <Slider Minimum="2" Maximum="120" TickFrequency="11.8" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding WeatherTypeChangeMinutes, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
@@ -265,34 +265,34 @@
               <CheckBox IsChecked="{Binding WeatherTypeChangeToNeighboursOnly}"
                   Visibility="{Binding UseRealConditions, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}"
                   ToolTip="{x:Static g:AppStrings.Xaml_6f749a93}">
-                <Label Content="Only change to weather of a similar type" />
+                <Label Content="{x:Static g:AppStrings.Xaml_cee9b74e}" />
               </CheckBox>
 
               <DockPanel Visibility="{Binding UseRealConditions, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                <mui:ValueLabel Value="{Binding WeatherRainChance, Converter={StaticResource PercentageConverter}}" Content="Rain chance" Postfix="%" />
+                <mui:ValueLabel Value="{Binding WeatherRainChance, Converter={StaticResource PercentageConverter}}" Content="{x:Static g:AppStrings.Xaml_4eef0c63}" Postfix="%" />
                 <Slider Minimum="0" Maximum="0.1" TickFrequency="1" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding WeatherRainChance, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" />
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseRealConditions, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                <mui:ValueLabel Value="{Binding WeatherThunderChance, Converter={StaticResource PercentageConverter}}" Content="Thundershorm chance"
+                <mui:ValueLabel Value="{Binding WeatherThunderChance, Converter={StaticResource PercentageConverter}}" Content="{x:Static g:AppStrings.Xaml_20c9d013}"
                     Postfix="%" />
                 <Slider Minimum="0" Maximum="0.1" TickFrequency="1" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding WeatherThunderChance, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" />
               </DockPanel>
 
               <CheckBox IsChecked="{Binding UseFixedAirTemperature}">
-                <Label Content="Fixed air temperature" />
+                <Label Content="{x:Static g:AppStrings.Xaml_9822889d}" />
               </CheckBox>
 
               <DockPanel Visibility="{Binding UseFixedAirTemperature, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <mui:ValueLabel Value="{Binding FixedAirTemperature}" Content="Temperature" Postfix="°" />
+                <mui:ValueLabel Value="{Binding FixedAirTemperature}" Content="{x:Static g:AppStrings.Drive_Temperature}" Postfix="°" />
                 <Slider Minimum="10" Maximum="30" TickFrequency="2" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding FixedAirTemperature, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
               </DockPanel>
 
               <DockPanel Visibility="{Binding UseFixedAirTemperature, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                <mui:ValueLabel Value="{Binding TemperatureOffset}" Content="Temperature offset" Postfix="°" />
+                <mui:ValueLabel Value="{Binding TemperatureOffset}" Content="{x:Static g:AppStrings.Xaml_d267ddc0}" Postfix="°" />
                 <Slider Minimum="-20" Maximum="20" TickFrequency="4" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding TemperatureOffset, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
               </DockPanel>
@@ -302,46 +302,46 @@
 
             </StackPanel>
 
-            <TextBlock Text="Track grip:" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_840c54e8}" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
             <StackPanel Margin="12 0 0 0" DataContext="{Binding CmPluginLiveConditionsParams}">
 
               <DockPanel>
-                <mui:ValueLabel Value="{Binding TrackGripStartingValue}" Content="Starting grip" Postfix="%" />
+                <mui:ValueLabel Value="{Binding TrackGripStartingValue}" Content="{x:Static g:AppStrings.Xaml_0fb9a235}" Postfix="%" />
                 <Slider Minimum="90" Maximum="100" TickFrequency="1" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding TrackGripStartingValue, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.1}" />
               </DockPanel>
 
-              <DockPanel ToolTip="How much grip increases per lap per car">
-                <mui:ValueLabel Value="{Binding TrackGripIncreasePerLap}" Content="Lap increase" Postfix="%" />
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_30559d11}">
+                <mui:ValueLabel Value="{Binding TrackGripIncreasePerLap}" Content="{x:Static g:AppStrings.Xaml_576c099e}" Postfix="%" />
                 <Slider Minimum="0" Maximum="0.2" TickFrequency="0.02" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding TrackGripIncreasePerLap, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
               </DockPanel>
 
               <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_dddf3aff}">
-                <mui:ValueLabel Value="{Binding TrackGripTransfer}" Content="Grip transfer" Postfix="%" />
+                <mui:ValueLabel Value="{Binding TrackGripTransfer}" Content="{x:Static g:AppStrings.Xaml_3f13f3ae}" Postfix="%" />
                 <Slider Minimum="0" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding TrackGripTransfer, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
               </DockPanel>
 
             </StackPanel>
 
-            <TextBlock Text="Rain transition:" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_161e6b1f}" Style="{StaticResource SettingsPanel.Heading2}" FontSize="14" Margin="0 12 0 8" />
             <StackPanel Margin="12 0 0 0" DataContext="{Binding CmPluginLiveConditionsParams}">
 
               <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_c2a843c6}">
-                <mui:ValueLabel Value="{Binding RainTimeMultiplier, Converter={StaticResource PercentageConverter}}" Content="Overall multiplier" Postfix="%" />
+                <mui:ValueLabel Value="{Binding RainTimeMultiplier, Converter={StaticResource PercentageConverter}}" Content="{x:Static g:AppStrings.Xaml_85f93a82}" Postfix="%" />
                 <Slider Minimum="0" Maximum="2" TickFrequency="0.2" TickPlacement="BottomRight" Margin="0 0 0 -2"
                     Value="{Binding RainTimeMultiplier, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
               </DockPanel>
 
               <mui:RememberingExpander DefaultValue="False" Key="s.dc.rainTweaks" Style="{StaticResource Expander.Animated}" Margin="-16 4 0 0">
                 <Expander.Header>
-                  <Label Content="Advanced settings" Background="Transparent" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_2e8bbf39}" Background="Transparent" />
                 </Expander.Header>
                 <StackPanel Margin="16 12 0 0">
 
                   <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_13b2cadd}">
-                    <mui:ValueLabel Value="{Binding RainWetnessIncreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Wetness increase"
+                    <mui:ValueLabel Value="{Binding RainWetnessIncreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="{x:Static g:AppStrings.Xaml_b665d3b7}"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="10" TickFrequency="6" TickPlacement="BottomRight" Margin="0 0 0 -2"
                         Value="{Binding RainWetnessIncreaseMinutes, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
@@ -349,21 +349,21 @@
 
                   <DockPanel
                       ToolTip="{x:Static g:AppStrings.Xaml_6e51539a}">
-                    <mui:ValueLabel Value="{Binding RainWetnessDecreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Wetness decrease"
+                    <mui:ValueLabel Value="{Binding RainWetnessDecreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="{x:Static g:AppStrings.Xaml_da5fd10e}"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="60" TickFrequency="6" TickPlacement="BottomRight" Margin="0 0 0 -2"
                         Value="{Binding RainWetnessDecreaseMinutes, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
                   </DockPanel>
 
                   <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_63527cbc}">
-                    <mui:ValueLabel Value="{Binding RainWaterIncreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Water increase"
+                    <mui:ValueLabel Value="{Binding RainWaterIncreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="{x:Static g:AppStrings.Xaml_3bbaa31d}"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="60" TickFrequency="6" TickPlacement="BottomRight" Margin="0 0 0 -2"
                         Value="{Binding RainWaterIncreaseMinutes, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
                   </DockPanel>
 
                   <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_302cff4f}">
-                    <mui:ValueLabel Value="{Binding RainWaterDecreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="Water decrease"
+                    <mui:ValueLabel Value="{Binding RainWaterDecreaseTime, Converter={StaticResource TimeSpanHhMmConverter}}" Content="{x:Static g:AppStrings.Xaml_d88deed6}"
                         Postfix=" min" />
                     <Slider Minimum="0" Maximum="300" TickFrequency="30" TickPlacement="BottomRight" Margin="0 0 0 -2"
                         Value="{Binding RainWaterDecreaseMinutes, Converter={StaticResource SliderRoundConverter}, ConverterParameter=1}" />
@@ -375,8 +375,8 @@
             </StackPanel>
 
             <mui:SpacingUniformGrid Rows="1" Columns="2" HorizontalSpacing="4" Margin="0 8 0 0">
-              <mui:AsyncButton Content="Save config for external plugin format" Command="{Binding SaveExternalPluginConfigCommand}" />
-              <mui:AsyncButton Content="Pack external plugin" Command="{Binding SaveExternalPluginCommand}" />
+              <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_0894c031}" Command="{Binding SaveExternalPluginConfigCommand}" />
+              <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_46bb7cab}" Command="{Binding SaveExternalPluginCommand}" />
             </mui:SpacingUniformGrid>
           </StackPanel>
         </StackPanel>

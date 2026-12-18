@@ -64,11 +64,11 @@ namespace AcManager.Pages.Settings {
             public AsyncCommand ImportStereoOdometerCommand =>
                     _importStereoOdometerCommand ?? (_importStereoOdometerCommand = new AsyncCommand(async () => {
                         try {
-                            using (WaitingDialog.Create("Importing…")) {
+                            using (WaitingDialog.Create(AppStrings.Code_820599da)) {
                                 await Task.Run(() => StereoOdometerHelper.ImportAll());
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t import", e);
+                            NonfatalError.Notify(AppStrings.Code_9829ec12, e);
                         }
                     }));
 
@@ -77,11 +77,11 @@ namespace AcManager.Pages.Settings {
             public AsyncCommand ImportSidekickOdometerCommand =>
                     _importSidekickOdometerCommand ?? (_importSidekickOdometerCommand = new AsyncCommand(async () => {
                         try {
-                            using (WaitingDialog.Create("Importing…")) {
+                            using (WaitingDialog.Create(AppStrings.Code_820599da)) {
                                 await Task.Run(() => SidekickHelper.OdometerImportAll());
                             }
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t import", e);
+                            NonfatalError.Notify(AppStrings.Code_9829ec12, e);
                         }
                     }));
 
@@ -145,13 +145,13 @@ namespace AcManager.Pages.Settings {
                     }
                     File.Copy(MainExecutingFile.Location, acLauncher, true);
                     if (!TryDisableAdminCompatibilitySettings(acLauncher)) {
-                        NonfatalError.Notify("Failed to move Content Manager executable", "First, disable “Run this program as administrator” compatibility option of original Assetto Corsa launcher.");
+                        NonfatalError.Notify(AppStrings.Code_1ce2f267, AppStrings.Code_10baf162);
                         return;
                     }
                     ProcessExtension.Start(acLauncher, new[] { @"--restart", @"--move-app=" + MainExecutingFile.Location });
                     Environment.Exit(0);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to move Content Manager executable", "I’m afraid you’ll have to do it manually.", e);
+                    NonfatalError.Notify(AppStrings.Code_1ce2f267, AppStrings.Code_c7d72b3d, e);
                 }
             }
             }, () => !SteamStarter.IsFullyIntegrated));

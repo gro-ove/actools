@@ -419,7 +419,7 @@ namespace AcManager.CustomShowroom {
                     });
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t create AO map", e);
+                NonfatalError.Notify(AppStrings.Code_71f46b76, e);
             }
         }));
         #endregion

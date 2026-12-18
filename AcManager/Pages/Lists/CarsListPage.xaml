@@ -12,18 +12,18 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <!--<DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" />
         </DockPanel>-->
         <mui:SpacingUniformGrid Columns="2" HorizontalSpacing="20" VerticalSpacing="4" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding PackData}">
-            <Label Content="Encrypt data" />
+            <Label Content="{x:Static g:AppStrings.Xaml_86aaef9b}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding IncludeTemplates}">
-            <Label Content="Include “templates” directory" ToolTip="{x:Static g:AppStrings.Xaml_481c4ffc}" />
+            <Label Content="{x:Static g:AppStrings.Xaml_fb623362}" ToolTip="{x:Static g:AppStrings.Xaml_481c4ffc}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding PackSeparately}">
-            <Label Content="Pack separately" />
+            <Label Content="{x:Static g:AppStrings.Xaml_ed3d9108}" />
           </CheckBox>
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>
@@ -36,10 +36,10 @@
       <mui:SpacingStackPanel Spacing="4">
         <mui:SpacingUniformGrid Columns="2" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding UpdateBrandBadge}">
-            <Label Content="Update brand badge" />
+            <Label Content="{x:Static g:AppStrings.Xaml_ce6da428}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SearchInTags}">
-            <Label Content="Search brand name in tags" />
+            <Label Content="{x:Static g:AppStrings.Xaml_36aebad1}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SearchInTheMiddle}">
             <Label Content="{x:Static g:AppStrings.Xaml_76959db0}" />
@@ -51,7 +51,7 @@
             <Label Content="{x:Static g:AppStrings.Xaml_7d349193}" />
           </CheckBox>
           <!--<CheckBox IsChecked="{Binding SortTags}">
-            <Label Content="Sort tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_Sort}" />
           </CheckBox>-->
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>
@@ -64,13 +64,13 @@
       <mui:SpacingStackPanel Spacing="4">
         <mui:SpacingUniformGrid Columns="2" HorizontalSpacing="20" VerticalSpacing="4" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding ScaleToMaxValues}">
-            <Label Content="Scale curves to torque and BHP values" />
+            <Label Content="{x:Static g:AppStrings.Xaml_6c644d9c}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding UpdateMaxValues}" IsEnabled="{Binding ScaleToMaxValues, Converter={StaticResource InvertBooleanConverter}}">
-            <Label Content="Update torque and BHP values" />
+            <Label Content="{x:Static g:AppStrings.Xaml_43a3f8fb}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding RebuildFromData}">
-            <Label Content="Rebuild curves from data" />
+            <Label Content="{x:Static g:AppStrings.Xaml_687149b2}" />
           </CheckBox>
         </mui:SpacingUniformGrid>
 
@@ -100,7 +100,7 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <CheckBox IsChecked="{Binding OverrideExisting.Value}">
-          <Label Content="Override existing “data.acd”" ToolTip="{x:Static g:AppStrings.Xaml_06a83571}" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2d346cdb}" ToolTip="{x:Static g:AppStrings.Xaml_06a83571}" />
         </CheckBox>
       </mui:SpacingStackPanel>
     </DataTemplate>
@@ -111,7 +111,7 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <CheckBox IsChecked="{Binding CheckModels.Value}">
-          <Label Content="Check models as well" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0fc5478c}" />
         </CheckBox>
       </mui:SpacingStackPanel>
     </DataTemplate>
@@ -127,7 +127,7 @@
         <CheckBox IsChecked="{Binding PreferHardlinks}">
           <Label>
             <DockPanel>
-              <TextBlock Text="Try to use hard links" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_b294d362}" />
               <Button Style="{StaticResource MoreDetailsSuperscript}" CommandParameter="https://en.wikipedia.org/wiki/Hard_link" />
             </DockPanel>
           </Label>
@@ -141,15 +141,15 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" SuggestionsSource="{x:Static t:SuggestionLists.CarTagsListView}" />
         </DockPanel>
         <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding CleanUp}">
-            <Label Content="Clean up tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_CleanUp}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SortTags}">
-            <Label Content="Sort tags" />
+            <Label Content="{x:Static g:AppStrings.Tags_Sort}" />
           </CheckBox>
         </mui:SpacingUniformGrid>
       </mui:SpacingStackPanel>
@@ -161,10 +161,10 @@
       </DataTemplate.Resources>
       <mui:SpacingStackPanel Spacing="4">
         <CheckBox IsChecked="{Binding SortTags}">
-          <Label Content="Sort tags" />
+          <Label Content="{x:Static g:AppStrings.Tags_Sort}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding CleanUpTags}">
-          <Label Content="Clean up misplaced tags" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b3651264}" />
         </CheckBox>
       </mui:SpacingStackPanel>
     </DataTemplate>

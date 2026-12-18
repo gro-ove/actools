@@ -2,7 +2,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:lo="clr-namespace:AcManager.Controls.UserControls"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:vm="clr-namespace:AcManager.Controls.ViewModels" xmlns:h="http://acstuff.club/app/sharing"
-    mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:UploaderParams}">
+    mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:UploaderParams}" xmlns:g="clr-namespace:AcManager.Controls">
   <UserControl.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -19,8 +19,8 @@
 
       <mui:SpacingUniformGrid x:Key="UploaderSettings.DropboxUploader" HorizontalSpacing="4" Rows="1" d:DataContext="{d:DesignInstance h:DropboxUploader}"
           DataContext="{Binding SelectedUploader}">
-        <CheckBox IsChecked="{Binding MuteUpload}" ToolTip="Disable Dropbox notification">
-          <Label Content="Mute upload" />
+        <CheckBox IsChecked="{Binding MuteUpload}" ToolTip="{x:Static g:ControlsStrings.Xaml_9cf8fadc}">
+          <Label Content="{x:Static g:ControlsStrings.Xaml_b5a10d42}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
       <!-- ReSharper restore Xaml.BindingWithContextNotResolved -->
@@ -32,18 +32,18 @@
       <mui:BooleanSwitch x:Name="UploaderParams" Value="{Binding SelectedUploader.IsReady}"
           Visibility="{Binding SelectedUploader.SupportsSigning, Converter={StaticResource BooleanToVisibilityConverter}}">
         <mui:BooleanSwitch.True>
-          <mui:AsyncButton Margin="0" Content="Log out" Command="{Binding LogOutCommand}" Padding="16 1 16 3" />
+          <mui:AsyncButton Margin="0" Content="{x:Static g:ControlsStrings.Xaml_6e78c91f}" Command="{Binding LogOutCommand}" Padding="16 1 16 3" />
         </mui:BooleanSwitch.True>
         <mui:BooleanSwitch.False>
           <DockPanel DockPanel.Dock="Left" Margin="0">
             <mui:BooleanLazySwitch x:Name="UploaderParamsSwitch" TrueResourceKey="{Binding SelectedUploader.Id}" TrueResourceKeyStringFormat="UploaderCredentials.{0}"
                 Value="True" DockPanel.Dock="Left" CollapseIfMissing="True" Margin="0 0 4 0" />
-            <mui:AsyncButton Margin="0" Content="Sign in" Command="{Binding SignInCommand}" Padding="16 1 16 3" /><!-- {x:Static g:AppStrings.Common_SignIn} -->
+            <mui:AsyncButton Margin="0" Content="{x:Static g:ControlsStrings.Xaml_ada2e9e9}" Command="{Binding SignInCommand}" Padding="16 1 16 3" /><!-- {x:Static g:AppStrings.Common_SignIn} -->
           </DockPanel>
         </mui:BooleanSwitch.False>
       </mui:BooleanSwitch>
 
-      <Label Content="Destination:" /><!-- {x:Static g:AppStrings.Settings_Sharing_BigFilesDestinationLabel} -->
+      <Label Content="{x:Static g:ControlsStrings.Xaml_b61bb042}" /><!-- {x:Static g:AppStrings.Settings_Sharing_BigFilesDestinationLabel} -->
       <ComboBox ItemsSource="{Binding UploadersList}" SelectedItem="{Binding SelectedUploader}" Height="23">
         <ComboBox.ItemTemplate>
           <DataTemplate>
@@ -74,9 +74,9 @@
         DataContext="{Binding SelectedUploader}" CollapseIfMissing="True" Margin="0 0 0 8" />
 
     <DockPanel Visibility="{Binding SelectedUploader.SupportsDirectories, Converter={StaticResource BooleanToVisibilityConverter}}">
-      <Label Content="Folder:" /><!-- {x:Static g:AppStrings.Settings_Sharing_BigFilesFolderLabel} -->
-      <mui:AsyncButton Width="120" Command="{Binding UpdateDirectoriesCommand}" VerticalAlignment="Top" Content="Update" Padding="16 1 16 3"
-          ToolTip="Press “Update” to reload list of folders" />
+      <Label Content="{x:Static g:ControlsStrings.Xaml_57cb579c}" /><!-- {x:Static g:AppStrings.Settings_Sharing_BigFilesFolderLabel} -->
+      <mui:AsyncButton Width="120" Command="{Binding UpdateDirectoriesCommand}" VerticalAlignment="Top" Content="{x:Static g:ControlsStrings.Xaml_fb91e24f}" Padding="16 1 16 3"
+          ToolTip="{x:Static g:ControlsStrings.Xaml_4473e595}" />
       <!-- {x:Static g:AppStrings.Common_Update} {x:Static g:AppStrings.Settings_Sharing_BigFilesFoldersUpdate_Tooltip} -->
       <mui:ReferenceSwitch Value="{Binding UploaderDirectories}" Height="240">
         <mui:ReferenceSwitch.Null>
@@ -90,7 +90,7 @@
                   </mui:ModernProgressRing.RenderTransform>
                 </mui:ModernProgressRing>
               </Canvas>
-              <TextBlock Text="Loading…" VerticalAlignment="Center" Foreground="{DynamicResource WindowText}" />
+              <TextBlock Text="{x:Static g:ControlsStrings.Common_Loading}" VerticalAlignment="Center" Foreground="{DynamicResource WindowText}" />
             </DockPanel>
           </mui:Switch>
         </mui:ReferenceSwitch.Null>

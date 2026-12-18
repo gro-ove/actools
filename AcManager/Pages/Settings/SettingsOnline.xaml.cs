@@ -63,7 +63,7 @@ namespace AcManager.Pages.Settings {
                 => _changeServerPresetsDirectoryCommand ?? (_changeServerPresetsDirectoryCommand = new DelegateCommand(() => {
                     var dialog = new FolderBrowserDialog {
                         ShowNewFolderButton = true,
-                        Description = "Pick a new folder to store server presets in",
+                        Description = AppStrings.Code_98390ff7,
                         SelectedPath = Online.ServerPresetsDirectory
                     };
 
@@ -84,7 +84,7 @@ namespace AcManager.Pages.Settings {
                 => _changeServerLogsDirectoryCommand ?? (_changeServerLogsDirectoryCommand = new DelegateCommand(() => {
                     var dialog = new FolderBrowserDialog {
                         ShowNewFolderButton = true,
-                        Description = "Pick a new folder to store server logs in",
+                        Description = AppStrings.Code_388fc9cf,
                         SelectedPath = Online.ServerLogsDirectory
                     };
 
@@ -116,7 +116,7 @@ namespace AcManager.Pages.Settings {
                 if (url == null) return;
 
                 if (ThirdPartyOnlineSourcesManager.Instance.List.Any(x => x.Url == url)) {
-                    MessageDialog.Show("Service with this URL is already added", "Can’t add new service", MessageDialogButton.OK);
+                    MessageDialog.Show(AppStrings.Code_e83be3e3, AppStrings.Code_e2d3fe03, MessageDialogButton.OK);
                     return;
                 }
 

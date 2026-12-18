@@ -25,7 +25,7 @@ namespace AcManager.Tools.Helpers.Loaders {
                 request.AllowAutoRedirect = false;
                 using (var response = (HttpWebResponse)await request.GetResponseAsync()) {
                     if (response.StatusCode != HttpStatusCode.MovedPermanently) {
-                        NonfatalError.Notify(ToolsStrings.Common_CannotDownloadFile, "Microsoft OneDrive has changed.");
+                        NonfatalError.Notify(ToolsStrings.Common_CannotDownloadFile, ToolsStrings.Code_73409c15);
                         return false;
                     }
 

@@ -82,9 +82,9 @@ namespace AcManager.Tools.Starters {
                 }
 
                 if (updateRequired) {
-                    Toast.Show("AC Service updated", $"New version: {Version}");
+                    Toast.Show(ToolsStrings.Code_97e8d8b6, $"New version: {Version}");
                 } else {
-                    Toast.Show("AC Service installed", $"Original launcher renamed as “{Path.GetFileName(LauncherOriginalFilename)}”");
+                    Toast.Show(ToolsStrings.Code_c215536f, $"Original launcher renamed as “{Path.GetFileName(LauncherOriginalFilename)}”");
                 }
             } catch (Exception e) {
                 if (updateRequired) {

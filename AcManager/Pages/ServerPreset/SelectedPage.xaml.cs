@@ -207,7 +207,7 @@ namespace AcManager.Pages.ServerPreset {
             private AsyncCommand _wrapperRepackAllCommand;
 
             public AsyncCommand WrapperRepackAllCommand => _wrapperRepackAllCommand ?? (_wrapperRepackAllCommand = new AsyncCommand(async () => {
-                using (var waiting = WaitingDialog.Create("Repacking…")) {
+                using (var waiting = WaitingDialog.Create(AppStrings.Code_31ce9a6e)) {
                     var list = Wrappers().Where(x => x.ShareMode == ShareMode.Directly).ToList();
                     for (var i = 0; i < list.Count; i++) {
                         var w = list[i];
@@ -223,7 +223,7 @@ namespace AcManager.Pages.ServerPreset {
 
             public AsyncCommand WrapperRemoveUnusedCommand => _wrapperRemoveUnusedCommand ?? (_wrapperRemoveUnusedCommand = new AsyncCommand(async () => {
                 try {
-                    using (WaitingDialog.Create("Recycling…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_a14faabd)) {
                         await Task.Run(() => {
                             var f = Wrappers().Select(x => x.Filename).NonNull().Distinct().ToList();
                             var l = Directory.GetFiles(SelectedObject.WrapperContentDirectory).Where(x => !string.Equals(Path.GetFileName(x), "content.json",
@@ -373,7 +373,7 @@ namespace AcManager.Pages.ServerPreset {
                 => _changeWelcomeMessagePathCommand ?? (_changeWelcomeMessagePathCommand = new DelegateCommand(() => {
                     var dialog = new OpenFileDialog {
                         Filter = FileDialogFilters.TextFilter,
-                        Title = "Select new welcome message",
+                        Title = AppStrings.Code_eb7f7760,
                         InitialDirectory = Path.GetDirectoryName(SelectedObject.WelcomeMessagePath) ?? "",
                         RestoreDirectory = true
                     };
@@ -451,7 +451,7 @@ namespace AcManager.Pages.ServerPreset {
                         await SelectedObject.RunServer(waiting, waiting.CancellationToken);
                     }
                 } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                    NonfatalError.Notify("Can’t run server", e);
+                    NonfatalError.Notify(AppStrings.Code_1bca776b, e);
                 }
             }, () => SelectedObject.RunServerCommand.IsAbleToExecute).ListenOnWeak(SelectedObject.RunServerCommand));
 
@@ -491,7 +491,7 @@ namespace AcManager.Pages.ServerPreset {
                         DialogFilterPiece.IniFiles,
                         DialogFilterPiece.AllFiles
                     },
-                    Title = "Select car setup settings",
+                    Title = AppStrings.Code_0a8eb33f,
                     InitialDirectory = directory == null || !Directory.Exists(directory) ? AcPaths.GetCarSetupsDirectory() : directory,
                 });
                 if (filenames == null) return;
@@ -539,7 +539,7 @@ namespace AcManager.Pages.ServerPreset {
                     var link = $@"{InternalUtils.MainApiDomain}/s/q:race/{await GenerateInviteLinkBaseAsync()}";
                     SharingUiHelper.ShowShared("Inviting link", link, false);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to generate invitational link", e);
+                    NonfatalError.Notify(AppStrings.Code_3952e5ba, e);
                 }
             }));
 
@@ -549,7 +549,7 @@ namespace AcManager.Pages.ServerPreset {
                 try {
                     await SteamStarter.InviteFriendAsync(await GenerateInviteLinkBaseAsync()).ConfigureAwait(false);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to invite a friend", e);
+                    NonfatalError.Notify(AppStrings.Code_ecf3f47a, e);
                 }
             }, () => SettingsHolder.Integrated.SteamIntegration));
         }

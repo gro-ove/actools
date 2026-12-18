@@ -333,7 +333,7 @@ namespace AcManager.Tools.Objects {
                     File.Delete(WrapperConfigFilename);
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t save server wrapper params", e);
+                NonfatalError.Notify(ToolsStrings.Code_e2188c93, e);
             }
 
             try {
@@ -347,7 +347,7 @@ namespace AcManager.Tools.Objects {
 
                 SaveWrapperContent?.Invoke(this, EventArgs.Empty);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t save server wrapper content description", e);
+                NonfatalError.Notify(ToolsStrings.Code_e167c42d, e);
             }
         }
 

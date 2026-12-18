@@ -143,7 +143,7 @@ namespace AcManager.Controls.ViewModels {
 
         public DelegateCommand ShowMenuCommand => _showMenuCommand ?? (_showMenuCommand = new DelegateCommand(() => {
             var tyres = new MenuItem {
-                Header = "Allowed tyres",
+                Header = ControlsStrings.Code_8b6b049f,
                 StaysOpenOnClick = true
             };
 

@@ -16,13 +16,13 @@
     <StackPanel>
       <StackPanel x:Name="Panel" Style="{StaticResource SettingsPanel}">
         <StackPanel>
-          <TextBlock Text="Internal stuff:" Style="{StaticResource SettingsPanel.Heading2}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_a520e7f3}" Style="{StaticResource SettingsPanel.Heading2}" />
           <DockPanel>
-            <Label Content="Magick.NET:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_135a2b2c}" />
             <Button Command="{Binding MagickNetMemoryLeakingCommand}" Content="{x:Static g:AppStrings.Common_Test}" />
           </DockPanel>
           <DockPanel>
-            <Label Content="Convert outline:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_1fe2353b}" />
             <Button Command="{Binding ConvertOutlineCommand}" Content="{x:Static g:AppStrings.Common_Test}" />
           </DockPanel>
           <DockPanel>
@@ -30,12 +30,12 @@
             <Button Command="{Binding DecryptHelperCommand}" Content="{x:Static g:AppStrings.Common_Test}" />
           </DockPanel>
           <DockPanel>
-            <Label Content="Decompress values:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_a13daafb}" />
             <Button Command="{Binding DecompressValuesCommand}" Content="{x:Static g:AppStrings.Common_Test}" />
           </DockPanel>
           <DockPanel>
-            <Label Content="Test:" />
-            <Button Command="{Binding TestCommand}" Content="Test" />
+            <Label Content="{x:Static g:AppStrings.AcObject_FontTestLabel}" />
+            <Button Command="{Binding TestCommand}" Content="{x:Static g:AppStrings.Common_Test}" />
           </DockPanel>
         </StackPanel>
       </StackPanel>
@@ -44,23 +44,23 @@
 
       <!--controls test-->
       <mui:BbCodeBlock Style="{StaticResource Heading1}"><x:Static Member="g:AppStrings.Xaml_2ebff36b" /></mui:BbCodeBlock>
-      <mui:BbCodeBlock Style="{StaticResource Heading1}">More: 🧚🏿‍♂️🧚🏿‍♀️🧑🏼🧒🏼👨🏼‍🍳👩🏼‍🍳👩‍👩‍👦‍👦💑👆🏾</mui:BbCodeBlock>
+      <mui:BbCodeBlock Style="{StaticResource Heading1}"><x:Static Member="g:AppStrings.Xaml_1fc8e47c" /></mui:BbCodeBlock>
 
       <StackPanel Margin="0 20 20 0">
-        <TextBlock Text="Better images" Style="{StaticResource SettingsPanel.Heading2.First}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_3aac8aa6}" Style="{StaticResource SettingsPanel.Heading2.First}" />
 
         <DockPanel>
-          <Label Content="Crop transparent:" DockPanel.Dock="Left" Width="200" />
+          <Label Content="{x:Static g:AppStrings.Xaml_c27205e1}" DockPanel.Dock="Left" Width="200" />
           <mui:BetterImage DockPanel.Dock="Left" HorizontalAlignment="Left" Height="80" Width="80" Background="Gray"
               Filename="{Binding Default.OutlineImage, Source={x:Static t:TracksManager.Instance}}" CropTransparentAreas="True" />
         </DockPanel>
       </StackPanel>
 
       <StackPanel Margin="0 20 20 0">
-        <TextBlock Text="Progress rings" Style="{StaticResource SettingsPanel.Heading2.First}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_45b584d7}" Style="{StaticResource SettingsPanel.Heading2.First}" />
 
         <DockPanel>
-          <Label Content="Style:" DockPanel.Dock="Left" Width="200" />
+          <Label Content="{x:Static g:AppStrings.LiveryIcon_StyleLabel}" DockPanel.Dock="Left" Width="200" />
           <mui:SpacingUniformGrid HorizontalSpacing="8">
             <mui:BetterComboBox x:Name="ProgressRingsComboBox" IsEditable="False" DisplayMemberPath="DisplayName" />
             <mui:ColorPicker Color="{Binding ProgressRingColor, ElementName=This}" />
@@ -68,7 +68,7 @@
         </DockPanel>
 
         <DockPanel Height="80" Margin="0 8 0 0">
-          <Label Content="Control:" Width="200" DockPanel.Dock="Left" VerticalAlignment="Top" />
+          <Label Content="{x:Static g:AppStrings.Xaml_d2cf81df}" Width="200" DockPanel.Dock="Left" VerticalAlignment="Top" />
           <mui:ModernProgressRing x:Name="ModernProgressRing" IsActive="True" Width="80" Height="80" HorizontalAlignment="Left" />
         </DockPanel>
       </StackPanel>
@@ -80,81 +80,81 @@
             <Setter Property="Margin" Value="0 0 0 4" />
           </Style>
         </StackPanel.Resources>
-        <TextBlock Text="Double sliders test" Style="{StaticResource SettingsPanel.Heading2.First}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_71ce2de5}" Style="{StaticResource SettingsPanel.Heading2.First}" />
 
         <!--<DockPanel>
-          <Label Content="Sel. range:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_49d11983}" Width="200" DockPanel.Dock="Left" />
           <Slider Minimum="0" Maximum="60" AutoToolTipPlacement="TopLeft" IsSelectionRangeEnabled="True" TickPlacement="Both" Margin="0 0 20 0"
               SelectionStart="20" SelectionEnd="40" />
         </DockPanel>-->
 
         <DockPanel>
-          <Label Content="Simple button:" Width="240" DockPanel.Dock="Left" />
-          <Button Content="Simple button" Command="{Binding AsyncBaseCommand}" HorizontalAlignment="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_357710d5}" Width="240" DockPanel.Dock="Left" />
+          <Button Content="{x:Static g:AppStrings.Xaml_076d3715}" Command="{Binding AsyncBaseCommand}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button:" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncBaseCommand}" HorizontalAlignment="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_ff28e176}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncBaseCommand}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (s):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncBaseCommand}" HorizontalAlignment="Stretch" />
+          <Label Content="{x:Static g:AppStrings.Xaml_676ed0b1}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncBaseCommand}" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (c):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncCancelCommand}" HorizontalAlignment="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_f3c1fb60}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncCancelCommand}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (c+s):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncCancelCommand}" HorizontalAlignment="Stretch" />
+          <Label Content="{x:Static g:AppStrings.Xaml_f4d8d60b}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncCancelCommand}" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (p):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressCommand}" HorizontalAlignment="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_9dda66a8}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressCommand}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (p+s):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressCommand}" HorizontalAlignment="Stretch" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2190dcff}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressCommand}" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (pc):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressCancelCommand}" HorizontalAlignment="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_58237cf5}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressCancelCommand}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (pc+s):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressCancelCommand}" HorizontalAlignment="Stretch" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2ae594ac}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressCancelCommand}" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (pm):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressMsgCommand}" HorizontalAlignment="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b2d6432a}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressMsgCommand}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (pm+s):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressMsgCommand}" HorizontalAlignment="Stretch" />
+          <Label Content="{x:Static g:AppStrings.Xaml_9e774bb3}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressMsgCommand}" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (pmc):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressMsgCancelCommand}" HorizontalAlignment="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_7edbc96f}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressMsgCancelCommand}" HorizontalAlignment="Left" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Async button (pmc+s):" Width="240" DockPanel.Dock="Left" />
-          <mui:AsyncButton Content="Async button" Command="{Binding AsyncProgressMsgCancelCommand}" HorizontalAlignment="Stretch" />
+          <Label Content="{x:Static g:AppStrings.Xaml_4c4e1d03}" Width="240" DockPanel.Dock="Left" />
+          <mui:AsyncButton Content="{x:Static g:AppStrings.Xaml_05ee784f}" Command="{Binding AsyncProgressMsgCancelCommand}" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Button with menu:" Width="240" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_e25c99ab}" Width="240" DockPanel.Dock="Left" />
           <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_Showroom}" ButtonToolTip="{x:Static g:AppStrings.Toolbar_Showroom_Tooltip}"
               Command="{Binding DecryptHelperCommand}" HorizontalAlignment="Left">
             <MenuItem Header="{x:Static c:ControlsStrings.Common_Options}" ToolTip="{x:Static g:AppStrings.Toolbar_ShowroomOptions_Tooltip}"
@@ -165,7 +165,7 @@
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Button with menu (GO):" Width="240" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2c10ce7a}" Width="240" DockPanel.Dock="Left" />
           <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_Showroom}" ButtonToolTip="{x:Static g:AppStrings.Toolbar_Showroom_Tooltip}"
               Command="{Binding DecryptHelperCommand}" HorizontalAlignment="Left" Style="{StaticResource Go.ButtonWithComboBox}">
             <MenuItem Header="{x:Static c:ControlsStrings.Common_Options}" ToolTip="{x:Static g:AppStrings.Toolbar_ShowroomOptions_Tooltip}"
@@ -176,7 +176,7 @@
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Button with menu (stretch):" Width="240" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_687ede9b}" Width="240" DockPanel.Dock="Left" />
           <mui:ButtonWithComboBox Content="{x:Static g:AppStrings.Toolbar_Showroom}" ButtonToolTip="{x:Static g:AppStrings.Toolbar_Showroom_Tooltip}"
               Command="{Binding DecryptHelperCommand}">
             <MenuItem Header="{x:Static c:ControlsStrings.Common_Options}" ToolTip="{x:Static g:AppStrings.Toolbar_ShowroomOptions_Tooltip}"
@@ -187,191 +187,191 @@
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Double slider (FromTo):" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3d06504e}" Width="200" DockPanel.Dock="Left" />
           <mui:DoubleSlider x:Name="DoubleSlider1" BindingMode="FromTo" Maximum="60" Minimum="10" From="30" To="30" Margin="0 0 20 0" LargeChange="5"
               SmallChange="5" />
         </DockPanel>
 
         <mui:SpacingStackPanel Spacing="0" Background="DarkSlateBlue">
-          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider1}" ToolTip="From" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider1}" ToolTip="To" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider1}" ToolTip="Value" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider1}" ToolTip="Range" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider1}" ToolTip="{x:Static g:AppStrings.Xaml_3f66052a}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider1}" ToolTip="{x:Static g:AppStrings.Xaml_ae79ea1e}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider1}" ToolTip="{x:Static g:AppStrings.LiveryIcon_NumberValue}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider1}" ToolTip="{x:Static g:AppStrings.Xaml_a16c5bbe}" AutoToolTipPlacement="TopLeft" Height="4" />
         </mui:SpacingStackPanel>
 
         <DockPanel>
-          <Label Content="Double slider (P.R.):" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2cc6b482}" Width="200" DockPanel.Dock="Left" />
           <mui:DoubleSlider x:Name="DoubleSlider2" BindingMode="PositionRange" Maximum="60" Minimum="10" Value="30" Range="0" Margin="0 0 20 0" LargeChange="5"
               SmallChange="5" />
         </DockPanel>
 
         <mui:SpacingStackPanel Spacing="0" Background="DarkSlateBlue">
-          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider2}" ToolTip="From" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider2}" ToolTip="To" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider2}" ToolTip="Value" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider2}" ToolTip="Range" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider2}" ToolTip="{x:Static g:AppStrings.Xaml_3f66052a}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider2}" ToolTip="{x:Static g:AppStrings.Xaml_ae79ea1e}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider2}" ToolTip="{x:Static g:AppStrings.LiveryIcon_NumberValue}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider2}" ToolTip="{x:Static g:AppStrings.Xaml_a16c5bbe}" AutoToolTipPlacement="TopLeft" Height="4" />
         </mui:SpacingStackPanel>
 
         <DockPanel>
-          <Label Content="Double slider (FromTo):" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3d06504e}" Width="200" DockPanel.Dock="Left" />
           <mui:DoubleSlider x:Name="DoubleSlider3" BindingMode="FromTo" Maximum="60" Minimum="10" From="30" To="30" Margin="0 0 20 0" LargeChange="5"
               SmallChange="5" mui:DoubleThumb.HighlightRange="True" />
         </DockPanel>
 
         <mui:SpacingStackPanel Spacing="0" Background="DarkSlateBlue">
-          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider3}" ToolTip="From" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider3}" ToolTip="To" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider3}" ToolTip="Value" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider3}" ToolTip="Range" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider3}" ToolTip="{x:Static g:AppStrings.Xaml_3f66052a}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider3}" ToolTip="{x:Static g:AppStrings.Xaml_ae79ea1e}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider3}" ToolTip="{x:Static g:AppStrings.LiveryIcon_NumberValue}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider3}" ToolTip="{x:Static g:AppStrings.Xaml_a16c5bbe}" AutoToolTipPlacement="TopLeft" Height="4" />
         </mui:SpacingStackPanel>
 
         <DockPanel>
-          <Label Content="Double slider (P.R.):" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2cc6b482}" Width="200" DockPanel.Dock="Left" />
           <mui:DoubleSlider x:Name="DoubleSlider4" BindingMode="PositionRange" Maximum="60" Minimum="10" Value="30" Range="0" Margin="0 0 20 0" LargeChange="5"
               SmallChange="5" mui:DoubleThumb.HighlightRange="True" />
         </DockPanel>
 
         <mui:SpacingStackPanel Spacing="0" Background="DarkSlateBlue">
-          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider4}" ToolTip="From" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider4}" ToolTip="To" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider4}" ToolTip="Value" AutoToolTipPlacement="TopLeft" Height="4" />
-          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider4}" ToolTip="Range" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding From, ElementName=DoubleSlider4}" ToolTip="{x:Static g:AppStrings.Xaml_3f66052a}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding To, ElementName=DoubleSlider4}" ToolTip="{x:Static g:AppStrings.Xaml_ae79ea1e}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Value, ElementName=DoubleSlider4}" ToolTip="{x:Static g:AppStrings.LiveryIcon_NumberValue}" AutoToolTipPlacement="TopLeft" Height="4" />
+          <Slider Minimum="0" Maximum="60" Value="{Binding Range, ElementName=DoubleSlider4}" ToolTip="{x:Static g:AppStrings.Xaml_a16c5bbe}" AutoToolTipPlacement="TopLeft" Height="4" />
         </mui:SpacingStackPanel>
 
-        <TextBlock Text="Toggle buttons test" Style="{StaticResource SettingsPanel.Heading2}" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_933c13f8}" Style="{StaticResource SettingsPanel.Heading2}" />
 
         <DockPanel>
-          <Label Content="LabeledToggleButton, left:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8ec4a68c}" Width="200" DockPanel.Dock="Left" />
           <mui:LabeledToggleButton x:Name="ToggleButton" LabelChecked="State: on" LabelUnchecked="State: off" HorizontalAlignment="Left" />
         </DockPanel>
 
         <!--<mui:SpacingStackPanel Spacing="4" Height="80" Background="Black">
                     <mui:Switch2 Value="{Binding IsChecked, ElementName=ToggleButton}">
                         <mui:SpacingStackPanel mui:Switch2.When="True">
-                            <TextBlock Text="Checked" />
+                            <TextBlock Text="{x:Static g:AppStrings.Xaml_b2bc0c00}" />
                             <mui:DebugControl x:Name="Checked" />
 
                             <mui:Switch2 Value="{Binding IsChecked, ElementName=SecondaryButton}">
                                 <mui:SpacingStackPanel mui:Switch2.When="True">
-                                    <TextBlock Text="Secondary checked" />
+                                    <TextBlock Text="{x:Static g:AppStrings.Xaml_0403329b}" />
                                     <Button Command="{Binding DecryptHelperCommand}" Content="{x:Static g:AppStrings.Common_Test}" />
                                 </mui:SpacingStackPanel>
-                                <TextBlock mui:Switch2.When="False" Text="Secondary unchecked" />
+                                <TextBlock mui:Switch2.When="False" Text="{x:Static g:AppStrings.Xaml_9fbb1481}" />
                             </mui:Switch2>
                         </mui:SpacingStackPanel>
-                        <TextBlock mui:Switch2.When="False" Text="Unchecked" />
+                        <TextBlock mui:Switch2.When="False" Text="{x:Static g:AppStrings.Xaml_1b927dec}" />
                     </mui:Switch2>
                 </mui:SpacingStackPanel>-->
 
         <mui:SpacingStackPanel Spacing="4" Height="80" Background="DarkSlateBlue">
           <mui:Switch Value="{Binding IsChecked, ElementName=ToggleButton}">
-            <TextBlock mui:Switch.When="True" Text="Checked" />
-            <TextBlock mui:Switch.When="False" Text="Unchecked" />
+            <TextBlock mui:Switch.When="True" Text="{x:Static g:AppStrings.Xaml_b2bc0c00}" />
+            <TextBlock mui:Switch.When="False" Text="{x:Static g:AppStrings.Xaml_1b927dec}" />
           </mui:Switch>
         </mui:SpacingStackPanel>
 
         <DockPanel>
-          <Label Content="LabeledToggleButton, left:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8ec4a68c}" Width="200" DockPanel.Dock="Left" />
           <mui:LabeledToggleButton x:Name="SecondaryButton" LabelChecked="State: On" LabelUnchecked="State: Off" HorizontalAlignment="Left"
               HighlightChecked="True" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="LabeledToggleButton, left:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_8ec4a68c}" Width="200" DockPanel.Dock="Left" />
           <mui:LabeledToggleButton LabelChecked="State: On" LabelUnchecked="State: Off" HorizontalAlignment="Left" IsChecked="True" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="LabeledToggleButton, stretch:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_fe4f2d6e}" Width="200" DockPanel.Dock="Left" />
           <mui:LabeledToggleButton LabelChecked="State: On" LabelUnchecked="State: Off" HorizontalAlignment="Stretch" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Previous, placeholder:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_61393182}" Width="200" DockPanel.Dock="Left" />
           <!-- ReSharper disable once ObsoleteElement -->
           <TextBox mui:WatermarkService.Watermark="Placeholder" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Previous, b., p.:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_060c583d}" Width="200" DockPanel.Dock="Left" />
           <!-- ReSharper disable once ObsoleteElement -->
           <TextBox Style="{StaticResource TextBoxAsTextBlock}" mui:WatermarkService.Watermark="Placeholder" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New:" Width="200" DockPanel.Dock="Left" />
-          <mui:BetterTextBox Text="Placeholder" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3627917b}" Width="200" DockPanel.Dock="Left" />
+          <mui:BetterTextBox Text="{x:Static g:AppStrings.Xaml_ed212fa1}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New, placeholder:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_35f3b0eb}" Width="200" DockPanel.Dock="Left" />
           <mui:BetterTextBox Placeholder="Placeholder" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Text:" Width="200" DockPanel.Dock="Left" />
-          <TextBlock Text="Placeholder" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0a328f24}" Width="200" DockPanel.Dock="Left" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_ed212fa1}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New, borderless:" Width="200" DockPanel.Dock="Left" />
-          <mui:BetterTextBox Style="{StaticResource Borderless}" Text="Placeholder" />
+          <Label Content="{x:Static g:AppStrings.Xaml_5cd23bc7}" Width="200" DockPanel.Dock="Left" />
+          <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{x:Static g:AppStrings.Xaml_ed212fa1}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New, b., p.:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_e85bb8c7}" Width="200" DockPanel.Dock="Left" />
           <mui:BetterTextBox Style="{StaticResource Borderless}" Placeholder="Placeholder" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New CB:" Width="200" DockPanel.Dock="Left" />
-          <mui:BetterComboBox IsEditable="True" ItemsSource="{Binding Enabled, Source={x:Static t:WeatherManager.Instance}}" Text="Placeholder" />
+          <Label Content="{x:Static g:AppStrings.Xaml_aa2be8b9}" Width="200" DockPanel.Dock="Left" />
+          <mui:BetterComboBox IsEditable="True" ItemsSource="{Binding Enabled, Source={x:Static t:WeatherManager.Instance}}" Text="{x:Static g:AppStrings.Xaml_ed212fa1}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New CB, placeholder:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2c1b7248}" Width="200" DockPanel.Dock="Left" />
           <mui:BetterComboBox Placeholder="Placeholder" IsEditable="True" ItemsSource="{Binding Enabled, Source={x:Static t:WeatherManager.Instance}}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New CB, borderless:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_98d56c21}" Width="200" DockPanel.Dock="Left" />
           <mui:BetterComboBox Style="{StaticResource BetterComboBox.Borderless}" ItemsSource="{Binding Enabled, Source={x:Static t:WeatherManager.Instance}}"
-              Text="Placeholder" />
+              Text="{x:Static g:AppStrings.Xaml_ed212fa1}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="New CB, b., p.:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_51ac54ff}" Width="200" DockPanel.Dock="Left" />
           <mui:BetterComboBox Style="{StaticResource BetterComboBox.Borderless}" Placeholder="Placeholder"
               ItemsSource="{Binding Enabled, Source={x:Static t:WeatherManager.Instance}}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Colorpicker:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_28fab362}" Width="200" DockPanel.Dock="Left" />
           <mui:ColorPicker />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="Colorpicker, borderless:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3deda31b}" Width="200" DockPanel.Dock="Left" />
           <mui:ColorPicker Style="{StaticResource ColorPicker.Borderless}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="PasswordBox:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_aa238818}" Width="200" DockPanel.Dock="Left" />
           <mui:ProperPasswordBox Placeholder="Placeholder" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="PasswordBox:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_aa238818}" Width="200" DockPanel.Dock="Left" />
           <mui:ProperPasswordBox Placeholder="Placeholder" VisiblePassword="True" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="PasswordBox, borderless:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_1d9894da}" Width="200" DockPanel.Dock="Left" />
           <mui:ProperPasswordBox Placeholder="Placeholder" Style="{StaticResource ProperPasswordBox.Borderless}" />
         </DockPanel>
 
         <DockPanel>
-          <Label Content="PasswordBox, borderless:" Width="200" DockPanel.Dock="Left" />
+          <Label Content="{x:Static g:AppStrings.Xaml_1d9894da}" Width="200" DockPanel.Dock="Left" />
           <mui:ProperPasswordBox Placeholder="Placeholder" VisiblePassword="True" Style="{StaticResource ProperPasswordBox.Borderless}" />
         </DockPanel>
       </StackPanel>

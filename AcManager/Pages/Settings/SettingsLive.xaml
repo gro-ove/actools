@@ -14,11 +14,11 @@
   <ScrollViewer x:Name="ContentRoot" mui:SaveScroll.Key="SettingsLive">
     <StackPanel set:Search.Category="{x:Static g:AppStrings.Main_Live}" x:Name="Panel" Style="{StaticResource SettingsPanel}">
       <CheckBox IsChecked="{Binding Live.GridFinderEnabled}">
-        <Label Content="Enable Grid Finder" />
+        <Label Content="{x:Static g:AppStrings.Xaml_18ab54fd}" />
       </CheckBox>
 
       <!--<CheckBox IsChecked="{Binding Live.RaceUEnabled}">
-        <Label Content="Enable RaceU" />
+        <Label Content="{x:Static g:AppStrings.Xaml_12543927}" />
       </CheckBox>-->
 
       <CheckBox IsChecked="{Binding Live.RsrEnabled}">
@@ -62,22 +62,22 @@
       </StackPanel>
 
       <CheckBox IsChecked="{Binding Live.TrackTitanEnabled}">
-        <Label Content="Enable Track Titan" />
+        <Label Content="{x:Static g:AppStrings.Xaml_74e1c6b0}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Live.UnitedRacingDataEnabled}">
-        <Label Content="Enable United Racing Data" />
+        <Label Content="{x:Static g:AppStrings.Xaml_5044c6d2}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding Live.WorldSimSeriesEnabled}">
-        <Label Content="Enable World Sim Series" />
+        <Label Content="{x:Static g:AppStrings.Xaml_47ffc97b}" />
       </CheckBox>
 
       <!-- Custom services -->
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Extra Live Services:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_598e4c8f}" />
 
       <DockPanel>
-        <Label Content="Services:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_ec944166}" />
         <ListBox SelectedItem="{Binding SelectedLiveService}" ItemsSource="{Binding Live.UserEntries}" DockPanel.Dock="Top"
             ItemContainerStyle="{StaticResource RibbonListBoxItem.Left}">
           <ListBox.ItemTemplate>
@@ -90,8 +90,8 @@
           </ListBox.ItemTemplate>
         </ListBox>
         <mui:SpacingUniformGrid Rows="1" Columns="2" HorizontalSpacing="4" Margin="0 8 0 0">
-          <Button Content="Add service" Command="{Binding AddLiveServiceCommand}" />
-          <Button Content="Delete service" Command="{Binding DeleteSelectedServiceCommand}"
+          <Button Content="{x:Static g:AppStrings.Xaml_52fe0352}" Command="{Binding AddLiveServiceCommand}" />
+          <Button Content="{x:Static g:AppStrings.Xaml_a6952d13}" Command="{Binding DeleteSelectedServiceCommand}"
               IsEnabled="{Binding SelectedLiveService, Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}" />
         </mui:SpacingUniformGrid>
       </DockPanel>

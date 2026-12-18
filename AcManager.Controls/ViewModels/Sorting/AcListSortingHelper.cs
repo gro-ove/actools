@@ -79,7 +79,7 @@ namespace AcManager.Controls.ViewModels.Sorting {
                         ValuesStorage.Set(_storeKey, key);
                     }
                 });
-                var sortMenu = new MenuItem { Header = "Sort by…" };
+                var sortMenu = new MenuItem { Header = ControlsStrings.Code_40c31daa };
                 foreach (var kv in SortingMethodsProvider<T>.GetSortingTypes()) {
                     if (kv == null) {
                         sortMenu.Items.Add(new Separator());
@@ -119,15 +119,15 @@ namespace AcManager.Controls.ViewModels.Sorting {
                         return null;
                     }).NonNull().SelectMany(x => x.Tags).OrderBy(x => x).Distinct().JoinToString('\n')));
                     menu.Items.Add(new Separator());
-                    menu.Items.Add(new MenuItem { Header = "Copy IDs", Command = copyIDs });
-                    menu.Items.Add(new MenuItem { Header = "Copy tags", Command = copyTags });
+                    menu.Items.Add(new MenuItem { Header = ControlsStrings.Code_45dd74f2, Command = copyIDs });
+                    menu.Items.Add(new MenuItem { Header = ControlsStrings.Code_15b4ed5f, Command = copyTags });
                 }
                 if (selectMultiple != null) {
                     menu.Items.Add(new Separator());
                     menu.Items.Add(new MenuItem {
-                        Header = "Select multiple…",
+                        Header = ControlsStrings.Code_a0549e1c,
                         Command = new DelegateCommand(selectMultiple),
-                        ToolTip = "Alternatively, you can hold Ctrl or Shift and click a second item in the list"
+                        ToolTip = ControlsStrings.Code_ddf72ba6
                     });
                 }
                 return menu;

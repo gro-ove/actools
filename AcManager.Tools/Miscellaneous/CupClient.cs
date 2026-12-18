@@ -262,7 +262,7 @@ namespace AcManager.Tools.Miscellaneous {
                     using (var client = new CookieAwareWebClient()) {
                         await client.UploadStringTaskAsync(url, "");
                         IgnoreUpdate(type, id);
-                        Toast.Show("Update reported", "Update reported and will be ignored. Thank you for your contribution");
+                        Toast.Show(ToolsStrings.Code_29352b55, ToolsStrings.Code_2ede63f5);
                         return true;
                     }
                 } catch (Exception e) {

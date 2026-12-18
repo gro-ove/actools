@@ -1465,7 +1465,7 @@ namespace AcManager.Controls.ViewModels {
                     try {
                         entry.AiLimitationDetails.Apply(result);
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t make AI-specific version of a car", e);
+                        NonfatalError.Notify(ControlsStrings.Code_878cd332, e);
                     }
                 }
 

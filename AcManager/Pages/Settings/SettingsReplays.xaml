@@ -102,7 +102,7 @@
       <!-- Old autosave system -->
       <StackPanel Style="{StaticResource SettingsPanel}" Margin="0"
           Visibility="{Binding Replay.Autosave, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Autosave replays (old approach):" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_b9654faf}" />
 
         <CheckBox IsChecked="{Binding Drive.AutoSaveReplays}" ToolTip="{x:Static g:AppStrings.Settings_Replays_AutosaveReplays_Tooltip}">
           <Label Content="{x:Static g:AppStrings.Xaml_004f94d9}" />

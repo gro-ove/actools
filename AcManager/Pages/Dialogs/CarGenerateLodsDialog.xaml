@@ -25,7 +25,7 @@
                 <DockPanel.ToolTip>
                   <TextBlock Text="{Binding DisplayTrianglesHint}" />
                 </DockPanel.ToolTip>
-                <mui:ValueLabel Value="{Binding TrianglesCount}" mui:BetterTextBox.Minimum="1" Content="Triangles" />
+                <mui:ValueLabel Value="{Binding TrianglesCount}" mui:BetterTextBox.Minimum="1" Content="{x:Static g:AppStrings.Xaml_9af595ff}" />
                 <Slider Minimum="0" Maximum="40000" Value="{Binding TrianglesCount}" TickFrequency="4000" TickPlacement="BottomRight"
                     IsSelectionRangeEnabled="True" SelectionStart="{Binding TrianglesRecommendedCount.Item1, Mode=OneWay}"
                     SelectionEnd="{Binding TrianglesRecommendedCount.Item2, Mode=OneWay}" />
@@ -36,7 +36,7 @@
                   <TextBlock MaxWidth="480" TextWrapping="Wrap"
                       Text="{x:Static g:AppStrings.Xaml_9251bda3}" />
                 </CheckBox.ToolTip>
-                <Label Content="Apply welding fix" />
+                <Label Content="{x:Static g:AppStrings.Xaml_6817dc02}" />
               </CheckBox>
             </StackPanel>
           </mui:DirectContentLoaderEntry.Content>
@@ -93,7 +93,7 @@
       <mui:SpacingStackPanel Orientation="Horizontal" Spacing="8" DockPanel.Dock="Right" HorizontalAlignment="Right">
         <mui:BooleanSwitch Value="{Binding IsReady, Source={x:Static di:CarGenerateLodsDialog.Plugins}}">
           <mui:SpacingStackPanel Orientation="Horizontal" Spacing="8">
-            <Button MinWidth="160" Content="Save LODs" Command="{Binding FinalSaveCommand}"
+            <Button MinWidth="160" Content="{x:Static g:AppStrings.Xaml_6b29d9cd}" Command="{Binding FinalSaveCommand}"
                 Visibility="{Binding HasDataToSave, Converter={StaticResource BooleanToVisibilityConverter}}">
               <Button.ToolTip>
                 <TextBlock TextWrapping="Wrap" MaxWidth="480"
@@ -111,12 +111,12 @@
                 <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                     Visibility="{Binding PotentialIssues.Count, Converter={StaticResource MoreToVisibilityConverter}}" Margin="2 2 4 0"
                     VerticalAlignment="Center" />
-                <TextBlock Text="Generate LODs" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_2f289f33}" />
               </DockPanel>
             </mui:AsyncButton>
           </mui:SpacingStackPanel>
         </mui:BooleanSwitch>
-        <Button Command="{Binding OpenShowroomCommand}" Content="Showroom" ToolTip="{x:Static g:AppStrings.Xaml_295328d9}" />
+        <Button Command="{Binding OpenShowroomCommand}" Content="{x:Static g:AppStrings.Toolbar_Showroom}" ToolTip="{x:Static g:AppStrings.Xaml_295328d9}" />
         
         <mui:ButtonWithComboBox x:Name="ToolsMenu" Command="{Binding ToolLocateCommand}">
           <mui:ButtonWithComboBox.Content>
@@ -126,7 +126,7 @@
             <TextBlock Text="{Binding ToolLocation.Value, StringFormat='{}Current location: {0}', TargetNullValue='N/A'}" />
           </mui:ButtonWithComboBox.ButtonToolTip>
           <Separator />
-          <MenuItem Header="Change tool location…" Command="{Binding ToolLocateCommand}">
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_68d453d9}" Command="{Binding ToolLocateCommand}">
             <MenuItem.ToolTip>
               <TextBlock Text="{Binding ToolLocation, StringFormat='{}Current location: {0}', TargetNullValue='N/A'}" />
             </MenuItem.ToolTip>
@@ -166,11 +166,11 @@
       <!-- The tool is missing -->
       <DockPanel mui:FallbackSwitch.Value="{Binding ToolAvailable}" mui:FallbackSwitch.When="False" Margin="40 0 40 100" HorizontalAlignment="Center"
           VerticalAlignment="Center" MaxWidth="400">
-        <TextBlock Style="{StaticResource Heading1}" Text="The tool is missing" DockPanel.Dock="Top" Margin="0 0 0 8" />
+        <TextBlock Style="{StaticResource Heading1}" Text="{x:Static g:AppStrings.Xaml_74c91ba4}" DockPanel.Dock="Top" Margin="0 0 0 8" />
         <mui:BbCodeBlock TextWrapping="Wrap" DockPanel.Dock="Top" Margin="0 0 0 8"
             Text="{x:Static g:AppStrings.Xaml_2b9cc3b0}" />
         <DockPanel>
-          <TextBlock Text="Tool location:" Style="{StaticResource Label}" Width="120" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_e2292315}" Style="{StaticResource Label}" Width="120" />
           <Button Content="{x:Static c:ControlsStrings.Common_Change}" Command="{Binding ToolLocateCommand}" DockPanel.Dock="Right" Margin="8 0 0 0" />
           <mui:PathTrimmingTextBlock Text="{Binding ToolLocation.Value, FallbackValue='N/A'}" />
         </DockPanel>
@@ -199,7 +199,7 @@
                     <DockPanel ToolTip="{Binding Description}" Background="Transparent" mui:ContextMenuAdvancement.PropagateToChildren="True" Margin="0">
                       <DockPanel.ContextMenu>
                         <ContextMenu>
-                          <MenuItem Header="Fill default value" Command="{Binding FillDefaultValueCommand}" />
+                          <MenuItem Header="{x:Static g:AppStrings.Xaml_b5489eb3}" Command="{Binding FillDefaultValueCommand}" />
                         </ContextMenu>
                       </DockPanel.ContextMenu>
                       <Label Content="{Binding DisplayName}" ContentStringFormat="{}{0}:" />
@@ -231,18 +231,18 @@
                     <ContextMenu>
                       <MenuItem Header="{Binding CacheLimit, Converter={StaticResource FileSizeConverter}}" HeaderStringFormat="{}Cache size limit: {0}"
                           StaysOpenOnClick="True" />
-                      <MenuItem Header="Change cache limit" Command="{Binding ChangeCacheLimitCommand}" />
+                      <MenuItem Header="{x:Static g:AppStrings.Xaml_95b00e38}" Command="{Binding ChangeCacheLimitCommand}" />
                     </ContextMenu>
                   </DockPanel.ContextMenu>-->
-                  <Button DockPanel.Dock="Right" Margin="4 0 0 0" Content="Clear" ToolTip="Clear cached data" Command="{Binding ClearCacheCommand}" />
+                  <Button DockPanel.Dock="Right" Margin="4 0 0 0" Content="{x:Static g:AppStrings.Xaml_719ea396}" ToolTip="{x:Static g:AppStrings.Xaml_dc405e56}" Command="{Binding ClearCacheCommand}" />
                   <TextBlock Text="{Binding CacheFileSize, Converter={StaticResource FileSizeConverter}, StringFormat='{}Cache: {0}'}" DockPanel.Dock="Top"
                       Margin="0 0 0 2" />
                   <ProgressBar Value="{Binding CacheFileSize}"
                       Maximum="{Binding CacheFileLimitMb, Converter={StaticResource MultiplyConverter}, ConverterParameter=1048576}">
                   </ProgressBar>
                 </DockPanel>
-                <Button Command="{Binding OpenDirectoryCommand}" Content="Open car’s folder" ToolTip="{x:Static g:AppStrings.Toolbar_Folder_CarTooltip}" />
-                <TextBlock Text="Configuration preset:" Style="{StaticResource Label}" Margin="0 16 0 0" />
+                <Button Command="{Binding OpenDirectoryCommand}" Content="{x:Static g:AppStrings.Xaml_b2897b12}" ToolTip="{x:Static g:AppStrings.Toolbar_Folder_CarTooltip}" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_466fe6ef}" Style="{StaticResource Label}" Margin="0 16 0 0" />
                 <DockPanel>
                   <Button DockPanel.Dock="Right" Margin="4 0 0 0" Click="OnApplyPreviousSettingsClick" Padding="4 0"
                       Visibility="{Binding HasPreviousSettings, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -323,11 +323,11 @@
                     <DockPanel Margin="0 0 0 8" DockPanel.Dock="Top">
                       <mui:ContextMenuButton DockPanel.Dock="Right">
                         <ContextMenu>
-                          <MenuItem Header="Keep all temporary files" IsChecked="{Binding KeepTemporaryFiles}" IsCheckable="True"
+                          <MenuItem Header="{x:Static g:AppStrings.Xaml_d7f38f23}" IsChecked="{Binding KeepTemporaryFiles}" IsCheckable="True"
                               ToolTip="{x:Static g:AppStrings.Xaml_a3759aa4}" />
                           <Separator />
-                          <MenuItem Header="View prepared model" Click="OnViewPreparedModelClick" />
-                          <MenuItem Header="View tool configuration" Command="{Binding ViewToolConfigurationCommand}"
+                          <MenuItem Header="{x:Static g:AppStrings.Xaml_f7563147}" Click="OnViewPreparedModelClick" />
+                          <MenuItem Header="{x:Static g:AppStrings.Xaml_daf2946c}" Command="{Binding ViewToolConfigurationCommand}"
                               ToolTip="{x:Static g:AppStrings.Xaml_ae04d086}" />
                         </ContextMenu>
                       </mui:ContextMenuButton>
@@ -338,12 +338,12 @@
 
                     <DockPanel DockPanel.Dock="Top" Margin="0 0 0 8"
                         Visibility="{Binding GeneratedModels.Count, Converter={StaticResource MoreToVisibilityConverter}, ConverterParameter=1}">
-                      <Button ToolTip="Showroom" Click="OnShowroomClick" Margin="0 0 4 0" Padding="8 0">
+                      <Button ToolTip="{x:Static g:AppStrings.Toolbar_Showroom}" Click="OnShowroomClick" Margin="0 0 4 0" Padding="8 0">
                         <Path Data="{StaticResource CarShowroomIconData}" Fill="{Binding (TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
                             Width="20" Height="20" Stretch="Uniform" />
                       </Button>
                       <mui:BetterComboBox ItemsSource="{Binding GeneratedModels}" SelectedItem="{Binding SelectedGeneratedModel}" IsEditable="False"
-                          ToolTip="Choose the model to save as final">
+                          ToolTip="{x:Static g:AppStrings.Xaml_2601839b}">
                         <mui:BetterComboBox.ItemTemplate>
                           <DataTemplate>
                             <StackPanel ToolTip="{Binding Filename}">
@@ -388,7 +388,7 @@
                             Background="{DynamicResource OverlayBackground}" VerticalAlignment="Top" HorizontalAlignment="Center" CornerRadius="4"
                             Padding="40 0" Width="280" Height="60" Margin="0 28">
                           <DockPanel VerticalAlignment="Center">
-                            <TextBlock Text="Generating…" DockPanel.Dock="Top" Margin="0 0 0 8" FontSize="{StaticResource SmallFontSize}" />
+                            <TextBlock Text="{x:Static g:AppStrings.Xaml_11edad70}" DockPanel.Dock="Top" Margin="0 0 0 8" FontSize="{StaticResource SmallFontSize}" />
                             <ProgressBar Height="4" Maximum="1" Value="{Binding GenerationProgress}" />
                           </DockPanel>
                         </Border>
@@ -410,7 +410,7 @@
           <Border mui:FallbackSwitch.Value="{Binding IsInitialCheckComplete}" mui:FallbackSwitch.When="False" Background="{DynamicResource OverlayBackground}"
               VerticalAlignment="Top" HorizontalAlignment="Center" CornerRadius="4" Padding="120 0" Width="480" Height="60" Margin="0 40">
             <DockPanel VerticalAlignment="Center">
-              <TextBlock Text="Initializing…" DockPanel.Dock="Top" Margin="0 0 0 8" FontSize="{StaticResource SmallFontSize}" />
+              <TextBlock Text="{x:Static g:AppStrings.Race_Initializing}" DockPanel.Dock="Top" Margin="0 0 0 8" FontSize="{StaticResource SmallFontSize}" />
               <ProgressBar Height="4" IsIndeterminate="True" />
             </DockPanel>
           </Border>

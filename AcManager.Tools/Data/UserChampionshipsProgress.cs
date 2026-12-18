@@ -115,7 +115,7 @@ namespace AcManager.Tools.Data {
                 try {
                     iniFile = new IniFile(_filename);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load championship progress", e);
+                    NonfatalError.Notify(ToolsStrings.Code_2698f0a6, e);
                     return false;
                 }
 

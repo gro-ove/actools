@@ -15,7 +15,7 @@
       </mui:BetterComboBox>
 
       <CheckBox IsChecked="{Binding IncludeExecutable}" VerticalAlignment="Center" Margin="0 -2 0 2">
-        <Label Content="Include executable" />
+        <Label Content="{x:Static g:AppStrings.Xaml_c5e3c3b8}" />
       </CheckBox>
 
       <CheckBox IsChecked="{Binding PackIntoSingle}" VerticalAlignment="Center" Margin="0 -2 0 2"
@@ -23,7 +23,7 @@
           ToolTip="{x:Static g:AppStrings.Xaml_cbfae41e}">
         <Label>
           <DockPanel>
-            <TextBlock Text="Pack into single exe-file" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_c6c12246}" />
             <Button Style="{StaticResource MoreDetailsSuperscript}" CommandParameter="http://enigmaprotector.com/en/aboutvb.html" />
           </DockPanel>
         </Label>

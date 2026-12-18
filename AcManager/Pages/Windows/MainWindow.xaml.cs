@@ -87,7 +87,7 @@ namespace AcManager.Pages.Windows {
 
         public static readonly Uri OriginalLauncherUrl = new Uri("cmd://originalLauncher");
         public static readonly Uri EnterKeyUrl = new Uri("cmd://enterKey");
-        public static object EnterKeyLabel = "switch to full version";
+        public static object EnterKeyLabel = AppStrings.Code_c935214c;
         public static bool EnterKeyAccent = true;
 
         private readonly bool _cancelled;
@@ -473,14 +473,14 @@ namespace AcManager.Pages.Windows {
             }
             if (SettingsHolder.Live.TrackTitanEnabled) {
                 LiveGroup.Links.AddSorted(new Link {
-                    DisplayName = "Track Titan",
+                    DisplayName = AppStrings.Code_c7d864e6,
                     Source = new Uri("/Pages/Drive/UserLiveService.xaml", UriKind.Relative).AddQueryParam("url", "https://www.unitedracingdata.com/"),
                     Tag = "user"
                 }, LinkComparer.Instance);
             }
             if (SettingsHolder.Live.UnitedRacingDataEnabled) {
                 LiveGroup.Links.AddSorted(new Link {
-                    DisplayName = "United Racing Data",
+                    DisplayName = AppStrings.Code_714d887a,
                     Source = new Uri("/Pages/Drive/UserLiveService.xaml", UriKind.Relative).AddQueryParam("url", "https://www.tracktitan.io/"),
                     Tag = "user"
                 }, LinkComparer.Instance);

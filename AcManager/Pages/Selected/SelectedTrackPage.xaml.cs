@@ -134,7 +134,7 @@ namespace AcManager.Pages.Selected {
                         DirectorySaveKey = "fxclocation",
                         Filters = { new DialogFilterPiece("Shaders compiler", "fxc.exe"), DialogFilterPiece.Applications },
                         InitialDirectory = "C:/Program Files (x86)/Microsoft DirectX SDK (June 2010)/Utilities/bin/x64",
-                        Title = "Select shaders compiler",
+                        Title = AppStrings.Code_f62f484b,
                         UseCachedIfAny = true
                     });
                     if (fxc == null) return;
@@ -142,11 +142,11 @@ namespace AcManager.Pages.Selected {
                     var cbuffersCommon = FileRelatedDialogs.Open(new OpenDialogParams {
                         DirectorySaveKey = "cbuffersCommon",
                         Filters = { new DialogFilterPiece("CBuffers common file", "cbuffers_common.fx") },
-                        Title = "Select cbuffers_common.fx from shaders repo"
+                        Title = AppStrings.Code_58b8b7b7
                     });
                     if (cbuffersCommon == null) return;
 
-                    using (var waiting = WaitingDialog.Create("Baking shaders…")) {
+                    using (var waiting = WaitingDialog.Create(AppStrings.Code_7e7ad91a)) {
                         var cancellation = waiting.CancellationToken;
                         Logging.Here();
 
@@ -219,7 +219,7 @@ namespace AcManager.Pages.Selected {
                         return file.GetSections("MODEL").Concat(file.GetSections("DYNAMIC_OBJECT")).Select(x => x.GetNonEmpty("FILE")).NonNull();
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t load color grading texture", "Make sure it’s a volume DDS texture.", e);
+                    NonfatalError.Notify(AppStrings.Code_14d471c4, AppStrings.Code_080fd0d8, e);
                 }
             }));
 
@@ -321,7 +321,7 @@ namespace AcManager.Pages.Selected {
                 var cfg = SelectedTrackConfiguration;
                 if (cfg == null) return;
                 try {
-                    using (WaitingDialog.Create("Loading model…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_6b9aee9b)) {
                         int value;
 
                         var modelsFilename = cfg.ModelsFilename;
@@ -340,7 +340,7 @@ namespace AcManager.Pages.Selected {
                         cfg.SpecsPitboxes = SpecsFormat(AppStrings.TrackSpecs_Pitboxes_FormatTooltip, value);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t recalculate pitboxes", e);
+                    NonfatalError.Notify(AppStrings.Code_c3218785, e);
                 }
             }));
 
@@ -355,12 +355,12 @@ namespace AcManager.Pages.Selected {
                         throw new InformativeException("Can’t recalculate length", "AI fast lane file is missing");
                     }
 
-                    using (WaitingDialog.Create("Loading AI lane…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_e560e9ff)) {
                         var length = (await Task.Run(() => AiSpline.FromFile(filename).CalculateLength())).ToString("F0");
                         cfg.SpecsLength = SpecsFormat(AppStrings.TrackSpecs_Length_FormatTooltip, length);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t recalculate length", e);
+                    NonfatalError.Notify(AppStrings.Code_9b4ec222, e);
                 }
             }, () => SelectedTrackConfiguration?.AiLaneFastExists == true));
 
@@ -375,7 +375,7 @@ namespace AcManager.Pages.Selected {
                         throw new InformativeException("Can’t recalculate width", "AI fast lane file is missing");
                     }
 
-                    using (WaitingDialog.Create("Loading AI lane…")) {
+                    using (WaitingDialog.Create(AppStrings.Code_e560e9ff)) {
                         var width = await Task.Run(() => AiSpline.FromFile(filename).CalculateWidth());
                         if (width.Item2 < 1f) {
                             throw new InformativeException("Can’t recalculate width", "It appears AI fast lane has no width");
@@ -387,7 +387,7 @@ namespace AcManager.Pages.Selected {
                         cfg.SpecsWidth = SpecsFormat(AppStrings.TrackSpecs_Width_FormatTooltip, value);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t recalculate width", e);
+                    NonfatalError.Notify(AppStrings.Code_624602df, e);
                 }
             }, () => SelectedTrackConfiguration?.AiLaneFastExists == true));
 
@@ -533,7 +533,7 @@ namespace AcManager.Pages.Selected {
                 new ContextMenu {
                     Items = {
                         new MenuItem {
-                            Header = "Update outline",
+                            Header = AppStrings.Xaml_8730af2a,
                             Command = _model.UpdateOutlineCommand,
                             CommandParameter = wrapper.LayoutId
                         }

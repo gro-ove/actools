@@ -430,7 +430,7 @@ namespace AcManager.Pages.Drive {
                         try {
                             SelectedModeViewModel = new QuickDrive_Custom.ViewModel(value.GetQueryParam("Id"), !_skipLoading);
                         } catch (Exception e) {
-                            NonfatalError.Notify("Failed to configure custom mode", e);
+                            NonfatalError.Notify(AppStrings.Code_b958da77, e);
                             SelectedMode = ModePractice;
                         }
                     } else {

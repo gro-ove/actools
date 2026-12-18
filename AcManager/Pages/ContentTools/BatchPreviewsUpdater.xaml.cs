@@ -408,7 +408,7 @@ namespace AcManager.Pages.ContentTools {
 
         private async Task SelectDifferent(string presetFilename = null) {
             if (!SettingsHolder.CustomShowroom.CustomShowroomPreviews) return;
-            using (var waiting = WaitingDialog.Create("Scanning…")) {
+            using (var waiting = WaitingDialog.Create(AppStrings.Code_36c4a06f)) {
                 var list = Entries.ToList();
                 var cancellation = waiting.CancellationToken;
 

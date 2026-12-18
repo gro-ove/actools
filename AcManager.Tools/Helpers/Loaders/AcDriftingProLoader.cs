@@ -16,7 +16,7 @@ namespace AcManager.Tools.Helpers.Loaders {
 
             var downloadUrlMatch = Regex.Match(downloadPage, @"\bhref=""(https?://(?:www\.)?acstuff\.ru/s/[^""]+)", RegexOptions.IgnoreCase);
             if (!downloadUrlMatch.Success) {
-                NonfatalError.Notify(ToolsStrings.Common_CannotDownloadFile, "ACDriftingPro.com has changed.");
+                NonfatalError.Notify(ToolsStrings.Common_CannotDownloadFile, ToolsStrings.Code_3cb7f067);
                 return null;
             }
 

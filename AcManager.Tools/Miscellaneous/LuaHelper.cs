@@ -80,7 +80,7 @@ namespace AcManager.Tools.Miscellaneous {
                 var sysUtils = new Table(state) {
                     ["message"] = (Action<string>)(s => {
                         Logging.Debug("Message from Lua:" + s);
-                        ActionExtension.InvokeInMainThreadAsync(() => ModernDialog.ShowMessage(s.Or(@"<empty>"), "Message from a script", MessageBoxButton.OK));
+                        ActionExtension.InvokeInMainThreadAsync(() => ModernDialog.ShowMessage(s.Or(@"<empty>"), ToolsStrings.Code_e391242d, MessageBoxButton.OK));
                     }),
                 };
 

@@ -56,7 +56,7 @@ namespace AcManager.Tools.Helpers.LodGeneratorServices {
                     DialogFilterPiece.Applications,
                     DialogFilterPiece.AllFiles,
                 },
-                Title = "Select Blender (blender.exe)",
+                Title = AppStrings.Code_c2a4d0ba,
                 DefaultFileName = Path.GetFileName(currentLocation),
             });
         }

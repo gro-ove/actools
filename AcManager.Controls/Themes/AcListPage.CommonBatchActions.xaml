@@ -8,15 +8,15 @@
     </DataTemplate.Resources>
     <mui:SpacingStackPanel Spacing="4">
       <DockPanel VerticalAlignment="Top">
-        <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+        <TextBlock Text="{x:Static ac:ControlsStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
         <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" />
       </DockPanel>
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
         <CheckBox IsChecked="{Binding CleanUp}">
-          <Label Content="Clean up tags" />
+          <Label Content="{x:Static ac:ControlsStrings.Xaml_decb46b2}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding SortTags}">
-          <Label Content="Sort tags" />
+          <Label Content="{x:Static ac:ControlsStrings.Xaml_3be4ea18}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
     </mui:SpacingStackPanel>
@@ -29,20 +29,20 @@
     <mui:SpacingStackPanel Spacing="4">
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
         <DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Find:" Width="60" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static ac:ControlsStrings.Xaml_9724d3c7}" Width="60" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:BetterTextBox Text="{Binding Find}" Width="120" />
         </DockPanel>
         <DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Replace:" Width="60" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static ac:ControlsStrings.Xaml_2e26f7f8}" Width="60" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:BetterTextBox Text="{Binding Replace}" Width="120" />
         </DockPanel>
       </mui:SpacingUniformGrid>
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
         <CheckBox IsChecked="{Binding IgnoreCase}">
-          <Label Content="Ignore case" />
+          <Label Content="{x:Static ac:ControlsStrings.Xaml_2048ca74}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding UseRegularExpression}" ToolTip="{x:Static ac:ControlsStrings.Xaml_6a99d921}">
-          <Label Content="Use regular expression" />
+          <Label Content="{x:Static ac:ControlsStrings.Xaml_b6bdceee}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
     </mui:SpacingStackPanel>
@@ -55,12 +55,12 @@
     <mui:SpacingStackPanel Spacing="4">
       <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="20" HorizontalAlignment="Left">
         <CheckBox IsChecked="{Binding RemoveRating}">
-          <Label Content="Remove rating" />
+          <Label Content="{x:Static ac:ControlsStrings.Xaml_c59e466b}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
       <DockPanel VerticalAlignment="Top" IsEnabled="{Binding RemoveRating, Converter={StaticResource InvertBooleanConverter}}"
           Visibility="{Binding RemoveRating, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-        <TextBlock Text="Rating:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+        <TextBlock Text="{x:Static ac:ControlsStrings.Common_Rating}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
         <ac:RatingBar Rating="{Binding Rating}" />
       </DockPanel>
     </mui:SpacingStackPanel>
@@ -72,13 +72,13 @@
     </DataTemplate.Resources>
     <mui:SpacingStackPanel Spacing="4" d:DataContext="{d:DesignInstance {x:Type t:CommonBatchActions+BatchAction_Pack`1}}">
       <!--<DockPanel VerticalAlignment="Top">
-          <TextBlock Text="Shared tags:" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+          <TextBlock Text="{x:Static ac:ControlsStrings.Xaml_2405d44f}" Width="80" DockPanel.Dock="Left" Style="{StaticResource Label}" />
           <mui:TagsList ItemsSource="{Binding Tags}" Margin="0 -4 0 -4" />
         </DockPanel>-->
       <mui:SpacingUniformGrid Columns="2" HorizontalSpacing="20" VerticalSpacing="8" HorizontalAlignment="Left">
         <CheckBox IsChecked="{Binding PackSeparately}">
           <!---->
-          <Label Content="Pack separately" />
+          <Label Content="{x:Static ac:ControlsStrings.Xaml_ed3d9108}" />
         </CheckBox>
       </mui:SpacingUniformGrid>
     </mui:SpacingStackPanel>

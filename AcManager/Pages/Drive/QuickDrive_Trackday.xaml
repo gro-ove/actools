@@ -142,7 +142,7 @@
 
       <StackPanel Margin="{StaticResource ElementMargin}" Grid.Row="2" Grid.Column="1"
           c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureTrackDaySpeedLimit}">
-        <mui:ValueLabel Content="Speed limit for opponents" mui:BetterTextBox.Mode="IntegerOrZeroLabel"
+        <mui:ValueLabel Content="{x:Static g:AppStrings.Xaml_244f816d}" mui:BetterTextBox.Mode="IntegerOrZeroLabel"
             Value="{Binding SpeedLimit, Converter={x:Static t:AcSettingsHolder.ZeroToOffConverter}, ConverterParameter='disabled'}" Postfix=" km/h"
             ShowPostfix="{Binding SpeedLimit, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter='≠0'}" />
         <Slider Minimum="0" Maximum="200" Value="{Binding SpeedLimit}" />

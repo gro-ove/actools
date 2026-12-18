@@ -39,36 +39,36 @@
 
     <CheckBox IsChecked="{Binding SelectedObject.DynamicTrackEnabled}">
       <Label>
-        <TextBlock Style="{StaticResource Heading2}" Text="Dynamic track" />
+        <TextBlock Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.Xaml_40f25f72}" />
       </Label>
     </CheckBox>
 
     <mui:SpacingUniformGrid Margin="0 -12 0 0" HorizontalSpacing="0" VerticalSpacing="8" IsEnabled="{Binding DynamicTrackEnabled}"
         DataContext="{Binding SelectedObject}">
       <DockPanel DataContext="{Binding TrackProperties}">
-        <mui:ValueLabel Value="{Binding SessionStart}" Content="Start value" Postfix="%" />
+        <mui:ValueLabel Value="{Binding SessionStart}" Content="{x:Static g:AppStrings.Xaml_3ca6df80}" Postfix="%" />
         <Slider Minimum="0" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" Value="{Binding SessionStart}" />
       </DockPanel>
 
       <DockPanel DataContext="{Binding TrackProperties}">
-        <mui:ValueLabel Value="{Binding Randomness}" Content="Randomness" Postfix="%" />
+        <mui:ValueLabel Value="{Binding Randomness}" Content="{x:Static g:AppStrings.Xaml_33fbbb8a}" Postfix="%" />
         <Slider Minimum="0" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" Value="{Binding Randomness}" />
       </DockPanel>
 
       <DockPanel DataContext="{Binding TrackProperties}">
-        <mui:ValueLabel Value="{Binding SessionTransfer}" Content="Transferred" Postfix="%" />
+        <mui:ValueLabel Value="{Binding SessionTransfer}" Content="{x:Static g:AppStrings.Xaml_f76d1e2a}" Postfix="%" />
         <Slider Minimum="0" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" Value="{Binding SessionTransfer}" />
       </DockPanel>
 
       <DockPanel DataContext="{Binding TrackProperties}">
-        <mui:ValueLabel Value="{Binding LapGain}" Content="Laps to improve" mui:BetterTextBox.Mode="Positive"
+        <mui:ValueLabel Value="{Binding LapGain}" Content="{x:Static g:AppStrings.Xaml_1b8d9315}" mui:BetterTextBox.Mode="Positive"
             Postfix="{Binding LapGain, Converter={StaticResource PluralizingConverter}, ConverterParameter={x:Static c:ControlsStrings.Common_LapsPostfix}}" />
         <Slider Minimum="1" Maximum="81" TickFrequency="9" TickPlacement="BottomRight" Value="{Binding LapGain}" />
       </DockPanel>
     </mui:SpacingUniformGrid>
 
     <StackPanel DataContext="{Binding SelectedObject}" Style="{StaticResource SettingsPanel}">
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="Weather" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Main_Weather}" />
 
       <TextBlock Style="{StaticResource SettingsPanel.Small}">
         <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_fc9f0e1b" /></TextBlock.Text>
@@ -101,7 +101,7 @@
                 <mui:SpacingStackPanel Spacing="8">
                   <Path Data="{StaticResource AddIconData}" Stretch="Fill" Width="12" Height="12" HorizontalAlignment="Center"
                       Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0 1 0 -1" />
-                  <TextBlock Text="Create new" VerticalAlignment="Center" Style="{StaticResource Heading2}" />
+                  <TextBlock Text="{x:Static g:AppStrings.AcSettings_PresetsPerMode_CreateNew}" VerticalAlignment="Center" Style="{StaticResource Heading2}" />
                 </mui:SpacingStackPanel>
               </Button>
             </Border>

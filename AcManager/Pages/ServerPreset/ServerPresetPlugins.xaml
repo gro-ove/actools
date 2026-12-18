@@ -18,21 +18,21 @@
 
       <CheckBox IsChecked="{Binding SelectedObject.UseCmPlugin}"
           ToolTip="{x:Static g:AppStrings.Xaml_1aa36a0e}">
-        <Label Content="Use Content Manager as server plugin" />
+        <Label Content="{x:Static g:AppStrings.Xaml_b31f5f87}" />
       </CheckBox>
 
-      <TextBlock Text="Server plugin:" Style="{StaticResource SettingsPanel.Heading2}" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_e66eb29b}" Style="{StaticResource SettingsPanel.Heading2}" />
       <DockPanel>
-        <Label Content="Address:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_303d9813}" />
         <mui:BetterTextBox Text="{Binding SelectedObject.PluginUdpAddress}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
       </DockPanel>
       <DockPanel>
-        <Label Content="Local port:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_0aae533c}" />
         <mui:BetterTextBox Text="{Binding SelectedObject.PluginUdpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
             Maximum="65535" />
       </DockPanel>
       <DockPanel>
-        <Label Content="Auth:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_37beddbc}" />
         <mui:BetterTextBox Text="{Binding SelectedObject.PluginAuthAddress}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
       </DockPanel>
 

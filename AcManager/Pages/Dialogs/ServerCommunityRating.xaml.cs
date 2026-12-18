@@ -82,7 +82,7 @@ namespace AcManager.Pages.Dialogs {
                     Liked = newLiked;
                     OnPropertyChanged(nameof(Liked));
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t like the comment", e);
+                    NonfatalError.Notify(AppStrings.Code_651c855e, e);
                 }
             }, () => !IsOwn));
 
@@ -90,14 +90,14 @@ namespace AcManager.Pages.Dialogs {
 
             public AsyncCommand ReportCommand => _reportCommand ?? (_reportCommand = new AsyncCommand(async () => {
                 try {
-                    if (ShowMessage("Report the comment? Message will be hidden, and with enough reports, deleted.", "Report comment", MessageBoxButton.YesNo)
+                    if (ShowMessage(AppStrings.Code_16262635, AppStrings.Code_018f970e, MessageBoxButton.YesNo)
                             == MessageBoxResult.Yes) {
                         await CmorProvider.PostAsync($"comment/{CommentIdx}/report", new JObject());
                         CustomFlag = 1;
                         OnPropertyChanged(nameof(CustomFlag));
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t report the comment", e);
+                    NonfatalError.Notify(AppStrings.Code_3141fd36, e);
                 }
             }));
 
@@ -205,7 +205,7 @@ namespace AcManager.Pages.Dialogs {
                         var prevComment = Stored.Get($".cmor.{serverId}.c", "");
                         var prevAnonymous = Stored.Get($".cmor.{serverId}.a", false);
                         var anonymousCheckbox = new CheckBox {
-                            Content = new Label { Content = "Post anonymously" },
+                            Content = new Label { Content = AppStrings.Code_92ef0e80 },
                             IsChecked = prevAnonymous.Value,
                             Margin = new Thickness(0d, 12d, 0d, 0d)
                         };
@@ -233,7 +233,7 @@ namespace AcManager.Pages.Dialogs {
                     }
                     ApplyFreshData(await CmorProvider.PostAsync($"rate/{serverId}", body));
                 } catch (Exception ex) {
-                    NonfatalError.Notify("Can’t post a comment", ex);
+                    NonfatalError.Notify(AppStrings.Code_a4b68ecf, ex);
                 }
             }, dir => Entry.OwnVote != dir));
         }

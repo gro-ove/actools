@@ -672,7 +672,7 @@ namespace AcManager.Tools.Objects {
             if (log == null) return;
 
             if (log.Any(x => x.EndsWith(@"LOBBY COULD NOT BE RACHED, SHUTTING SERVER DOWN")) && log.Any(x => x.EndsWith(@"CHECK YOUR PORT FORWARDING SETTINGS"))) {
-                MessageDialog.Show("It seems like the lobby couldn’t reach your server to verify if it’s accessible or not. Possible solutions:\n"
+                MessageDialog.Show(ToolsStrings.Code_20a8ccea
                         + "• Make sure you have a public IP address (some ISPs sell it as an extra option);\n"
                         + "• Verify ports forwarding parameters in your router settings (usually you can find them [url=\"http://192.168.1.1\"]here[/url]);\n"
                         + $"• Add TCP ({HttpPort}, {TcpPort}) and UDP ({UdpPort}) ports in Windows Firewall exceptions.\n\n"

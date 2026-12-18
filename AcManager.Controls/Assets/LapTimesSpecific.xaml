@@ -12,7 +12,7 @@
   </ResourceDictionary.MergedDictionaries>
 
   <ContextMenu x:Key="BestLapWrappedContextMenu" d:DataContext="{d:DesignInstance t:LapTimeWrapped}">
-    <MenuItem Header="Setup hotlap" Command="{x:Static h:CommonCommands.SetupHotlapCommand}">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_ef2cbacb}" Command="{x:Static h:CommonCommands.SetupHotlapCommand}">
       <MenuItem.CommandParameter>
         <MultiBinding Converter="{StaticResource MultiParameterConverter}">
           <Binding Path="Entry.CarId" />
@@ -20,7 +20,7 @@
         </MultiBinding>
       </MenuItem.CommandParameter>
     </MenuItem>
-    <MenuItem Header="Start hotlap" Command="{x:Static h:CommonCommands.RunHotlapCommand}" Foreground="{DynamicResource Go}" FontWeight="Bold">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_968b6288}" Command="{x:Static h:CommonCommands.RunHotlapCommand}" Foreground="{DynamicResource Go}" FontWeight="Bold">
       <MenuItem.CommandParameter>
         <MultiBinding Converter="{StaticResource MultiParameterConverter}">
           <Binding Path="Entry.CarId" />
@@ -29,13 +29,13 @@
       </MenuItem.CommandParameter>
     </MenuItem>
     <Separator />
-    <MenuItem Header="Get link to result" Command="{x:Static h:CommonCommands.ShareLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_1ac300ac}" Command="{x:Static h:CommonCommands.ShareLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
       <MenuItem.Icon>
         <Path Width="10" Height="10" Margin="0 2 0 0" Stretch="Uniform" Data="{StaticResource ShareIconData}" HorizontalAlignment="Right"
             VerticalAlignment="Center" Fill="{Binding Path=(Control.Foreground), RelativeSource={RelativeSource Self}}" />
       </MenuItem.Icon>
     </MenuItem>
-    <MenuItem Header="Remove entry" Command="{x:Static h:CommonCommands.RemoveLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_18ffc873}" Command="{x:Static h:CommonCommands.RemoveLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
       <MenuItem.Icon>
         <Path Width="10" Height="10" Margin="0 2 0 0" Stretch="Uniform" Data="{StaticResource CloseIconData}" HorizontalAlignment="Right"
             VerticalAlignment="Center" Fill="{Binding Path=(Control.Foreground), RelativeSource={RelativeSource Self}}" />
@@ -44,7 +44,7 @@
   </ContextMenu>
 
   <c:ContextMenusItems x:Key="BestLapWrappedContextMenuItems" d:DataContext="{d:DesignInstance t:LapTimeWrapped}" x:Shared="False">
-    <MenuItem Header="Setup hotlap" Command="{x:Static h:CommonCommands.SetupHotlapCommand}">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_ef2cbacb}" Command="{x:Static h:CommonCommands.SetupHotlapCommand}">
       <MenuItem.CommandParameter>
         <MultiBinding Converter="{StaticResource MultiParameterConverter}">
           <Binding Path="Entry.CarId" />
@@ -52,7 +52,7 @@
         </MultiBinding>
       </MenuItem.CommandParameter>
     </MenuItem>
-    <MenuItem Header="Start hotlap" Command="{x:Static h:CommonCommands.RunHotlapCommand}" Foreground="{DynamicResource Go}" FontWeight="Bold">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_968b6288}" Command="{x:Static h:CommonCommands.RunHotlapCommand}" Foreground="{DynamicResource Go}" FontWeight="Bold">
       <MenuItem.CommandParameter>
         <MultiBinding Converter="{StaticResource MultiParameterConverter}">
           <Binding Path="Entry.CarId" />
@@ -61,13 +61,13 @@
       </MenuItem.CommandParameter>
     </MenuItem>
     <Separator />
-    <MenuItem Header="Get link to result" Command="{x:Static h:CommonCommands.ShareLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_1ac300ac}" Command="{x:Static h:CommonCommands.ShareLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
       <MenuItem.Icon>
         <Path Width="10" Height="10" Margin="0 2 0 0" Stretch="Uniform" Data="{StaticResource ShareIconData}" HorizontalAlignment="Right"
             VerticalAlignment="Center" Fill="{Binding Path=(Control.Foreground), RelativeSource={RelativeSource Self}}" />
       </MenuItem.Icon>
     </MenuItem>
-    <MenuItem Header="Remove entry" Command="{x:Static h:CommonCommands.RemoveLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
+    <MenuItem Header="{x:Static c:ControlsStrings.Xaml_18ffc873}" Command="{x:Static h:CommonCommands.RemoveLapTimeEntryCommand}" CommandParameter="{Binding Entry}">
       <MenuItem.Icon>
         <Path Width="10" Height="10" Margin="0 2 0 0" Stretch="Uniform" Data="{StaticResource CloseIconData}" HorizontalAlignment="Right"
             VerticalAlignment="Center" Fill="{Binding Path=(Control.Foreground), RelativeSource={RelativeSource Self}}" />

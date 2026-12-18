@@ -29,7 +29,7 @@
         <MenuItem Header="{x:Static g:AppStrings.Online_AddByIp}" InputGestureText="Ctrl+A" Command="{Binding AddNewServerCommand}"
             Visibility="{Binding UserListMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
         <Separator />
-        <MenuItem Header="Use caching server for lobby" DataContext="{Binding Source={x:Static t:SettingsHolder.Online}}"
+        <MenuItem Header="{x:Static g:AppStrings.Xaml_cc0237ae}" DataContext="{Binding Source={x:Static t:SettingsHolder.Online}}"
             IsChecked="{Binding UseCachingServer}" IsEnabled="{Binding CachingServerAvailable}"
             ToolTipService.ShowOnDisabled="True" IsCheckable="True">
           <MenuItem.ToolTip>
@@ -109,7 +109,7 @@
               <Path Data="{StaticResource GitForkIconData}" Width="14" Height="14" Margin="0 0 8 0" VerticalAlignment="Center" Stretch="Uniform"
                   Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}" />
               <TextBlock Text="{x:Static g:AppStrings.Xaml_e1e69872}" DockPanel.Dock="Top" Margin="0 0 0 2" />
-              <TextBlock Text="Can be disabled later in Settings/Online" Style="{StaticResource Small}" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_627a4740}" Style="{StaticResource Small}" />
             </DockPanel>
           </Button>
         </Border>

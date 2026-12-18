@@ -177,7 +177,7 @@ namespace AcManager.Pages.Settings {
                     ?? (_changeBackgroundImageCommand = new DelegateCommand(() => {
                         var dialog = new OpenFileDialog {
                             Filter = FileDialogFilters.ImagesFilter,
-                            Title = "Select background image",
+                            Title = AppStrings.Code_173ea2da,
                             InitialDirectory = Path.GetDirectoryName(AppAppearanceManager.BackgroundFilename) ?? AcPaths.GetDocumentsScreensDirectory(),
                             RestoreDirectory = true
                         };
@@ -193,7 +193,7 @@ namespace AcManager.Pages.Settings {
                     ?? (_changeBackgroundSlideshowCommand = new DelegateCommand(() => {
                         var dialog = new FolderBrowserDialog {
                             ShowNewFolderButton = false,
-                            Description = "Select folder with background images",
+                            Description = AppStrings.Code_9a42087e,
                             SelectedPath = (AppAppearanceManager.BackgroundFilename?.EndsWith(@"\") == true
                                     ? AppAppearanceManager.BackgroundFilename.TrimEnd('\\')
                                     : Path.GetDirectoryName(AppAppearanceManager.BackgroundFilename))

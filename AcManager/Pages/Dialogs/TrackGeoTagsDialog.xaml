@@ -2,12 +2,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:di="clr-namespace:AcManager.Pages.Dialogs" xmlns:t="http://acstuff.club/app/tools" xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d"
-    Title="{Binding Track.Name}" MaxWidth="1200" MaxHeight="900" d:DataContext="{d:DesignInstance di:TrackGeoTagsDialog+ViewModel}">
+    Title="{Binding Track.Name}" MaxWidth="1200" MaxHeight="900" d:DataContext="{d:DesignInstance di:TrackGeoTagsDialog+ViewModel}" xmlns:g="clr-namespace:AcManager">
   <StackPanel>
     <Grid Margin="0 8 8 8" Background="Transparent">
       <Grid.ContextMenu>
         <ContextMenu>
-          <MenuItem Header="Show dev tools" Click="OnShowDevToolsClick"></MenuItem>
+          <MenuItem Header="{x:Static g:AppStrings.Xaml_718bec88}" Click="OnShowDevToolsClick"></MenuItem>
         </ContextMenu>
       </Grid.ContextMenu>
       <Grid.ColumnDefinitions>

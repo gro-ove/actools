@@ -6,7 +6,7 @@
     xmlns:validators="clr-namespace:AcManager.Tools.WorkshopPublishTools.Validators" mc:Ignorable="d" MinWidth="600" Width="800" Height="720"
     MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" SizeToContent="Manual"
     ResizeMode="CanResizeWithGrip" LocationAndSizeKey="WorkshopUpload.LS" d:DataContext="{d:DesignInstance w:WorkshopUpload+ViewModel}"
-    Title="Upload to CM Workshop" xmlns:g="clr-namespace:AcManager">
+    Title="{x:Static g:AppStrings.Xaml_c27ea0db}" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -24,7 +24,7 @@
         <DockPanel Background="Transparent" Visibility="{Binding ValidationFailed.Count, Converter={StaticResource MoreToVisibilityConverter}}">
           <DockPanel.ToolTip>
             <StackPanel>
-              <TextBlock Text="Errors requiring fixing:" Style="{StaticResource Label}" Margin="0 0 0 4" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_c7abf91f}" Style="{StaticResource Label}" Margin="0 0 0 4" />
               <ItemsControl ItemsSource="{Binding ValidationFailed}" ItemTemplate="{StaticResource WorkshopValidationItem}" />
             </StackPanel>
           </DockPanel.ToolTip>
@@ -34,7 +34,7 @@
         <DockPanel Background="Transparent" Visibility="{Binding ValidationWarning.Count, Converter={StaticResource MoreToVisibilityConverter}}">
           <DockPanel.ToolTip>
             <StackPanel>
-              <TextBlock Text="Possible issues:" Style="{StaticResource Label}" Margin="0 0 0 4" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_3a9d0f6d}" Style="{StaticResource Label}" Margin="0 0 0 4" />
               <ItemsControl ItemsSource="{Binding ValidationWarning}" ItemTemplate="{StaticResource WorkshopValidationItem}" />
             </StackPanel>
           </DockPanel.ToolTip>
@@ -44,7 +44,7 @@
         <DockPanel Background="Transparent" Visibility="{Binding ValidationFixable.Count, Converter={StaticResource MoreToVisibilityConverter}}">
           <DockPanel.ToolTip>
             <StackPanel>
-              <TextBlock Text="Issues that will be fixed automatically:" Style="{StaticResource Label}" Margin="0 0 0 4" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_2097d0a3}" Style="{StaticResource Label}" Margin="0 0 0 4" />
               <ItemsControl ItemsSource="{Binding ValidationFixable}" ItemTemplate="{StaticResource WorkshopValidationItem}" />
             </StackPanel>
           </DockPanel.ToolTip>
@@ -54,7 +54,7 @@
         <DockPanel Background="Transparent" Visibility="{Binding ValidationPassed.Count, Converter={StaticResource MoreToVisibilityConverter}}">
           <DockPanel.ToolTip>
             <StackPanel>
-              <TextBlock Text="Passed checks:" Style="{StaticResource Label}" Margin="0 0 0 4" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_c633574b}" Style="{StaticResource Label}" Margin="0 0 0 4" />
               <ItemsControl ItemsSource="{Binding ValidationPassed}" ItemTemplate="{StaticResource WorkshopValidationItem}" />
             </StackPanel>
           </DockPanel.ToolTip>
@@ -82,10 +82,10 @@
           </DockPanel>
 
           <DockPanel mui:Switch.When="{x:Static w:WorkshopUpload+UploadPhase.Failed}" VerticalAlignment="Top">
-            <mui:AsyncButton Command="{Binding RetryCommand}" Content="Try again" DockPanel.Dock="Bottom" Margin="0 8 0 0" />
+            <mui:AsyncButton Command="{Binding RetryCommand}" Content="{x:Static g:AppStrings.Xaml_042c862e}" DockPanel.Dock="Bottom" Margin="0 8 0 0" />
             <Path Data="{StaticResource AlertIconData}" Width="16" Height="16" Fill="{DynamicResource Error}" Stretch="Uniform" DockPanel.Dock="Left"
                 VerticalAlignment="Top" Margin="0 4 8 0" />
-            <TextBlock Margin="0 0 0 4" Text="Error:" Style="{StaticResource Heading2}" DockPanel.Dock="Top" />
+            <TextBlock Margin="0 0 0 4" Text="{x:Static g:AppStrings.RaceResult_ErrorHeader}" Style="{StaticResource Heading2}" DockPanel.Dock="Top" />
             <TextBlock Text="{Binding CurrentError}" Style="{StaticResource Small}" />
           </DockPanel>
 
@@ -93,7 +93,7 @@
             <mui:SpacingStackPanel Spacing="8" DockPanel.Dock="Bottom" Margin="0 20 0 0">
 
               <DockPanel>
-                <TextBlock Text="Authors:" Style="{StaticResource Label}" DockPanel.Dock="Top" Margin="0 0 0 4" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_96526fc6}" Style="{StaticResource Label}" DockPanel.Dock="Top" Margin="0 0 0 4" />
                 <ContentControl ContentTemplate="{StaticResource WorkshopCollabsEditor}" Content="{Binding CollabModel}" />
               </DockPanel>
 
@@ -102,10 +102,10 @@
                   <TextBlock MaxWidth="400" TextWrapping="Wrap"
                       Text="{x:Static g:AppStrings.Xaml_bef50523}" />
                 </CheckBox.ToolTip>
-                <Label Content="This is a scratch made work" />
+                <Label Content="{x:Static g:AppStrings.Xaml_dcbdf6bf}" />
               </CheckBox>
 
-              <mui:AsyncButton Command="{Binding UploadCommand}" Content="Upload" />
+              <mui:AsyncButton Command="{Binding UploadCommand}" Content="{x:Static g:AppStrings.Xaml_8bdf057f}" />
               <!--<DockPanel Visibility="{Binding CurrentError, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter='inverse|hidden'}">
                 <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" Fill="{DynamicResource Error}" Stretch="Uniform" DockPanel.Dock="Left" />
                 <TextBlock Margin="8 0 0 0" Foreground="{DynamicResource Error}" Text="{Binding CurrentError}" />

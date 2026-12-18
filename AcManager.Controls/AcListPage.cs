@@ -291,7 +291,7 @@ namespace AcManager.Controls {
 
         private ContextMenu CreateBatchActionContextMenu() {
             var keepOpenItem = new MenuItem {
-                Header = "Keep batch actions panel open",
+                Header = ControlsStrings.Code_bf7560e8,
                 IsCheckable = true
             };
 
@@ -678,7 +678,7 @@ namespace AcManager.Controls {
                         SetMultiSelectionMode(false);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Batch processing failed", e);
+                    NonfatalError.Notify(ControlsStrings.Code_aa6c968c, e);
                 }
             }).Ignore();
         }

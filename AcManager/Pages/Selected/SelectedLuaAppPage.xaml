@@ -1,4 +1,4 @@
-<sel:SelectedAcObjectPage x:Class="AcManager.Pages.Selected.SelectedLuaAppPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<sel:SelectedAcObjectPage x:Class="AcManager.Pages.Selected.SelectedLuaAppPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:g="clr-namespace:AcManager" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:sel="clr-namespace:AcManager.Pages.Selected" xmlns:c="http://acstuff.club/app/controls" mc:Ignorable="d"
@@ -52,7 +52,7 @@
           <FrameworkElement.ContextMenu>
             <ContextMenu>
               <MenuItem Header="{x:Static g:AppStrings.Filter_ByAuthor}" Command="{Binding Path=FilterCommand}" CommandParameter="author" />
-              <MenuItem Header="Filter by origin" Command="{Binding Path=FilterCommand}" CommandParameter="origin" />
+              <MenuItem Header="{x:Static g:AppStrings.Selected_FilterByOrigin}" Command="{Binding Path=FilterCommand}" CommandParameter="origin" />
             </ContextMenu>
           </FrameworkElement.ContextMenu>
           <Button DockPanel.Dock="Right" Margin="4 0 0 0" Padding="4 0" Visibility="Collapsed" c:CupUi.Object="{Binding SelectedObject}">
@@ -65,7 +65,7 @@
         </DockPanel>
       </c:PropertiesGrid>
 
-      <TextBlock Text="Description:" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
+      <TextBlock Text="{x:Static g:AppStrings.TrackStateEditor_Description}" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
       <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap" Height="60"
           Placeholder="None" />
     </StackPanel>

@@ -454,7 +454,7 @@ namespace AcManager.Tools.Starters {
                     WorkingDirectory = _acRoot
                 });
             } else {
-                MessageDialog.Show("Please, save original launcher as “AssettoCorsa_original.exe” in AC root folder");
+                MessageDialog.Show(ToolsStrings.Code_6e17a0c2);
             }
         }
     }

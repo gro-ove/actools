@@ -29,19 +29,19 @@ namespace AcManager.Tools.Objects {
                     try {
                         await CreateFtpClient().DirectoryListSimpleAsync(FtpDirectory);
                         c?.ThrowIfCancellationRequested();
-                        Toast.Show("Verified", "FTP parameters verified");
+                        Toast.Show("Verified", ToolsStrings.Code_0ee2c5a9);
                     } catch (Exception e) when (e.IsCancelled()) {
                         // Do nothing
                     } catch (WebException e) when (e.Response is FtpWebResponse ftp && ftp.StatusCode == FtpStatusCode.NotLoggedIn) {
                         if (c?.IsCancellationRequested == true) return;
-                        ModernDialog.ShowMessage("Invalid login or password", "Verification failed", MessageBoxButton.OK);
+                        ModernDialog.ShowMessage(ToolsStrings.Code_8890642f, ToolsStrings.Code_e10d7e51, MessageBoxButton.OK);
                     } catch (WebException e) when (e.Response is FtpWebResponse ftp && ftp.StatusCode == FtpStatusCode.ActionNotTakenFileUnavailable) {
                         // Directory doesn’t exist, but will be created later
                         if (c?.IsCancellationRequested == true) return;
-                        Toast.Show("Verified", "FTP parameters verified");
+                        Toast.Show("Verified", ToolsStrings.Code_0ee2c5a9);
                     } catch (Exception e) {
                         if (c?.IsCancellationRequested == true) return;
-                        NonfatalError.Notify("Can’t verify FTP parameters", e);
+                        NonfatalError.Notify(ToolsStrings.Code_cb9d27ce, e);
                     }
                 }, c => !string.IsNullOrWhiteSpace(FtpHost) && !string.IsNullOrWhiteSpace(FtpLogin) && !string.IsNullOrWhiteSpace(FtpPassword)));
 
@@ -99,7 +99,7 @@ namespace AcManager.Tools.Objects {
                         }
                     }
 
-                    Toast.Show("Content uploaded", "Content uploaded to FTP server successfully");
+                    Toast.Show(ToolsStrings.Code_5680cf55, ToolsStrings.Code_41a83f6e);
 
                     async Task EnsureDirectoryExists(string directory, CancellationToken ensureDirectoryIsCreatedCancellationToken) {
                         Logging.Debug("Create directory: " + directory);
@@ -122,10 +122,10 @@ namespace AcManager.Tools.Objects {
                     // Do nothing
                 } catch (WebException e) when (e.Response is FtpWebResponse ftp && ftp.StatusCode == FtpStatusCode.NotLoggedIn) {
                     if (c?.IsCancellationRequested == true) return;
-                    NonfatalError.Notify("Can’t upload content to FTP server", "Invalid login or password");
+                    NonfatalError.Notify(ToolsStrings.Code_8654d593, ToolsStrings.Code_8890642f);
                 } catch (Exception e) {
                     if (c?.IsCancellationRequested == true) return;
-                    NonfatalError.Notify("Can’t upload content to FTP server", e);
+                    NonfatalError.Notify(ToolsStrings.Code_8654d593, e);
                 }
             }, c => !string.IsNullOrWhiteSpace(FtpHost) && !string.IsNullOrWhiteSpace(FtpLogin) && !string.IsNullOrWhiteSpace(FtpPassword)));
     }

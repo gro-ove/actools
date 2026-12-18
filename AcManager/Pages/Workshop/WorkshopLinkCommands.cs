@@ -36,7 +36,7 @@ namespace AcManager.Pages.Workshop {
                 string mainSkidId = null;
                 var carData = new VirtualDataWrapper();
 
-                using (var waiting = WaitingDialog.Create("Loading showroom…")) {
+                using (var waiting = WaitingDialog.Create(AppStrings.Code_fb54c0bc)) {
                     await WorkshopHolder.Client.DownloadFileAsync($"/cars/{carId}/download-showroom", temporaryFilename, false,
                             waiting, waiting.CancellationToken);
                     waiting.Report(AsyncProgressEntry.FromStringIndetermitate("Loading…"));
@@ -105,7 +105,7 @@ namespace AcManager.Pages.Workshop {
                 wrapper.Run();
             } catch (Exception e) when (!e.IsCancelled()) {
                 Logging.Warning(e);
-                NonfatalError.Notify("Failed to load showroom", e);
+                NonfatalError.Notify(AppStrings.Code_16df5400, e);
             } finally {
                 _showingCarInShowroom = false;
             }
@@ -123,7 +123,7 @@ namespace AcManager.Pages.Workshop {
                         model.AuthorizedAs = await client.GetAsync<UserInfo>(userUrl);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to edit profile", e);
+                    NonfatalError.Notify(AppStrings.Code_442f0aac, e);
                 }
             }));
         }

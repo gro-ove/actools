@@ -12,17 +12,17 @@
       <mui:SpacingStackPanel Spacing="4">
         <mui:SpacingUniformGrid Columns="1" VerticalSpacing="4" HorizontalSpacing="20" HorizontalAlignment="Left">
           <CheckBox IsChecked="{Binding JsgmeCompatible}">
-            <Label Content="JSGME compatible" ToolTip="{x:Static g:AppStrings.Xaml_4b96beb2}" />
+            <Label Content="{x:Static g:AppStrings.Xaml_49a85cd1}" ToolTip="{x:Static g:AppStrings.Xaml_4b96beb2}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding PackSeparately}">
-            <Label Content="Pack separately" />
+            <Label Content="{x:Static g:AppStrings.Xaml_ed3d9108}" />
           </CheckBox>
         </mui:SpacingUniformGrid>
 
         <DockPanel>
-          <Button DockPanel.Dock="Right" Content="Clear" Margin="4 0 0 0" Command="{Binding JsgmeClearCommand}" />
-          <Button DockPanel.Dock="Right" Content="Change" Margin="4 0 0 0" Command="{Binding JsgmeChangeCommand}" />
-          <TextBlock Text="Include JSGME executable: " DockPanel.Dock="Left" />
+          <Button DockPanel.Dock="Right" Content="{x:Static g:AppStrings.Xaml_719ea396}" Margin="4 0 0 0" Command="{Binding JsgmeClearCommand}" />
+          <Button DockPanel.Dock="Right" Content="{x:Static g:AppStrings.Xaml_64fbd995}" Margin="4 0 0 0" Command="{Binding JsgmeChangeCommand}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_d51046c9}" DockPanel.Dock="Left" />
           <mui:PathTrimmingTextBlock Text="{Binding IncludeJsgme}" Placeholder="No" />
         </DockPanel>
       </mui:SpacingStackPanel>

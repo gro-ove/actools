@@ -132,9 +132,9 @@ namespace AcManager.Pages.AcSettings {
                     if (File.Exists(destination) && new FileInfo(destination).Length == new FileInfo(inputFile).Length) return;
 
                     File.Copy(inputFile, destination, true);
-                    Toast.Show("LUTLibrary installed", "One thing left now is to restart CM. Do it now?", WindowsHelper.RestartCurrentApplication);
+                    Toast.Show(AppStrings.Code_8abf3f36, AppStrings.Code_612523a4, WindowsHelper.RestartCurrentApplication);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t install LUTLibrary", e);
+                    NonfatalError.Notify(AppStrings.Code_d3b08421, e);
                 }
             }
         }
@@ -178,7 +178,7 @@ namespace AcManager.Pages.AcSettings {
                     lutData.Save(Path.Combine(AcPaths.GetDocumentsCfgDirectory(), name));
                     SwitchFfPostProcessLutName(name);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t import CSV-file", e);
+                    NonfatalError.Notify(AppStrings.Code_734734ea, e);
                 }
             }
 
@@ -201,7 +201,7 @@ namespace AcManager.Pages.AcSettings {
 
                     SwitchFfPostProcessLutName(name);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t import LUT-file", e);
+                    NonfatalError.Notify(AppStrings.Code_e66de3c3, e);
                 }
             }
 
@@ -218,7 +218,7 @@ namespace AcManager.Pages.AcSettings {
             public DelegateCommand ImportLutCommand => _importLutCommand ?? (_importLutCommand = new DelegateCommand(() => {
                 var dialog = new OpenFileDialog {
                     Filter = FileDialogFilters.LutFilter,
-                    Title = "Select LUT-file",
+                    Title = AppStrings.Code_e81b96fe,
                     InitialDirectory = AcPaths.GetDocumentsCfgDirectory(),
                     RestoreDirectory = true
                 };
@@ -233,7 +233,7 @@ namespace AcManager.Pages.AcSettings {
             public DelegateCommand ImportCsvCommand => _importCsvCommand ?? (_importCsvCommand = new DelegateCommand(() => {
                 var dialog = new OpenFileDialog {
                     Filter = FileDialogFilters.CsvFilter,
-                    Title = "Select CSV-file From WheelCheck",
+                    Title = AppStrings.Code_91ea182d,
                     InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                     RestoreDirectory = true
                 };

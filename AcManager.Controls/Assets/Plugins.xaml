@@ -16,7 +16,7 @@
 
     <CheckBox IsChecked="{Binding Cef60Fps}"
         Visibility="{Binding CefWinForms, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-      <Label Content="Work in glorious 60 frames per second" />
+      <Label Content="{x:Static c:ControlsStrings.Xaml_a1b3342d}" />
     </CheckBox>
 
     <CheckBox IsChecked="{Binding CefFilterAds}" VerticalContentAlignment="Top">
@@ -31,7 +31,7 @@
 
   <StackPanel x:Key="PluginSettings.ImageMontage" Style="{StaticResource SettingsPanel}" Margin="20 8 0 0" DataContext="{x:Static t:SettingsHolder.Plugins}">
     <DockPanel ToolTip="{x:Static c:ControlsStrings.Xaml_59c20c82}">
-      <mui:ValueLabel Value="{Binding MontageVramCache, Converter={StaticResource FileSizeConverter}}" mui:BetterTextBox.Minimum="0" Content="VRAM cache size" />
+      <mui:ValueLabel Value="{Binding MontageVramCache, Converter={StaticResource FileSizeConverter}}" mui:BetterTextBox.Minimum="0" Content="{x:Static c:ControlsStrings.Xaml_f0a5137b}" />
       <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight">
         <Slider.Value>
           <Binding Path="MontageVramCache">
@@ -44,7 +44,7 @@
     </DockPanel>
 
     <DockPanel>
-      <mui:ValueLabel Value="{Binding MontageMemoryLimit, Converter={StaticResource FileSizeConverter}}" mui:BetterTextBox.Minimum="0" Content="RAM limitation" />
+      <mui:ValueLabel Value="{Binding MontageMemoryLimit, Converter={StaticResource FileSizeConverter}}" mui:BetterTextBox.Minimum="0" Content="{x:Static c:ControlsStrings.Xaml_0aaf1c4b}" />
       <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight">
         <Slider.Value>
           <Binding Path="MontageMemoryLimit">
@@ -57,7 +57,7 @@
     </DockPanel>
 
     <DockPanel>
-      <Label Content="Temporary files location:" />
+      <Label Content="{x:Static c:ControlsStrings.Xaml_66766e30}" />
       <Button Command="{Binding ChangeMontageTemporaryDirectoryCommand}" Content="{x:Static c:ControlsStrings.Common_Change}" />
       <mui:BetterTextBox Text="{Binding MontageTemporaryDirectory}" Placeholder="{Binding MontageDefaultTemporaryDirectory}" />
     </DockPanel>

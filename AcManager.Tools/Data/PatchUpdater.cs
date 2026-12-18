@@ -119,10 +119,10 @@ namespace AcManager.Tools.Data {
         private SettingEntry[] _autoUpdateModes;
 
         public SettingEntry[] AutoUpdateModes => _autoUpdateModes ?? (_autoUpdateModes = new[] {
-            new SettingEntry(AutoUpdateModeLatest, "Auto-update to latest previews"),
-            new SettingEntry(AutoUpdateModeRecommended, "Auto-update to recommended versions"),
-            new SettingEntry(AutoUpdateModeTested, "Auto-update to well-tested versions only"),
-            new SettingEntry(AutoUpdateModeDisabled, "Do not auto-update"),
+            new SettingEntry(AutoUpdateModeLatest, ToolsStrings.Code_4b523c6c),
+            new SettingEntry(AutoUpdateModeRecommended, ToolsStrings.Code_1684e9b2),
+            new SettingEntry(AutoUpdateModeTested, ToolsStrings.Code_f0aef6c7),
+            new SettingEntry(AutoUpdateModeDisabled, ToolsStrings.Code_41ffeb85),
         });
 
         private SettingEntry _autoUpdateMode;

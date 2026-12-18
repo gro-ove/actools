@@ -30,10 +30,10 @@
                     BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                   <DockPanel x:Name="containerGrid">
                     <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="2" DockPanel.Dock="Bottom" Margin="0 2 -4 0">
-                      <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="First desktop" />
-                      <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="Second desktop" />
-                      <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="Third desktop" />
-                      <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="Fourth desktop" />
+                      <TextBlock Text="1" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_1a8a5dc6}" />
+                      <TextBlock Text="2" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_86689658}" />
+                      <TextBlock Text="3" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_716fd2a8}" />
+                      <TextBlock Text="4" Style="{StaticResource Small}" ToolTip="{x:Static g:AppStrings.Xaml_0f3a1462}" />
                     </mui:SpacingUniformGrid>
                     <Path x:Name="SortArrow" DockPanel.Dock="Right" HorizontalAlignment="Center" VerticalAlignment="Center" Width="8" Height="6" Margin="4 0"
                         Stretch="Fill" Opacity="0.5" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.4" Visibility="Hidden"
@@ -157,7 +157,7 @@
 
     <mui:SpacingStackPanel Spacing="4" Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 20 20 20">
       <c:UserPresetsControl x:Name="UserPresetsControl" UserPresetable="{Binding Presets}" />
-      <Button Content="Combine presets to multi-desktop preset" Command="{Binding CombinePresetsCommand}"
+      <Button Content="{x:Static g:AppStrings.Xaml_f5082000}" Command="{Binding CombinePresetsCommand}"
           ToolTip="{x:Static g:AppStrings.Xaml_76ac1098}" />
     </mui:SpacingStackPanel>
   </Grid>

@@ -287,7 +287,7 @@ namespace AcManager.Pages.Dialogs {
                             ProcessExtension.Start(newLocation, new[] { @"--restart", @"--move-app=" + MainExecutingFile.Location, @"--oculus-fix-applied" });
                             Environment.Exit(0);
                         } catch (Exception e) {
-                            NonfatalError.Notify("Failed to move Content Manager executable", "I’m afraid you’ll have to do it manually.", e);
+                            NonfatalError.Notify(AppStrings.Code_1ce2f267, AppStrings.Code_c7d72b3d, e);
                         }
                     }
 

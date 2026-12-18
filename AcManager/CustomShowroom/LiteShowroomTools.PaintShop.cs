@@ -233,7 +233,7 @@ namespace AcManager.CustomShowroom {
                         throw new Exception("Can’t find skin");
                     }
 
-                    using (var progress = WaitingDialog.Create("Saving…")) {
+                    using (var progress = WaitingDialog.Create(AppStrings.Code_56a2285c)) {
                         var cancellation = progress.CancellationToken;
 
                         var jObj = new JObject();
@@ -305,7 +305,7 @@ namespace AcManager.CustomShowroom {
                         SaveAsNewSkin = false;
                     }
                 } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                    NonfatalError.Notify("Can’t save skin", e);
+                    NonfatalError.Notify(AppStrings.Code_536ad1e7, e);
                 }
             }
 

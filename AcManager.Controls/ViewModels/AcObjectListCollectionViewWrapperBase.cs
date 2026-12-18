@@ -63,7 +63,7 @@ namespace AcManager.Controls.ViewModels {
             try {
                 (_manager as ICreatingManager)?.AddNew();
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t add a new object", e);
+                NonfatalError.Notify(ControlsStrings.Code_3d45856a, e);
             }
         }, () => _manager is ICreatingManager, true));
 

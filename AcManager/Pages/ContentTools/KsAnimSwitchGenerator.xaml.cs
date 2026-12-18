@@ -124,7 +124,7 @@ namespace AcManager.Pages.ContentTools {
             var input = FileRelatedDialogs.Open(new OpenDialogParams {
                 DirectorySaveKey = "ksanimkn5",
                 Filters = { DialogFilterPiece.Kn5Files, DialogFilterPiece.AllFiles },
-                Title = "Select main car KN5"
+                Title = AppStrings.Code_eaaefbe2
             });
             if (input == null) return;
             ModelFilename = input;
@@ -134,7 +134,7 @@ namespace AcManager.Pages.ContentTools {
                             .Select(x => x.Name).Distinct().Where(x => !x.StartsWith(@"FBX:")).ToList();
                     ActionExtension.InvokeInMainThreadAsync(() => { CarTagsList.ReplaceEverythingBy(nodes); });
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to collect node names", e);
+                    NonfatalError.Notify(AppStrings.Code_12dac211, e);
                 }
             });
         }));
@@ -148,7 +148,7 @@ namespace AcManager.Pages.ContentTools {
                 InitialDirectory = Path.Combine(Path.GetDirectoryName(ModelFilename) ?? string.Empty, "animations"),
                 RestoreDirectory = string.IsNullOrEmpty(stored),
                 Filters = { new DialogFilterPiece("Animations", "*.ksanim"), DialogFilterPiece.AllFiles },
-                Title = "Select destination file",
+                Title = AppStrings.Code_087e27a7,
                 DefaultFileName = string.IsNullOrEmpty(stored) ? "switch.ksanim" : Path.GetFileName(stored),
                 OverwritePrompt = false
             });
@@ -169,7 +169,7 @@ namespace AcManager.Pages.ContentTools {
                             i => (i + 1) / 3 == Frames.FindIndex(y => y.Nodes.Contains(x)) ? FrameShow(x) : frameHide).ToArray()
                 })).Save(output);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t generate animation", e);
+                NonfatalError.Notify(AppStrings.Code_2a13a122, e);
             }
         }, () => Frames.Count >= 2 && ModelFilename != null));
     }

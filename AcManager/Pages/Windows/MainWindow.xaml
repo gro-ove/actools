@@ -1,4 +1,4 @@
-<mui:ModernWindow x:Class="AcManager.Pages.Windows.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<mui:ModernWindow x:Class="AcManager.Pages.Windows.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:w="clr-namespace:AcManager.Pages.Windows" xmlns:g="clr-namespace:AcManager" xmlns:t="http://acstuff.club/app/tools"
@@ -314,7 +314,7 @@
           <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center">
             <Path Width="8" Height="8" DockPanel.Dock="Left" Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
                 Stretch="Uniform" Margin="0 0 4 0" VerticalAlignment="Center" Data="{StaticResource PlayIconData}" />
-            <TextBlock Text="Races" FontSize="{StaticResource SmallFontSize}"></TextBlock>
+            <TextBlock Text="{x:Static g:AppStrings.Main_Challenges_Races}" FontSize="{StaticResource SmallFontSize}"></TextBlock>
           </DockPanel>
         </ToggleButton>
       </mui:Cell>
@@ -796,10 +796,10 @@
           <ContextMenu>
             <MenuItem Header="{x:Static g:AppStrings.Main_Cars}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Workshop/WorkshopCars.xaml" />
-            <MenuItem Header="Car skins" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopCarSkins.xaml" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_94c46aa0}" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopCarSkins.xaml" />
             <MenuItem Header="{x:Static g:AppStrings.Main_Tracks}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Workshop/WorkshopTracks.xaml" />
-            <MenuItem Header="Track skins" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopTrackSkins.xaml" />
+            <MenuItem Header="{x:Static g:AppStrings.Xaml_81bba031}" Command="mui:LinkCommands.NavigateLinkMainWindow" CommandParameter="/Pages/Workshop/WorkshopTrackSkins.xaml" />
             <Separator />
             <MenuItem Header="{x:Static g:AppStrings.Main_Apps}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Workshop/WorkshopPythonApps.xaml" />
@@ -867,7 +867,7 @@
                 CommandParameter="/Pages/Settings/SettingsPage.xaml" />
             <MenuItem Header="{x:Static g:AppStrings.Main_AssettoCorsa}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/AcSettings/AcSettingsPage.xaml" />
-            <MenuItem Header="Custom Shaders Patch" Command="mui:LinkCommands.NavigateLinkMainWindow"
+            <MenuItem Header="{x:Static g:AppStrings.AcSettings_PresetsPerMode_CSP_Tooltip}" Command="mui:LinkCommands.NavigateLinkMainWindow"
                 CommandParameter="/Pages/Settings/SettingsShadersPatch.xaml" />
           </ContextMenu>
         </TextBlock.ContextMenu>

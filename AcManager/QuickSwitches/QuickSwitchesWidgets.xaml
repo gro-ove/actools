@@ -36,7 +36,7 @@
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_DamageUi_Tooltip}" />
 
   <mui:ModernToggleButton x:Key="WidgetRhm" IsChecked="{Binding RhmIntegration, Source={x:Static t:SettingsHolder.Drive}}" Content="RHM"
-      IconData="{StaticResource PersonIconData}" ToolTip="Real Head Motion integration"
+      IconData="{StaticResource PersonIconData}" ToolTip="{x:Static g:AppStrings.Xaml_cbb5444c}"
       MoreCommand="{x:Static q:QuickSwitchCommands.RhmMenuCommand}" />
 
   <mui:ModernToggleButton x:Key="WidgetProximityIndicator" IsChecked="{Binding IsEnabled, Source={x:Static t:AcSettingsHolder.ProximityIndicator}}"
@@ -60,7 +60,7 @@
   <c:QuickSwitchPresetsControl x:Key="WidgetUiPresets" UserPresetable="{x:Static t:AcSettingsHolder.AppsPresets}" IconData="{StaticResource ScreenIconData}"
       ToolTip="{x:Static c:ControlsStrings.QuickSwitches_UiPresets_Tooltip}" />
   <c:QuickSwitchPresetsControl x:Key="WidgetAudioPresets" UserPresetable="{x:Static t:AcSettingsHolder.AudioPresets}" IconData="{StaticResource AudioIconData}"
-      ToolTip="Switch between audio presets" />
+      ToolTip="{x:Static g:AppStrings.Xaml_13f84085}" />
   <DockPanel x:Key="WidgetControlsPresets" FocusVisualStyle="{x:Null}" ToolTip="{x:Static c:ControlsStrings.QuickSwitches_ControlsPresets_Tooltip}"
       Background="Transparent" Width="{StaticResource BlockSize}" Height="{StaticResource BlockSize}" Margin="{StaticResource BlockMargin}" x:Shared="False">
     <mui:HierarchicalComboBox x:Name="PART_ComboBox" HorizontalAlignment="Center" DockPanel.Dock="Bottom" Margin="{StaticResource LabelMargin}"
@@ -111,7 +111,7 @@
       DisplayValue="{Binding FieldOfView, StringFormat='{}{0}°'}" ToolTip="{x:Static c:ControlsStrings.QuickSwitches_Fov_Tooltip}" />
 
   <mui:ModernButton x:Key="WidgetGoButton" Command="{x:Static q:QuickSwitchCommands.GoCommand}" Content="{x:Static g:AppStrings.Common_Go}"
-      IconData="{StaticResource CarIconData}" ToolTip="Start Quick Drive race" Foreground="{DynamicResource Go}">
+      IconData="{StaticResource CarIconData}" ToolTip="{x:Static g:AppStrings.Xaml_8bf80634}" Foreground="{DynamicResource Go}">
     <mui:ModernButton.Template>
       <ControlTemplate TargetType="mui:ModernButton">
         <Border x:Name="PART_Border" Background="{TemplateBinding Background}" BorderThickness="0" BorderBrush="Transparent">

@@ -110,7 +110,7 @@ namespace AcManager.Tools.Objects {
         public DelegateCommand CopyUrlCommand => _copyUrlCommand ?? (_copyUrlCommand = new DelegateCommand(() => {
             if (_information.Url == null) return;
             ClipboardHelper.SetText(_information.Url);
-            Toast.Show("Link copied", "Link to The Setup Market copied to the clipboard");
+            Toast.Show(ToolsStrings.Code_c2e98476, ToolsStrings.Code_9d231ede);
         }, () => _information.Url != null));
 
         private AsyncCommand<string> _installCommand;
@@ -121,7 +121,7 @@ namespace AcManager.Tools.Objects {
                     d ?? (Track?.Id ?? _information.TrackKunosId ?? CarSetupObject.GenericDirectory), _information.FileName));
             FileUtils.EnsureFileDirectoryExists(filename);
             File.WriteAllText(filename, _loadedData);
-            Toast.Show("Setup installed", $"Setup {DisplayName} downloaded and installed");
+            Toast.Show(ToolsStrings.Code_cc71c233, $"Setup {DisplayName} downloaded and installed");
         }));
     }
 }

@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:co="clr-namespace:FirstFloor.ModernUI.Windows.Controls"
     xmlns:pr="clr-namespace:FirstFloor.ModernUI.Presentation" xmlns:di="clr-namespace:FirstFloor.ModernUI.Dialogs"
     xmlns:mui="clr-namespace:FirstFloor.ModernUI" mc:Ignorable="d" MaxWidth="{x:Static co:DpiAwareWindow.UnlimitedSize}"
-    MaxHeight="{x:Static co:DpiAwareWindow.UnlimitedSize}" Title="Pick a Color" ResizeMode="NoResize" WindowState="Maximized" WindowStyle="None"
+    MaxHeight="{x:Static co:DpiAwareWindow.UnlimitedSize}" Title="{x:Static mui:UiStrings.Xaml_d5f2afc7}" ResizeMode="NoResize" WindowState="Maximized" WindowStyle="None"
     SizeToContent="Manual" MouseMove="OnMouseMove" MouseLeave="OnMouseLeave" KeyUp="OnKeyUp" MouseLeftButtonUp="OnMouseLeftButtonUp"
     d:DataContext="{d:DesignInstance di:ScreenColorPickerDialog}">
   <co:ModernDialog.Resources>

@@ -8,24 +8,24 @@
   <ScrollViewer mui:SaveScroll.Key="SettingsContent">
     <StackPanel Style="{StaticResource SettingsPanel}">
       <DockPanel>
-        <Label Content="User-entered years:" />
-        <Button Command="{Binding SendYearsCommand}" Content="Send" ToolTip="{x:Static g:AppStrings.Xaml_23123dc7}" />
+        <Label Content="{x:Static g:AppStrings.Xaml_cd524e06}" />
+        <Button Command="{Binding SendYearsCommand}" Content="{x:Static g:AppStrings.Xaml_9bc2575c}" ToolTip="{x:Static g:AppStrings.Xaml_23123dc7}" />
       </DockPanel>
 
       <DockPanel>
-        <Label Content="Update track values:" />
-        <Button Command="{Binding PrepareTrackParamsCommand}" Content="Update" />
+        <Label Content="{x:Static g:AppStrings.Xaml_7c341b17}" />
+        <Button Command="{Binding PrepareTrackParamsCommand}" Content="{x:Static g:AppStrings.Common_Update}" />
       </DockPanel>
 
       <DockPanel>
-        <Label Content="Sidekick databases:" />
-        <Button Command="{Binding UpdateSidekickDatabaseCommand}" Content="Update both"
+        <Label Content="{x:Static g:AppStrings.Xaml_5ab1d206}" />
+        <Button Command="{Binding UpdateSidekickDatabaseCommand}" Content="{x:Static g:AppStrings.Xaml_e219575e}"
             ToolTip="{x:Static g:AppStrings.Xaml_169bd807}" />
       </DockPanel>
 
       <DockPanel>
-        <Label Content="Start with current race.ini:" />
-        <Button Command="{Binding StartDirectCommand}" Content="Start" />
+        <Label Content="{x:Static g:AppStrings.Xaml_6cb1f7fa}" />
+        <Button Command="{Binding StartDirectCommand}" Content="{x:Static g:AppStrings.Xaml_952f3754}" />
       </DockPanel>
 
       <CheckBox IsChecked="{Binding RateCars, Source={x:Static t:SettingsHolder.Content}}">

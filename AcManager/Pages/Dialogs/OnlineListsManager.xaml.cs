@@ -167,7 +167,7 @@ namespace AcManager.Pages.Dialogs {
             private DelegateCommand _removeListCommand;
 
             public DelegateCommand RemoveListCommand => _removeListCommand ?? (_removeListCommand = new DelegateCommand(() => {
-                if (ShowMessage("List will be removed to the Recycle Bin. Are you sure?", $"Remove List “{DisplayName}”",
+                if (ShowMessage(AppStrings.Code_fd32655a, $"Remove List “{DisplayName}”",
                         MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                     FileBasedOnlineSources.RemoveList(Id);
                 }

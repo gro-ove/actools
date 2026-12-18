@@ -212,7 +212,7 @@ namespace AcManager.Controls.ViewModels {
                     GripStart = 95d / 100d,
                     GripRandomness = 2d / 100d,
                     LapGain = 132,
-                    Description = "Track state specified by weather, or Green, in case weather doesn’t specify track state"
+                    Description = ControlsStrings.Code_c40e4cb0
                 };
             }
 

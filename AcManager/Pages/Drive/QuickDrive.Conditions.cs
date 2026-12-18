@@ -291,7 +291,7 @@ namespace AcManager.Pages.Drive {
                     var address = await Prompt.ShowAsync("Where are you?", "Local address", localAddress, @"?", required: true);
                     if (string.IsNullOrWhiteSpace(address)) {
                         if (address != null) {
-                            ModernDialog.ShowMessage("Value is required");
+                            ModernDialog.ShowMessage(AppStrings.Code_30b22827);
                         }
 
                         return;

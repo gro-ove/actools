@@ -1270,7 +1270,7 @@ namespace AcManager.CustomShowroom {
                 var filename = FileRelatedDialogs.Open(new OpenDialogParams {
                     DirectorySaveKey = "colorgradingtexture",
                     Filters = { DialogFilterPiece.ImageFiles },
-                    Title = "Select color grading texture",
+                    Title = AppStrings.Code_bf38c5f5,
                 });
 
                 if (filename != null) {
@@ -1278,7 +1278,7 @@ namespace AcManager.CustomShowroom {
                     Renderer.LoadColorGradingData();
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load color grading texture", "Make sure it’s a volume DDS texture.", e);
+                NonfatalError.Notify(AppStrings.Code_14d471c4, AppStrings.Code_080fd0d8, e);
             }
         }));
 
@@ -1289,7 +1289,7 @@ namespace AcManager.CustomShowroom {
                 var filename = FileRelatedDialogs.Open(new OpenDialogParams {
                     DirectorySaveKey = "reflectionstexture",
                     Filters = { DialogFilterPiece.ImageFiles },
-                    Title = "Select reflections texture",
+                    Title = AppStrings.Code_9fecb3e0,
                 });
 
                 if (filename != null) {
@@ -1301,7 +1301,7 @@ namespace AcManager.CustomShowroom {
                     Renderer.LoadCustomReflectionCubemap();
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t load color grading texture", "Make sure it’s a volume DDS texture.", e);
+                NonfatalError.Notify(AppStrings.Code_14d471c4, AppStrings.Code_080fd0d8, e);
             }
         }));
 

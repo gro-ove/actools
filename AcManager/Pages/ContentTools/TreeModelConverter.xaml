@@ -40,14 +40,14 @@
           Text="{x:Static g:AppStrings.Xaml_79066cc4}" />
       <!--<TextBlock TextWrapping="Wrap" Text="{x:Static g:AppStrings.Xaml_792c1a18}" />-->
     </mui:SpacingStackPanel>
-    <Button DockPanel.Dock="Bottom" Content="Convert tree model" Command="{Binding ConvertCommand}"></Button>
+    <Button DockPanel.Dock="Bottom" Content="{x:Static g:AppStrings.Xaml_3a1430f9}" Command="{Binding ConvertCommand}"></Button>
     <ItemsControl ItemsSource="{Binding KnownEntries}" Style="{StaticResource VirtualizingItemsControl}">
       <ItemsControl.ItemTemplate>
         <DataTemplate>
           <DockPanel Margin="0 0 0 8">
-            <Button DockPanel.Dock="Right" Command="{Binding ForgetCommand}" Content="Forget" ToolTip="{x:Static g:AppStrings.Xaml_208858cf}"
+            <Button DockPanel.Dock="Right" Command="{Binding ForgetCommand}" Content="{x:Static g:AppStrings.Xaml_03d5d801}" ToolTip="{x:Static g:AppStrings.Xaml_208858cf}"
                 VerticalAlignment="Center" Margin="8 0 0 0" />
-            <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}" Content="Refresh"
+            <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}" Content="{x:Static g:AppStrings.Toolbar_Refresh}"
                 ToolTip="{x:Static g:AppStrings.Xaml_db510ef9}" VerticalAlignment="Center" Margin="8 0 0 0" />
             <mui:FallbackSwitch Width="10" Height="10" Margin="0 0 8 0" VerticalAlignment="Center" DockPanel.Dock="Left">
               <Path Data="{StaticResource AlertIconData}" Width="10" Height="10" VerticalAlignment="Center" Fill="{DynamicResource Error}" Stretch="Uniform"

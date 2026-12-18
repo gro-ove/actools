@@ -247,7 +247,7 @@ namespace AcManager.Tools.ServerPlugins {
                     Logging.Warning(e);
                 }
                 if (_trackGripIncreasePerLap == 0d) {
-                    NonfatalError.Notify("Failed to load dynamic conditions configuration");
+                    NonfatalError.Notify(ToolsStrings.Code_403086e6);
                 }
             }
 

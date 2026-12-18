@@ -102,7 +102,7 @@ namespace AcManager.Tools.Helpers {
                 try {
                     regex = new Regex(UseRegularExpression ? Find : Regex.Escape(Find), IgnoreCase ? RegexOptions.IgnoreCase : RegexOptions.None);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t use regular expression", e);
+                    NonfatalError.Notify(ToolsStrings.Code_408f7ccc, e);
                     return;
                 }
                 obj.NameEditable = regex.Replace(obj.NameEditable, m => {
@@ -372,7 +372,7 @@ namespace AcManager.Tools.Helpers {
                 var objs = OfType(list).ToList();
                 if (objs.Count == 0) return Task.Delay(0);
                 var dialog = new ModernDialog {
-                    Title = "Compress files",
+                    Title = ToolsStrings.Code_954f7757,
                     SizeToContent = SizeToContent.Manual,
                     ResizeMode = ResizeMode.CanResizeWithGrip,
                     LocationAndSizeKey = ".compressBatch",
@@ -436,7 +436,7 @@ namespace AcManager.Tools.Helpers {
                         if (filename == null) return;
 
                         var toView = new List<string>();
-                        using (var waiting = WaitingDialog.Create("Packing…")) {
+                        using (var waiting = WaitingDialog.Create(ToolsStrings.Code_fa5d4f06)) {
                             await Task.Run(() => {
                                 for (var i = 0; i < objs.Count; i++) {
                                     var obj = objs[i];
@@ -460,7 +460,7 @@ namespace AcManager.Tools.Helpers {
                         var filename = GetPackedFilename(objs, ".zip");
                         if (filename == null) return;
 
-                        using (var waiting = WaitingDialog.Create("Packing…")) {
+                        using (var waiting = WaitingDialog.Create(ToolsStrings.Code_fa5d4f06)) {
                             await Task.Run(() => {
                                 using (var output = File.Create(filename)) {
                                     AcCommonObject.Pack(objs, output, GetParams(),
@@ -474,7 +474,7 @@ namespace AcManager.Tools.Helpers {
                         }
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t pack", e);
+                    NonfatalError.Notify(ToolsStrings.Code_2c3614fa, e);
                 }
             }
         }

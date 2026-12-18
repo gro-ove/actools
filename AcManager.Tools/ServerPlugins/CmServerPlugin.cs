@@ -202,7 +202,7 @@ namespace AcManager.Tools.ServerPlugins {
 
         void IAcLeaderboardCommandHelper.KickPlayer(int carId) {
             var driverInfo = _leaderboard.GetDetails(carId);
-            if (MessageDialog.Show($"Are you sure you want to kick {driverInfo?.Driver?.CarName ?? "car #" + carId}?", "Kick driver?",
+            if (MessageDialog.Show($"Are you sure you want to kick {driverInfo?.Driver?.CarName ?? "car #" + carId}?", ToolsStrings.Code_4b7072b3,
                     MessageDialogButton.YesNo) == MessageBoxResult.Yes) {
                 SendMessage($"/kick_id {carId}");
             }
@@ -210,7 +210,7 @@ namespace AcManager.Tools.ServerPlugins {
 
         void IAcLeaderboardCommandHelper.BanPlayer(int carId) {
             var driverInfo = _leaderboard.GetDetails(carId);
-            if (MessageDialog.Show($"Are you sure you want to ban {driverInfo?.Driver?.CarName ?? "car #" + carId}?", "Ban driver?",
+            if (MessageDialog.Show($"Are you sure you want to ban {driverInfo?.Driver?.CarName ?? "car #" + carId}?", ToolsStrings.Code_563d814c,
                     MessageDialogButton.YesNo) == MessageBoxResult.Yes) {
                 SendMessage($"/ban_id {carId}");
             }

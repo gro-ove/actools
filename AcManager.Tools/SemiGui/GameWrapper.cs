@@ -136,7 +136,7 @@ namespace AcManager.Tools.SemiGui {
             if (SettingsHolder.Integrated.RsrLimitTemperature && properties.ConditionProperties != null &&
                     (properties.ConditionProperties.AmbientTemperature < 10d || properties.ConditionProperties.RoadTemperature < 10d) &&
                     AcSettingsHolder.Python.IsActivated("RsrLiveTime")) {
-                Toast.Show("Temperature Set To 10 °C", "RSR is active, and according to its rules, you are not allowed to use temperatures lower than 10 °C");
+                Toast.Show(ToolsStrings.Code_9e23b3f9, ToolsStrings.Code_176ea9a4);
                 properties.ConditionProperties.AmbientTemperature = 10d;
                 properties.ConditionProperties.RoadTemperature = 10d;
             }

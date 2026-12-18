@@ -33,7 +33,7 @@ namespace AcManager.QuickSwitches {
             var currentPreset = UserPresetsControl.GetCurrentFilename(RhmService.Instance.PresetableKey);
             var presetsItem = new MenuItem {
                 Header = new BbCodeBlock {
-                    Text = currentPreset == null ? @"Current Preset: [i]None[/i]" : "Current Preset: " + Path.GetFileNameWithoutExtension(currentPreset)
+                    Text = currentPreset == null ? AppStrings.Code_b71543fc : AppStrings.Code_7c5d3c02 + Path.GetFileNameWithoutExtension(currentPreset)
                 },
                 StaysOpenOnClick = true
             };
@@ -58,7 +58,7 @@ namespace AcManager.QuickSwitches {
                             PresetsManager.Instance.SavePresetUsingDialog(presetable.PresetableKey, presetable.PresetableCategory,
                                     presetable.ExportToPresetData(), UserPresetsControl.GetCurrentFilename(presetable.PresetableKey));
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t save preset", e);
+                            NonfatalError.Notify(AppStrings.Code_cd4fc839, e);
                         }
                     }), iconData: icons["SaveIconData"] as Geometry)
                     .AddItem("Share link", new AsyncCommand(async () => {
@@ -70,7 +70,7 @@ namespace AcManager.QuickSwitches {
                                     Path.GetFileNameWithoutExtension(UserPresetsControl.GetCurrentFilename(presetable.PresetableKey)), null,
                                     data);
                         } catch (Exception e) {
-                            NonfatalError.Notify("Can’t share preset", e);
+                            NonfatalError.Notify(AppStrings.Code_49d6b60c, e);
                         }
                     }))
                     .AddSeparator()

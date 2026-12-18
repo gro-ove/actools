@@ -278,7 +278,7 @@ namespace AcManager.Tools {
                         process.WaitForExitAsync().ContinueWithInMainThread(_ => {
                             var r = outputStringBuilder.ToString().Trim();
                             if (string.IsNullOrEmpty(r)) return;
-                            ModernDialog.ShowMessage(r, "Script result", MessageBoxButton.OK);
+                            ModernDialog.ShowMessage(r, AppStrings.Code_fe566ee5, MessageBoxButton.OK);
                         }).Ignore();
                         return ArgumentHandleResult.Successful;
 
@@ -341,10 +341,10 @@ namespace AcManager.Tools {
                 case null:
                     return ArgumentHandleResult.Failed;
                 case 0:
-                    Toast.Show("Nothing to import", data.Length == 1 ? "That website is already added" : "Those websites are already added");
+                    Toast.Show(AppStrings.Code_bf215b88, data.Length == 1 ? AppStrings.Code_10f356b0 : AppStrings.Code_f2c02e33);
                     return ArgumentHandleResult.Successful;
                 case 1:
-                    Toast.Show("Imported", "Website has been added");
+                    Toast.Show("Imported", AppStrings.Code_f6d4b990);
                     return ArgumentHandleResult.Successful;
                 default:
                     Toast.Show("Imported", $"Added {PluralizingConverter.PluralizeExt(result.Value, @"{0} website")}");
@@ -356,7 +356,7 @@ namespace AcManager.Tools {
             await Task.Delay(0);
 
             if (SettingsHolder.Content.CupRegistriesList.Contains(url)) {
-                Toast.Show("Nothing to import", "This CUP registry is already added");
+                Toast.Show(AppStrings.Code_bf215b88, AppStrings.Code_8c7d0726);
                 return ArgumentHandleResult.Successful;
             }
 
@@ -364,7 +364,7 @@ namespace AcManager.Tools {
                     $"Do you want to add “{url}” to the list of CUP registeries? Content Manager will use it to check and download latest updates for installed mods.",
                     "New CUP registry", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                 SettingsHolder.Content.CupRegistriesList = SettingsHolder.Content.CupRegistriesList.Append(url);
-                Toast.Show("New CUP registry", "New CUP registry has been added");
+                Toast.Show(AppStrings.Code_6236135e, AppStrings.Code_3b6a1ca7);
                 return ArgumentHandleResult.Successful;
             }
 
@@ -375,7 +375,7 @@ namespace AcManager.Tools {
             await Task.Delay(0);
 
             if (SettingsHolder.Live.UserEntries.Any(x => x.Url == url)) {
-                Toast.Show("Nothing to import", "This live service is already added");
+                Toast.Show(AppStrings.Code_bf215b88, AppStrings.Code_c2989589);
                 return ArgumentHandleResult.Successful;
             }
 
@@ -384,7 +384,7 @@ namespace AcManager.Tools {
                     "New live service", MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                 SettingsHolder.Live.UserEntries =
                         SettingsHolder.Live.UserEntries.Append(new SettingsHolder.LiveSettings.LiveServiceEntry(url, name, color)).ToList();
-                Toast.Show("New Live Service", "New live service has been added");
+                Toast.Show(AppStrings.Code_41420cc0, AppStrings.Code_69e06906);
                 return ArgumentHandleResult.Successful;
             }
 
@@ -396,7 +396,7 @@ namespace AcManager.Tools {
 
             ThirdPartyOnlineSourcesManager.Instance.Initialize();
             if (ThirdPartyOnlineSourcesManager.Instance.List.Any(x => x.Url == url)) {
-                Toast.Show("Nothing to import", "This online lobby is already added");
+                Toast.Show(AppStrings.Code_bf215b88, AppStrings.Code_9a8bf425);
                 return ArgumentHandleResult.Successful;
             }
 
@@ -408,7 +408,7 @@ namespace AcManager.Tools {
                     Flags = flags
                 });
                 ThirdPartyOnlineSourcesManager.Instance.SaveUserLobbies();
-                Toast.Show("New Online Lobby", "New online lobby server has been added");
+                Toast.Show(AppStrings.Code_2dd740a4, AppStrings.Code_b82208dd);
                 return ArgumentHandleResult.Successful;
             }
 
@@ -454,7 +454,7 @@ namespace AcManager.Tools {
                     }
                 }
                 
-                Toast.Show("CSP Updated", $"CSP has been updated to v{versionString}");
+                Toast.Show(AppStrings.Code_7b32acb6, $"CSP has been updated to v{versionString}");
             }
             return ArgumentHandleResult.Successful;
         }
@@ -492,7 +492,7 @@ namespace AcManager.Tools {
                     }
                 }
                 
-                Toast.Show("CSP Updated", $"CSP has been updated to v{version}");
+                Toast.Show(AppStrings.Code_7b32acb6, $"CSP has been updated to v{version}");
             }
             return ArgumentHandleResult.Successful;
         }

@@ -11,7 +11,7 @@
       <ItemsControl.ItemTemplate>
         <DataTemplate DataType="{x:Type lists:ServerBannedListPage+BlacklistItem}">
           <DockPanel Margin="0 0 0 8">
-            <Button Content="Remove entry" DockPanel.Dock="Right" Margin="20 0 0 0" Command="{Binding DeleteCommand}" />
+            <Button Content="{x:Static g:AppStrings.Xaml_18ffc873}" DockPanel.Dock="Right" Margin="20 0 0 0" Command="{Binding DeleteCommand}" />
             <DockPanel DockPanel.Dock="Top" Margin="0 0 0 2">
               <TextBlock Text="GUID:" Width="60" Style="{StaticResource Label}" />
               <TextBlock>
@@ -23,7 +23,7 @@
               </TextBlock>
             </DockPanel>
             <DockPanel Background="Transparent" ToolTip="{x:Static g:AppStrings.Xaml_bda83053}">
-              <TextBlock Text="Known as:" Width="60" Style="{StaticResource Label}" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_867f31f6}" Width="60" Style="{StaticResource Label}" />
               <mui:PlaceholderTextBlock Text="{Binding KnownAs}" Placeholder="?" />
             </DockPanel>
           </DockPanel>

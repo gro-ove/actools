@@ -633,4 +633,58 @@
   <data name="MessageDialog_DontShowAgain" xml:space="preserve">
     <value>不再显示</value>
   </data>
+  <data name="Xaml_ae4b45f5" xml:space="preserve">
+    <value>关闭偶尔出现的提示</value>
+  </data>
+  <data name="Xaml_5b8027fa" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="Xaml_805e86a8" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Xaml_d5f2afc7" xml:space="preserve">
+    <value>选择颜色</value>
+  </data>
+  <data name="Xaml_ce20e043" xml:space="preserve">
+    <value>详细信息：</value>
+  </data>
+  <data name="Xaml_d8f482ed" xml:space="preserve">
+    <value>复制到剪贴板</value>
+  </data>
+  <data name="Xaml_b134bd55" xml:space="preserve">
+    <value>重启</value>
+  </data>
+  <data name="Xaml_a4b06b74" xml:space="preserve">
+    <value>关闭标签页（鼠标中键）</value>
+  </data>
+  <data name="Xaml_98553cc8" xml:space="preserve">
+    <value>全部关闭</value>
+  </data>
+  <data name="Xaml_445ef4ad" xml:space="preserve">
+    <value>关闭其他</value>
+  </data>
+  <data name="Xaml_c03be14f" xml:space="preserve">
+    <value>关闭右侧</value>
+  </data>
+  <data name="Xaml_2c624e52" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Code_4c45f9d8" xml:space="preserve">
+    <value>修复</value>
+  </data>
+  <data name="Code_562030b5" xml:space="preserve">
+    <value>无法解决该问题</value>
+  </data>
+  <data name="Code_2f84eea5" xml:space="preserve">
+    <value>复制链接</value>
+  </data>
+  <data name="Code_5d53d4f0" xml:space="preserve">
+    <value>Lite 版本暂不支持</value>
+  </data>
+  <data name="Code_1d4396b3" xml:space="preserve">
+    <value>未处理的错误</value>
+  </data>
+  <data name="Code_705d9609" xml:space="preserve">
+    <value>无法打开链接</value>
+  </data>
 </root>

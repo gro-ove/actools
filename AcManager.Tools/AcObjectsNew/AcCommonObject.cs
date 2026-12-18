@@ -227,7 +227,7 @@ namespace AcManager.Tools.AcObjectsNew {
         public async Task<bool> DeleteAsync() {
             try {
                 if (!SettingsHolder.Content.DeleteConfirmation ||
-                        ModernDialog.ShowMessage(string.Format("Are you sure you want to move {0} to the Recycle Bin?", DisplayName), "Are You Sure?",
+                        ModernDialog.ShowMessage(string.Format("Are you sure you want to move {0} to the Recycle Bin?", DisplayName), ToolsStrings.Code_9c1c8035,
                                 MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                     await DeleteOverrideAsync();
                 }

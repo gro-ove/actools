@@ -57,7 +57,7 @@
             </mui:Cell>
           </Button>
 
-          <Button Grid.Column="2" ToolTip="Steering wheel button as modifier" Margin="20 0 0 0" Style="{StaticResource WaitingButton}"
+          <Button Grid.Column="2" ToolTip="{x:Static g:AppStrings.Xaml_7858ceb8}" Margin="20 0 0 0" Style="{StaticResource WaitingButton}"
               Command="{Binding ToggleWaitingCommand, Source={x:Static acset:AcSettingsHolder.Controls}}" CommandParameter="{Binding WheelButtonModifier}"
               IsEnabled="{Binding WheelButton.Input, Converter={StaticResource NullToBooleanConverter}, ConverterParameter='inverse'}"
               c:FeatureIsAvailable.Feature="{x:Static t:PatchHelper.FeatureCustomBindingsJoypadModifiers}">
@@ -72,7 +72,7 @@
                 <TextBlock Text="{Binding Input.Device.DisplayName}" DockPanel.Dock="Top" Style="{StaticResource Small}" HorizontalAlignment="Left"
                     TextTrimming="CharacterEllipsis" FontStyle="{Binding Input.Device.IsVirtual, Converter={StaticResource BooleanToFontStyleConverter}}" />
                 <TextBlock Text="{Binding Input.DisplayName}" FontWeight="Bold" HorizontalAlignment="Left" Margin="0 8 0 0" TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="No modifier" Opacity="0.5" HorizontalAlignment="Left" VerticalAlignment="Center"
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_1fb862d8}" Opacity="0.5" HorizontalAlignment="Left" VerticalAlignment="Center"
                     Visibility="{Binding Input, Converter={StaticResource NullToVisibilityConverter}}" TextTrimming="CharacterEllipsis"
                     Style="{StaticResource Small}" />
                 <Rectangle Fill="{DynamicResource Accent}" Width="4" Margin="-4 0" HorizontalAlignment="Right"

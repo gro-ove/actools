@@ -11,7 +11,7 @@ namespace AcManager.Tools.Helpers.AcSettings {
         public IList<SettingEntry> ScreenshotFormats { get; } = new[] {
             new SettingEntry("JPG", ToolsStrings.AcSettings_ScreenshotFormat_Jpeg),
             new SettingEntry("BMP", ToolsStrings.AcSettings_ScreenshotFormat_Bmp),
-            new SettingEntry("PNG", "PNG (requires Custom Shaders Patch)")
+            new SettingEntry("PNG", ToolsStrings.Code_2f907a86)
         };
 
         #region Miscellaneous

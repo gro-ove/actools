@@ -109,7 +109,7 @@ pause");
                     await FixAsync();
                 } catch (Exception e) {
                     Logging.Warning(e);
-                    NonfatalError.Notify("Failed to fix the issue with FTH", e);
+                    NonfatalError.Notify(ToolsStrings.Code_d460954a, e);
                 }
             }
         }

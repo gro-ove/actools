@@ -1,9 +1,9 @@
-<UserControl x:Class="AcManager.Pages.Workshop.WorkshopCarBrandsRow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<UserControl x:Class="AcManager.Pages.Workshop.WorkshopCarBrandsRow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:w="clr-namespace:AcManager.Pages.Workshop"
     xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" mc:Ignorable="d" d:DataContext="{d:DesignInstance w:WorkshopCarBrandsRow+ViewModel}"
-    SizeChanged="OnSizeChanged">
+    SizeChanged="OnSizeChanged" xmlns:g="clr-namespace:AcManager">
   <UserControl.Resources>
     <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Assets/WorkshopResources.xaml" />
   </UserControl.Resources>
@@ -101,7 +101,7 @@
               <DockPanel>
                 <Path Width="20" Height="20" Margin="0 0 8 0" Stretch="Uniform" Data="{StaticResource DownloadIconData}" HorizontalAlignment="Right"
                     VerticalAlignment="Center" Fill="{Binding Path=(Control.Foreground), RelativeSource={RelativeSource Self}}" />
-                <TextBlock Text="Install" Style="{StaticResource Heading2}" DockPanel.Dock="Top" />
+                <TextBlock Text="{x:Static g:AppStrings.DownloadList_Install}" Style="{StaticResource Heading2}" DockPanel.Dock="Top" />
                 <TextBlock Text="{Binding SelectedObject.SizeToInstall, Converter={StaticResource FileSizeConverter}}" Style="{StaticResource Small}" />
               </DockPanel>
             </mui:AsyncButton.Content>

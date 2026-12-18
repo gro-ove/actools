@@ -56,7 +56,7 @@
         </CheckBox>
         <CheckBox IsChecked="{Binding AppAppearanceManager.CenterContent}" ToolTip="{x:Static g:AppStrings.Xaml_d0315f9a}"
             mui:NewMarkService.New="True">
-          <Label Content="Center content" />
+          <Label Content="{x:Static g:AppStrings.Xaml_e9ef8424}" />
         </CheckBox>
 
         <DockPanel>

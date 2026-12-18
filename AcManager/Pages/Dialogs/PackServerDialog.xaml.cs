@@ -216,7 +216,7 @@ namespace AcManager.Pages.Dialogs {
                         WindowsHelper.ViewFile(result);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t pack server", e);
+                    NonfatalError.Notify(AppStrings.Code_95b06bc1, e);
                 }
             }));
             #endregion

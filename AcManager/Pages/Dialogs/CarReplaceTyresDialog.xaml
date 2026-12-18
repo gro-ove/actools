@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI"
     xmlns:di="clr-namespace:AcManager.Pages.Dialogs" xmlns:c="http://acstuff.club/app/controls" xmlns:g="clr-namespace:AcManager"
     xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:t="http://acstuff.club/app/tools"
-    xmlns:ty="clr-namespace:AcManager.Tools.Helpers.Tyres;assembly=AcManager.Tools" mc:Ignorable="d" Title="Found tyres" SizeToContent="Manual" Width="920"
+    xmlns:ty="clr-namespace:AcManager.Tools.Helpers.Tyres;assembly=AcManager.Tools" mc:Ignorable="d" Title="{x:Static g:AppStrings.Xaml_b99cabd8}" SizeToContent="Manual" Width="920"
     Height="800" MinWidth="800" MinHeight="240" MaxWidth="{x:Static mui:DpiAwareWindow.UnlimitedSize}" MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}"
     LocationAndSizeKey=".carReplaceTyresDialog" ResizeMode="CanResizeWithGrip" d:DataContext="{d:DesignInstance di:CarReplaceTyresDialog+ViewModel}"
     x:Name="This" DoNotAttachToWaitingDialogs="True" ContentMargin="0 -42 0 0">
@@ -56,13 +56,13 @@
                   <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_1539dbe1" /></DockPanel.ToolTip>
                   <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                       Margin="2 2 4 0" VerticalAlignment="Center" />
-                  <TextBlock Text="Different tyres" FontSize="10" />
+                  <TextBlock Text="{x:Static g:AppStrings.Xaml_fe8e87e5}" FontSize="10" />
                 </DockPanel>
                 <DockPanel Visibility="{Binding Dublicate, Converter={StaticResource BooleanToVisibilityConverter}}" Background="Transparent" Margin="4 2">
                   <DockPanel.ToolTip><x:Static Member="g:AppStrings.Xaml_e49df22e" /></DockPanel.ToolTip>
                   <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                       Margin="2 2 4 0" VerticalAlignment="Center" />
-                  <TextBlock Text="Dublicate" FontSize="10" />
+                  <TextBlock Text="{x:Static g:AppStrings.Xaml_d5cbc2c0}" FontSize="10" />
                 </DockPanel>
               </mui:SpacingStackPanel>
             </mui:BooleanSwitch>
@@ -70,7 +70,7 @@
             <DockPanel VerticalAlignment="Center">
               <!-- Position (draggable set) -->
               <DockPanel DockPanel.Dock="Left" Margin="0 0 8 0" Background="Transparent">
-                <RadioButton ToolTip="Default set" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0 0 4 0" IsChecked="{Binding DefaultSet}" />
+                <RadioButton ToolTip="{x:Static g:AppStrings.Xaml_7c90089a}" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0 0 4 0" IsChecked="{Binding DefaultSet}" />
                 <!-- <Path VerticalAlignment="Center" DockPanel.Dock="Left" Height="8" Width="6" Margin="0 0 4 0" Stretch="Uniform"
                        Fill="{Binding (TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
                        Data="F1 M 28.5,23L 36.5,23L 36.5,31L 28.5,31L 28.5,23 Z M 28.5,34L 36.5,34L 36.5,42L 28.5,42L 28.5,34 Z M 39.5,23L 47.5,23L 47.5,31L 39.5,31L 39.5,23 Z M 28.5,45L 36.5,45L 36.5,53L 28.5,53L 28.5,45 Z M 39.5,34L 47.5,34L 47.5,42L 39.5,42L 39.5,34 Z M 39.5,45L 47.5,45L 47.5,53L 39.5,53L 39.5,45 Z" /> -->
@@ -231,14 +231,14 @@
 
             <TextBlock DockPanel.Dock="Top" TextTrimming="CharacterEllipsis" Margin="0 3 0 0">
               <Run Text="{Binding DisplayName, Mode=OneWay}" FontWeight="Bold" />
-              <Run FontSize="11">from</Run>
+              <Run  FontSize="11" Text="{x:Static g:AppStrings.Xaml_0b1e95cf}" />
               <Run Text="{Binding Source.DisplayName, Mode=OneWay}" FontWeight="Bold" />
             </TextBlock>
 
             <mui:SpacingUniformGrid HorizontalSpacing="20" Margin="20 0" Rows="1">
               <TextBlock DockPanel.Dock="Left" Style="{StaticResource Small}"
                   Visibility="{Binding Source.Author, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-                <Run>Version:</Run>
+                <Run Text="{x:Static g:AppStrings.Xaml_9f491270}" />
                 <Run Text="{Binding Version, Mode=OneWay}" Foreground="{DynamicResource Error}"
                     ToolTip="{x:Static g:AppStrings.Xaml_2ce5a00f}" Background="Transparent">
                   <Run.Style>
@@ -272,12 +272,12 @@
         <mui:BooleanSwitch.True>
           <DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="8 -1 0 8">
-              <TextBlock Text="Source cars filter:" Width="120" DockPanel.Dock="Left" Style="{StaticResource Label}" />
-              <Button Command="{Binding ChangeCarsFilterCommand}" Content="Change" DockPanel.Dock="Right" Margin="0 -8" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_b738c80d}" Width="120" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+              <Button Command="{Binding ChangeCarsFilterCommand}" Content="{x:Static g:AppStrings.Xaml_64fbd995}" DockPanel.Dock="Right" Margin="0 -8" VerticalAlignment="Center" />
               <TextBlock Text="{Binding CarReplaceTyresDonorFilter, Source={x:Static t:SettingsHolder.Content}}" />
             </DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="8 0 0 8">
-              <TextBlock Text="Unique tyres found:" Width="120" DockPanel.Dock="Left" Style="{StaticResource Label}" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_04b86af9}" Width="120" DockPanel.Dock="Left" Style="{StaticResource Label}" />
               <TextBlock Text="{Binding TyresView.Count}" />
             </DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="8 0 0 8">
@@ -396,7 +396,7 @@
           </mui:Cell>
         </Canvas>
 
-        <TextBlock Text="Trained machines:" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 0 0 4" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_59c34afb}" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 0 0 4" />
         <ListBox mui:Draggable.Enabled="True" ScrollViewer.CanContentScroll="False" Style="{StaticResource VirtualizingListBox}"
             SelectionChanged="SelectedMachineChanged">
           <ListBox.ItemTemplateSelector>
@@ -457,7 +457,7 @@
                     <TextBlock mui:Switch.When="0" Text="{x:Static g:AppStrings.Xaml_65b35e28}" Style="{StaticResource Label}"
                         Foreground="{DynamicResource Error}" TextWrapping="Wrap" />
                     <mui:SpacingStackPanel Spacing="4">
-                      <TextBlock Text="Plugin is required to generate tyres:" Style="{StaticResource Label}" Foreground="{DynamicResource Error}"
+                      <TextBlock Text="{x:Static g:AppStrings.Xaml_ecb50b37}" Style="{StaticResource Label}" Foreground="{DynamicResource Error}"
                           TextWrapping="Wrap" />
                       <ItemsControl ItemsSource="{Binding .ListView}" ItemTemplate="{StaticResource PluginItemTemplate.NoOptions}" Margin="0 0 0 -12" />
                     </mui:SpacingStackPanel>
@@ -467,7 +467,7 @@
                   <DockPanel>
                     <Path Data="{StaticResource AddIconData}" Stretch="Fill" Width="10" Height="10" HorizontalAlignment="Center"
                         Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0 1 4 -1" />
-                    <TextBlock Text="Create new" VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Static g:AppStrings.AcSettings_PresetsPerMode_CreateNew}" VerticalAlignment="Center" />
                   </DockPanel>
                 </Button>
               </mui:SpacingStackPanel>
@@ -514,7 +514,7 @@
             ToolTip="{Binding OriginalTyresRear.DisplayParamsExtra}" TextTrimming="CharacterEllipsis" />
       </c:PropertiesGrid>
 
-      <TextBlock Text="Existing sets:" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 4 0 4" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_6c03d21a}" Style="{StaticResource Label.Padding}" DockPanel.Dock="Top" Margin="0 4 0 4" />
 
       <ListBox ItemsSource="{Binding Sets}" Style="{StaticResource VirtualizingListBox}" mui:Draggable.Enabled="True"
           mui:Draggable.DestinationConverter="{Binding}" ItemContainerStyle="{StaticResource RibbonListBoxItem.Left}"
@@ -524,7 +524,7 @@
     <Border Grid.Column="0" Background="{DynamicResource DarkStripeBackground}" TextBlock.Foreground="{DynamicResource DarkStripeText}"
         VerticalAlignment="Bottom" Padding="20 8" Margin="20" HorizontalAlignment="Center" IsHitTestVisible="False"
         Visibility="{Binding MovingTyres, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-      <TextBlock Text="Hold Shift to swap tyres" Style="{StaticResource Small}" TextAlignment="Center" />
+      <TextBlock Text="{x:Static g:AppStrings.Xaml_bcb387f6}" Style="{StaticResource Small}" TextAlignment="Center" />
     </Border>
 
     <mui:ModernTabSplitter Grid.Column="1" Margin="0 42 0 0" InitialWidth="400" SaveKey="CarReplaceTyresDialog" />

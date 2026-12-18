@@ -23,7 +23,7 @@
         </DockPanel>
 
         <!--<CheckBox IsChecked="{Binding Online.IntegrateMinorating}">
-          <Label Content="Integrate Minorating" />
+          <Label Content="{x:Static g:AppStrings.Xaml_10aae155}" />
         </CheckBox>-->
 
         <DockPanel>
@@ -48,12 +48,12 @@
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Online.LoadDescriptionImages}" set:Search.Keywords="appearance;ui">
-          <Label Content="Load images in server descriptions" />
+          <Label Content="{x:Static g:AppStrings.Xaml_0d2bb88a}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Online.UseCommunityRating}" set:Search.Keywords="appearance;ui" 
             ToolTip="{x:Static g:AppStrings.Xaml_f41e5251}">
-          <Label Content="Participate in community server rating" />
+          <Label Content="{x:Static g:AppStrings.Xaml_2baccead}" />
         </CheckBox>
 
         <!-- Passwords -->
@@ -85,7 +85,7 @@
                   Visibility="{Binding Online.CachingServerAvailable, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter='inverse'}" />
             </DockPanel>
           </CheckBox.ToolTip>
-          <Label Content="Use caching proxy server for lobby" />
+          <Label Content="{x:Static g:AppStrings.Xaml_83ca94db}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding Online.LoadServerInformationDirectly}" ToolTip="{x:Static g:AppStrings.Settings_Online_LoadInformationDirectly_Tooltip}">
@@ -106,7 +106,7 @@
         </CheckBox>
 
         <DockPanel>
-          <Label Content="Search for missing content" ToolTip="Uses CUPv2 database" />
+          <Label Content="{x:Static g:AppStrings.Xaml_1ebbdf68}" ToolTip="{x:Static g:AppStrings.Xaml_5a0563fd}" />
           <ComboBox ItemsSource="{Binding Online.SearchContentModes}" SelectedItem="{Binding Online.SearchContentMode}" DisplayMemberPath="DisplayName" />
         </DockPanel>
 
@@ -115,10 +115,10 @@
               Text="{x:Static g:AppStrings.Xaml_ef5bea99}" />
         </c:MessageBlock>
 
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Lobby servers:" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_90de078a}" />
 
         <DockPanel Visibility="{Binding LobbiesBuiltIn.Count, Converter={StaticResource MoreToVisibilityConverter}}">
-          <Label Content="Extra built-in lobbies:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_727e4bd9}" />
           <ItemsControl ItemsSource="{Binding LobbiesBuiltIn}" DockPanel.Dock="Top">
             <ItemsControl.ItemTemplate>
               <DataTemplate DataType="{x:Type t:ThirdPartyOnlineSource}">
@@ -134,7 +134,7 @@
         </DockPanel>
 
         <DockPanel>
-          <Label Content="User lobbies:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_95196d99}" />
           <ListBox SelectedItem="{Binding SelectedUserLobby}" ItemsSource="{Binding LobbiesUser}" DockPanel.Dock="Top"
               ItemContainerStyle="{StaticResource RibbonListBoxItem.Left}">
             <ListBox.ItemTemplate>
@@ -150,10 +150,10 @@
             </ListBox.ItemTemplate>
           </ListBox>
           <mui:SpacingUniformGrid Rows="1" Columns="3" HorizontalSpacing="0" Margin="0 8 0 0">
-            <Button Content="Add lobby" Command="{Binding AddUserLobbyCommand}" />
-            <Button Content="Delete lobby" Command="{Binding DeleteSelectedUserLobbyCommand}"
+            <Button Content="{x:Static g:AppStrings.Xaml_01ded9f3}" Command="{Binding AddUserLobbyCommand}" />
+            <Button Content="{x:Static g:AppStrings.Xaml_c2cb4467}" Command="{Binding DeleteSelectedUserLobbyCommand}"
                 IsEnabled="{Binding SelectedUserLobby, Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}" />
-            <Button Content="Share lobby" Command="{Binding ShareSelectedUserLobbyCommand}"
+            <Button Content="{x:Static g:AppStrings.Xaml_d659c3a7}" Command="{Binding ShareSelectedUserLobbyCommand}"
                 IsEnabled="{Binding SelectedUserLobby, Converter={StaticResource NullToBooleanConverter}, ConverterParameter=inverse}" />
           </mui:SpacingUniformGrid>
         </DockPanel>
@@ -165,7 +165,7 @@
         <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Settings_Online_PingingHeader}" />
 
         <CheckBox IsChecked="{Binding Online.PingingSingleSocket}" ToolTip="{x:Static g:AppStrings.Xaml_c5610af6}">
-          <Label Content="Ping with a single socket" />
+          <Label Content="{x:Static g:AppStrings.Xaml_295eaa75}" />
         </CheckBox>
 
         <StackPanel Visibility="{Binding Online.PingingSingleSocket, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
@@ -246,7 +246,7 @@
           <mui:PathTrimmingTextBlock Text="{Binding Online.ServerPresetsDirectory, Mode=OneTime}" />
         </DockPanel>
         <CheckBox IsChecked="{Binding Online.ServerLogsSave}" mui:LimitedService.Limited="True">
-          <Label Content="Write server logs in files" />
+          <Label Content="{x:Static g:AppStrings.Xaml_c2e2e944}" />
         </CheckBox>
         <CheckBox IsChecked="{Binding Online.ServerCopyConfigsToCfgFolder}" mui:LimitedService.Limited="True"
             ToolTip="{x:Static g:AppStrings.Xaml_8a44188f}">
@@ -254,16 +254,16 @@
         </CheckBox>
         <CheckBox IsChecked="{Binding Online.ServerLogsCmFormat}" IsEnabled="{Binding Online.ServerLogsSave}" mui:LimitedService.Limited="True"
             ToolTip="{x:Static g:AppStrings.Xaml_48cc08f1}">
-          <Label Content="Use CM format for logs" />
+          <Label Content="{x:Static g:AppStrings.Xaml_96f5634f}" />
         </CheckBox>
         <DockPanel IsEnabled="{Binding Online.ServerLogsSave}">
-          <Label Content="Logs folder" />
+          <Label Content="{x:Static g:AppStrings.Xaml_b44ae7df}" />
           <Button Command="{Binding ChangeServerLogsDirectoryCommand}" Content="{x:Static c:ControlsStrings.Common_Change}" />
           <Button Command="{Binding OpenServerLogsDirectoryCommand}" Content="{x:Static g:AppStrings.Settings_General_Open}" />
           <mui:PathTrimmingTextBlock Text="{Binding Online.ServerLogsDirectory, Mode=OneTime}" />
         </DockPanel>
         <DockPanel IsEnabled="{Binding Online.ServerLogsSave}">
-          <Label Content="Keep old logs for" />
+          <Label Content="{x:Static g:AppStrings.Xaml_437a4763}" />
           <mui:BetterComboBox ItemsSource="{Binding Online.ServerKeepLogsDurations}" SelectedItem="{Binding Online.ServerKeepLogsDuration}"
               DisplayMemberPath="DisplayName" IsEditable="False" mui:LimitedService.Limited="True" />
         </DockPanel>

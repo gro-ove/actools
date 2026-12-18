@@ -107,9 +107,9 @@ namespace AcManager.Pages.Settings {
                     MegaReady = true;
                 } catch (Exception e) when (e.IsCancelled()) {
                 } catch (WebException e) {
-                    NonfatalError.Notify("Can’t sign in", ToolsStrings.Common_MakeSureInternetWorks, e);
+                    NonfatalError.Notify(AppStrings.Code_cec0ce85, ToolsStrings.Common_MakeSureInternetWorks, e);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t sign in", e);
+                    NonfatalError.Notify(AppStrings.Code_cec0ce85, e);
                 }
             }, () => !string.IsNullOrWhiteSpace(MegaUserEmail) && !string.IsNullOrWhiteSpace(MegaUserPassword)));
 

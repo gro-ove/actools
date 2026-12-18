@@ -13,13 +13,13 @@
 
   <ScrollViewer mui:SaveScroll.Key="SettingsWebBlocks">
     <StackPanel set:Search.Category="Web" set:Search.Limited="True" x:Name="Panel" Style="{StaticResource SettingsPanel}">
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="Staying alive in background:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Xaml_8d22de02}" />
       <DockPanel>
         <DockPanel.ToolTip>
           <TextBlock Text="{x:Static g:AppStrings.Xaml_56f47e58}" MaxWidth="400"
               TextWrapping="Wrap" />
         </DockPanel.ToolTip>
-        <mui:ValueLabel Value="{Binding WebBlocks.KeepInMemory}" mui:BetterTextBox.Minimum="0" Content="Keep alive"
+        <mui:ValueLabel Value="{Binding WebBlocks.KeepInMemory}" mui:BetterTextBox.Minimum="0" Content="{x:Static g:AppStrings.Xaml_44039614}"
             Postfix="{Binding WebBlocks.KeepInMemory, Converter={StaticResource PluralizingConverter}, ConverterParameter=' browser'}" />
         <Slider Minimum="0" Maximum="10" Value="{Binding WebBlocks.KeepInMemory}" TickFrequency="1" TickPlacement="BottomRight" />
       </DockPanel>
@@ -30,20 +30,20 @@
         <Label Content="{x:Static g:AppStrings.Xaml_3ff1e68c}" />
       </CheckBox>
 
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Saving:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_852759f4}" />
       <CheckBox IsChecked="{Binding WebBlocks.SaveMainUrl}">
-        <Label Content="Save URL in the main tab" />
+        <Label Content="{x:Static g:AppStrings.Xaml_65e2c873}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding WebBlocks.SaveExtraTabs}" IsEnabled="{Binding WebBlocks.SaveMainUrl}">
-        <Label Content="Save extra tabs" />
+        <Label Content="{x:Static g:AppStrings.Xaml_b86d4c4f}" />
       </CheckBox>
 
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Downloads:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.MainWindow_Downloads}" />
       <CheckBox IsChecked="{Binding WebBlocks.NotifyOnWebDownloads}">
-        <Label Content="Show a notification for new downloads" />
+        <Label Content="{x:Static g:AppStrings.Xaml_965739ed}" />
       </CheckBox>
 
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Auto-downloads:" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_99ca5aaa}" />
       <CheckBox IsChecked="{Binding WebBlocks.CaptureViaFileStorageLoaders}">
         <Label Content="{x:Static g:AppStrings.Xaml_8b973229}"
             ToolTip="{x:Static g:AppStrings.Xaml_e92ae7ee}" />
@@ -51,15 +51,15 @@
 
       <TextBlock Text="{x:Static g:AppStrings.Xaml_66e1e9df}" Style="{StaticResource SettingsPanel.Heading2}" />
       <CheckBox IsChecked="{Binding WebBlocks.ModsAutoLoadRuleForNew}" x:Name="ModsAutoLoadRuleForNew">
-        <Label Content="For newly added websites"
+        <Label Content="{x:Static g:AppStrings.Xaml_1f0a3327}"
             ToolTip="{x:Static g:AppStrings.Xaml_c0e6fadd}" />
       </CheckBox>
       <CheckBox IsEnabled="{Binding WebBlocks.ModsAutoLoadRuleForNew}" IsChecked="{Binding WebBlocks.ModsAutoLoadExtraForNew}" Margin="20 0 0 8"
           set:Search.LinkedTo="{Binding ElementName=ModsAutoLoadRuleForNew}">
-        <Label Content="Load extra parameters as well" ToolTip="{x:Static g:AppStrings.Xaml_bd7ea9fd}" />
+        <Label Content="{x:Static g:AppStrings.Xaml_cbae2809}" ToolTip="{x:Static g:AppStrings.Xaml_bd7ea9fd}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding WebBlocks.ModsAutoLoadRuleForUnknown}">
-        <Label Content="For loading, if website is unknown"
+        <Label Content="{x:Static g:AppStrings.Xaml_08c612f7}"
             ToolTip="{x:Static g:AppStrings.Xaml_534491d8}" />
       </CheckBox>
     </StackPanel>

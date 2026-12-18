@@ -454,7 +454,7 @@ namespace AcManager.Pages.Miscellaneous {
                     if (e != null) {
                         SpecialEvents.Show(e);
                     } else {
-                        NonfatalError.Notify("Can’t show event with GUID=" + special, "Event not found.");
+                        NonfatalError.Notify(AppStrings.Code_f7b69cbf + special, AppStrings.Code_0f7c1f48);
                     }
                     return;
                 }

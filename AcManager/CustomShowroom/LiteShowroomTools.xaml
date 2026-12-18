@@ -111,24 +111,24 @@
             IsChecked="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static cs:LiteShowroomTools+Mode.Main}}"
             x:Name="HomeButton" MoreCommand="{Binding MainModeCommand}" ToolTip="{x:Static mui:UiStrings.Back}" Tag="{Binding MainModeCommand.IsAbleToExecute}"
             IsHitTestVisible="{Binding MainModeCommand.IsAbleToExecute}" />
-        <mui:ModernToggleButton IconData="{StaticResource ListGearIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="Generated LODs"
+        <mui:ModernToggleButton IconData="{StaticResource ListGearIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="{x:Static g:AppStrings.Xaml_4cb16d25}"
             IsChecked="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static cs:LiteShowroomTools+Mode.GeneratedLods}}"
             CommandParameter="{x:Static cs:LiteShowroomTools+Mode.GeneratedLods}"
             Visibility="{Binding LodDefinitions, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
-        <mui:ModernToggleButton IconData="{StaticResource GearIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="Visual settings"
+        <mui:ModernToggleButton IconData="{StaticResource GearIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="{x:Static g:AppStrings.Xaml_afd65d82}"
             IsChecked="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static cs:LiteShowroomTools+Mode.VisualSettings}}"
             CommandParameter="{x:Static cs:LiteShowroomTools+Mode.VisualSettings}"
             Visibility="{Binding Settings, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
-        <mui:ModernToggleButton IconData="{StaticResource CameraIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="Make a shot"
+        <mui:ModernToggleButton IconData="{StaticResource CameraIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="{x:Static g:AppStrings.Xaml_a7347f4e}"
             IsChecked="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static cs:LiteShowroomTools+Mode.Shot}}"
             CommandParameter="{x:Static cs:LiteShowroomTools+Mode.Shot}" />
-        <mui:ModernToggleButton IconData="{StaticResource EyePhotoData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="Camera settings"
+        <mui:ModernToggleButton IconData="{StaticResource EyePhotoData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="{x:Static g:AppStrings.Xaml_c1947f39}"
             IsChecked="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static cs:LiteShowroomTools+Mode.Camera}}"
             CommandParameter="{x:Static cs:LiteShowroomTools+Mode.Camera}" />
-        <mui:ModernToggleButton IconData="{StaticResource CarIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="Car params"
+        <mui:ModernToggleButton IconData="{StaticResource CarIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="{x:Static g:AppStrings.Xaml_211aadbf}"
             IsChecked="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static cs:LiteShowroomTools+Mode.Car}}"
             CommandParameter="{x:Static cs:LiteShowroomTools+Mode.Car}" />
-        <mui:ModernToggleButton IconData="{StaticResource CarsIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="Several cars"
+        <mui:ModernToggleButton IconData="{StaticResource CarsIconData}" MoreCommand="{Binding SelectModeCommand}" ToolTip="{x:Static g:AppStrings.Xaml_9b6990ef}"
             IsChecked="{Binding Mode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static cs:LiteShowroomTools+Mode.Cars}}"
             CommandParameter="{x:Static cs:LiteShowroomTools+Mode.Cars}"
             Visibility="{Binding LodDefinitions, Converter={StaticResource NullToVisibilityConverter}}" />
@@ -143,7 +143,7 @@
         <FrameworkElement.Resources>
           <ResourceDictionary>
             <DockPanel x:Key="VisualSettings" d:DataContext="{d:DesignInstance cs:LiteShowroomTools+ViewModel}">
-              <DockPanel ToolTip="Press Ctrl+Shift+Tab to toggle limiter" Margin="0 0 0 4" Dock="Top" Style="{StaticResource DockPanel}">
+              <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_4a20683f}" Margin="0 0 0 4" Dock="Top" Style="{StaticResource DockPanel}">
                 <Label Content="{x:Static c:ControlsStrings.CustomShowroom_Stats_FpsLabel}" />
                 <TextBlock Text="{Binding Renderer.FramesPerSecond, StringFormat='{}{0:F0}'}" />
               </DockPanel>
@@ -198,7 +198,7 @@
 
                   <TextBlock Text="{x:Static c:ControlsStrings.CustomShowroom_ControlHeader}" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
                   <DockPanel Margin="0 4 0 0">
-                    <mui:ValueLabel Value="{Binding Renderer.CarNode.SteerDeg}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Steer"
+                    <mui:ValueLabel Value="{Binding Renderer.CarNode.SteerDeg}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_02f4a3c6}"
                         Postfix="°" />
                     <Slider Minimum="-30" Maximum="30" Value="{Binding Renderer.CarNode.SteerDeg}" TickFrequency="10" TickPlacement="BottomRight" />
                   </DockPanel>
@@ -249,13 +249,13 @@
                               Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}" />
                         </mui:BooleanSwitch.False>
                       </mui:BooleanSwitch>
-                      <TextBlock Text="Paint Shop" />
+                      <TextBlock Text="{x:Static g:AppStrings.Xaml_a94d514a}" />
                     </DockPanel>
                   </mui:AsyncButton>
                 </mui:SpacingStackPanel>
 
                 <StackPanel Margin="0 12 0 0">
-                  <TextBlock Text="Tools" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
+                  <TextBlock Text="{x:Static g:AppStrings.Main_Tools}" Style="{StaticResource Heading2}" Margin="0 0 0 0" />
                   <Button Margin="0 4 0 0" Command="{Binding ToggleAmbientShadowModeCommand}"
                       Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadows_Update}" />
                   <Button Margin="0 4 0 0" Command="{Binding UnpackKn5Command}"
@@ -268,7 +268,7 @@
 
             <Border x:Key="GeneratedLods" mui:FancyScroll.Outside="True" Margin="0 0 -4 0" Padding="0 0 4 0" mui:SaveScroll.Key="__csGeneratedLods">
               <DockPanel>
-                <Button Content="Details" ToolTip="{x:Static g:AppStrings.Xaml_b7c15dc6}"
+                <Button Content="{x:Static g:AppStrings.Xaml_dc3decbb}" ToolTip="{x:Static g:AppStrings.Xaml_b7c15dc6}"
                     Command="{Binding ViewLodDetailsCommand}" Margin="0 8 0 0" DockPanel.Dock="Bottom"
                     Visibility="{Binding ViewLodDetailsCommand, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}" />
                 <oxy:PlotView Model="{Binding SelectedLodStats}" Height="200" Margin="0 20 0 0" Background="Transparent" DockPanel.Dock="Bottom"
@@ -297,7 +297,7 @@
                       <DockPanel>
                         <TextBlock Text="{Binding Details}" TextTrimming="CharacterEllipsis" FontSize="{StaticResource SmallFontSize}" FontWeight="Normal"
                             DockPanel.Dock="Bottom" ToolTip="{Binding Details}" />
-                        <RadioButton IsChecked="{Binding IsSelected}" ToolTip="Select the version you want to keep" />
+                        <RadioButton IsChecked="{Binding IsSelected}" ToolTip="{x:Static g:AppStrings.Xaml_ecd894a8}" />
                         <TextBlock Text="{Binding DisplayName}" DockPanel.Dock="Top" Margin="0 0 0 2" FontWeight="Normal" ToolTip="{Binding Filename}" />
                       </DockPanel>
                     </DataTemplate>
@@ -344,7 +344,7 @@
                 </DockPanel>
 
                 <DockPanel Style="{StaticResource DockPanel}" Margin="0 12 0 0">
-                  <Label Content="Full path:" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_01d047c9}" />
                   <mui:SelectableTextBlock Text="{Binding SelectedObjectPath}" Placeholder="?" />
                 </DockPanel>
                 
@@ -352,20 +352,20 @@
                   <mui:ContextMenuButton DockPanel.Dock="Right" CommandParameter="{Binding}" Height="20" Margin="4 0 0 0" Padding="4 0"
                       Visibility="{Binding ToggleMeshTransparencyCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=hidden}">
                     <ContextMenu>
-                      <MenuItem Header="Toggle transparency and update KN5" Command="{Binding ToggleMeshTransparencyCommand}" />
+                      <MenuItem Header="{x:Static g:AppStrings.Xaml_d2bb9d7d}" Command="{Binding ToggleMeshTransparencyCommand}" />
                     </ContextMenu>
                   </mui:ContextMenuButton>
-                  <Label Content="Transparent:" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_347de550}" />
                   <mui:SelectableTextBlock Text="{Binding SelectedObjectTransparent}" Placeholder="?" />
                 </DockPanel>
                 <DockPanel Style="{StaticResource DockPanel}">
                   <mui:ContextMenuButton DockPanel.Dock="Right" CommandParameter="{Binding}" Height="20" Margin="4 0 0 0" Padding="4 0"
                       Visibility="{Binding ToggleMeshCastShadowCommand.IsAbleToExecute, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=hidden}">
                     <ContextMenu>
-                      <MenuItem Header="Toggle cast shadow flag and update KN5" Command="{Binding ToggleMeshCastShadowCommand}" />
+                      <MenuItem Header="{x:Static g:AppStrings.Xaml_1040cdac}" Command="{Binding ToggleMeshCastShadowCommand}" />
                     </ContextMenu>
                   </mui:ContextMenuButton>
-                  <Label Content="Casts shadows:" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_32e6acce}" />
                   <mui:SelectableTextBlock Text="{Binding SelectedObjectCastsShadow}" Placeholder="?" />
                 </DockPanel>
 
@@ -384,7 +384,7 @@
 
             <ScrollViewer x:Key="Camera" mui:FancyScroll.Outside="True" Margin="0 0 -4 0" Padding="0 0 4 0" mui:SaveScroll.Key="__csCamera">
               <mui:SpacingStackPanel Spacing="4">
-                <Label Content="Position:" />
+                <Label Content="{x:Static g:AppStrings.Xaml_e164c5f0}" />
                 <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0" Rows="1" DataContext="{Binding CameraPosition}">
                   <DockPanel>
                     <mui:ValueLabel Value="{Binding X, StringFormat='{}{0:F2}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="X" Postfix=" m" />
@@ -400,7 +400,7 @@
                   </DockPanel>
                 </mui:SpacingUniformGrid>
 
-                <Label Content="Look at:" />
+                <Label Content="{x:Static g:AppStrings.CarPreviews_LookAtLabel}" />
                 <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0" Rows="1" DataContext="{Binding CameraLookAt}">
                   <DockPanel>
                     <mui:ValueLabel Value="{Binding X, StringFormat='{}{0:F2}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="X" Postfix=" m" />
@@ -417,54 +417,54 @@
                 </mui:SpacingUniformGrid>
 
                 <DockPanel>
-                  <mui:ValueLabel Value="{Binding CameraTilt, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Tilt"
+                  <mui:ValueLabel Value="{Binding CameraTilt, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_e7f61791}"
                       Postfix="°" />
                   <Slider Minimum="-45" Maximum="45" Value="{Binding CameraTilt, StringFormat='{}{0:F1}'}" TickFrequency="9" TickPlacement="BottomRight" />
                 </DockPanel>
 
                 <DockPanel>
                   <mui:ValueLabel Value="{Binding CameraFov, StringFormat='{}{0:F1}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top"
-                      Content="View angle" Postfix="°" />
+                      Content="{x:Static g:AppStrings.Xaml_9956a027}" Postfix="°" />
                   <Slider Minimum="1.8" Maximum="90" Value="{Binding CameraFov, StringFormat='{}{0:F1}'}" TickFrequency="8.82" TickPlacement="BottomRight" />
                 </DockPanel>
 
                 <CheckBox IsChecked="{Binding CameraOrbit}">
-                  <Label Content="Orbit camera" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_333df2e3}" />
                 </CheckBox>
 
                 <CheckBox IsChecked="{Binding CameraAutoRotate}" IsEnabled="{Binding CameraOrbit}">
-                  <Label Content="Auto-rotate" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_919c6ea9}" />
                 </CheckBox>
 
                 <DockPanel>
-                  <Button Command="{Binding EditTrajectoriesCommand}" Content="Edit" DockPanel.Dock="Right" Margin="4 0 0 0" Padding="4 0" />
+                  <Button Command="{Binding EditTrajectoriesCommand}" Content="{x:Static g:AppStrings.Xaml_5301648d}" DockPanel.Dock="Right" Margin="4 0 0 0" Padding="4 0" />
                   <CheckBox IsChecked="{Binding CameraTrajectoryActive}" IsEnabled="{Binding CameraTrajectoryAvailable}">
-                    <Label Content="Follow trajectory" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_e545bb5a}" />
                   </CheckBox>
                 </DockPanel>
 
                 <DockPanel IsEnabled="{Binding CameraAutoRotate}">
                   <mui:ValueLabel Value="{Binding CameraAutoRotateSpeed, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-                      mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Auto-rotation speed" Postfix="%" />
+                      mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_b3edd328}" Postfix="%" />
                   <Slider Minimum="20" Maximum="240" TickFrequency="22" TickPlacement="BottomRight"
                       Value="{Binding CameraAutoRotateSpeed, Converter={StaticResource PercentageConverter}, ConverterParameter=1}" />
                 </DockPanel>
 
                 <CheckBox IsChecked="{Binding CameraAutoAdjustTarget}">
-                  <Label Content="Auto-align car" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_a0062e01}" />
                 </CheckBox>
 
                 <CheckBox IsChecked="{Binding Settings.LoadCameraEnabled}" ToolTip="{x:Static g:AppStrings.QuickDrive_LoadAssistsWithQuickDrivePresets_Tooltip}">
-                  <Label Content="Load camera position with preset" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_ace0fe89}" />
                 </CheckBox>
 
                 <mui:SpacingUniformGrid HorizontalSpacing="4" Margin="0 20 0 0" Rows="1">
-                  <Button Content="Copy" Command="{Binding Settings.CopyCameraCommand}" Margin="0" />
-                  <Button Content="Paste" Command="{Binding Settings.PasteCameraCommand}" Margin="0" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_af74f7c5}" Command="{Binding Settings.CopyCameraCommand}" Margin="0" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_db248300}" Command="{Binding Settings.PasteCameraCommand}" Margin="0" />
                 </mui:SpacingUniformGrid>
 
                 <Button Command="{Binding ResetCameraCommand}" Margin="0 4 0 0" Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadowsSize_Reset}" />
-                <Button Command="{Binding LoadPresetCameraCommand}" Margin="0 4 0 0" Content="Load from another preset" />
+                <Button Command="{Binding LoadPresetCameraCommand}" Margin="0 4 0 0" Content="{x:Static g:AppStrings.Xaml_149c7ce1}" />
               </mui:SpacingStackPanel>
             </ScrollViewer>
 
@@ -488,13 +488,13 @@
                   </DockPanel>
                   <DockPanel Margin="0 0 0 4">
                     <mui:ValueLabel Value="{Binding AmbientShadow.BodyMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-                        Postfix="%" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Body shadow darkness" />
+                        Postfix="%" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_937c7f82}" />
                     <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="None" IsSnapToTickEnabled="False"
                         Value="{Binding AmbientShadow.BodyMultiplier, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
                   </DockPanel>
                   <DockPanel Margin="0 0 0 20">
                     <mui:ValueLabel Value="{Binding AmbientShadow.WheelMultiplier, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
-                        Postfix="%" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Wheels shadow darkness" />
+                        Postfix="%" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_25b8b039}" />
                     <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="None" IsSnapToTickEnabled="False"
                         Value="{Binding AmbientShadow.WheelMultiplier, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.01}" />
                   </DockPanel>
@@ -506,7 +506,7 @@
                   </DockPanel>-->
                   <DockPanel Margin="0 0 0 4" IsEnabled="{Binding AmbientShadow.HideWheels, Converter={StaticResource InvertBooleanConverter}}">
                     <mui:ValueLabel Value="{Binding AmbientShadow.UpDelta, Converter={StaticResource PercentageConverter}, ConverterParameter=0.1}"
-                        Postfix=" cm" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Raise wheels for body shadow" />
+                        Postfix=" cm" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_e6c1b15d}" />
                     <Slider Minimum="0" Maximum="0.1" TickFrequency="0.01" TickPlacement="None" IsSnapToTickEnabled="False"
                         Value="{Binding AmbientShadow.UpDelta, Converter={StaticResource SliderRoundConverter}, ConverterParameter=0.001}" />
                   </DockPanel>
@@ -519,19 +519,19 @@
                     <Slider Minimum="400" Maximum="8000" TickFrequency="760" TickPlacement="None" IsSnapToTickEnabled="False" SmallChange="400"
                         LargeChange="1200" Value="{Binding AmbientShadow.Iterations, Converter={StaticResource SliderRoundConverter}, ConverterParameter=100}" />
                   </DockPanel>
-                  <CheckBox Margin="0 0 0 4" IsChecked="{Binding AmbientShadow.Fade}" ToolTip="Enable to avoid clipping">
+                  <CheckBox Margin="0 0 0 4" IsChecked="{Binding AmbientShadow.Fade}" ToolTip="{x:Static g:AppStrings.Xaml_0dfad844}">
                     <Label Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadows_FadeToEdges}" />
                   </CheckBox>
-                  <CheckBox Margin="0 0 0 4" IsChecked="{Binding AmbientShadow.ExtraBlur}" ToolTip="Enable for extra smoothness">
-                    <Label Content="Extra blur pass" />
+                  <CheckBox Margin="0 0 0 4" IsChecked="{Binding AmbientShadow.ExtraBlur}" ToolTip="{x:Static g:AppStrings.Xaml_e6001452}">
+                    <Label Content="{x:Static g:AppStrings.Xaml_72040140}" />
                   </CheckBox>
                   <CheckBox Margin="0 0 0 4" IsChecked="{Binding AmbientShadow.CorrectLighting}"
                       ToolTip="{x:Static g:AppStrings.Xaml_c87ff648}">
-                    <Label Content="Accurate lighting" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_c40d23c4}" />
                   </CheckBox>
                   <CheckBox Margin="0 0 0 4" IsChecked="{Binding AmbientShadow.PoissonSampling}"
                       ToolTip="{x:Static g:AppStrings.Xaml_b6c1f010}">
-                    <Label Content="Poisson sampling" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_e0cb2489}" />
                   </CheckBox>
                   <Button Command="{Binding AmbientShadow.UpdateCommand}" Content="{x:Static c:ControlsStrings.CustomShowroom_AmbientShadows_Update}" />
                   <c:UserPresetsControl UserPresetable="{Binding AmbientShadow}" Style="{StaticResource UserPresetsControl.Compact}" Margin="0 4 0 0"
@@ -585,7 +585,7 @@
                 </c:MessageBlock>
 
                 <DockPanel>
-                  <mui:ValueLabel Value="{Binding ShotWidth}" Postfix=" px" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Width" />
+                  <mui:ValueLabel Value="{Binding ShotWidth}" Postfix=" px" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a58ddf50}" />
                   <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="None" IsSnapToTickEnabled="False">
                     <Slider.Value>
                       <Binding Path="ShotWidth">
@@ -599,7 +599,7 @@
                 </DockPanel>
 
                 <DockPanel>
-                  <mui:ValueLabel Value="{Binding ShotHeight}" Postfix=" px" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="Height" />
+                  <mui:ValueLabel Value="{Binding ShotHeight}" Postfix=" px" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_3f608b49}" />
                   <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="None" IsSnapToTickEnabled="False">
                     <Slider.Value>
                       <Binding Path="ShotHeight">
@@ -613,14 +613,14 @@
                 </DockPanel>
 
                 <mui:SpacingUniformGrid HorizontalSpacing="4" VerticalSpacing="4" Columns="1">
-                  <Button Content="1022×575 (Kunos)" Command="{Binding ShotSetResolutionCommand}" CommandParameter="1022 575" />
-                  <Button Content="1920×1080 (FHD 16:9)" Command="{Binding ShotSetResolutionCommand}" CommandParameter="1920 1080" />
-                  <Button Content="3840×1600 (UW4K 2.35∶1)" Command="{Binding ShotSetResolutionCommand}" CommandParameter="3840 1600" />
-                  <Button Content="3840×2160 (4K UHD 16:9)" Command="{Binding ShotSetResolutionCommand}" CommandParameter="3840 2160" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_02a10a9b}" Command="{Binding ShotSetResolutionCommand}" CommandParameter="1022 575" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_f854ace0}" Command="{Binding ShotSetResolutionCommand}" CommandParameter="1920 1080" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_a74a2210}" Command="{Binding ShotSetResolutionCommand}" CommandParameter="3840 1600" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_7bd16163}" Command="{Binding ShotSetResolutionCommand}" CommandParameter="3840 2160" />
                 </mui:SpacingUniformGrid>
 
                 <DockPanel Style="{StaticResource DockPanel}" Margin="0 12 0 0">
-                  <Label Content="Format:" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_d6400d55}" />
                   <ListBox SelectedItem="{Binding ShotFormat}" ItemsSource="{Binding ShotFormats}" ItemContainerStyle="{StaticResource RadioBoxListItem}">
                     <ListBox.ItemTemplate>
                       <DataTemplate>
@@ -644,7 +644,7 @@
 
                 <DockPanel>
                   <mui:ValueLabel Value="{Binding ShotSizeMultiplier}" Postfix="×" mui:BetterTextBox.Mode="Integer" DockPanel.Dock="Top"
-                      Content="Super-resolution multiplier" />
+                      Content="{x:Static g:AppStrings.Xaml_99c43e96}" />
                   <Slider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="None" IsSnapToTickEnabled="False">
                     <Slider.Value>
                       <Binding Path="ShotSizeMultiplier">
@@ -675,17 +675,17 @@
                 <Label Content="{Binding DisplayShotSize}" ContentStringFormat="{}Output size: {0}" />
 
                 <DockPanel Margin="0 12 0 0">
-                  <Button Width="60" Margin="4 0 0 0" DockPanel.Dock="Right" ToolTip="Open a folder with screenshots"
+                  <Button Width="60" Margin="4 0 0 0" DockPanel.Dock="Right" ToolTip="{x:Static g:AppStrings.Xaml_7608e4e5}"
                       Command="{Binding ShotOpenDirectoryCommand}">
                     <Button.Content>
                       <Path Width="12" Height="12" Stretch="Uniform" Fill="{Binding (TextBlock.Foreground), RelativeSource={RelativeSource Self}}"
                           Data="{StaticResource FolderIconData}" />
                     </Button.Content>
                   </Button>
-                  <Button Content="Make a shot" Command="{Binding ShotCommand}" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_a7347f4e}" Command="{Binding ShotCommand}" />
                 </DockPanel>
 
-                <Button Content="Save as previews preset" Command="{Binding TransferToCmPreviewsCommand}" Margin="0 -4 0 0"
+                <Button Content="{x:Static g:AppStrings.Xaml_4f1d2d6e}" Command="{Binding TransferToCmPreviewsCommand}" Margin="0 -4 0 0"
                     Visibility="{Binding CustomShowroomPreviews, Source={x:Static t:SettingsHolder.CustomShowroom}, Converter={StaticResource BooleanToVisibilityConverter}}" />
               </mui:SpacingStackPanel>
             </ScrollViewer>
@@ -707,7 +707,7 @@
                   </TextBlock>
                 </c:MessageBlock>
 
-                <Button Content="Add new car" Command="{Binding AddCarCommand}" ToolTip="Add new car to the scene" />
+                <Button Content="{x:Static g:AppStrings.Xaml_a1d4124e}" Command="{Binding AddCarCommand}" ToolTip="{x:Static g:AppStrings.Xaml_3bdadca0}" />
               </mui:SpacingStackPanel>
             </ScrollViewer>
           </ResourceDictionary>

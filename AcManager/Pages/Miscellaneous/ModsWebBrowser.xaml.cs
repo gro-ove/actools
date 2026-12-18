@@ -1058,7 +1058,7 @@ window.$KEY = outline.stop.bind(outline);
                     _dialog.Hide();
 
                     if (firstDownload && SettingsHolder.WebBlocks.NotifyOnWebDownloads) {
-                        Toast.Show("New download started", FileName ?? url);
+                        Toast.Show(AppStrings.Code_5492bc7d, FileName ?? url);
                     }
 
                     var result = await newLoader.DownloadAsync(webClient, destinationCallback, reportDestinationCallback, null, progress, _cancellation);
@@ -1121,7 +1121,7 @@ window.$KEY = outline.stop.bind(outline);
 
                     try {
                         if (firstDownload && SettingsHolder.WebBlocks.NotifyOnWebDownloads) {
-                            Toast.Show("New download started", suggestedName ?? url);
+                            Toast.Show(AppStrings.Code_5492bc7d, suggestedName ?? url);
                         }
 
                         resultTask.TrySetResult(await downloader.DownloadAsync(destination.Filename, progress, _cancellation));
@@ -1424,7 +1424,7 @@ window.$KEY = outline.stop.bind(outline);
 
             private async Task Save() {
                 _source.AutoDownloadRule = _finder.Model.Value;
-                _message.Text = "Please, wait for newly created rule to start download…";
+                _message.Text = AppStrings.Code_0bb3fe1f;
                 CancelRuleEditing();
 
                 using (var token = new CancellationTokenSource()) {

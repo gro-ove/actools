@@ -77,7 +77,7 @@ namespace AcManager.CustomShowroom {
                     }
                 }
             } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                NonfatalError.Notify("Can’t build image", e);
+                NonfatalError.Notify(AppStrings.Code_16ae10a1, e);
             } finally {
                 _busy = false;
                 UpdateSize();
@@ -107,7 +107,7 @@ namespace AcManager.CustomShowroom {
             if (plugin == null || !plugin.IsReady) {
                 if (!_warningShown) {
                     _warningShown = true;
-                    FirstFloor.ModernUI.Windows.Toast.Show("Montage plugin not installed", "You’ll have to join pieces manually");
+                    FirstFloor.ModernUI.Windows.Toast.Show(AppStrings.Code_4eeb888b, AppStrings.Code_8bb02540);
                 }
 
                 OptionMontageMemoryLimit = SettingsHolder.Plugins.MontageMemoryLimit;
@@ -127,7 +127,7 @@ namespace AcManager.CustomShowroom {
                 var magick = plugin.GetFilename("magick.exe");
                 if (!File.Exists(magick)) {
                     magick = plugin.GetFilename("montage.exe");
-                    FirstFloor.ModernUI.Windows.Toast.Show("Montage plugin is obsolete", "Please, update it, and it’ll consume twice less power");
+                    FirstFloor.ModernUI.Windows.Toast.Show(AppStrings.Code_0be89d9a, AppStrings.Code_7eb0323a);
                 }
 
                 Environment.SetEnvironmentVariable(@"MAGICK_TMPDIR", destination);

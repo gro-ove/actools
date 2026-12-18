@@ -59,7 +59,7 @@ namespace AcManager.Pages.Dialogs {
                     }
                 }, () => Model.SaveCommand.CanExecute()).ListenOnWeak(Model.SaveCommand)),
                 CreateExtraDialogButton(UiStrings.Cancel, new DelegateCommand(() => {
-                    if (!Model.Changed || ShowMessage("Are you sure you want to discard changes?",
+                    if (!Model.Changed || ShowMessage(AppStrings.Code_d2b15740,
                             ControlsStrings.Common_AreYouSure, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
                         CloseWithResult(MessageBoxResult.Cancel);
                     }
@@ -194,7 +194,7 @@ namespace AcManager.Pages.Dialogs {
                         TyresLoadingProgress = AsyncProgressEntry.Ready;
                     });
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t get a list of tyres", e);
+                    NonfatalError.Notify(AppStrings.Code_6b45b0da, e);
                 }
             }
 
@@ -648,7 +648,7 @@ namespace AcManager.Pages.Dialogs {
                 dialog.ShowDialog();
                 return Task.FromResult(dialog.IsResultOk);
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t replace tyres", e);
+                NonfatalError.Notify(AppStrings.Code_0c07c316, e);
                 return Task.FromResult(false);
             }
         }
@@ -786,7 +786,7 @@ namespace AcManager.Pages.Dialogs {
                             : null);
                 } catch (Exception e) {
                     callback(null);
-                    NonfatalError.Notify("Can’t create tyres", e);
+                    NonfatalError.Notify(AppStrings.Code_4f785dd6, e);
                 }
             });
         }

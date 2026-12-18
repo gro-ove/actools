@@ -256,7 +256,7 @@ namespace AcManager.Tools.Objects {
                         await Task.Run(() => ApplySkins(enabled));
                     } while (_again);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t apply track skins", e);
+                    NonfatalError.Notify(ToolsStrings.Code_a07cd42f, e);
                 }
 
                 _working = false;

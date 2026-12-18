@@ -95,11 +95,11 @@
                       Text="{x:Static g:AppStrings.Xaml_7eab8269}" />
 
                   <CheckBox IsChecked="{Binding UseOwnHandle}" IsEnabled="{Binding SpecifyHandle}">
-                    <Label Content="Use CM’s handle instead of the one of AC" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_22bbeea9}" />
                   </CheckBox>
 
                   <CheckBox IsChecked="{Binding DetectSettingsAutomatically}">
-                    <Label Content="Detect Logitech settings automatically" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_9812d4cc}" />
                   </CheckBox>
 
                   <TextBlock TextWrapping="Wrap" Style="{StaticResource Small}" Margin="0 20 0 8"
@@ -108,37 +108,37 @@
 
                   <DockPanel
                       Visibility="{Binding DetectSettingsAutomatically, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                    <mui:ValueLabel Value="{Binding OverallGainPercentage}" Content="Logitech: overall gain" Postfix="%" />
+                    <mui:ValueLabel Value="{Binding OverallGainPercentage}" Content="{x:Static g:AppStrings.Xaml_55e10bb0}" Postfix="%" />
                     <Slider Minimum="0" Maximum="150" Value="{Binding OverallGainPercentage}" TickFrequency="10" TickPlacement="BottomRight" />
                   </DockPanel>
 
                   <DockPanel
                       Visibility="{Binding DetectSettingsAutomatically, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                    <mui:ValueLabel Value="{Binding SpringGainPercentage}" Content="Logitech: spring gain" Postfix="%" />
+                    <mui:ValueLabel Value="{Binding SpringGainPercentage}" Content="{x:Static g:AppStrings.Xaml_d91e2ed2}" Postfix="%" />
                     <Slider Minimum="0" Maximum="150" Value="{Binding SpringGainPercentage}" TickFrequency="10" TickPlacement="BottomRight" />
                   </DockPanel>
 
                   <DockPanel
                       Visibility="{Binding DetectSettingsAutomatically, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                    <mui:ValueLabel Value="{Binding DamperGainPercentage}" Content="Logitech: damper gain" Postfix="%" />
+                    <mui:ValueLabel Value="{Binding DamperGainPercentage}" Content="{x:Static g:AppStrings.Xaml_4a86eaad}" Postfix="%" />
                     <Slider Minimum="0" Maximum="150" Value="{Binding DamperGainPercentage}" TickFrequency="10" TickPlacement="BottomRight" />
                   </DockPanel>
 
                   <CheckBox IsChecked="{Binding PersistentSpringEnable}" IsEnabled="{Binding SpecifyHandle}"
                       Visibility="{Binding DetectSettingsAutomatically, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                    <Label Content="Logitech: center spring" />
+                    <Label Content="{x:Static g:AppStrings.Xaml_5bbf67bf}" />
                   </CheckBox>
 
                   <DockPanel
                       Visibility="{Binding DetectSettingsAutomatically, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}">
-                    <mui:ValueLabel Value="{Binding DefaultSpringGainPercentage}" Content="Logitech: center spring gain" Postfix="%" />
+                    <mui:ValueLabel Value="{Binding DefaultSpringGainPercentage}" Content="{x:Static g:AppStrings.Xaml_81fee857}" Postfix="%" />
                     <Slider Minimum="0" Maximum="150" Value="{Binding DefaultSpringGainPercentage}" TickFrequency="10" TickPlacement="BottomRight" />
                   </DockPanel>
                 </StackPanel>
               </DataTemplate>
               <DataTemplate DataType="{x:Type w:LogitechG29Options}">
                 <StackPanel Style="{StaticResource SettingsPanel}">
-                  <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Logitech G29 hardware lock options:" />
+                  <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_b9955cc4}" />
 
                   <TextBlock Foreground="{DynamicResource Error}" TextWrapping="Wrap" Style="{StaticResource Small}" Margin="0 0 0 8"
                       Text="{x:Static g:AppStrings.Xaml_7eab8269}" />
@@ -218,15 +218,15 @@
         </mui:Switch>
 
         <!-- FFB reduction at lower speeds -->
-        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Lower speeds FFB reduction" />
+        <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_1ab8c063}" />
 
         <DockPanel>
-          <mui:ValueLabel Value="{Binding System.FfbLowSpeedThreshold}" Postfix=" km/h" Content="Low speed threshold" />
+          <mui:ValueLabel Value="{Binding System.FfbLowSpeedThreshold}" Postfix=" km/h" Content="{x:Static g:AppStrings.Xaml_385265e3}" />
           <Slider Minimum="0" Maximum="10" Value="{Binding System.FfbLowSpeedThreshold}" TickFrequency="1" TickPlacement="BottomRight" />
         </DockPanel>
 
         <DockPanel>
-          <mui:ValueLabel Value="{Binding System.FfbLowSpeedMult}" Postfix="%" Content="Low speed FFB strength" />
+          <mui:ValueLabel Value="{Binding System.FfbLowSpeedMult}" Postfix="%" Content="{x:Static g:AppStrings.Xaml_398ac7b3}" />
           <Slider Minimum="0" Maximum="100" Value="{Binding System.FfbLowSpeedMult}" TickFrequency="10" TickPlacement="BottomRight" />
         </DockPanel>
 

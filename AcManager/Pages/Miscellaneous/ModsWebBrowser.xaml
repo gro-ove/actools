@@ -26,10 +26,10 @@
             <mui:SharedResourceDictionary Source="/AcManager.Controls;component/Themes/AcListPage.BatchStyle.xaml" />
           </mui:SpacingUniformGrid.Resources>
           <Border x:Name="InstallPiece" Background="{DynamicResource Accent}">
-            <Button Command="{Binding InstallCommand}" Content="Install" FontSize="{DynamicResource SmallFontSize}" Padding="8 1 8 2" />
+            <Button Command="{Binding InstallCommand}" Content="{x:Static g:AppStrings.DownloadList_Install}" FontSize="{DynamicResource SmallFontSize}" Padding="8 1 8 2" />
           </Border>
           <Border x:Name="SharePiece" Background="{DynamicResource Accent}">
-            <Button Command="{Binding ShareLinkCommand}" Content="Share a link" FontSize="{DynamicResource SmallFontSize}" Padding="8 1 8 2"
+            <Button Command="{Binding ShareLinkCommand}" Content="{x:Static g:AppStrings.Xaml_1def7664}" FontSize="{DynamicResource SmallFontSize}" Padding="8 1 8 2"
                 ToolTip="{x:Static g:AppStrings.Xaml_a332fb36}" />
           </Border>
         </mui:SpacingUniformGrid>
@@ -77,13 +77,13 @@
       <DataTemplate DataType="{x:Type l:ModsWebBrowser+ListViewModel}">
         <mui:Switch Value="{Binding WebSources.Count}" Margin="{StaticResource ContentMargin}">
           <!--<DockPanel mui:Switch.When="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock Text="No sources found" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_b9f02e49}" Style="{StaticResource Heading1}" DockPanel.Dock="Top" />
             <Button Margin="0 8 0 0" Command="{Binding AddNewSourceCommand}">
               <DockPanel IsHitTestVisible="False">
                 <Path Data="{StaticResource AddIconData}" Width="10" Height="10"
                     Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left"
                     Margin="0 0 4 0" VerticalAlignment="Center" SnapsToDevicePixels="True" />
-                <TextBlock Text="Add new source" />
+                <TextBlock Text="{x:Static g:AppStrings.Xaml_7f4de527}" />
               </DockPanel>
             </Button>
           </DockPanel>-->
@@ -91,7 +91,7 @@
           <mui:Cell mui:Switch.When="0">
 
             <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 20" MaxWidth="480">
-              <TextBlock Text="Welcome to CM online browser!" Style="{StaticResource Heading1}" DockPanel.Dock="Top" Margin="0 0 0 20" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_afd1aead}" Style="{StaticResource Heading1}" DockPanel.Dock="Top" Margin="0 0 0 20" />
 
               <mui:BooleanSwitch Value="{Binding IsReady, Source={x:Static l:ModsWebBrowser+ListViewModel.Requirement}}" DockPanel.Dock="Top">
                 <mui:BooleanSwitch.True>
@@ -99,16 +99,16 @@
                     <mui:BbCodeBlock
                         Text="{x:Static g:AppStrings.Xaml_df67d4b2}" />
 
-                    <mui:BbCodeBlock Margin="0 16 0 0" Style="{StaticResource Heading2}" Text="Quick start" />
+                    <mui:BbCodeBlock Margin="0 16 0 0" Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.Xaml_b342f020}" />
                     <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_0ccf571f}" />
                     <CheckBox IsChecked="{Binding AddRecommendedDrifting.Value}">
-                      <Label>Allow websites with nothing but drifting</Label>
+                      <Label><x:Static Member="g:AppStrings.Xaml_a50cdb7c" /></Label>
                     </CheckBox>
                     <CheckBox IsChecked="{Binding AddRecommendedPorts.Value}">
                       <Label><x:Static Member="g:AppStrings.Xaml_d2ec8c0c" /></Label>
                     </CheckBox>
                     <!--<CheckBox IsChecked="{Binding AddRecommendedPaid.Value}">
-                    <Label>Allow websites with paid only content</Label>
+                    <Label><x:Static Member="g:AppStrings.Xaml_ec2f38c4" /></Label>
                   </CheckBox>-->
 
                     <Button Margin="0 8 0 0" Command="{Binding AddRecommendedSourcesCommand}">
@@ -116,18 +116,18 @@
                         <Path Data="{StaticResource AddMultipleIconData}" Width="10" Height="10"
                             Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left"
                             Margin="0 0 4 0" VerticalAlignment="Center" SnapsToDevicePixels="True" />
-                        <TextBlock Text="Quick start" />
+                        <TextBlock Text="{x:Static g:AppStrings.Xaml_b342f020}" />
                       </DockPanel>
                     </Button>
 
-                    <mui:BbCodeBlock Margin="0 16 0 0" Style="{StaticResource Heading2}" Text="Add a website by its address" />
-                    <mui:BbCodeBlock Text="Or, just add website addresses manually:" />
+                    <mui:BbCodeBlock Margin="0 16 0 0" Style="{StaticResource Heading2}" Text="{x:Static g:AppStrings.Xaml_d6d3e677}" />
+                    <mui:BbCodeBlock Text="{x:Static g:AppStrings.Xaml_431f4554}" />
                     <Button Margin="0 8 0 0" Command="{Binding AddNewSourceCommand}">
                       <DockPanel IsHitTestVisible="False">
                         <Path Data="{StaticResource AddIconData}" Width="10" Height="10"
                             Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left"
                             Margin="0 0 4 0" VerticalAlignment="Center" SnapsToDevicePixels="True" />
-                        <TextBlock Text="Add new website" />
+                        <TextBlock Text="{x:Static g:AppStrings.Xaml_3d404fe8}" />
                       </DockPanel>
                     </Button>
                     <Button Margin="0 8 0 0" Command="mui:LinkCommands.NavigateLink"
@@ -136,7 +136,7 @@
                         <Path Data="{StaticResource WebIconData}" Width="10" Height="10"
                             Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" Stretch="Uniform" DockPanel.Dock="Left"
                             Margin="0 0 4 0" VerticalAlignment="Center" SnapsToDevicePixels="True" />
-                        <TextBlock Text="Browse list of known websites" />
+                        <TextBlock Text="{x:Static g:AppStrings.Xaml_1fbec23a}" />
                       </DockPanel>
                     </Button>
 
@@ -231,7 +231,7 @@
               <DockPanel Grid.Row="1">
                 <mui:ModernToggleButton x:Name="SettingsButton" DockPanel.Dock="Right" IconData="{StaticResource GearIconData}"
                     IsHitTestVisible="{Binding ElementName=SettingsPopup, Path=IsOpen, Mode=OneWay, Converter={StaticResource InvertBooleanConverter}}"
-                    ToolTip="Settings" Margin="4 0 0 0" Style="{StaticResource NonTransparent}" />
+                    ToolTip="{x:Static g:AppStrings.Main_Settings}" Margin="4 0 0 0" Style="{StaticResource NonTransparent}" />
                 <c:ModernPopup x:Name="SettingsPopup" PlacementTarget="{Binding ElementName=SettingsButton}" Placement="Top"
                     IsOpen="{Binding IsChecked, ElementName=SettingsButton, Mode=TwoWay}" Padding="16 12 16 16">
                   <mui:SpacingStackPanel Spacing="8">
@@ -241,21 +241,21 @@
                     </CheckBox>
                     <TextBlock Text="{x:Static g:AppStrings.Xaml_66e1e9df}" Style="{StaticResource Heading2}" />
                     <CheckBox IsChecked="{Binding ModsAutoLoadRuleForNew, Source={x:Static t:SettingsHolder.WebBlocks}}">
-                      <Label Content="For newly added websites"
+                      <Label Content="{x:Static g:AppStrings.Xaml_1f0a3327}"
                           ToolTip="{x:Static g:AppStrings.Xaml_c0e6fadd}" />
                     </CheckBox>
                     <CheckBox IsEnabled="{Binding ModsAutoLoadRuleForNew, Source={x:Static t:SettingsHolder.WebBlocks}}"
                         IsChecked="{Binding ModsAutoLoadExtraForNew, Source={x:Static t:SettingsHolder.WebBlocks}}" Margin="20 0 0 0">
-                      <Label Content="Load extra parameters as well" ToolTip="{x:Static g:AppStrings.Xaml_bd7ea9fd}" />
+                      <Label Content="{x:Static g:AppStrings.Xaml_cbae2809}" ToolTip="{x:Static g:AppStrings.Xaml_bd7ea9fd}" />
                     </CheckBox>
                     <CheckBox IsChecked="{Binding ModsAutoLoadRuleForUnknown, Source={x:Static t:SettingsHolder.WebBlocks}}">
-                      <Label Content="For loading, if website is unknown"
+                      <Label Content="{x:Static g:AppStrings.Xaml_08c612f7}"
                           ToolTip="{x:Static g:AppStrings.Xaml_534491d8}" />
                     </CheckBox>
                   </mui:SpacingStackPanel>
                 </c:ModernPopup>
                 <mui:ModernButton Command="{Binding AddNewSourceCommand}" DockPanel.Dock="Right" IconData="{StaticResource AddIconData}"
-                    ToolTip="Add a new one (Ctrl+Shift+N)" Margin="4 0 0 0" Style="{StaticResource NonTransparent}" />
+                    ToolTip="{x:Static g:AppStrings.Xaml_3b4a6261}" Margin="4 0 0 0" Style="{StaticResource NonTransparent}" />
                 <mui:ModernButton Click="OnScrollToSelectedButtonClick" DockPanel.Dock="Right" IconData="{StaticResource CollapsedIconData}"
                     ToolTip="{x:Static c:ControlsStrings.Common_ScrollToSelected}" Margin="4 0 0 0" Style="{StaticResource NonTransparent}" />
                 <TextBlock Text="{Binding WebSources.Count, Converter={StaticResource PluralizingConverter}, ConverterParameter='{}{0} site'}"
@@ -277,26 +277,26 @@
                   </CheckBox>
                 </DockPanel>
                 <DockPanel>
-                  <Label Content="URL (domain):" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_f907212e}" />
                   <mui:BetterTextBox Text="{Binding Url}" />
                 </DockPanel>
                 <DockPanel>
-                  <Label Content="Icon:" />
+                  <Label Content="{x:Static g:AppStrings.Xaml_b6d7019b}" />
                   <mui:BetterTextBox Text="{Binding Favicon}" />
                 </DockPanel>
                 <mui:SpacingUniformGrid Rows="1" HorizontalSpacing="8">
-                  <Button Content="Refresh name &amp; icon" Command="{Binding UpdateDisplayNameCommand}" />
-                  <Button Content="Set icon from Google" Command="{Binding SetGoogleFaviconCommand}" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_b6cdb43e}" Command="{Binding UpdateDisplayNameCommand}" />
+                  <Button Content="{x:Static g:AppStrings.Xaml_9c14d0ab}" Command="{Binding SetGoogleFaviconCommand}" />
                   <Button Command="{Binding DeleteCommand}" Foreground="{DynamicResource Error}">
                     <DockPanel Margin="0">
                       <Path Width="8" Height="8" VerticalAlignment="Center" Margin="0 0 0 -2" DockPanel.Dock="Left" Stretch="Uniform"
                           Data="{StaticResource TrashBinIconData}" Fill="{Binding Path=(TextBlock.Foreground), RelativeSource={RelativeSource Self}}" />
-                      <TextBlock Text="Delete site" VerticalAlignment="Center" Margin="4 0 0 0" />
+                      <TextBlock Text="{x:Static g:AppStrings.Xaml_dead9e2f}" VerticalAlignment="Center" Margin="4 0 0 0" />
                     </DockPanel>
                   </Button>
                 </mui:SpacingUniformGrid>
 
-                <TextBlock Text="Downloads:" Style="{StaticResource SettingsPanel.Heading2}" />
+                <TextBlock Text="{x:Static g:AppStrings.MainWindow_Downloads}" Style="{StaticResource SettingsPanel.Heading2}" />
                 <mui:BooleanSwitch Value="{Binding IsReady, Source={x:Static l:ModsWebBrowser+ListViewModel.Requirement}}">
                   <mui:BooleanSwitch.True>
                     <StackPanel Margin="0" Style="{StaticResource SettingsPanel}">
@@ -309,7 +309,7 @@
                       <DockPanel IsEnabled="{Binding CaptureDownloads}">
                         <Label>
                           <DockPanel Style="{x:Null}">
-                            <TextBlock Text="Rule to start download:" />
+                            <TextBlock Text="{x:Static g:AppStrings.Xaml_169e3a4e}" />
                             <Button Style="{StaticResource MoreDetailsSuperscript}"
                                 CommandParameter="/Pages/About/ImportantTipsPage.xaml?Key=autoClickdownloadButtons" />
                           </DockPanel>
@@ -320,7 +320,7 @@
                       </DockPanel>
                       <DockPanel IsEnabled="{Binding CaptureDownloads}"
                           Visibility="{Binding RedirectsToNames.Count, Converter={StaticResource MoreToVisibilityConverter}}">
-                        <Label Content="Redirects to:" />
+                        <Label Content="{x:Static g:AppStrings.Xaml_c8020bad}" />
                         <mui:TagsList ItemsSource="{Binding RedirectsToNames}" IsReadOnly="True" />
                       </DockPanel>
                       <c:MessageBlock Margin="0 0 0 8" IsEnabled="{Binding CaptureDownloads}">

@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="clr-namespace:FirstFloor.ModernUI.Windows.Controls" xmlns:a="clr-namespace:FirstFloor.ModernUI.Windows.Attached"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:pr="clr-namespace:FirstFloor.ModernUI.Presentation" mc:Ignorable="d">
+    xmlns:pr="clr-namespace:FirstFloor.ModernUI.Presentation" mc:Ignorable="d" xmlns:g="clr-namespace:FirstFloor.ModernUI">
 
   <ResourceDictionary.MergedDictionaries>
     <ResourceDictionary Source="/FirstFloor.ModernUI;component/Assets/BetterTextBox.xaml" />
@@ -81,7 +81,7 @@
                   VerticalAlignment="Center" IsHitTestVisible="False" DockPanel.Dock="Right" />
               <Border IsHitTestVisible="False" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-                <TextBlock Text="MORE" />
+                <TextBlock Text="{x:Static g:UiStrings.Xaml_2c624e52}" />
               </Border>
             </DockPanel>
           </c:Cell>

@@ -17,15 +17,15 @@
     <DockPanel>
       <StackPanel Style="{StaticResource SettingsPanel}" DockPanel.Dock="Top" Margin="0 0 0 20">
         <CheckBox IsChecked="{Binding SelectedObject.PickupMode}" IsEnabled="{Binding SelectedObject.IsPickupModeAvailable}">
-          <Label Content="Pickup mode" />
+          <Label Content="{x:Static g:AppStrings.Xaml_4c8d7b4a}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding SelectedObject.PickupModeLockedEntryList}" IsEnabled="{Binding SelectedObject.IsPickupModeAvailable}">
-          <Label Content="Locked entry list in pickup mode" ToolTip="{x:Static g:AppStrings.Xaml_df670345}" />
+          <Label Content="{x:Static g:AppStrings.Xaml_127ea84b}" ToolTip="{x:Static g:AppStrings.Xaml_df670345}" />
         </CheckBox>
 
         <CheckBox IsChecked="{Binding SelectedObject.LoopMode}">
-          <Label Content="Loop mode" />
+          <Label Content="{x:Static g:AppStrings.Xaml_c3d2800b}" />
         </CheckBox>
       </StackPanel>
 

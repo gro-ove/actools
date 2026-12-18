@@ -54,12 +54,12 @@
               Text="{x:Static g:AppStrings.Xaml_f127d121}" />
         </c:MessageBlock>
         <CheckBox IsChecked="{Binding Controls.KeyboardPatchThrottleOverride}">
-          <Label Content="Enable forced throttle" />
+          <Label Content="{x:Static g:AppStrings.Xaml_fc9792fd}" />
         </CheckBox>
         <mui:SpacingUniformGrid HorizontalSpacing="20" Rows="1" IsEnabled="{Binding Controls.KeyboardPatchThrottleOverride}">
           <DockPanel>
             <mui:ValueLabel Value="{Binding Controls.KeyboardPatchThrottleLagUp, Converter={StaticResource PercentageConverter}, StringFormat='{}{0:F1}'}"
-                Postfix="%" mui:BetterTextBox.Mode="Number" Content="Lag up" />
+                Postfix="%" mui:BetterTextBox.Mode="Number" Content="{x:Static g:AppStrings.Xaml_747fb32c}" />
             <mui:FormattedSlider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight" AutoToolTipPlacement="BottomRight"
                 AutoToolTipFormat="{Binding Controls.KeyboardPatchThrottleLagUp, Converter={StaticResource LagToTimeEstimateConverter}, StringFormat='Time (approximate): {0:F2} s'}">
               <Slider.Value>
@@ -73,7 +73,7 @@
           </DockPanel>
           <DockPanel>
             <mui:ValueLabel Value="{Binding Controls.KeyboardPatchThrottleLagDown, Converter={StaticResource PercentageConverter}, StringFormat='{}{0:F1}'}"
-                Postfix="%" mui:BetterTextBox.Mode="Number" Content="Lag down" />
+                Postfix="%" mui:BetterTextBox.Mode="Number" Content="{x:Static g:AppStrings.Xaml_6e3a817a}" />
             <mui:FormattedSlider Minimum="0" Maximum="1" TickFrequency="0.1" TickPlacement="BottomRight" AutoToolTipPlacement="BottomRight"
                 AutoToolTipFormat="{Binding Controls.KeyboardPatchThrottleLagDown, Converter={StaticResource LagToTimeEstimateConverter}, StringFormat='Time (approximate): {0:F2} s'}">
               <Slider.Value>
@@ -89,10 +89,10 @@
         <ItemsControl ItemsSource="{Binding Controls.KeyboardPatchButtonEntries}" ItemTemplate="{StaticResource KeyboardButtonEntryTemplate}"
             ItemsPanel="{StaticResource TwoColumnsPanel}" IsEnabled="{Binding Controls.KeyboardPatchThrottleOverride}" />
 
-        <TextBlock Text="Mouse alternatives for mouse steering:" Style="{StaticResource Label}" Margin="2 20 0 4" />
+        <TextBlock Text="{x:Static g:AppStrings.Xaml_bd4bc12d}" Style="{StaticResource Label}" Margin="2 20 0 4" />
         <mui:SpacingUniformGrid Rows="1" IsEnabled="{Binding Controls.KeyboardPatchThrottleOverride}">
           <DockPanel>
-            <Label Content="Forcing modifier:" Margin="2 0 0 0" VerticalAlignment="Center" Width="126" />
+            <Label Content="{x:Static g:AppStrings.Xaml_32d9f2b8}" Margin="2 0 0 0" VerticalAlignment="Center" Width="126" />
             <mui:BetterComboBox Margin="2 0 10 0" IsEditable="False" ItemsSource="{Binding Controls.CustomGasRawMouseValues}"
                 SelectedItem="{Binding Controls.CustomGasRawMouseModifier}">
               <mui:BetterComboBox.ItemTemplate>
@@ -103,7 +103,7 @@
             </mui:BetterComboBox>
           </DockPanel>
           <DockPanel>
-            <Label Content="Forced throttle:" Margin="2 0 0 0" VerticalAlignment="Center" Width="126" />
+            <Label Content="{x:Static g:AppStrings.Xaml_21a124d6}" Margin="2 0 0 0" VerticalAlignment="Center" Width="126" />
             <mui:BetterComboBox Margin="2 0 10 0" IsEditable="False" ItemsSource="{Binding Controls.CustomGasRawMouseValues}"
                 SelectedItem="{Binding Controls.CustomGasRawMouse}">
               <mui:BetterComboBox.ItemTemplate>

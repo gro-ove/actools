@@ -76,7 +76,7 @@ namespace AcManager.Tools.ContentInstallation {
             return new ContentInstallationEntry(j.GetStringValueOnly("source") ?? throw new Exception("Key “source” is missing"),
                     j["params"]?.ToObject<ContentInstallationParams>() ?? ContentInstallationParams.DefaultWithoutExecutables) {
                         AddedDateTime = j["added"]?.ToObject<DateTime>() ?? DateTime.Now,
-                        DisplayName = j.GetStringValueOnly("name") ?? throw new Exception("Key “name” is missing"),
+                        DisplayName = j.GetStringValueOnly("name") ?? throw new Exception(ToolsStrings.Code_6531d6b4),
                         InformationUrl = j.GetStringValueOnly("informationUrl"),
                         Version = j.GetStringValueOnly("version"),
                         IsPaused = j.GetBoolValueOnly("paused", false),
@@ -484,7 +484,7 @@ namespace AcManager.Tools.ContentInstallation {
 
         public DelegateCommand CopySourceToClipboardCommand => _copySourceToClipboardCommand ?? (_copySourceToClipboardCommand = new DelegateCommand(() => {
             ClipboardHelper.SetText(Source);
-            Toast.Show("Copied to clipboard", "Source reference is copied to clipboard");
+            Toast.Show(ToolsStrings.Code_0e738348, ToolsStrings.Code_750779d6);
         }));
 
         private DelegateCommand _viewInExplorerCommand;

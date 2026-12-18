@@ -57,8 +57,8 @@ namespace AcManager.Tools.Helpers.AcSettings {
             }
         }
 
-        public Camera First { get; } = new Camera { DisplayName = "First camera" };
-        public Camera Second { get; } = new Camera { DisplayName = "Second camera" };
+        public Camera First { get; } = new Camera { DisplayName = ToolsStrings.Code_664b52db };
+        public Camera Second { get; } = new Camera { DisplayName = ToolsStrings.Code_15782196 };
 
         protected override void LoadFromIni() {
             First.Load(Ini["CHASE_0"]);

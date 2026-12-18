@@ -19,78 +19,78 @@
     </Grid.ColumnDefinitions>
 
     <StackPanel Style="{StaticResource SettingsPanel}">
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="Assists" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Xaml_8063ab33}" />
       <DockPanel>
         <Label Content="ABS:" />
         <ComboBox ItemsSource="{x:Static local:SelectedPage.AssistStates}" SelectedItem="{Binding Abs}" />
       </DockPanel>
-      <DockPanel ToolTip="Traction control">
+      <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_7b32356c}">
         <Label Content="TC:" />
         <ComboBox ItemsSource="{x:Static local:SelectedPage.AssistStates}" SelectedItem="{Binding TractionControl}" />
       </DockPanel>
       <CheckBox IsChecked="{Binding StabilityControl}" ToolTip="{x:Static g:AppStrings.Xaml_55f3ae13}">
-        <Label Content="Stability control" />
+        <Label Content="{x:Static g:AppStrings.Xaml_66c2c273}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding AutoClutch}">
-        <Label Content="Automatic clutch" />
+        <Label Content="{x:Static g:AppStrings.Xaml_f19f5f37}" />
       </CheckBox>
       <CheckBox IsChecked="{Binding TyreBlankets}">
-        <Label Content="Tyre blankets" />
+        <Label Content="{x:Static g:AppStrings.Drive_TyreBlankets}" />
       </CheckBox>
-      <CheckBox IsChecked="{Binding ForceVirtualMirror}" ToolTip="Force virtual mirror">
-        <Label Content="Virtual mirror" />
+      <CheckBox IsChecked="{Binding ForceVirtualMirror}" ToolTip="{x:Static g:AppStrings.Xaml_61bf4b52}">
+        <Label Content="{x:Static g:AppStrings.Xaml_1a1950ba}" />
       </CheckBox>
 
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="Voting and banning" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Xaml_2e3d5ca1}" />
       <DockPanel>
-        <mui:ValueLabel Value="{Binding KickVoteQuorum}" Postfix="%" Content="Kick vote quorum" />
+        <mui:ValueLabel Value="{Binding KickVoteQuorum}" Postfix="%" Content="{x:Static g:AppStrings.Xaml_97747e8a}" />
         <Slider Minimum="40" Maximum="90" Value="{Binding KickVoteQuorum}" TickFrequency="5" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel>
-        <mui:ValueLabel Value="{Binding SessionVoteQuorum}" Postfix="%" Content="Session vote quorum" />
+        <mui:ValueLabel Value="{Binding SessionVoteQuorum}" Postfix="%" Content="{x:Static g:AppStrings.Xaml_1b108aac}" />
         <Slider Minimum="40" Maximum="90" Value="{Binding SessionVoteQuorum}" TickFrequency="5" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel ToolTip="{Binding VoteDuration, Converter={StaticResource ReadableTimeSpanConverter}}">
-        <mui:ValueLabel Value="{Binding VoteDuration, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="Vote duration"
+        <mui:ValueLabel Value="{Binding VoteDuration, Converter={StaticResource TimeSpanHhMmSsConverter}}" Content="{x:Static g:AppStrings.Xaml_1cc8e721}"
             mui:BetterTextBox.Mode="Time" />
         <Slider Minimum="10" Maximum="60" TickFrequency="5" TickPlacement="BottomRight"
             Value="{Binding VoteDuration, Converter={StaticResource TimeSpanSecondsConverter}, ConverterParameter=1}" />
       </DockPanel>
       <CheckBox IsChecked="{Binding BlacklistMode}">
-        <Label Content="Kick players until restart" />
+        <Label Content="{x:Static g:AppStrings.Xaml_f6948975}" />
       </CheckBox>
       <DockPanel>
         <mui:ValueLabel Value="{Binding MaxCollisionsPerKm, Converter={x:Static local:ServerPresetAssists.SpecialOffForNegativeConverter}}"
-            mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="Off" mui:BetterTextBox.ModeLabelValue="-1" Content="Max contacts per km" />
+            mui:BetterTextBox.Mode="IntegerOrLabel" mui:BetterTextBox.ModeLabel="Off" mui:BetterTextBox.ModeLabelValue="-1" Content="{x:Static g:AppStrings.Xaml_0a886fda}" />
         <Slider Minimum="-1" Maximum="9" TickFrequency="1" TickPlacement="BottomRight" Value="{Binding MaxCollisionsPerKm}" />
       </DockPanel>
     </StackPanel>
 
     <StackPanel Grid.Column="1" Style="{StaticResource SettingsPanel}">
-      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="Realism" />
+      <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}" Text="{x:Static g:AppStrings.Xaml_c4444931}" />
       <DockPanel>
-        <mui:ValueLabel Value="{Binding FuelRate}" Postfix="%" Content="Fuel rate" />
+        <mui:ValueLabel Value="{Binding FuelRate}" Postfix="%" Content="{x:Static g:AppStrings.Xaml_03371fcb}" />
         <Slider Minimum="0" Maximum="200" Value="{Binding FuelRate}" TickFrequency="25" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel>
-        <mui:ValueLabel Value="{Binding DamageRate}" Postfix="%" Content="Damage rate" />
+        <mui:ValueLabel Value="{Binding DamageRate}" Postfix="%" Content="{x:Static g:AppStrings.Xaml_bcca8506}" />
         <Slider Minimum="0" Maximum="200" Value="{Binding DamageRate}" TickFrequency="25" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel>
-        <mui:ValueLabel Value="{Binding TyreWearRate}" Postfix="%" Content="Tyres wear rate" />
+        <mui:ValueLabel Value="{Binding TyreWearRate}" Postfix="%" Content="{x:Static g:AppStrings.Xaml_d2fa4982}" />
         <Slider Minimum="0" Maximum="200" Value="{Binding TyreWearRate}" TickFrequency="25" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel>
-        <mui:ValueLabel Value="{Binding DisplayAllowTyresOut}" Content="Allowed tyres out"
+        <mui:ValueLabel Value="{Binding DisplayAllowTyresOut}" Content="{x:Static g:AppStrings.Xaml_4b12b762}"
             Postfix="{Binding DisplayAllowTyresOut, Converter={StaticResource PluralizingConverter}, ConverterParameter=' tyre'}" />
         <Slider Minimum="-1" Maximum="3" Value="{Binding AllowTyresOut}" TickFrequency="1" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel>
-        <mui:ValueLabel Value="{Binding MaxBallast}" Postfix="{x:Static t:ToolsStrings.Common_KilogramsPostfix}" Content="Max ballast" />
+        <mui:ValueLabel Value="{Binding MaxBallast}" Postfix="{x:Static t:ToolsStrings.Common_KilogramsPostfix}" Content="{x:Static g:AppStrings.Xaml_af18d391}" />
         <Slider Minimum="0" Maximum="200" Value="{Binding MaxBallast}" TickFrequency="25" TickPlacement="BottomRight" />
       </DockPanel>
       <DockPanel>
-        <Label Content="Jump start:" />
+        <Label Content="{x:Static g:AppStrings.Xaml_b48793d1}" />
         <ComboBox ItemsSource="{x:Static local:SelectedPage.JumpStarts}" SelectedItem="{Binding JumpStart}">
           <ComboBox.ItemTemplate>
             <DataTemplate>
@@ -101,7 +101,7 @@
       </DockPanel>
       <CheckBox IsChecked="{Binding RaceGasPenaltyDisabled}"
           ToolTip="{x:Static g:AppStrings.Xaml_6b5e5ced}">
-        <Label Content="Disable gas cut penalty" />
+        <Label Content="{x:Static g:AppStrings.Xaml_106b7467}" />
       </CheckBox>
     </StackPanel>
   </Grid>

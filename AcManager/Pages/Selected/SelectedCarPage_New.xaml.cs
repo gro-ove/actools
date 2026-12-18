@@ -332,7 +332,7 @@ namespace AcManager.Pages.Selected {
                     }
 
                     var destination = FileUtils.EnsureUnique(Path.Combine(SelectedObject.Location, "sfx-samples"));
-                    using (WaitingDialog.Create("Extracting…"))
+                    using (WaitingDialog.Create(AppStrings.Code_0902e3c0))
                     using (var process = ProcessExtension.Start(filename, new[] {
                         "/C", "/V1", "/S1", "/L:sfx-samples/log.txt", "/O:sfx-samples",
                         FileUtils.GetRelativePath(SelectedObject.SoundbankFilename, SelectedObject.Location)
@@ -348,7 +348,7 @@ namespace AcManager.Pages.Selected {
                         WindowsHelper.ViewDirectory(destination);
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t extract sounds", ToolsStrings.Common_MakeSureThereIsEnoughSpace, e);
+                    NonfatalError.Notify(AppStrings.Code_35cd97bc, ToolsStrings.Common_MakeSureThereIsEnoughSpace, e);
                 }
             }, () => SettingsHolder.Common.DeveloperMode && PluginsManager.Instance.IsPluginEnabled("FmodHelper")));
 
@@ -438,7 +438,7 @@ namespace AcManager.Pages.Selected {
 
                 var data = o.AcdData;
                 if (data == null) {
-                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                     return null;
                 }
 
@@ -578,7 +578,7 @@ namespace AcManager.Pages.Selected {
 
                         var data = o.AcdData;
                         if (data == null) {
-                            NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                            NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                             return;
                         }
 
@@ -624,7 +624,7 @@ namespace AcManager.Pages.Selected {
 
                 var data = o.AcdData;
                 if (data == null) {
-                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                    NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                     return;
                 }
 

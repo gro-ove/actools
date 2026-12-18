@@ -67,8 +67,8 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Style="{StaticResource SettingsCompactPanel}">
-          <DockPanel ToolTip="Number of allowed clients">
-            <mui:ValueLabel Value="{Binding SelectedObject.Capacity}" Content="Capacity" />
+          <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_7f3de55c}">
+            <mui:ValueLabel Value="{Binding SelectedObject.Capacity}" Content="{x:Static g:AppStrings.Online_Sorting_Capacity}" />
             <Slider Minimum="2" Maximum="{Binding MaximumCapacity}" Value="{Binding SelectedObject.Capacity}" TickPlacement="BottomRight"
                 TickFrequency="{Binding MaximumCapacity, Converter={x:Static local:SelectedPage.ProgressCapacityConverter}}" />
           </DockPanel>
@@ -91,104 +91,104 @@
             <DockPanel.ToolTip>
               <mui:BbCodeBlock><x:Static Member="g:AppStrings.Xaml_161a33c1" /></mui:BbCodeBlock>
             </DockPanel.ToolTip>
-            <Label Content="Admin password:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_b877336a}" />
             <mui:BetterTextBox Text="{Binding SelectedObject.AdminPassword}" Placeholder="{x:Static t:ToolsStrings.Common_None}" />
           </DockPanel>
           <CheckBox IsChecked="{Binding SelectedObject.ShowOnLobby}"
               ToolTip="{x:Static g:AppStrings.Xaml_d20f66ac}">
-            <Label Content="Public server (show in the lobby)" />
+            <Label Content="{x:Static g:AppStrings.Xaml_98dbac4e}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SelectedObject.ShowOnCmLobby}" ToolTip="{x:Static g:AppStrings.Xaml_9769d99e}"
               Visibility="{Binding HasCmLobbies, Source={x:Static t:ThirdPartyOnlineSourcesManager.Instance}, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <Label Content="CM public server (show in the CM lobby)" />
+            <Label Content="{x:Static g:AppStrings.Xaml_9d5b02ce}" />
           </CheckBox>
           <CheckBox IsChecked="{Binding SelectedObject.DisableChecksums}"
               ToolTip="{x:Static g:AppStrings.Xaml_4561d08b}">
             <Label Content="{x:Static g:AppStrings.Xaml_20507eeb}" />
           </CheckBox>
           <DockPanel Margin="0 20 0 8">
-            <Label Content="Welcome msg file:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_9b272247}" />
             <DockPanel Visibility="{Binding SelectedObject.WelcomeMessageMissing, Converter={StaticResource BooleanToVisibilityConverter}}"
                 DockPanel.Dock="Bottom" Margin="0 0 0 0">
               <Path Data="{StaticResource AlertIconData}" Width="12" Height="12" DockPanel.Dock="Left" Fill="{DynamicResource Error}" Stretch="Uniform"
                   Margin="0 0 8 0" VerticalAlignment="Center" />
-              <TextBlock Text="File is missing." VerticalAlignment="Center" TextWrapping="Wrap" />
+              <TextBlock Text="{x:Static g:AppStrings.Xaml_93604378}" VerticalAlignment="Center" TextWrapping="Wrap" />
             </DockPanel>
-            <Button Content="Change" Command="{Binding ChangeWelcomeMessagePathCommand}" />
+            <Button Content="{x:Static g:AppStrings.Xaml_64fbd995}" Command="{Binding ChangeWelcomeMessagePathCommand}" />
             <mui:PathTrimmingTextBlock Placeholder="{x:Static t:ToolsStrings.Common_None}" Text="{Binding SelectedObject.WelcomeMessagePath}" Margin="0 2 0 0" />
           </DockPanel>
           <DockPanel Margin="0 0 0 8">
             <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.WelcomeMessage}" AcceptsReturn="True" TextWrapping="Wrap"
                 Placeholder="{x:Static t:ToolsStrings.Common_None}" Height="200" DockPanel.Dock="Bottom" Margin="20 8 0 0" x:Name="WelcomeMessageTextArea" />
-            <Label Content="Welcome message:" HorizontalAlignment="Left" />
+            <Label Content="{x:Static g:AppStrings.Xaml_995047c9}" HorizontalAlignment="Left" />
           </DockPanel>
         </StackPanel>
 
         <StackPanel Grid.Column="1" Style="{StaticResource SettingsCompactPanel}">
           <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_eb543362}">
-            <Label Content="UDP port:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_736cf962}" />
             <mui:BetterTextBox Text="{Binding SelectedObject.UdpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
                 Maximum="65535" />
           </DockPanel>
           <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_eb543362}">
-            <Label Content="TCP port:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_5dddc96a}" />
             <mui:BetterTextBox Text="{Binding SelectedObject.TcpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
                 Maximum="65535" />
           </DockPanel>
           <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_eb543362}">
-            <Label Content="HTTP port:" />
+            <Label Content="{x:Static g:AppStrings.Xaml_31467f7c}" />
             <mui:BetterTextBox Text="{Binding SelectedObject.HttpPort}" Placeholder="{x:Static t:ToolsStrings.Common_None}" Mode="Integer" Minimum="1"
                 Maximum="65535" />
           </DockPanel>
           <DockPanel ToolTip="{x:Static g:AppStrings.Xaml_5163a6f1}">
-            <mui:ValueLabel Value="{Binding SelectedObject.SendIntervalHz}" Postfix=" Hz" Content="Packets" />
+            <mui:ValueLabel Value="{Binding SelectedObject.SendIntervalHz}" Postfix=" Hz" Content="{x:Static g:AppStrings.Xaml_ecdc87d2}" />
             <Slider Minimum="10" Maximum="60" Value="{Binding SelectedObject.SendIntervalHz}" TickFrequency="10" TickPlacement="BottomRight" />
           </DockPanel>
           <DockPanel>
-            <mui:ValueLabel Value="{Binding SelectedObject.Threads}" Content="Threads" />
+            <mui:ValueLabel Value="{Binding SelectedObject.Threads}" Content="{x:Static g:AppStrings.Xaml_bb12e8aa}" />
             <Slider Minimum="2" Maximum="8" Value="{Binding SelectedObject.Threads}" TickFrequency="2" TickPlacement="BottomRight" />
           </DockPanel>
           <DockPanel Margin="0 0 0 8">
             <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.ManagerDescription}" AcceptsReturn="False" TextWrapping="Wrap"
                 Placeholder="{x:Static t:ToolsStrings.Common_None}" Height="60" DockPanel.Dock="Bottom" Margin="20 8 0 0" />
-            <Label Content="Manager description:" HorizontalAlignment="Left" Width="200" />
+            <Label Content="{x:Static g:AppStrings.Xaml_24a4d1b7}" HorizontalAlignment="Left" Width="200" />
           </DockPanel>
 
-          <TextBlock Text="Custom Shaders Patch:" Style="{StaticResource SettingsPanel.Heading2}" />
+          <TextBlock Text="{x:Static g:AppStrings.Xaml_99b86aac}" Style="{StaticResource SettingsPanel.Heading2}" />
           <CheckBox IsChecked="{Binding SelectedObject.CspRequired}" ToolTip="{x:Static g:AppStrings.Xaml_ee2e176a}">
-            <Label Content="Require CSP to join" />
+            <Label Content="{x:Static g:AppStrings.Xaml_83ae820c}" />
           </CheckBox>
-          <CheckBox IsChecked="{Binding SelectedObject.CspExtendedCarsPhysics}" ToolTip="Available starting with build 2000"
+          <CheckBox IsChecked="{Binding SelectedObject.CspExtendedCarsPhysics}" ToolTip="{x:Static g:AppStrings.Xaml_4f1c103b}"
               ToolTipService.ShowOnDisabled="True"
               IsEnabled="{Binding SelectedObject.RequiredCspVersion, Converter={StaticResource MoreConverter}, ConverterParameter=1999}">
-            <Label Content="Use extended physics for cars" />
+            <Label Content="{x:Static g:AppStrings.Xaml_1065e39b}" />
           </CheckBox>
-          <CheckBox IsChecked="{Binding SelectedObject.CspExtendedTrackPhysics}" ToolTip="Available starting with build 2000"
+          <CheckBox IsChecked="{Binding SelectedObject.CspExtendedTrackPhysics}" ToolTip="{x:Static g:AppStrings.Xaml_4f1c103b}"
               ToolTipService.ShowOnDisabled="True"
               IsEnabled="{Binding SelectedObject.RequiredCspVersion, Converter={StaticResource MoreConverter}, ConverterParameter=1999}">
-            <Label Content="Use extended physics for tracks" />
+            <Label Content="{x:Static g:AppStrings.Xaml_efe5b393}" />
           </CheckBox>
           <DockPanel Margin="0 0 0 8"
               ToolTip="{Binding Source={x:Static t:PatchHelper.MinimumTestOnlineVersion}, StringFormat='{}Version ID is a single number, minimum version is {0} (previous builds do not support this filtering system)'}">
             <mui:ContextMenuButton DockPanel.Dock="Right" VerticalAlignment="Center">
               <ContextMenu>
-                <MenuItem Header="Hide pit crew (speeds up loading)" IsCheckable="True" IsChecked="{Binding SelectedObject.CspHidePitCrew}"
-                    ToolTip="Available starting with build 2000" ToolTipService.ShowOnDisabled="True"
+                <MenuItem Header="{x:Static g:AppStrings.Xaml_ada38bbf}" IsCheckable="True" IsChecked="{Binding SelectedObject.CspHidePitCrew}"
+                    ToolTip="{x:Static g:AppStrings.Xaml_4f1c103b}" ToolTipService.ShowOnDisabled="True"
                     IsEnabled="{Binding SelectedObject.RequiredCspVersion, Converter={StaticResource MoreConverter}, ConverterParameter=1999}" />
-                <MenuItem Header="Icy surfaces" IsCheckable="True" IsChecked="{Binding SelectedObject.CspIcePhysics}"
-                    ToolTip="Available starting with build 3214" ToolTipService.ShowOnDisabled="True"
+                <MenuItem Header="{x:Static g:AppStrings.Xaml_31e1d52a}" IsCheckable="True" IsChecked="{Binding SelectedObject.CspIcePhysics}"
+                    ToolTip="{x:Static g:AppStrings.Xaml_ddd64259}" ToolTipService.ShowOnDisabled="True"
                     IsEnabled="{Binding SelectedObject.RequiredCspVersion, Converter={StaticResource MoreConverter}, ConverterParameter=3213}" />
               </ContextMenu>
             </mui:ContextMenuButton>
             
-            <Label Content="Minimum version:" />
-            <Button x:Name="CspVersionAutoFill" Click="CspVersionAutoFillClick" Content="Auto-fill" DockPanel.Dock="Right" Margin="8 0 0 0"
-                ToolTip="Use version of CSP you have installed" />
+            <Label Content="{x:Static g:AppStrings.Xaml_d4dc04eb}" />
+            <Button x:Name="CspVersionAutoFill" Click="CspVersionAutoFillClick" Content="{x:Static g:AppStrings.Xaml_5b721feb}" DockPanel.Dock="Right" Margin="8 0 0 0"
+                ToolTip="{x:Static g:AppStrings.Xaml_1230a503}" />
             <mui:BetterTextBox Text="{Binding SelectedObject.RequiredCspVersion}"
                 Placeholder="{Binding Source={x:Static t:PatchHelper.MinimumTestOnlineVersion}}" Mode="Integer"
                 Minimum="{Binding Source={x:Static t:PatchHelper.MinimumTestOnlineVersion}}" Maximum="65535" />
           </DockPanel>
-          <Button Click="CspExtendedConfigClick" Content="Extra options" Margin="0 0 0 8"
+          <Button Click="CspExtendedConfigClick" Content="{x:Static g:AppStrings.Xaml_bc008aad}" Margin="0 0 0 8"
               IsEnabled="{Binding SelectedObject.RequiredCspVersion, Converter={StaticResource MoreConverter}, ConverterParameter=1265}"
               ToolTipService.ShowOnDisabled="True"
               ToolTip="{x:Static g:AppStrings.Xaml_7f41a37f}" />

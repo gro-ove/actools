@@ -574,7 +574,7 @@
         <DataTemplate DataType="{x:Type t:AcCommonObject}">
           <mui:Cell x:Name="PART_Panel" mui:Draggable.Enabled="True" Background="{DynamicResource ThumbnailBackground}" ClipToBounds="True">
             <Border Background="{DynamicResource CardBackground}" VerticalAlignment="Stretch">
-              <TextBlock Style="{StaticResource Heading1}" Text="No preview" Foreground="{DynamicResource CardHeaderTextDisabled}" HorizontalAlignment="Center"
+              <TextBlock Style="{StaticResource Heading1}" Text="{x:Static c:ControlsStrings.Xaml_e49000cd}" Foreground="{DynamicResource CardHeaderTextDisabled}" HorizontalAlignment="Center"
                   VerticalAlignment="Center" Margin="0 0 0 20" />
             </Border>
             <DockPanel Background="{DynamicResource DarkStripeBackground}" VerticalAlignment="Bottom">

@@ -234,7 +234,7 @@ namespace AcManager.Pages.Dialogs {
                             ProcessExtension.Start(acLauncher, new[] { @"--restart", @"--move-app=" + MainExecutingFile.Location });
                             Environment.Exit(0);
                         } catch (Exception e) {
-                            NonfatalError.Notify("Failed to move Content Manager executable", "I’m afraid you’ll have to do it manually.", e);
+                            NonfatalError.Notify(AppStrings.Code_1ce2f267, AppStrings.Code_c7d72b3d, e);
                         }
                         return;
                     }
@@ -251,7 +251,7 @@ namespace AcManager.Pages.Dialogs {
                                 SetPacked(packed.Code);
                             }
                         } catch (Exception e) when (e.IsCancelled()) { } catch (Exception e) {
-                            NonfatalError.Notify("Can’t get Steam ID", e);
+                            NonfatalError.Notify(AppStrings.Code_9ab1ae9f, e);
                         }
                     }
                     _cancellationTokenSource = null;

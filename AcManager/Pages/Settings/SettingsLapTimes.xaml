@@ -9,7 +9,7 @@
   <ScrollViewer mui:SaveScroll.Key="SettingsLapTimes">
     <StackPanel Style="{StaticResource SettingsPanel}">
       <TextBlock Style="{StaticResource SettingsPanel.Heading2.First}">
-        <TextBlock.Text>Sources:</TextBlock.Text>
+        <TextBlock.Text><x:Static Member="g:AppStrings.Xaml_ada52d88" /></TextBlock.Text>
       </TextBlock>
 
       <ItemsControl ItemsSource="{Binding Sources, Source={x:Static t:LapTimesManager.Instance}}" Margin="0 -12 0 0">

@@ -3,7 +3,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" xmlns:c="http://acstuff.club/app/controls"
     xmlns:customShowroom="clr-namespace:AcManager.CustomShowroom" mc:Ignorable="d" LocationAndSizeKey="TrackOutlineRenderer.LS"
     d:DataContext="{d:DesignInstance customShowroom:TrackOutlineRendererTools+ViewModel}" Topmost="True" Width="250" SizeToContent="Height"
-    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" Title="Track’s Outline" xmlns:g="clr-namespace:AcManager">
+    MaxHeight="{x:Static mui:DpiAwareWindow.UnlimitedSize}" Title="{x:Static g:AppStrings.Xaml_6852b748}" xmlns:g="clr-namespace:AcManager">
   <mui:ModernDialog.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -44,33 +44,33 @@
         </CheckBox>-->
 
     <CheckBox Margin="0 4 0 0" IsChecked="{Binding Renderer.UseAiLanes}" IsEnabled="{Binding Renderer.IsAiLanesModeAvailable}">
-      <Label Content="Use AI lane" />
+      <Label Content="{x:Static g:AppStrings.Xaml_64ee9c67}" />
     </CheckBox>
 
-    <TextBlock Foreground="{DynamicResource Error}" Text="AI lane is missing" Margin="0 4 0 0"
+    <TextBlock Foreground="{DynamicResource Error}" Text="{x:Static g:AppStrings.Xaml_92924540}" Margin="0 4 0 0"
         Visibility="{Binding Renderer.IsAiLanesModeAvailable, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=inverse}" />
 
     <DockPanel Margin="0 20 0 0">
       <mui:ValueLabel Value="{Binding Renderer.Rotation, Converter={StaticResource MultiplyConverter}, ConverterParameter=57.2958, StringFormat='\{0:F1\}'}"
-          Postfix="°" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Rotation" />
+          Postfix="°" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_906fe506}" />
       <Slider Minimum="0" Maximum="359.9999" Value="{Binding Renderer.Rotation, Converter={StaticResource MultiplyConverter}, ConverterParameter=57.2958}"
           TickFrequency="45" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
     </DockPanel>
 
     <DockPanel>
       <mui:ValueLabel Value="{Binding Renderer.Scale, Converter={StaticResource PercentageConverter}, StringFormat='\{0:F1\}'}" Postfix="%"
-          mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Scale" />
+          mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_a29f0256}" />
       <Slider Minimum="20" Maximum="270" Value="{Binding Renderer.Scale, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
           TickFrequency="50" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
     </DockPanel>
 
     <DockPanel>
-      <mui:ValueLabel Value="{Binding Renderer.ExtraWidth, StringFormat='\{0:F1\}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Extra width" />
+      <mui:ValueLabel Value="{Binding Renderer.ExtraWidth, StringFormat='\{0:F1\}'}" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_57be7ff8}" />
       <Slider Minimum="0" Maximum="5" Value="{Binding Renderer.ExtraWidth}" TickFrequency="1" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
     </DockPanel>
 
     <StackPanel Visibility="{Binding Layouts, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-      <Label Content="Dimmed layouts:" Margin="0 8 0 0" />
+      <Label Content="{x:Static g:AppStrings.Xaml_bbbcd2e0}" Margin="0 8 0 0" />
       <ListBox x:Name="LayoutsListBox" ItemsSource="{Binding Layouts}" SelectionMode="Multiple" MaxHeight="120"
           ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
           ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel" Margin="0 4 0 0" ItemContainerStyle="{StaticResource CheckBoxListBoxItem}">
@@ -89,37 +89,37 @@
         </ContextMenu>
       </StackPanel.ContextMenu>
 
-      <TextBlock Text="Style:" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
+      <TextBlock Text="{x:Static g:AppStrings.LiveryIcon_StyleLabel}" Style="{StaticResource Heading2}" Margin="0 12 0 0" />
 
       <DockPanel>
         <mui:ValueLabel Value="{Binding Renderer.ShadowDistance, StringFormat='\{0:F1\}'}" Postfix=" px" mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top"
-            Content="Shadow distance" />
+            Content="{x:Static g:AppStrings.Xaml_16b94604}" />
         <Slider Minimum="0" Maximum="5" Value="{Binding Renderer.ShadowDistance}" TickFrequency="1" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
       </DockPanel>
 
       <DockPanel>
         <mui:ValueLabel Value="{Binding Renderer.ShadowOpacity, Converter={StaticResource PercentageConverter}, StringFormat='\{0:F1\}'}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Shadow opacity" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_047dd0d3}" Postfix="%" />
         <Slider Minimum="0" Maximum="100" Value="{Binding Renderer.ShadowOpacity, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="20" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
       </DockPanel>
 
       <DockPanel Visibility="{Binding Layouts, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
         <mui:ValueLabel Value="{Binding Renderer.DimmedOpacity, Converter={StaticResource PercentageConverter}, StringFormat='\{0:F1\}'}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Dimmed opacity" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_0a4fb94b}" Postfix="%" />
         <Slider Minimum="0" Maximum="100" Value="{Binding Renderer.DimmedOpacity, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="20" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
       </DockPanel>
 
       <DockPanel Visibility="{Binding Layouts, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
         <mui:ValueLabel Value="{Binding Renderer.DimmedWidthMultipler, Converter={StaticResource PercentageConverter}, StringFormat='\{0:F1\}'}"
-            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="Dimmed width" Postfix="%" />
+            mui:BetterTextBox.Mode="Number" DockPanel.Dock="Top" Content="{x:Static g:AppStrings.Xaml_1c4e60ba}" Postfix="%" />
         <Slider Minimum="0" Maximum="100" Value="{Binding Renderer.DimmedWidthMultipler, Converter={StaticResource PercentageConverter}, ConverterParameter=1}"
             TickFrequency="20" TickPlacement="BottomRight" IsSnapToTickEnabled="False" />
       </DockPanel>
     </StackPanel>
 
-    <Button Margin="0 8 0 0" Content="Save outline" ToolTip="{x:Static g:AppStrings.Xaml_7deb49a1}"
+    <Button Margin="0 8 0 0" Content="{x:Static g:AppStrings.Xaml_51ab9f7a}" ToolTip="{x:Static g:AppStrings.Xaml_7deb49a1}"
         Command="{Binding SaveCommand}" />
   </StackPanel>
 </mui:ModernDialog>

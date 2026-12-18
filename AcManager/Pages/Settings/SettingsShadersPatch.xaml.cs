@@ -164,7 +164,7 @@ namespace AcManager.Pages.Settings {
                     await SharingUiHelper.ShareAsync(SharedEntryType.CspSettings,
                             Path.GetFileNameWithoutExtension(UserPresetsControl.GetCurrentFilename(MainModel.PresetableKey)), null, data);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t share preset", e);
+                    NonfatalError.Notify(AppStrings.Code_49d6b60c, e);
                 }
             }));
 
@@ -178,7 +178,7 @@ namespace AcManager.Pages.Settings {
                             Path.GetFileNameWithoutExtension(UserPresetsControl.GetCurrentFilename(MainModel.PresetableKey)),
                             MainModel.SelectedPage?.DisplayName, data);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t share preset", e);
+                    NonfatalError.Notify(AppStrings.Code_49d6b60c, e);
                 }
             }));
         }
@@ -206,7 +206,7 @@ namespace AcManager.Pages.Settings {
                     ShowTopBlob = false,
                     Topmost = true,
                     ShowActivated = true,
-                    Title = "Custom Shaders Patch settings",
+                    Title = AppStrings.Code_f397e275,
                     LocationAndSizeKey = @".CustomShadersPatchDialog2",
                     Owner = null,
                     Buttons = new Control[0],

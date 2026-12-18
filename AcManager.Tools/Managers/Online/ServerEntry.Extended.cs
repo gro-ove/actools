@@ -371,14 +371,14 @@ namespace AcManager.Tools.Managers.Online {
         public AsyncCommand InstallMissingContentCommand
             => _installMissingContentCommand ?? (_installMissingContentCommand = new AsyncCommand(async () => {
                 if (_missingContentReferences?.GetBoolValueOnly("password") == true && !IsPasswordValid()) {
-                    ModernDialog.ShowMessage("Can’t install content, password is required.", "Can’t install content", MessageBoxButton.OK);
+                    ModernDialog.ShowMessage(ToolsStrings.Code_32a24f3c, ToolsStrings.Code_cb4656b3, MessageBoxButton.OK);
                     return;
                 }
 
                 try {
                     await InstallMissingContentTasks().WhenAll();
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t install content", e);
+                    NonfatalError.Notify(ToolsStrings.Code_cb4656b3, e);
                 }
             }, () => IsInstallMissingContentCommandAvailable));
 

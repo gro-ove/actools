@@ -170,7 +170,7 @@ namespace AcManager.Pages.Dialogs {
 
             var data = Car.AcdData;
             if (data == null) {
-                NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                 return;
             }
 
@@ -195,7 +195,7 @@ namespace AcManager.Pages.Dialogs {
 
             var data = o.AcdData;
             if (data == null) {
-                NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                 return;
             }
 
@@ -268,7 +268,7 @@ namespace AcManager.Pages.Dialogs {
         private void RecalculateWeight() {
             var data = Car.AcdData;
             if (data == null) {
-                NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, "Data is damaged");
+                NonfatalError.Notify(ToolsStrings.Common_CannotDo_Title, AppStrings.Code_ee3d9f12);
                 return;
             }
 

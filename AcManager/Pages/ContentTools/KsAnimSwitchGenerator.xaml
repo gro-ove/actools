@@ -43,7 +43,7 @@
       <Button.Content>
         <mui:ReferenceSwitch Value="{Binding ModelFileName}">
           <mui:ReferenceSwitch.Null>
-            <TextBlock Text="Select main car model" />
+            <TextBlock Text="{x:Static g:AppStrings.Xaml_68cc73e3}" />
           </mui:ReferenceSwitch.Null>
           <mui:ReferenceSwitch.NonNull>
             <TextBlock Text="{Binding ModelFileName, StringFormat='{}Selected model: {0}'}" />
@@ -52,7 +52,7 @@
       </Button.Content>
     </Button>
     <DockPanel Visibility="{Binding ModelFilename, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=inverse}">
-      <Button DockPanel.Dock="Bottom" Content="Save .ksanim" Command="{Binding SaveCommand}" Margin="0 8 0 0" />
+      <Button DockPanel.Dock="Bottom" Content="{x:Static g:AppStrings.Xaml_cc9e98ad}" Command="{Binding SaveCommand}" Margin="0 8 0 0" />
       <avalonEdit:TextEditor c:AvalonExtension.Text="{Binding SuggestedConfig}" c:AvalonExtension.Mode="Ini" DockPanel.Dock="Bottom" Margin="0 8 0 0"
           Height="120" ToolTip="{x:Static g:AppStrings.Xaml_c2ecf453}" />
       <ScrollViewer>
@@ -62,14 +62,14 @@
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <DockPanel Margin="0 0 0 8" Background="Transparent">
-                  <Button DockPanel.Dock="Right" Command="{Binding RemoveCommand}" Content="Remove" VerticalAlignment="Center" Margin="8 0 0 0" />
+                  <Button DockPanel.Dock="Right" Command="{Binding RemoveCommand}" Content="{x:Static g:AppStrings.Settings_Sharing_Remove}" VerticalAlignment="Center" Margin="8 0 0 0" />
                   <mui:TagsList ItemsSource="{Binding Nodes}"
                       SuggestionsSource="{Binding DataContext.CarTagsListView, ElementName=RootPanel}" />
                 </DockPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-          <Button Content="Add a frame" Command="{Binding AddFrameCommand}" />
+          <Button Content="{x:Static g:AppStrings.Xaml_77561f2f}" Command="{Binding AddFrameCommand}" />
         </StackPanel>
       </ScrollViewer>
     </DockPanel>

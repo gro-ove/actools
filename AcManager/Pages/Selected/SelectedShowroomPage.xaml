@@ -45,7 +45,7 @@
         <Button Content="{x:Static g:AppStrings.Toolbar_UpdatePreview}" Command="{Binding UpdatePreviewCommand}"
             ToolTip="{x:Static g:AppStrings.Toolbar_UpdatePreview_ShowroomTooltip}" />
         <Separator />
-        <Button Content="Fix lighting for 360° panorama showroom" Command="{Binding FixLightingCommand}">
+        <Button Content="{x:Static g:AppStrings.Xaml_fb7f45e6}" Command="{Binding FixLightingCommand}">
           <Button.ToolTip>
             <mui:BbCodeBlock MaxWidth="480"
                 Text="{x:Static g:AppStrings.Xaml_5d534a95}" />
@@ -127,7 +127,7 @@
         </Grid>
 
         <!-- Description -->
-        <TextBlock Text="Description:" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
+        <TextBlock Text="{x:Static g:AppStrings.TrackStateEditor_Description}" Style="{StaticResource Label.Padding}" Margin="0 8 0 4" />
         <mui:BetterTextBox Style="{StaticResource Borderless}" Text="{Binding SelectedObject.Description}" AcceptsReturn="True" TextWrapping="Wrap"
             Placeholder="None" />
       </StackPanel>

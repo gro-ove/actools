@@ -174,7 +174,7 @@ namespace AcManager.Pages.Lists {
                     }
 
                     try {
-                        using (var waiting = WaitingDialog.Create("Enabling mod…")) {
+                        using (var waiting = WaitingDialog.Create(AppStrings.Code_a04e6425)) {
                             await _enabler.EnableAsync(mod, waiting, waiting.CancellationToken);
                             Changed?.Invoke(this, EventArgs.Empty);
 
@@ -184,7 +184,7 @@ namespace AcManager.Pages.Lists {
                             }
                         }
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t enable mod", e);
+                        NonfatalError.Notify(AppStrings.Code_3679cd2e, e);
                     }
                 });
             }
@@ -194,7 +194,7 @@ namespace AcManager.Pages.Lists {
                     if (_enabler == null || !mod.IsEnabled) return;
 
                     try {
-                        using (var waiting = WaitingDialog.Create("Disabling mod…")) {
+                        using (var waiting = WaitingDialog.Create(AppStrings.Code_69ec90ea)) {
                             await _enabler.DisableAsync(mod, waiting, waiting.CancellationToken);
                             Changed?.Invoke(this, EventArgs.Empty);
 
@@ -204,7 +204,7 @@ namespace AcManager.Pages.Lists {
                             }
                         }
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t disable mod", e);
+                        NonfatalError.Notify(AppStrings.Code_2c7bcc6c, e);
                     }
                 });
             }
@@ -228,7 +228,7 @@ namespace AcManager.Pages.Lists {
                 if (enabled.Count == 0) return;
 
                 try {
-                    using (var waiting = WaitingDialog.Create("Disabling mods…")) {
+                    using (var waiting = WaitingDialog.Create(AppStrings.Code_b145e966)) {
                         for (var i = 0; i < enabled.Count; i++) {
                             var mod = enabled[i];
                             waiting.Report(mod.DisplayName, i, enabled.Count);
@@ -244,7 +244,7 @@ namespace AcManager.Pages.Lists {
                         }
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t disable all mods", e);
+                    NonfatalError.Notify(AppStrings.Code_b498ec4c, e);
                 }
             })));
 
@@ -268,7 +268,7 @@ namespace AcManager.Pages.Lists {
                     var enabled = Enabled.OfType<GenericMod>().OrderByDescending(x => x.AppliedOrder).ToList();
 
                     try {
-                        using (var waiting = WaitingDialog.Create("Loading mod profile…")) {
+                        using (var waiting = WaitingDialog.Create(AppStrings.Code_6769561c)) {
                             for (var i = 0; i < enabled.Count; i++) {
                                 var mod = enabled[i];
                                 waiting.Report(mod.DisplayName, i, enabled.Count);
@@ -296,7 +296,7 @@ namespace AcManager.Pages.Lists {
                             }
                         }
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t load mod profile", e);
+                        NonfatalError.Notify(AppStrings.Code_00d317ec, e);
                     }
                 }).Ignore();
             }

@@ -138,7 +138,7 @@
               </DockPanel>
               <DockPanel Margin="0 0 0 4">
                 <mui:ValueLabel Value="{Binding Scale}" mui:BetterTextBox.Mode="Integer" Postfix="%" VerticalAlignment="Center" Padding="0" Width="120"
-                    DockPanel.Dock="Left" Content="Scale" />
+                    DockPanel.Dock="Left" Content="{x:Static c:ControlsStrings.Xaml_a29f0256}" />
                 <Slider Minimum="0" Maximum="1">
                   <Slider.Value>
                     <Binding Path="Scale">
@@ -264,7 +264,7 @@
       <TextBlock Text="{Binding ControllerButton.DisplayName, StringFormat={x:Static mui:ColonConverter.FormatNoSpaceAfterwards}}"
           Style="{StaticResource Label}" Grid.Column="0" Margin="20 0 0 0" />
 
-      <Button Grid.Column="1" ToolTip="Controller button" DataContext="{Binding ControllerButton}"
+      <Button Grid.Column="1" ToolTip="{x:Static c:ControlsStrings.Xaml_3f0526b3}" DataContext="{Binding ControllerButton}"
           Command="{Binding ToggleWaitingCommand, Source={x:Static acset:AcSettingsHolder.Controls}}" CommandParameter="{Binding}"
           Style="{StaticResource WaitingButton}">
         <Button.ContextMenu>
@@ -647,8 +647,8 @@
                     <DockPanel Background="Transparent">
                       <DockPanel.ContextMenu>
                         <ContextMenu>
-                          <MenuItem Header="View in Explorer" Command="{Binding ViewInExplorerCommand}" />
-                          <MenuItem Header="Pack" Command="{Binding PackCommand}" />
+                          <MenuItem Header="{x:Static c:ControlsStrings.Xaml_f3ec9956}" Command="{Binding ViewInExplorerCommand}" />
+                          <MenuItem Header="{x:Static c:ControlsStrings.Xaml_152a5035}" Command="{Binding PackCommand}" />
                         </ContextMenu>
                       </DockPanel.ContextMenu>
                       <mui:BbCodeBlock Mode="WithoutBbCodes" Text="{Binding DisplayName}" DockPanel.Dock="Top" />

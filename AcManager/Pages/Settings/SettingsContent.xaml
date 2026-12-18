@@ -38,8 +38,8 @@
           <Label Content="{x:Static g:AppStrings.Settings_Content_MarkObjectsWithNotesWithIcon}" />
         </CheckBox>
 
-        <CheckBox IsChecked="{Binding Holder.CompressFilesInBackground}" ToolTip="Only when Assetto Corsa is not running">
-          <Label Content="Compress files in background" />
+        <CheckBox IsChecked="{Binding Holder.CompressFilesInBackground}" ToolTip="{x:Static g:AppStrings.Xaml_58da7910}">
+          <Label Content="{x:Static g:AppStrings.Xaml_dee2b420}" />
         </CheckBox>
 
         <!-- Power and torque curves -->
@@ -166,7 +166,7 @@
         </CheckBox>
 
         <DockPanel set:Search.Keywords="cars;model">
-          <Label Content="LOD generation tool" />
+          <Label Content="{x:Static g:AppStrings.Xaml_69faffc4}" />
           <mui:BetterComboBox ItemsSource="{Binding Holder.CarsLODGeneratorTool}" SelectedItem="{Binding Holder.CarsLODGeneratorTool.SelectedItem}"
               IsEditable="False">
             <mui:BetterComboBox.ItemTemplate>
@@ -194,7 +194,7 @@
 
         <CheckBox set:Search.Keywords="cars;skins" IsChecked="{Binding Holder.SkinsSkipPriority}">
           <Label>
-            <Label.Content>Remove skin’s priority field on saving</Label.Content>
+            <Label.Content><x:Static Member="g:AppStrings.Xaml_efa9b840" /></Label.Content>
           </Label>
         </CheckBox>
 
@@ -205,7 +205,7 @@
         <CheckBox set:Search.Keywords="cars;skins" IsChecked="{Binding Holder.SkinsCacheNames}">
           <CheckBox.ToolTip><x:Static Member="g:AppStrings.Xaml_f7f9aa45" /></CheckBox.ToolTip>
           <Label>
-            <Label.Content>Cache skin names</Label.Content>
+            <Label.Content><x:Static Member="g:AppStrings.Xaml_eddfcfbe" /></Label.Content>
           </Label>
         </CheckBox>
 
@@ -235,7 +235,7 @@
         <TextBlock Style="{StaticResource SettingsPanel.Heading2}" Text="{x:Static g:AppStrings.Settings_Content_ModsAutoUpdate}" />
 
         <DockPanel>
-          <Label Content="Registries:" />
+          <Label Content="{x:Static g:AppStrings.Xaml_3ec3f47f}" />
           <mui:BetterTextBox Text="{Binding Holder.CupRegistries}" Placeholder="?" mui:ContextMenuAdvancement.PropagateToChildren="True" Height="80"
               AcceptsReturn="True" TextWrapping="Wrap">
             <mui:BetterTextBox.ToolTip>
@@ -248,7 +248,7 @@
             </mui:BetterTextBox.ToolTip>
             <mui:BetterTextBox.ContextMenu>
               <ContextMenu>
-                <MenuItem Header="Reset to default" Command="{Binding ResetCupRegistriesCommand}" />
+                <MenuItem Header="{x:Static g:AppStrings.Xaml_39c90eb7}" Command="{Binding ResetCupRegistriesCommand}" />
               </ContextMenu>
             </mui:BetterTextBox.ContextMenu>
           </mui:BetterTextBox>

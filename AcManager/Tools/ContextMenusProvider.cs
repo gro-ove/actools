@@ -32,7 +32,7 @@ namespace AcManager.Tools {
                 Header = new DockPanel {
                     Margin = new Thickness(0d, 0d, -40d, 0d),
                     Children = {
-                        new TextBlock { Text = "Rating:", Width = 80 },
+                        new TextBlock { Text = AppStrings.Xaml_b5bc8a6d, Width = 80 },
                         ratingBar,
                         new FavouriteButton { IsChecked = car.IsFavourite }
                     }
@@ -43,7 +43,7 @@ namespace AcManager.Tools {
                 Header = new DockPanel {
                     Margin = new Thickness(0d, 0d, -40d, 0d),
                     Children = {
-                        new TextBlock { Text = "Notes:", Width = 80 },
+                        new TextBlock { Text = AppStrings.Code_9c3befe7, Width = 80 },
                         new NotesBlock { AcObject = car }
                     }
                 }
@@ -94,7 +94,7 @@ namespace AcManager.Tools {
                 Header = new DockPanel {
                     Margin = new Thickness(0d, 0d, -40d, 0d),
                     Children = {
-                        new TextBlock { Text = "Rating:", Width = 80 },
+                        new TextBlock { Text = AppStrings.Xaml_b5bc8a6d, Width = 80 },
                         ratingBar,
                         new FavouriteButton { IsChecked = track.MainTrackObject.IsFavourite }
                     }
@@ -105,7 +105,7 @@ namespace AcManager.Tools {
                 Header = new DockPanel {
                     Margin = new Thickness(0d, 0d, -40d, 0d),
                     Children = {
-                        new TextBlock { Text = "Notes:", Width = 80 },
+                        new TextBlock { Text = AppStrings.Code_9c3befe7, Width = 80 },
                         new NotesBlock { AcObject = track.MainTrackObject }
                     }
                 }

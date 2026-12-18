@@ -102,7 +102,7 @@ namespace AcManager.Controls.Presentation {
                             return ret;
                         } catch (Exception e) {
 #if DEBUG
-                            NonfatalError.Notify("Can’t parse style", e);
+                            NonfatalError.Notify(ControlsStrings.Code_4cfc8709, e);
 #endif
                             Logging.Warning(e);
                             return null;

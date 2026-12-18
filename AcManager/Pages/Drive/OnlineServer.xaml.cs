@@ -440,7 +440,7 @@ namespace AcManager.Pages.Drive {
                 try {
                     await SteamStarter.InviteFriendAsync(GenerateInviteLinkBase()).ConfigureAwait(false);
                 } catch (Exception e) {
-                    NonfatalError.Notify("Failed to invite a friend", e);
+                    NonfatalError.Notify(AppStrings.Code_ecf3f47a, e);
                 }
             }, () => SettingsHolder.Integrated.SteamIntegration));
 
@@ -457,7 +457,7 @@ namespace AcManager.Pages.Drive {
                         throw new InformativeException("Can’t start TeamSpeak", "Make sure it’s installed and handles its links (“ts3server://…”) properly.");
                     }
                 } catch (Exception e) {
-                    NonfatalError.Notify("Can’t start TeamSpeak", e);
+                    NonfatalError.Notify(AppStrings.Code_90728847, e);
                 }
             }, () => _tsServer != null));
         }
@@ -662,12 +662,12 @@ namespace AcManager.Pages.Drive {
             menu.AddSeparator();
 
             menu.Items.Add(new MenuItem {
-                Header = "New Tag…",
+                Header = AppStrings.Code_5a63e629,
                 Command = new DelegateCommand(() => { new OnlineNewDriverTag(driver).ShowDialog(); })
             });
 
             menu.Items.Add(new MenuItem {
-                Header = "Edit Tags…",
+                Header = AppStrings.Code_a8bf1610,
                 Command = new DelegateCommand(() => { new OnlineDriverTags().ShowDialog(); })
             });
 
@@ -678,12 +678,12 @@ namespace AcManager.Pages.Drive {
             var server = Model.Entry;
             var stats = server.Stats;
             if (stats.Distance <= 100d || server.LastConnected == null) {
-                ModernDialog.ShowMessage("You need to drive at least 100 meters for that");
+                ModernDialog.ShowMessage(AppStrings.Code_aa90dd5f);
                 return;
             }
 
             if (double.IsNaN(stats.Distance)) {
-                ModernDialog.ShowMessage("Stats are damaged");
+                ModernDialog.ShowMessage(AppStrings.Code_9b01d7a1);
                 return;
             }
 

@@ -148,7 +148,7 @@ namespace AcManager.Tools {
                     });
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Failed to launch report race", e);
+                NonfatalError.Notify(AppStrings.Code_0ff7d287, e);
             }
         }
 
@@ -200,7 +200,7 @@ namespace AcManager.Tools {
                     WindowsHelper.ViewDirectory(destination);
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Failed to load report", e);
+                NonfatalError.Notify(AppStrings.Code_b026ef48, e);
             }
         }
 

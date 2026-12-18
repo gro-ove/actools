@@ -112,7 +112,7 @@ weather.rainWaterIncreaseTime={CmPluginLiveConditionsParams.RainWaterIncreaseTim
                             File.WriteAllText(filename, data);
                         }
                     } catch (Exception e) {
-                        NonfatalError.Notify("Can’t prepare config", e);
+                        NonfatalError.Notify(ToolsStrings.Code_27654079, e);
                     }
                 }));
 
@@ -149,7 +149,7 @@ weather.rainWaterIncreaseTime={CmPluginLiveConditionsParams.RainWaterIncreaseTim
                     }
                 });
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t prepare config", e);
+                NonfatalError.Notify(ToolsStrings.Code_27654079, e);
             }
         }));
     }

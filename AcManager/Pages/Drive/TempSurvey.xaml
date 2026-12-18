@@ -3,9 +3,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mui="http://firstfloorsoftware.com/ModernUI" mc:Ignorable="d" xmlns:g="clr-namespace:AcManager">
 
   <mui:SpacingStackPanel Margin="200 40" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
-    <TextBlock Text="Hello there!" Style="{StaticResource Title}" />
+    <TextBlock Text="{x:Static g:AppStrings.Xaml_6b19cb37}" Style="{StaticResource Title}" />
     <mui:BbCodeBlock
         Text="{x:Static g:AppStrings.Xaml_e22be902}" />
-    <Button Content="Hide this page" Click="OnButtonClick" />
+    <Button Content="{x:Static g:AppStrings.Xaml_6dc16446}" Click="OnButtonClick" />
   </mui:SpacingStackPanel>
 </UserControl>

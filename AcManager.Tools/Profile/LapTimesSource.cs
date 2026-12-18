@@ -288,13 +288,13 @@ namespace AcManager.Tools.Profile {
 
         public ICommand ExportCommand => _exportCommand ?? (_exportCommand = ReadOnly ? UnavailableCommand.Instance : new AsyncCommand(async () => {
             try {
-                using (var waiting = WaitingDialog.Create("Loading lap times…")) {
+                using (var waiting = WaitingDialog.Create(ToolsStrings.Code_298161a0)) {
                     await LapTimesManager.Instance.UpdateAsync();
                     waiting.Report("Exporting…");
                     await AddEntriesAsync(LapTimesManager.Instance.Entries);
                 }
             } catch (Exception e) {
-                NonfatalError.Notify("Can’t export lap times", e);
+                NonfatalError.Notify(ToolsStrings.Code_8586cc5c, e);
             }
         }));
 
