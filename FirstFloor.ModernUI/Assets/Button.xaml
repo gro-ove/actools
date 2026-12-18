@@ -204,7 +204,8 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type ButtonBase}">
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-              BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+              BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource CornerRadiusControl}"
+              SnapsToDevicePixels="True">
             <ContentPresenter x:Name="Presenter" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True"
                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -247,7 +248,8 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type ButtonBase}">
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-              BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+              BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource CornerRadiusControl}"
+              SnapsToDevicePixels="True">
             <DockPanel Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
               <Path x:Name="Icon" Data="M0,0 L7,7 M7,0 L0,7 Z" Width="8" Height="8" RenderOptions.EdgeMode="Aliased"
@@ -276,7 +278,8 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type ButtonBase}">
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-              BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+              BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource CornerRadiusControl}"
+              SnapsToDevicePixels="True">
             <ContentPresenter x:Name="Presenter" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True"
                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />

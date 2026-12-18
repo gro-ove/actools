@@ -74,7 +74,7 @@
             </VisualStateManager.VisualStateGroups>
             <c:Cell x:Name="Root" ClipToBounds="True">
               <Border x:Name="PART_Track" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                  Background="{TemplateBinding Background}" />
+                  Background="{TemplateBinding Background}" CornerRadius="{DynamicResource CornerRadiusSmall}" />
               <c:Cell x:Name="IndeterminateRoot" Visibility="Collapsed" IsHitTestVisible="False">
                 <Rectangle Fill="{TemplateBinding Foreground}" Height="4" Width="4" x:Name="R1" Opacity="0" HorizontalAlignment="Left">
                   <Rectangle.RenderTransform>

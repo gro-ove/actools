@@ -11,7 +11,7 @@
 
   <ControlTemplate x:Key="BetterTextBoxControlTemplate.Basic" TargetType="{x:Type c:BetterTextBox}">
     <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}"
-        SnapsToDevicePixels="True" Padding="{TemplateBinding Padding}">
+        SnapsToDevicePixels="True" Padding="{TemplateBinding Padding}" CornerRadius="{DynamicResource CornerRadiusControl}">
       <c:Cell>
         <ScrollViewer x:Name="PART_ContentHost" RenderOptions.ClearTypeHint="Enabled" Padding="0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
         <TextBlock x:Name="Placeholder" Text="{TemplateBinding Placeholder}" Visibility="Collapsed" Margin="2 0" Padding="{TemplateBinding Padding}"
@@ -89,7 +89,7 @@
   <ControlTemplate x:Key="BetterTextBoxControlTemplate.Borderless" TargetType="{x:Type c:BetterTextBox}">
     <c:AdornedControl x:Name="Outline" IsAdornerVisible="False">
       <c:AdornedControl.AdornerContent>
-        <Border Margin="{StaticResource BorderlessOutline}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" IsHitTestVisible="False" />
+        <Border Margin="{StaticResource BorderlessOutline}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" IsHitTestVisible="False" CornerRadius="{DynamicResource CornerRadiusControl}" />
       </c:AdornedControl.AdornerContent>
       <c:Cell>
         <ScrollViewer x:Name="PART_ContentHost" RenderOptions.ClearTypeHint="Enabled" Margin="-2 0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -224,7 +224,7 @@
           PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
         <c:Cell Margin="0" MinWidth="{Binding ElementName=MainGrid,Path=ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
           <Border x:Name="DropDownBorder" Background="{DynamicResource PopupBackground}" BorderBrush="{DynamicResource WindowBorderActive}" BorderThickness="1"
-              TextBlock.Foreground="{DynamicResource WindowText}">
+              TextBlock.Foreground="{DynamicResource WindowText}" CornerRadius="{DynamicResource CornerRadiusPopup}">
             <ScrollViewer x:Name="DropDownScrollViewer">
               <ItemsPresenter x:Name="ItemsPresenter" RenderOptions.ClearTypeHint="Enabled" KeyboardNavigation.DirectionalNavigation="Contained"
                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -267,7 +267,7 @@
           PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
         <c:Cell Margin="0" MinWidth="{Binding ActualWidth, ElementName=MainGrid}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
           <Border x:Name="DropDownBorder" Background="{DynamicResource PopupBackground}" BorderBrush="{DynamicResource WindowBorderActive}" BorderThickness="1"
-              TextBlock.Foreground="{DynamicResource WindowText}">
+              TextBlock.Foreground="{DynamicResource WindowText}" CornerRadius="{DynamicResource CornerRadiusPopup}">
             <ScrollViewer x:Name="DropDownScrollViewer">
               <ItemsPresenter x:Name="ItemsPresenter" RenderOptions.ClearTypeHint="Enabled" KeyboardNavigation.DirectionalNavigation="Contained"
                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -315,7 +315,7 @@
   <ControlTemplate x:Key="BetterComboBoxTemplate.Basic.Borderless" TargetType="{x:Type c:BetterComboBox}">
     <c:AdornedControl x:Name="Outline" IsAdornerVisible="False">
       <c:AdornedControl.AdornerContent>
-        <Border Margin="{StaticResource BorderlessOutline}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" IsHitTestVisible="False" />
+        <Border Margin="{StaticResource BorderlessOutline}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" IsHitTestVisible="False" CornerRadius="{DynamicResource CornerRadiusControl}" />
       </c:AdornedControl.AdornerContent>
       <c:Cell x:Name="MainGrid" SnapsToDevicePixels="True">
         <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" Margin="1"
@@ -323,7 +323,7 @@
             PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <c:Cell Margin="0" MinWidth="{Binding ElementName=MainGrid,Path=ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
             <Border x:Name="DropDownBorder" Background="{DynamicResource PopupBackground}" BorderBrush="{DynamicResource WindowBorderActive}"
-                BorderThickness="1" TextBlock.Foreground="{DynamicResource WindowText}">
+                BorderThickness="1" TextBlock.Foreground="{DynamicResource WindowText}" CornerRadius="{DynamicResource CornerRadiusPopup}">
               <ScrollViewer x:Name="DropDownScrollViewer">
                 <ItemsPresenter x:Name="ItemsPresenter" RenderOptions.ClearTypeHint="Enabled" KeyboardNavigation.DirectionalNavigation="Contained"
                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -373,7 +373,7 @@
   <ControlTemplate x:Key="BetterComboBoxTemplate.Editable.Borderless" TargetType="{x:Type c:BetterComboBox}">
     <c:AdornedControl x:Name="Outline" IsAdornerVisible="False">
       <c:AdornedControl.AdornerContent>
-        <Border Margin="{StaticResource BorderlessOutline}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" IsHitTestVisible="False" />
+        <Border Margin="{StaticResource BorderlessOutline}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" IsHitTestVisible="False" CornerRadius="{DynamicResource CornerRadiusControl}" />
       </c:AdornedControl.AdornerContent>
       <c:Cell x:Name="MainGrid" SnapsToDevicePixels="True">
         <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" Margin="1"
@@ -381,7 +381,7 @@
             PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <c:Cell Margin="0" MinWidth="{Binding ElementName=MainGrid,Path=ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
             <Border x:Name="DropDownBorder" Background="{DynamicResource PopupBackground}" BorderBrush="{DynamicResource WindowBorderActive}"
-                BorderThickness="1" TextBlock.Foreground="{DynamicResource WindowText}">
+                BorderThickness="1" TextBlock.Foreground="{DynamicResource WindowText}" CornerRadius="{DynamicResource CornerRadiusPopup}">
               <ScrollViewer x:Name="DropDownScrollViewer">
                 <ItemsPresenter x:Name="ItemsPresenter" RenderOptions.ClearTypeHint="Enabled" KeyboardNavigation.DirectionalNavigation="Contained"
                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />

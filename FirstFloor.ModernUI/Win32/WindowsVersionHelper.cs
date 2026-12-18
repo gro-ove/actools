@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
+using Microsoft.Win32;
 
 // ReSharper disable InconsistentNaming
 
@@ -470,10 +471,58 @@ namespace FirstFloor.ModernUI.Win32 {
         /// </summary>
         public static bool IsWindows10OrGreater => IsWindowsVersionOrGreater(KnownWindows.Windows10);
 
+        #region Windows 11 detection (build number based)
+        /// <summary>
+        /// First release build number of Windows 11. Windows 10 stops at 19045, so it is a
+        /// reliable boundary. Do NOT use ProductName: on some Insider/Enterprise images it
+        /// still says “Windows 10”.
+        /// </summary>
+        private const int Windows11FirstBuild = 22000;
+
+        private static int? _buildNumber;
+
+        /// <summary>
+        /// OS build number, read from the registry value CurrentBuildNumber (VerifyVersionInfo
+        /// cannot compare build numbers, and without a Win11 manifest the OS reports itself as
+        /// 10.0, so the registry is the only reliable source).
+        /// </summary>
+        public static int BuildNumber {
+            get {
+                if (_buildNumber.HasValue) return _buildNumber.Value;
+
+                _buildNumber = 0;
+                try {
+                    using (var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion", false)) {
+                        var value = key?.GetValue(@"CurrentBuildNumber") as string
+                                ?? key?.GetValue(@"CurrentBuild") as string;
+                        if (value != null && int.TryParse(value, out var parsed)) {
+                            _buildNumber = parsed;
+                        }
+                    }
+                } catch (Exception) {
+                    // If it cannot be read, assume an older OS and keep square corners
+                }
+
+                return _buildNumber.Value;
+            }
+        }
+
+        /// <summary>
+        /// Indicates if the running OS is Windows 11 or greater (build 22000+).
+        /// </summary>
+        public static bool IsWindows11OrGreater => IsWindows10OrGreater && BuildNumber >= Windows11FirstBuild;
+        #endregion
+
         private static string _version;
 
         public static string GetVersion() {
             if (_version != null) return _version;
+
+            // VerifyVersionInfo cannot tell 10 from 11, so special-case it by build number
+            if (IsWindows11OrGreater) {
+                _version = @"Windows 11";
+                return _version;
+            }
 
             foreach (var k in WindowsEntries.Reverse().Select(x => x.Key)) {
                 if (IsWindowsVersionOrGreater(k)) {
