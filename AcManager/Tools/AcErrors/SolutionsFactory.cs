@@ -3,8 +3,10 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+#if !LINUX
 using AcManager.CustomShowroom;
 using AcManager.Pages.Dialogs;
+#endif
 using AcManager.Tools.AcErrors.Solutions;
 using AcManager.Tools.AcObjectsNew;
 using AcManager.Tools.Helpers;
@@ -132,6 +134,7 @@ namespace AcManager.Tools.AcErrors {
                                 e => {
                                     ((CarObject)e.Target).ParentId = null;
                                 }),
+#if !LINUX
                         new MultiSolution(
                                 AppStrings.Solution_ChangeParent,
                                 AppStrings.Solution_ChangeParent_Details,
@@ -142,6 +145,16 @@ namespace AcManager.Tools.AcErrors {
                                         throw new SolvingException();
                                     }
                                 }) { IsUiSolution = true }
+#else
+                        // Linux: the car editor has these fields; it opens beside the error, which clears once fixed there.
+                        new MultiSolution(
+                                AppStrings.Solution_ChangeParent,
+                                AppStrings.Solution_ChangeParent_Details,
+                                e => {
+                                    AcManager.Avalonia.Views.CarEditor.Show((CarObject)e.Target);
+                                    throw new SolvingException();
+                                }) { IsUiSolution = true }
+#endif
                     }.Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((AcJsonObjectNew)error.Target).JsonFilename)).NonNull();
 
                 case AcErrorType.Car_BrandBadgeIsMissing: {
@@ -157,6 +170,7 @@ namespace AcManager.Tools.AcErrors {
                                     if (!f.Exists) return;
                                     File.Copy(f.Filename, c.BrandBadge);
                                 }) : null,
+#if !LINUX
                         new MultiSolution(
                                 AppStrings.Solution_ChangeBrandBadge,
                                 AppStrings.Solution_ChangeBrandBadge_Details,
@@ -167,12 +181,26 @@ namespace AcManager.Tools.AcErrors {
                                         throw new SolvingException();
                                     }
                                 }) { IsUiSolution = true }
+#else
+                        // Linux: the car editor has these fields; it opens beside the error, which clears once fixed there.
+                        new MultiSolution(
+                                AppStrings.Solution_ChangeBrandBadge,
+                                AppStrings.Solution_ChangeBrandBadge_Details,
+                                e => {
+                                    AcManager.Avalonia.Views.CarEditor.Show((CarObject)e.Target);
+                                    throw new SolvingException();
+                                }) { IsUiSolution = true }
+#endif
                     }.Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((CarObject)error.Target).BrandBadge)).NonNull();
                 }
 
                 case AcErrorType.Car_UpgradeIconIsMissing: {
                     var car = (CarObject)error.Target;
+#if LINUX
+                    var label = @"S1";
+#else
                     var label = UpgradeIconEditor.TryToGuessLabel(car.DisplayName) ?? @"S1";
+#endif
                     var fit = FilesStorage.Instance.GetContentFile(ContentCategory.UpgradeIcons, $"{label}.png");
                     return new ISolution[] {
                         fit.Exists ? new MultiSolution(
@@ -180,11 +208,16 @@ namespace AcManager.Tools.AcErrors {
                                 AppStrings.Solution_SetUpgradeIcon_Details,
                                 e => {
                                     var c = (CarObject)e.Target;
+#if LINUX
+                                    var l = @"S1";
+#else
                                     var l = UpgradeIconEditor.TryToGuessLabel(c.DisplayName) ?? @"S1";
+#endif
                                     var f = FilesStorage.Instance.GetContentFile(ContentCategory.UpgradeIcons, $"{l}.png");
                                     if (!f.Exists) return;
                                     File.Copy(f.Filename, c.UpgradeIcon);
                                 }) : null,
+#if !LINUX
                         new MultiSolution(
                                 AppStrings.Solution_ChangeUpgradeIcon,
                                 AppStrings.Solution_ChangeUpgradeIcon_Details,
@@ -195,6 +228,16 @@ namespace AcManager.Tools.AcErrors {
                                         throw new SolvingException();
                                     }
                                 }) { IsUiSolution = true }
+#else
+                        // Linux: the car editor has these fields; it opens beside the error, which clears once fixed there.
+                        new MultiSolution(
+                                AppStrings.Solution_ChangeUpgradeIcon,
+                                AppStrings.Solution_ChangeUpgradeIcon_Details,
+                                e => {
+                                    AcManager.Avalonia.Views.CarEditor.Show((CarObject)e.Target);
+                                    throw new SolvingException();
+                                }) { IsUiSolution = true }
+#endif
                     }.Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((CarObject)error.Target).UpgradeIcon)).NonNull();
                 }
 
@@ -285,6 +328,9 @@ namespace AcManager.Tools.AcErrors {
                     }.Prepend(await Solve.TryToFindMissingTrackAsync(((CarSetupObject)error.Target).TrackId)).NonNull();
 
                 case AcErrorType.CarSkin_PreviewIsMissing:
+#if LINUX
+                    return AcManager.Avalonia.Platform.LinuxSolutions.SkinPreviewIsMissing();
+#else
                     return new ISolution[] {
                         new AsyncMultiSolution(
                                 AppStrings.Solution_GeneratePreview,
@@ -311,8 +357,12 @@ namespace AcManager.Tools.AcErrors {
                                     await new ToUpdatePreview(car, skinIds).Run(UpdatePreviewMode.Options);
                                 }) { IsUiSolution = true }
                     };
+#endif
 
                 case AcErrorType.CarSkin_LiveryIsMissing:
+#if LINUX
+                    return AcManager.Avalonia.Platform.LinuxSolutions.SkinLiveryIsMissing();
+#else
                     return new ISolution[] {
                         new AsyncMultiSolution(
                                 AppStrings.Solution_GenerateLivery,
@@ -331,6 +381,7 @@ namespace AcManager.Tools.AcErrors {
                                     }
                                 }) { IsUiSolution = true }
                     };
+#endif
 
 
                 case AcErrorType.Replay_TrackIsMissing:
@@ -417,6 +468,10 @@ namespace AcManager.Tools.AcErrors {
                     break;
 
                 case AcErrorType.Track_MapIsMissing:
+#if LINUX
+                    return AcManager.Avalonia.Platform.LinuxSolutions.TrackMapIsMissing((TrackObjectBase)error.Target)
+                            .Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((TrackObjectBase)error.Target).MapImage)).NonNull();
+#else
                     return new ISolution[] {
                         new AsyncSolution(
                                 "Create map from surfaces",
@@ -427,8 +482,13 @@ namespace AcManager.Tools.AcErrors {
                                 "Not sure but I think AC works similar way",
                                 e => TrackMapRendererWrapper.Run((TrackObjectBase)e.Target, true)) : null
                     }.Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((TrackObjectBase)error.Target).MapImage)).NonNull();
+#endif
 
                 case AcErrorType.Track_OutlineIsMissing:
+#if LINUX
+                    return AcManager.Avalonia.Platform.LinuxSolutions.TrackOutlineIsMissing((TrackObjectBase)error.Target)
+                            .Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((TrackObjectBase)error.Target).MapImage)).NonNull();
+#else
                     return new ISolution[] {
                         new AsyncMultiSolution(
                                 "Create outline",
@@ -443,8 +503,13 @@ namespace AcManager.Tools.AcErrors {
                                 "Specify settings and create a new outline image",
                                 e => TrackOutlineRendererWrapper.Run((TrackObjectBase)e.Target))
                     }.Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((TrackObjectBase)error.Target).MapImage)).NonNull();
+#endif
 
                 case AcErrorType.Track_PreviewIsMissing:
+#if LINUX
+                    return AcManager.Avalonia.Platform.LinuxSolutions.TrackPreviewIsMissing()
+                            .Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((TrackObjectBase)error.Target).MapImage)).NonNull();
+#else
                     return new ISolution[] {
                         new AsyncSolution(
                                 "Create and set a new preview",
@@ -455,6 +520,7 @@ namespace AcManager.Tools.AcErrors {
                                 "Just select any image you already have",
                                 e => TrackPreviewsCreator.ApplyExisting((TrackObjectBase)e.Target))
                     }.Concat(Solve.TryToFindRenamedFile(error.Target.Location, ((TrackObjectBase)error.Target).MapImage)).NonNull();
+#endif
 
                 default:
                     return null;

@@ -103,6 +103,14 @@ namespace AcTools.Utils.Helpers {
                 return true;
             }
 
+#if LINUX
+            // .NET’s own check works on Linux (it’s the Windows one that misbehaves for elevated processes).
+            try {
+                return process.HasExited;
+            } catch (InvalidOperationException) {
+                return true;
+            }
+#else
             var handle = Kernel32.OpenProcess(Kernel32.ProcessAccessFlags.QueryLimitedInformation | Kernel32.ProcessAccessFlags.Synchronize, false, processId);
             if (handle == IntPtr.Zero || handle == new IntPtr(-1)) return true;
 
@@ -114,6 +122,7 @@ namespace AcTools.Utils.Helpers {
             } finally {
                 Kernel32.CloseHandle(handle);
             }
+#endif
         }
 
         private static async Task WaitForExitAsyncDeeperFallback([NotNull] Process process, CancellationToken cancellationToken = default) {

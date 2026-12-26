@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Linux stand-ins for the small set of WPF and WinForms types that the shared, non-visual code uses:
+    the Dispatcher (main-thread marshalling), message box enums, colours, key codes and a few XAML attributes.
+    They behave like the originals as far as that code relies on; visual types are not provided on purpose.
+  -->
+  <PropertyGroup>
+    <AssemblyName>AcTools.WpfCompat</AssemblyName>
+    <RootNamespace>System.Windows</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+  </ItemGroup>
+</Project>

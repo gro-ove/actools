@@ -78,6 +78,7 @@ namespace AcManager.Tools.Objects {
             }
         }
 
+#if !LINUX // On Linux, PrepareTexture() is in Linux/AcManager.Tools/Platform/CarObject.Textures.cs.
         [CanBeNull]
         private static ShaderEffect GetEffect([CanBeNull] string textureEffect) {
             if (textureEffect == null) return null;
@@ -124,6 +125,7 @@ namespace AcManager.Tools.Objects {
             bmp.Render(result);
             return bmp.ToBytes(ImageFormat.Png);
         }
+#endif
 
         private void SaveExtraCmTexture([NotNull] string textureName, [NotNull] Func<byte[]> actualSave) {
             try {

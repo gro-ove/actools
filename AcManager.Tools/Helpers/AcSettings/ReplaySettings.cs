@@ -41,10 +41,14 @@ namespace AcManager.Tools.Helpers.AcSettings {
             get {
                 if (_recommendedSize != null) return _recommendedSize;
 
+#if LINUX
+                var installedMemory = (ulong)GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
+#else
                 var memStatus = new Kernel32.MemoryStatusEx();
                 if (!Kernel32.GlobalMemoryStatusEx(memStatus)) return null;
 
                 var installedMemory = memStatus.Total;
+#endif
                 _recommendedSize = Math.Min((int)(0.1 * installedMemory / 1024 / 1024), 2000);
                 return _recommendedSize;
             }

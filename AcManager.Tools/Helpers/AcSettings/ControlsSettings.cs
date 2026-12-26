@@ -1541,7 +1541,13 @@ namespace AcManager.Tools.Helpers.AcSettings {
                 var iniId = x.IniId;
                 if (!iniId.HasValue) return null;
 
+#if LINUX
+                // Instance GUIDs saved here come from Wine, which makes them up at runtime: they never match the
+                // ones the Linux build reports. Match saved controllers by product GUID and name instead.
+                string instanceId = null;
+#else
                 var instanceId = Ini["CONTROLLERS"].GetNonEmpty($"__IGUID{x.IniId}");
+#endif
                 var productId = Ini["CONTROLLERS"].GetNonEmpty($"PGUID{x.IniId}");
 
                 // Filter out fake placeholder just in case
@@ -1637,12 +1643,30 @@ namespace AcManager.Tools.Helpers.AcSettings {
             }
         }
 
+#if LINUX
+        [CanBeNull]
+        private string FindControllerFile(Guid productGuid) {
+            try {
+                return Directory.GetFiles(PresetsDirectory, "*" + PresetExtension).FirstOrDefault(x => string.Equals(
+                        new IniFile(x)["CONTROLLER"].GetNonEmpty("PRODUCT"), productGuid.ToString(), StringComparison.OrdinalIgnoreCase));
+            } catch (Exception e) {
+                Logging.Warning(e);
+                return null;
+            }
+        }
+#endif
+
         public void SaveControllers() {
             _fixingMessedUpOrder = false;
             FileUtils.EnsureDirectoryExists(PresetsDirectory);
 
             foreach (var device in Devices) {
                 var filename = Path.Combine(PresetsDirectory, device.Device.InstanceGuid + ".ini");
+#if LINUX
+                // Files are named after instance GUIDs, which differ between Wine and the Linux build: update the file
+                // already there for this product instead of adding a second one.
+                filename = FindControllerFile(device.Device.ProductGuid) ?? filename;
+#endif
                 var ini = new IniFile {
                     ["CONTROLLER"] = {
                         ["NAME"] = device.Device.InstanceName,
@@ -1673,13 +1697,26 @@ namespace AcManager.Tools.Helpers.AcSettings {
             Ini["HEADER"].Set("INPUT_METHOD", InputMethod);
 
             UpdatePlaceholders();
+#if LINUX
+            var previousControllers = Ini["CONTROLLERS"];
+#endif
             Ini["CONTROLLERS"] = Devices
                     .Select(x => (IDirectInputDevice)x)
                     .Union(_placeholderDevices.Where(x => x.ProductId != "0"))
                     .Aggregate(new IniFileSection(null), (s, d, i) => {
+                        var productId = d.ProductId ?? ProductGuids.GetValueOrDefault(d.DisplayName);
                         s.Set("CON" + d.Index, d.DisplayName);
+#if LINUX
+                        // Keep the instance GUID that was saved for this product (made by Wine, see loading above):
+                        // the ones the Linux build reports mean nothing to AC.
+                        var keptInstanceId = Enumerable.Range(0, 32)
+                                .Where(j => string.Equals(previousControllers.GetNonEmpty("PGUID" + j), productId, StringComparison.OrdinalIgnoreCase))
+                                .Select(j => previousControllers.GetNonEmpty("__IGUID" + j)).FirstOrDefault(x => x != null);
+                        s.SetOrRemove("__IGUID" + d.Index, keptInstanceId);
+#else
                         s.SetOrRemove("__IGUID" + d.Index, d.InstanceId);
-                        s.Set("PGUID" + d.Index, d.ProductId ?? ProductGuids.GetValueOrDefault(d.DisplayName));
+#endif
+                        s.Set("PGUID" + d.Index, productId);
                         return s;
                     });
 

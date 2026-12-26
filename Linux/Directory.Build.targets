@@ -1,0 +1,94 @@
+<Project>
+  <!--
+    Some prebuilt libraries in ../Libraries are marked “32-bit required” (ILONLY + 32BITREQUIRED in the CLR header).
+    They are plain managed code, but a 64-bit .NET process refuses to load them, and .NET on Linux is 64-bit only.
+    Projects list such files as <AnyCpuLibrary Include="…dll" /> and reference them from $(AnyCpuLibsDir); this step
+    copies them there with the flag cleared (what “CorFlags /32BITREQ-” does). The originals stay untouched.
+  -->
+  <PropertyGroup>
+    <AnyCpuLibsDir>$(MSBuildThisFileDirectory)obj/anycpu-libs/</AnyCpuLibsDir>
+  </PropertyGroup>
+
+  <UsingTask TaskName="ClearRequire32BitFlag" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Destination ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        Directory.CreateDirectory(Destination);
+        foreach (var item in Sources) {
+            var source = item.ItemSpec;
+            var target = Path.Combine(Destination, Path.GetFileName(source));
+            if (File.Exists(target) && File.GetLastWriteTimeUtc(target) >= File.GetLastWriteTimeUtc(source)) continue;
+
+            var data = File.ReadAllBytes(source);
+            int U16(int o) => BitConverter.ToUInt16(data, o);
+            int U32(int o) => BitConverter.ToInt32(data, o);
+
+            var pe = U32(0x3c);
+            var optional = pe + 24;
+            var dataDirectories = optional + (U16(optional) == 0x20b ? 112 : 96);
+            var clrRva = U32(dataDirectories + 14 * 8);
+            var sections = optional + U16(pe + 20);
+            var clrOffset = -1;
+            for (var i = 0; i < U16(pe + 6); i++) {
+                var s = sections + i * 40;
+                var virtualSize = U32(s + 8);
+                var virtualAddress = U32(s + 12);
+                if (clrRva >= virtualAddress && clrRva < virtualAddress + virtualSize) {
+                    clrOffset = clrRva - virtualAddress + U32(s + 20);
+                }
+            }
+            if (clrOffset < 0) {
+                Log.LogError($"{source}: not a .NET assembly");
+                continue;
+            }
+
+            var flagsOffset = clrOffset + 16;
+            var flags = U32(flagsOffset);
+            if ((flags & 0x8) != 0) {
+                Log.LogError($"{source}: strong-name signed, clearing the flag would invalidate it");
+                continue;
+            }
+            // COMIMAGE_FLAGS_32BITREQUIRED = 0x2 (0x20000 is 32BITPREFERRED, also cleared).
+            BitConverter.GetBytes(flags & ~0x2 & ~0x20000).CopyTo(data, flagsOffset);
+            File.WriteAllBytes(target, data);
+            Log.LogMessage(MessageImportance.Normal, $"Cleared 32-bit flag: {Path.GetFileName(source)}");
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="PrepareAnyCpuLibraries" BeforeTargets="ResolveAssemblyReferences" Condition="'@(AnyCpuLibrary)' != ''"
+          Inputs="@(AnyCpuLibrary)" Outputs="@(AnyCpuLibrary->'$(AnyCpuLibsDir)%(Filename)%(Extension)')">
+    <ClearRequire32BitFlag Sources="@(AnyCpuLibrary)" Destination="$(AnyCpuLibsDir)" />
+  </Target>
+  <!--
+    Keep each library's assembly version the same as its Windows project (from the shared Properties/AssemblyInfo.cs).
+    Prebuilt DLLs such as AcManager.Internal reference exact versions (FirstFloor.ModernUI 1.0.6.0); .NET refuses to
+    bind them to an older 0.0.0.0 build. Projects that already compile that AssemblyInfo.cs are left alone.
+  -->
+  <PropertyGroup>
+    <_SharedAssemblyInfo>$(SharedSrc)Properties\AssemblyInfo.cs</_SharedAssemblyInfo>
+  </PropertyGroup>
+  <Target Name="AddSharedAssemblyVersion" BeforeTargets="CoreCompile"
+          Condition="'$(SharedSrc)' != '' And Exists('$(_SharedAssemblyInfo)')">
+    <PropertyGroup>
+      <_SharedAssemblyVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_SharedAssemblyInfo)')), '(?m)^\s*\[assembly:\s*AssemblyVersion\("([0-9.]+)"\)').Groups[1].Value)</_SharedAssemblyVersion>
+      <_SharedAssemblyVersionFile>$(IntermediateOutputPath)SharedAssemblyVersion.g.cs</_SharedAssemblyVersionFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <_CompiledAssemblyInfo Include="@(Compile)" Condition="'%(Filename)%(Extension)' == 'AssemblyInfo.cs' And $([System.String]::Copy('%(FullPath)').Replace('/', '\').EndsWith('Properties\AssemblyInfo.cs'))" />
+    </ItemGroup>
+    <WriteLinesToFile Condition="'$(_SharedAssemblyVersion)' != '' And '@(_CompiledAssemblyInfo)' == ''"
+                      File="$(_SharedAssemblyVersionFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="[assembly: System.Reflection.AssemblyVersion(&quot;$(_SharedAssemblyVersion)&quot;)]" />
+    <ItemGroup Condition="'$(_SharedAssemblyVersion)' != '' And '@(_CompiledAssemblyInfo)' == ''">
+      <Compile Include="$(_SharedAssemblyVersionFile)" />
+      <FileWrites Include="$(_SharedAssemblyVersionFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

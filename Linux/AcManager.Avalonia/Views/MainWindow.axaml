@@ -1,0 +1,155 @@
+<Window DragDrop.AllowDrop="True" xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dialogs="using:FirstFloor.ModernUI.Dialogs"
+        x:Class="AcManager.Avalonia.Views.MainWindow"
+        Title="Content Manager"
+        Width="1320" Height="840" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+  <Panel>
+    <TabControl x:Name="Navigation" Classes="nav" Margin="16,8,16,0" IsVisible="False">
+      <TabItem Header="drive" x:Name="DriveTab">
+        <TabControl x:Name="DriveNavigation" Classes="subnav" Margin="0,4,0,16">
+          <TabItem Header="quick drive" x:Name="QuickDriveTab">
+            <ContentControl x:Name="DrivePage" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="career" x:Name="CareerTab">
+            <ContentControl x:Name="CareerPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="special events" x:Name="SpecialEventsTab">
+            <ContentControl x:Name="SpecialEventsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="championships" x:Name="ChampionshipsTab">
+            <ContentControl x:Name="ChampionshipsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+        </TabControl>
+      </TabItem>
+      <TabItem Header="online" x:Name="OnlineTab">
+        <ContentControl x:Name="OnlinePageHost" Margin="0,8,0,16" />
+      </TabItem>
+      <TabItem Header="content" x:Name="ContentTab">
+        <TabControl x:Name="ContentNavigation" Classes="subnav" Margin="0,4,0,16">
+          <TabItem Header="cars">
+            <ContentControl x:Name="CarsPage" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="tracks" x:Name="TracksTab">
+            <ContentControl x:Name="TracksPage" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="skins" x:Name="SkinsTab">
+            <ContentControl x:Name="SkinsPage" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="showrooms" x:Name="ShowroomsTab">
+            <ContentControl x:Name="ShowroomsPage" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="weather" x:Name="WeatherTab">
+            <ContentControl x:Name="WeatherPage" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="replays" x:Name="ReplaysTab">
+            <ContentControl x:Name="ReplaysPage" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="lap times" x:Name="LapTimesTab">
+            <ContentControl x:Name="LapTimesPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="results" x:Name="RaceResultsTab">
+            <ContentControl x:Name="RaceResultsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="screenshots" x:Name="ScreenshotsTab">
+            <ContentControl x:Name="ScreenshotsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="apps" x:Name="AppsTab">
+            <ContentControl x:Name="AppsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="drivers &amp; fonts" x:Name="DriverFontsTab">
+            <ContentControl x:Name="DriverFontsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="pp filters" x:Name="PpFiltersTab">
+            <ContentControl x:Name="PpFiltersPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="mods" x:Name="GenericModsTab">
+            <ContentControl x:Name="GenericModsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="server" x:Name="ServerPresetsTab">
+            <ContentControl x:Name="ServerPresetsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="tools" x:Name="ContentToolsTab">
+            <ContentControl x:Name="ContentToolsPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="updates" x:Name="UpdatesTab">
+            <ContentControl x:Name="UpdatesPageHost" Margin="0,8,0,0" />
+          </TabItem>
+          <TabItem Header="install" x:Name="InstallTab">
+            <ContentControl x:Name="InstallPageHost" Margin="0,8,0,0" />
+          </TabItem>
+        </TabControl>
+      </TabItem>
+      <TabItem Header="settings" x:Name="SettingsTab">
+        <Panel>
+        <TabControl x:Name="SettingsNavigation" Classes="subnav" Margin="0,4,0,16">
+          <TabItem Header="content manager" x:Name="SettingsCmTab"><ContentControl x:Name="SettingsCmPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="appearance" x:Name="SettingsAppearanceTab"><ContentControl x:Name="SettingsAppearancePage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="proton" x:Name="SettingsProtonTab"><ContentControl x:Name="SettingsProtonPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="controls" x:Name="SettingsControlsTab"><ContentControl x:Name="SettingsControlsPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="video" x:Name="SettingsVideoTab"><ContentControl x:Name="SettingsVideoPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="audio" x:Name="SettingsAudioTab"><ContentControl x:Name="SettingsAudioPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="gameplay" x:Name="SettingsGameplayTab"><ContentControl x:Name="SettingsGameplayPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="in-game" x:Name="SettingsInGameTab"><ContentControl x:Name="SettingsInGamePage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="presets per mode" x:Name="SettingsPresetsPerModeTab"><ContentControl x:Name="SettingsPresetsPerModePage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="cameras" x:Name="SettingsCamerasTab"><ContentControl x:Name="SettingsCamerasPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="custom shaders patch" x:Name="SettingsCspTab"><ContentControl x:Name="SettingsCspPage" Margin="0,12,0,0" /></TabItem>
+          <TabItem Header="about" x:Name="SettingsAboutTab"><ContentControl x:Name="SettingsAboutPage" Margin="0,12,0,0" /></TabItem>
+        </TabControl>
+        </Panel>
+      </TabItem>
+    </TabControl>
+
+    <!-- Shown while CM starts and loads content -->
+    <StackPanel x:Name="LoadingOverlay" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="420">
+      <TextBlock Text="content manager" FontSize="32" FontWeight="Light" HorizontalAlignment="Center" />
+      <ProgressBar x:Name="LoadingProgress" IsIndeterminate="True" />
+      <TextBlock x:Name="LoadingText" Classes="dim" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+    </StackPanel>
+
+    <!-- CM’s WaitingDialog: long operations with progress and cancel -->
+    <Border x:Name="WaitingOverlay" Background="#B0000000" IsVisible="False">
+      <Border Classes="panel" Background="{DynamicResource CmDialogBrush}" Width="440" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center"
+              x:DataType="dialogs:WaitingDialog">
+        <StackPanel Spacing="10">
+          <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+          <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress}" IsIndeterminate="{Binding ProgressIndetermitate}" />
+          <TextBlock Text="{Binding SecondaryMessage}" Classes="dim" TextWrapping="Wrap" IsVisible="{Binding IsSecondaryVisible}" />
+          <Button Content="{Binding CancellationText}" HorizontalAlignment="Right" IsVisible="{Binding IsCancellable}" Click="OnWaitingCancel" />
+        </StackPanel>
+      </Border>
+    </Border>
+
+    <!-- Search across settings, on the navigation row (shown with the settings tab) -->
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,16,0">
+      <Button x:Name="RefreshButton" Content="Refresh" IsVisible="False"
+              ToolTip.Tip="Look for cars, tracks and other content added or removed outside of the app (Ctrl+R)" />
+      <ContentControl x:Name="QuickSwitchesHost" />
+      <ContentControl x:Name="SettingsSearchHost" IsVisible="False" />
+    </StackPanel>
+
+    <!-- Editors (car and track data): a panel over the window -->
+    <Border x:Name="EditorOverlay" Background="#B0000000" IsVisible="False">
+      <Border Classes="panel" Background="{DynamicResource CmDialogBrush}" MaxWidth="1060" Margin="40,30" Padding="24,20"
+              HorizontalAlignment="Center" VerticalAlignment="Stretch">
+        <ContentControl x:Name="EditorHost" />
+      </Border>
+    </Border>
+
+    <!-- CM’s game UI (AvaloniaGameUi): shown while AC starts and runs -->
+    <Border x:Name="RaceOverlay" Background="#D0000000" IsVisible="False">
+      <Border Classes="panel" Background="{DynamicResource CmDialogBrush}" Width="480" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="10">
+          <TextBlock x:Name="RaceTitle" FontSize="24" FontWeight="Light" />
+          <TextBlock x:Name="RaceDetails" Classes="dim" TextWrapping="Wrap" />
+          <TextBlock x:Name="RaceMessage" TextWrapping="Wrap" Margin="0,8,0,0" />
+          <ProgressBar x:Name="RaceProgress" Minimum="0" Maximum="1" IsIndeterminate="True" />
+          <TextBlock x:Name="RaceSubMessage" Classes="dim" TextWrapping="Wrap" IsVisible="False" />
+          <Button x:Name="RaceCancel" Content="Cancel" HorizontalAlignment="Right" Click="OnRaceCancel" />
+        </StackPanel>
+      </Border>
+    </Border>
+  </Panel>
+</Window>

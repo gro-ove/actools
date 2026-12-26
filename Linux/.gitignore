@@ -1,0 +1,7 @@
+bin/
+obj/
+progress-screenshots/
+dist/
+packaging/src/
+packaging/pkg/
+packaging/*.pkg.tar.*

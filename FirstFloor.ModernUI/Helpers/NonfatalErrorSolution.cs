@@ -2,7 +2,9 @@ using System;
 using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
+#if !LINUX
 using System.Windows.Media;
+#endif
 using FirstFloor.ModernUI.Commands;
 using FirstFloor.ModernUI.Presentation;
 using JetBrains.Annotations;
@@ -20,9 +22,11 @@ namespace FirstFloor.ModernUI.Helpers {
         [CanBeNull]
         public string IconKey { get; }
 
+#if !LINUX // Icons come from WPF resource dictionaries; the Linux UI looks IconKey up itself.
         [CanBeNull]
         public Geometry IconData => IconKey == null || IconsDictionary == null ? null :
                 new SharedResourceDictionary { Source = IconsDictionary }[IconKey] as Geometry;
+#endif
 
         private bool _solved;
 

@@ -87,8 +87,12 @@ namespace AcManager.Tools.Starters {
                     RunInner();
                     break;
                 case Mode.AcServiceMode:
+#if LINUX
+                    throw new NotSupportedException("AC Service isn’t supported on Linux");
+#else
                     AcsStarterFactory.PrepareCreated(new SidePassageStarter()).Run();
                     break;
+#endif
                 case Mode.CmMode:
                     AcsStarterFactory.PrepareCreated(new CmStarter()).Run();
                     break;
@@ -103,7 +107,11 @@ namespace AcManager.Tools.Starters {
                 case Mode.DefaultMode:
                     return Task.Run(() => RunInner(), cancellation);
                 case Mode.AcServiceMode:
+#if LINUX
+                    throw new NotSupportedException("AC Service isn’t supported on Linux");
+#else
                     return AcsStarterFactory.PrepareCreated(new SidePassageStarter()).RunAsync(cancellation);
+#endif
                 case Mode.CmMode:
                     return AcsStarterFactory.PrepareCreated(new CmStarter()).RunAsync(cancellation);
                 default:

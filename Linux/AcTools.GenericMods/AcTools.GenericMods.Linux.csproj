@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Linux build of AcTools.GenericMods, compiled in place from ../../AcTools.GenericMods. -->
+  <PropertyGroup>
+    <AssemblyName>AcTools.GenericMods</AssemblyName>
+    <RootNamespace>AcTools.GenericMods</RootNamespace>
+    <SharedSrc>$(RepoRoot)AcTools.GenericMods\</SharedSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)**\*.cs" Exclude="$(SharedSrc)obj\**;$(SharedSrc)bin\**;$(SharedSrc)Properties\AssemblyInfo.cs">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
+    <ProjectReference Include="..\AcTools\AcTools.Linux.csproj" />
+    <ProjectReference Include="..\FirstFloor.ModernUI\FirstFloor.ModernUI.Linux.csproj" />
+  </ItemGroup>
+</Project>

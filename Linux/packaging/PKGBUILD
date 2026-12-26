@@ -1,0 +1,40 @@
+# Arch Linux package for the Linux port of Content Manager (builds from this repository).
+# Build locally with: makepkg -si   (run in Linux/packaging)
+pkgname=content-manager-linux-git
+pkgver=r0
+pkgrel=1
+pkgdesc="Content Manager for Assetto Corsa, native Linux port (launches the game through Proton)"
+arch=('x86_64')
+url="https://github.com/gro-ove/actools"
+license=('custom')
+depends=('fontconfig' 'libx11' 'libice' 'libsm' 'zlib')
+optdepends=('7zip: installing solid 7z archives'
+            'proton-ge-custom: Proton build for running AC'
+            'xdg-utils: opening folders and links')
+makedepends=('dotnet-sdk>=10' 'git')
+provides=('content-manager')
+conflicts=('content-manager')
+options=('!strip')
+
+_repo="$(cd "$startdir/../.." && pwd)"
+
+pkgver() {
+  cd "$_repo"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  RID=linux-x64 "$_repo/Linux/packaging/build.sh"
+}
+
+package() {
+  local out="$_repo/Linux/dist/content-manager"
+  install -dm755 "$pkgdir/opt/content-manager"
+  cp -r "$out/." "$pkgdir/opt/content-manager/"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /opt/content-manager/content-manager "$pkgdir/usr/bin/content-manager"
+  ln -s /opt/content-manager/actools-cli "$pkgdir/usr/bin/actools-cli"
+  install -Dm644 "$out/content-manager.desktop" "$pkgdir/usr/share/applications/content-manager.desktop"
+  install -Dm644 "$out/content-manager-mime.xml" "$pkgdir/usr/share/mime/packages/content-manager-mime.xml"
+  install -Dm644 "$out/content-manager.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/content-manager.png"
+}

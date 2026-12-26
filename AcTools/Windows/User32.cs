@@ -14,8 +14,33 @@ namespace AcTools.Windows {
     public static class User32 {
         public delegate bool EnumThreadDelegate(IntPtr hWnd, IntPtr lParam);
 
+#if LINUX
+        /// <summary>
+        /// No user32 on Linux. CM only uses MAPVK_VK_TO_CHAR (2), to check a key can be written into AC’s controls.ini:
+        /// characters as on a US layout, 0 for keys without one (as Windows returns).
+        /// </summary>
+        public static uint MapVirtualKey(uint uCode, uint uMapType) {
+            if (uMapType != 2) return 0;
+            if (uCode == 0x20 || uCode >= 0x30 && uCode <= 0x39 || uCode >= 0x41 && uCode <= 0x5A) return uCode;
+            switch (uCode) {
+                case 0xBA: return ';';
+                case 0xBB: return '=';
+                case 0xBC: return ',';
+                case 0xBD: return '-';
+                case 0xBE: return '.';
+                case 0xBF: return '/';
+                case 0xC0: return '`';
+                case 0xDB: return '[';
+                case 0xDC: return '\\';
+                case 0xDD: return ']';
+                case 0xDE: return '\'';
+                default: return 0;
+            }
+        }
+#else
         [DllImport("user32.dll")]
         public static extern uint MapVirtualKey(uint uCode, uint uMapType);
+#endif
 
         [DllImport("user32.dll")]
         public static extern bool EnumThreadWindows(int dwThreadId, EnumThreadDelegate lpfn, IntPtr lParam);
@@ -69,6 +94,14 @@ namespace AcTools.Windows {
 
         public static bool IsKeyPressed(Keys vKey) => (GetKeyState(vKey) & 0x8000) != 0;
 
+#if LINUX
+        // No global key state on Linux: the app reports keys pressed while its window has focus (LinuxKeyboardState).
+        public static short GetKeyState(Keys virtualKeyCode) => LinuxKeyboardState.IsPressed(virtualKeyCode) ? unchecked((short)0x8000) : (short)0;
+
+        public static bool IsAsyncKeyPressed(Keys vKey) => (GetKeyState(vKey) & 0x8000) != 0;
+
+        private static short GetAsyncKeyState(Keys vKey) => GetKeyState(vKey);
+#else
         [DllImport("user32.dll")]
         public static extern short GetKeyState(Keys virtualKeyCode);
 
@@ -76,6 +109,7 @@ namespace AcTools.Windows {
 
         [DllImport("user32.dll")]
         private static extern short GetAsyncKeyState(Keys vKey);
+#endif
 
         public enum InputType : uint {
             Mouse = 0,
@@ -416,4 +450,26 @@ namespace AcTools.Windows {
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DISPLAY_DEVICE lpDisplayDevice, uint dwFlags);
     }
+
+#if LINUX
+    /// <summary>Keys held down in the app’s window, as Windows virtual-key codes; fed by the UI’s key events.</summary>
+    public static class LinuxKeyboardState {
+        private static readonly HashSet<int> Pressed = new HashSet<int>();
+
+        public static void Set(Keys key, bool pressed) {
+            lock (Pressed) {
+                if (pressed) Pressed.Add((int)key);
+                else Pressed.Remove((int)key);
+            }
+        }
+
+        public static void Clear() {
+            lock (Pressed) Pressed.Clear();
+        }
+
+        public static bool IsPressed(Keys key) {
+            lock (Pressed) return Pressed.Contains((int)key);
+        }
+    }
+#endif
 }

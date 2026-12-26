@@ -60,10 +60,15 @@ namespace AcTools.Processes {
                 using (properties.DisableWatermark ? new DisableShowroomWatermarkChange(properties.AcRoot) : null)
                 using (properties.DisableSweetFx ? new DisableSweetFxChange(properties.AcRoot) : null)
                 using (properties.Filter != null ? new VideoIniChange(properties.VideoPresetFilename, properties.Filter) : null) {
+#if LINUX
+                    // AC’s showroom is a Windows program too: run it through Proton, like the game.
+                    var process = Process.Start(new AcTools.Platform.ProtonStarter().CreateStartInfo("acShowroom.exe"));
+#else
                     var process = Process.Start(new ProcessStartInfo {
                         WorkingDirectory = properties.AcRoot,
                         FileName = "acShowroom.exe"
                     });
+#endif
 
                     process?.WaitForExit();
                 }

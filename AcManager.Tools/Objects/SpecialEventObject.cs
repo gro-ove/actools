@@ -192,6 +192,15 @@ namespace AcManager.Tools.Objects {
         public string DisplayThirdPlaceStat => PlaceStats?.Length == 3 ? $"{PlaceStats[0]:F1}% of all AC players got this place" : null;
 
         private static bool ShowStarterDoesNotFitMessage() {
+#if LINUX
+            var result = FirstFloor.ModernUI.Platform.UiHost.Current.ShowMessage(
+                    string.Format(ToolsStrings.SpecialEvent_StarterWarning, SettingsHolder.Drive.SelectedStarterType.DisplayName),
+                    ToolsStrings.Common_Warning, new[] {
+                        new FirstFloor.ModernUI.Platform.MessageDialogChoice(MessageBoxResult.Yes, FirstFloor.ModernUI.UiStrings.Yes),
+                        new FirstFloor.ModernUI.Platform.MessageDialogChoice(MessageBoxResult.OK, ToolsStrings.SpecialEvent_StarterWarning_Solution),
+                        new FirstFloor.ModernUI.Platform.MessageDialogChoice(MessageBoxResult.No, FirstFloor.ModernUI.UiStrings.No, true)
+                    }, null);
+#else
             var dlg = new ModernDialog {
                 Title = ToolsStrings.Common_Warning,
                 Content = new ScrollViewer {
@@ -215,8 +224,10 @@ namespace AcManager.Tools.Objects {
             };
 
             dlg.ShowDialog();
+            var result = dlg.MessageBoxResult;
+#endif
 
-            switch (dlg.MessageBoxResult) {
+            switch (result) {
                 case MessageBoxResult.Yes:
                     return true;
                 case MessageBoxResult.OK:

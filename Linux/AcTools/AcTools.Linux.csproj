@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Linux build of AcTools. It compiles the original sources from ../../AcTools in place,
+    so fixes made there apply to both builds. Linux-only code lives in Platform/ and Compat/.
+  -->
+  <PropertyGroup>
+    <AssemblyName>AcTools</AssemblyName>
+    <RootNamespace>AcTools</RootNamespace>
+    <OutputType>Library</OutputType>
+    <SharedSrc>$(RepoRoot)AcTools\</SharedSrc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)**\*.cs" Exclude="$(SharedSrc)obj\**;$(SharedSrc)bin\**">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+
+    <!-- Windows-only: simulated mouse/keyboard input and the old window-driving showroom
+         shooters. Not needed for content management or launching through Proton. -->
+    <Compile Remove="$(SharedSrc)Processes\AcMousePretender.cs" />
+    <Compile Remove="$(SharedSrc)Processes\Showroom_BaseShooter.cs" />
+    <Compile Remove="$(SharedSrc)Processes\Showroom_ClassicShooter.cs" />
+    <Compile Remove="$(SharedSrc)Processes\Showroom_KunosShooter.cs" />
+    <Compile Remove="$(SharedSrc)Processes\Showroom_Shot.cs" />
+    <Compile Remove="$(SharedSrc)Processes\Showroom_ShotOld.cs" />
+    <Compile Remove="$(SharedSrc)Windows\Input\InputBuilder.cs" />
+    <Compile Remove="$(SharedSrc)Windows\Input\KeyboardSimulator.cs" />
+    <Compile Remove="$(SharedSrc)Windows\Input\MouseSimulator.cs" />
+
+    <Compile Include="Compat\**\*.cs" />
+    <Compile Include="Platform\**\*.cs" />
+
+    <EmbeddedResource Include="$(SharedSrc)Properties\Resources.resx">
+      <Link>Shared\Properties\Resources.resx</Link>
+      <LogicalName>AcTools.Properties.Resources.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WpfCompat\AcTools.WpfCompat.csproj" />
+    <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+    <PackageReference Include="System.Management" Version="9.0.0" />
+    <PackageReference Include="System.Resources.Extensions" Version="9.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+</Project>

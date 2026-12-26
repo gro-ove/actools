@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Linux build of AcTools.WheelAngles, compiled in place from ../../AcTools.WheelAngles. -->
+  <PropertyGroup>
+    <AssemblyName>AcTools.WheelAngles</AssemblyName>
+    <RootNamespace>AcTools.WheelAngles</RootNamespace>
+    <SharedSrc>$(RepoRoot)AcTools.WheelAngles\</SharedSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)**\*.cs" Exclude="$(SharedSrc)obj\**;$(SharedSrc)bin\**;$(SharedSrc)Properties\AssemblyInfo.cs">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+
+    <!-- These use Logitech’s Windows SDK (needs a window handle). Linux needs its own implementation through the
+         kernel driver (the hid-logitech “range” attribute in sysfs). -->
+    <Compile Remove="$(SharedSrc)Implementations\Logitech*.cs" />
+    <Compile Remove="$(SharedSrc)Implementations\Options\Logitech*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
+    <ProjectReference Include="..\AcTools\AcTools.Linux.csproj" />
+    <ProjectReference Include="..\FirstFloor.ModernUI\FirstFloor.ModernUI.Linux.csproj" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Reference Include="HidLibrary" HintPath="$(RepoRoot)Libraries\HidLibrary\HidLibrary.dll" />
+  </ItemGroup>
+</Project>

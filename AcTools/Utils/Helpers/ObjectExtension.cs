@@ -43,12 +43,22 @@ namespace AcTools.Utils.Helpers {
 
         [Pure]
         public static string ToInvariantString(this float o) {
+#if LINUX
+            // .NET Framework’s default for float is G7; .NET (Core) gives the shortest round-trip text instead.
+            return o.ToString("G7", CultureInfo.InvariantCulture);
+#else
             return o.ToString(CultureInfo.InvariantCulture);
+#endif
         }
 
         [Pure]
         public static string ToInvariantString(this double o) {
+#if LINUX
+            // .NET Framework’s default for double is G15 (4.6, not 4.6000000000000005 as .NET (Core) writes it).
+            return o.ToString("G15", CultureInfo.InvariantCulture);
+#else
             return o.ToString(CultureInfo.InvariantCulture);
+#endif
         }
         [Pure]
         public static string ToInvariantString(this int o) {

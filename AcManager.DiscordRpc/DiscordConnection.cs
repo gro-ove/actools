@@ -1,4 +1,8 @@
 ﻿using System;
+#if LINUX
+using System.Collections.Generic;
+using System.Linq;
+#endif
 using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -28,7 +32,32 @@ namespace AcManager.DiscordRpc {
             _handler = handler;
         }
 
+#if LINUX
+        // Discord’s IPC on Linux and macOS is a Unix socket (discord-ipc-N) instead of a named pipe, same messages.
+        private System.Net.Sockets.Socket _socket;
+        private System.IO.Stream _pipe;
+
+        private static IEnumerable<string> SocketDirectories() {
+            var forced = Environment.GetEnvironmentVariable("ACTOOLS_DISCORD_IPC_DIR"); // tests: a stand-in for Discord
+            if (!string.IsNullOrEmpty(forced)) {
+                yield return forced;
+                yield break;
+            }
+            var runtime = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR");
+            if (!string.IsNullOrEmpty(runtime)) {
+                yield return runtime;
+                yield return System.IO.Path.Combine(runtime, "app", "com.discordapp.Discord"); // Flatpak
+                yield return System.IO.Path.Combine(runtime, "snap.discord"); // Snap
+            }
+            foreach (var key in new[] { "TMPDIR", "TMP", "TEMP" }) {
+                var value = Environment.GetEnvironmentVariable(key);
+                if (!string.IsNullOrEmpty(value)) yield return value;
+            }
+            yield return "/tmp";
+        }
+#else
         private NamedPipeClientStream _pipe;
+#endif
         private string _cdnHost;
 
         private static bool _connected;
@@ -37,6 +66,24 @@ namespace AcManager.DiscordRpc {
             if (_pipe != null) throw new DiscordException("Already launched");
             _pipe = null;
 
+#if LINUX
+            foreach (var directory in SocketDirectories().Distinct()) {
+                for (var i = 0; i <= 9 && _pipe == null; i++) {
+                    var path = System.IO.Path.Combine(directory, $@"discord-ipc-{i}");
+                    if (!System.IO.File.Exists(path)) continue;
+                    var socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.Unix, System.Net.Sockets.SocketType.Stream,
+                            System.Net.Sockets.ProtocolType.Unspecified);
+                    try {
+                        socket.Connect(new System.Net.Sockets.UnixDomainSocketEndPoint(path));
+                        _socket = socket;
+                        _pipe = new System.Net.Sockets.NetworkStream(socket, true);
+                    } catch {
+                        socket.Dispose();
+                    }
+                }
+                if (_pipe != null) break;
+            }
+#else
             for (var i = 0; i <= 9; i++) {
                 var pipeName = $@"discord-ipc-{i}";
                 if (WaitNamedPipe($@"\\.\pipe\{pipeName}", 0)) {
@@ -49,6 +96,7 @@ namespace AcManager.DiscordRpc {
                     }
                 }
             }
+#endif
 
             if (_pipe == null) throw new TimeoutException("Pipe not found");
             Write(Opcode.Handshake, new JObject { ["v"] = 1, ["client_id"] = appId }.ToString(Formatting.None));
@@ -86,7 +134,11 @@ namespace AcManager.DiscordRpc {
                 }
 
                 await Enqueue(async () => {
+#if LINUX
+                    if (_socket.Available >= 8) {
+#else
                     if (PeekNamedPipe(_pipe.SafePipeHandle, buffer, 1, out _, out var bytesAvailable, out _) && buffer[0] != 0 && bytesAvailable >= 8) {
+#endif
                         ProcessMessage(await ReadAsync().ConfigureAwait(false));
                     }
                 });
@@ -161,12 +213,14 @@ namespace AcManager.DiscordRpc {
 
         private string _currentActivity;
 
+#if !LINUX
         [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         private static extern bool WaitNamedPipe(string name, int timeout);
 
         [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         private static extern bool PeekNamedPipe(SafeHandle handle, byte[] buffer, uint bufferSize, out uint bytesRead, out uint bytesAvailable,
                 out uint bytesLeft);
+#endif
 
         private Tuple<string, DiscordJoinRequestReply> _reply;
 
@@ -306,13 +360,21 @@ namespace AcManager.DiscordRpc {
             var bytes = Fit(400);
 
             // Read header
+#if LINUX
+            await _pipe.ReadExactlyAsync(bytes, 0, 8, cancellation).ConfigureAwait(false); // a socket may hand it over in parts
+#else
             await _pipe.ReadAsync(bytes, 0, 8, cancellation).ConfigureAwait(false);
+#endif
             var opcode = (Opcode)BitConverter.ToInt32(bytes, 0);
             var size = BitConverter.ToInt32(bytes, 4);
 
             // Read data
             bytes = Fit(size);
+#if LINUX
+            await _pipe.ReadExactlyAsync(bytes, 0, size, cancellation).ConfigureAwait(false);
+#else
             await _pipe.ReadAsync(bytes, 0, size, cancellation).ConfigureAwait(false);
+#endif
             Utils.Log($"Read: {opcode}; {_encoding.GetString(bytes, 0, size)}");
 
             switch (opcode) {

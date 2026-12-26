@@ -1,0 +1,121 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- The accent colour is replaced at startup by the appearance settings (Platform/Appearance.cs). -->
+      <Color x:Key="SystemAccentColor">#E0A030</Color>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="CmPanelBrush" Color="#1AFFFFFF" />
+          <SolidColorBrush x:Key="CmPanelBorderBrush" Color="#22FFFFFF" />
+          <SolidColorBrush x:Key="CmDimTextBrush" Color="#99FFFFFF" />
+          <SolidColorBrush x:Key="CmStrongTextBrush" Color="#FFFFFFFF" />
+          <SolidColorBrush x:Key="CmChipBrush" Color="#26FFFFFF" />
+          <SolidColorBrush x:Key="CmDialogBrush" Color="#FF2B2B2B" />
+          <SolidColorBrush x:Key="CmWindowBrush" Color="#FF1E1E1E" />
+          <SolidColorBrush x:Key="CmSeparatorBrush" Color="#1EFFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="CmPanelBrush" Color="#0D000000" />
+          <SolidColorBrush x:Key="CmPanelBorderBrush" Color="#1F000000" />
+          <SolidColorBrush x:Key="CmDimTextBrush" Color="#99000000" />
+          <SolidColorBrush x:Key="CmStrongTextBrush" Color="#FF000000" />
+          <SolidColorBrush x:Key="CmChipBrush" Color="#1A000000" />
+          <SolidColorBrush x:Key="CmDialogBrush" Color="#FFF3F3F3" />
+          <SolidColorBrush x:Key="CmWindowBrush" Color="#FFF7F7F7" />
+          <SolidColorBrush x:Key="CmSeparatorBrush" Color="#1E000000" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- Section titles above lists and settings -->
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource CmDimTextBrush}" />
+    <Setter Property="Margin" Value="0,0,0,6" />
+  </Style>
+
+  <Style Selector="TextBlock.dim">
+    <Setter Property="Foreground" Value="{DynamicResource CmDimTextBrush}" />
+  </Style>
+
+  <Style Selector="Border.panel">
+    <Setter Property="Background" Value="{DynamicResource CmPanelBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CmPanelBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <!-- Top navigation, lowercase like Content Manager on Windows -->
+  <Style Selector="TabControl.nav > TabItem">
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="MinHeight" Value="40" />
+  </Style>
+
+  <Style Selector="ListBox.compact ListBoxItem">
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+
+  <!-- Disabled content in lists -->
+  <!-- Group headers in lists (sorted by brand, folder…): readable on the selected item’s accent background. -->
+  <Style Selector="ListBoxItem:selected TextBlock.groupHeader">
+    <Setter Property="Foreground" Value="{DynamicResource CmStrongTextBrush}" />
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector=":is(Panel).disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- Second-level navigation (content → cars, tracks…) -->
+  <Style Selector="TabControl.subnav > TabItem">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="Padding" Value="10,2" />
+    <Setter Property="MinHeight" Value="30" />
+  </Style>
+
+  <!-- Tags as small chips -->
+  <Style Selector="ItemsControl.tags">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate><WrapPanel ItemSpacing="6" LineSpacing="6" /></ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="ItemTemplate">
+      <DataTemplate x:DataType="x:String">
+        <Border Background="{DynamicResource CmChipBrush}" CornerRadius="10" Padding="9,2">
+          <TextBlock Text="{Binding}" FontSize="12" />
+        </Border>
+      </DataTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource SystemAccentColor}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <!-- A symbol that works as a button (rating stars, favourite heart): no box, but focusable and keyboard-usable. -->
+  <Style Selector="Button.glyph">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="1,0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.glyph:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.glyph:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Button.go">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="32,10" />
+  </Style>
+</Styles>

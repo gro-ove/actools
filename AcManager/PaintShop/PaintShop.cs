@@ -992,7 +992,9 @@ namespace AcManager.PaintShop {
 
         [ItemCanBeNull]
         public static async Task<List<PaintableItem>> GetPaintableItemsAsync(string carId, [CanBeNull] IKn5 kn5, CancellationToken cancellation) {
+#if !LINUX
             if (!PluginsManager.Instance.IsPluginEnabled(KnownPlugins.Magick)) return new List<PaintableItem>(0);
+#endif
 
             try {
                 var result = (await GetCarPaintableItemsAsync(carId, kn5, new List<string>(2),

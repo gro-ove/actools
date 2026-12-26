@@ -138,7 +138,16 @@ namespace AcManager.Tools.Helpers.DirectInput {
             }
 
             DisplayName = displayName ?? FixDisplayName(Device.InstanceName);
+#if LINUX
+            // Under Proton, axes take DirectInput slots in order (see EvdevJoystickProvider), not the layout of the
+            // Windows driver that CM’s controller definitions describe: show the device’s own axes with plain names.
+            var axisCount = _joystick.Capabilities.AxesCount;
+            foreach (var t in Axis) {
+                t.SetDisplayParams(null, t.Id < axisCount);
+            }
+#else
             Proc(Axis, axisP);
+#endif
             Proc(Buttons, buttonsP);
             Proc(Povs, povsP);
 

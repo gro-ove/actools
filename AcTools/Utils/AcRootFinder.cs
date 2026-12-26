@@ -29,6 +29,9 @@ namespace AcTools.Utils {
 
         [CanBeNull]
         public static string TryToFind() {
+#if LINUX
+            return AcTools.Platform.ProtonEnvironment.Instance.AcRoot;
+#else
             try {
                 var regKey = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");
                 return regKey == null ? null :
@@ -39,6 +42,7 @@ namespace AcTools.Utils {
                 AcToolsLogging.Write(e);
                 return null;
             }
+#endif
         }
     }
 }

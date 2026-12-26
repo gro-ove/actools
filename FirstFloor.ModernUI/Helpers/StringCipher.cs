@@ -14,6 +14,17 @@ namespace FirstFloor.ModernUI.Helpers {
         // This constant determines the number of iterations for the password bytes generation function.
         private const int DerivationIterations = 1000;
 
+#if LINUX
+        private static byte[] Rijndael256(bool encrypt, byte[] key, byte[] iv, byte[] data) {
+            var cipher = new Org.BouncyCastle.Crypto.Paddings.PaddedBufferedBlockCipher(
+                    new Org.BouncyCastle.Crypto.Modes.CbcBlockCipher(new Org.BouncyCastle.Crypto.Engines.RijndaelEngine(256)),
+                    new Org.BouncyCastle.Crypto.Paddings.Pkcs7Padding());
+            cipher.Init(encrypt, new Org.BouncyCastle.Crypto.Parameters.ParametersWithIV(
+                    new Org.BouncyCastle.Crypto.Parameters.KeyParameter(key), iv));
+            return cipher.DoFinal(data);
+        }
+
+#endif
         [UsedImplicitly]
         public static byte[] Encrypt([NotNull] byte[] decryptesBytes, [NotNull] string passPhrase) {
             try {
@@ -27,6 +38,12 @@ namespace FirstFloor.ModernUI.Helpers {
 
                 using (var password = new Rfc2898DeriveBytes(passPhrase, salt, DerivationIterations)) {
                     var keyBytes = password.GetBytes(Keysize / 8);
+#if LINUX
+                    // .NET (Core) only has 128-bit-block Rijndael; this format needs 256-bit blocks, so BouncyCastle does it,
+                    // byte for byte the same as RijndaelManaged on Windows.
+                    return salt.Concat(iv).Concat(Rijndael256(true, keyBytes, iv, decryptesBytes)).ToArray();
+                }
+#else
                     using (var symmetricKey = new RijndaelManaged {
                         BlockSize = 256,
                         Mode = CipherMode.CBC,
@@ -40,6 +57,7 @@ namespace FirstFloor.ModernUI.Helpers {
                         return salt.Concat(iv).Concat(memoryStream.ToArray()).ToArray();
                     }
                 }
+#endif
             } catch (Exception e) {
                 Logging.Warning(e.Message);
                 return null;
@@ -54,6 +72,10 @@ namespace FirstFloor.ModernUI.Helpers {
                 var actual = input.Skip(Keysize / 8 * 2).Take(input.Length - Keysize / 8 * 2).ToArray();
                 using (var password = new Rfc2898DeriveBytes(passPhrase, salt, DerivationIterations)) {
                     var keyBytes = password.GetBytes(Keysize / 8);
+#if LINUX
+                    return Rijndael256(false, keyBytes, iv, actual);
+                }
+#else
                     using (var symmetricKey = new RijndaelManaged {
                         BlockSize = 256,
                         Mode = CipherMode.CBC,
@@ -67,6 +89,7 @@ namespace FirstFloor.ModernUI.Helpers {
                         return count != result.Length ? result.Take(count).ToArray() : result;
                     }
                 }
+#endif
             } catch (Exception e) {
                 Logging.Warning(e.Message);
                 return null;

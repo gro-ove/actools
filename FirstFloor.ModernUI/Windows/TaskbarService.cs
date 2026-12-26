@@ -92,14 +92,19 @@ namespace FirstFloor.ModernUI.Windows {
         private static Lazy<TaskbarProgress> _lazyProgress = new Lazy<TaskbarProgress>(ValueFactory);
 
         private static TaskbarProgress ValueFactory() {
+#if LINUX
+            return new TaskbarProgress(null);
+#else
             return ActionExtension.InvokeInMainThread(() => {
                 var window = Application.Current?.MainWindow
                         ?? Application.Current?.Windows.OfType<DpiAwareWindow>().FirstOrDefault(x => x.IsVisible && x.ShowInTaskbar);
                 return window == null ? null : new TaskbarProgress(window);
             });
+#endif
         }
 
         static TaskbarService() {
+#if !LINUX
             // TODO: Why it’s here?
             DpiAwareWindow.NewWindowCreated += (sender, args) => { ((DpiAwareWindow)sender).Loaded += OnNewWindowLoaded; };
 
@@ -111,6 +116,7 @@ namespace FirstFloor.ModernUI.Windows {
                 _lazyProgress = new Lazy<TaskbarProgress>(ValueFactory);
                 Update();
             }
+#endif
         }
 
         public static TaskbarHolder Create(string name, double priority, Func<Tuple<TaskbarState, double>> periodicCallback = null) {

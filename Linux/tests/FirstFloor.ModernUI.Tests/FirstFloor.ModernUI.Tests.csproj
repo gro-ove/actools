@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Linux run of ../../../FirstFloor.ModernUI.Tests (NUnit), compiled in place: `dotnet test Linux/tests/FirstFloor.ModernUI.Tests`. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <SharedSrc>$(RepoRoot)FirstFloor.ModernUI.Tests\</SharedSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)**\*.cs" Exclude="$(SharedSrc)obj\**;$(SharedSrc)bin\**;$(SharedSrc)Properties\AssemblyInfo.cs;$(SharedSrc)EmojiTest.cs">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+  <!-- EmojiTest.cs is left out: it tests the WPF BbCode control. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\FirstFloor.ModernUI\FirstFloor.ModernUI.Linux.csproj" />
+  </ItemGroup>
+</Project>

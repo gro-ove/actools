@@ -235,7 +235,11 @@ namespace AcTools.ExtraKn5Utils.Helpers {
                                     f => new { Texture = t, Role = f.Item2 })).ToList()
                 }).ToList();
 
+#if LINUX
+                var uniqueTextures = LinqExtension.DistinctBy(textures, t => t.Checksum).ToList(); // modern .NET has its own DistinctBy
+#else
                 var uniqueTextures = textures.DistinctBy(t => t.Checksum).ToList();
+#endif
                 var texturesMap = uniqueTextures.ToDictionary(t => t.Checksum, t => uniqueTextures.IndexOf(t));
                 texturesMap[0U] = -1;
 

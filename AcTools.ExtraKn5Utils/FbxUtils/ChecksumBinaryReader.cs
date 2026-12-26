@@ -30,7 +30,12 @@ namespace AcTools.ExtraKn5Utils.FbxUtils {
 
         public override byte ReadByte() {
             var value = base.ReadByte();
+#if LINUX
+            // .NET Framework picks GetBytes(short) for a byte; modern .NET also has GetBytes(Half), so it's spelled out.
+            UpdateChecksum(BitConverter.GetBytes((short)value));
+#else
             UpdateChecksum(BitConverter.GetBytes(value));
+#endif
             return value;
         }
 

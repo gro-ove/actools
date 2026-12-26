@@ -45,6 +45,10 @@ namespace AcManager.Tools.Helpers.DirectInput {
                 => displayName:notnull, axes:notnull, buttons:notnull, povs:notnull, true")]
         public static bool Get([NotNull] string guid, out string displayName, out DisplayInputParams axes, out DisplayInputParams buttons, 
                 out DisplayInputParams povs, out int couldHaveLoadCells) {
+#if LINUX
+            // Definitions are named with upper-case GUIDs; Linux file names are case-sensitive.
+            guid = guid.ToUpperInvariant();
+#endif
             var file = FilesStorage.Instance.GetContentFile(ContentCategory.Controllers, $"{guid}.json");
             if (file.Exists) {
                 try {

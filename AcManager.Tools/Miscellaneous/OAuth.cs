@@ -147,6 +147,11 @@ namespace AcManager.Tools.Miscellaneous {
                     string description, string title, string watermark = null, string toolTip = null,
                     int maxLength = -1, Window window = null,
                     CancellationToken cancellation = default) {
+#if LINUX
+                WindowsHelper.ViewInBrowser(url);
+                return await Prompt.ShowAsync(title, description, null, watermark, toolTip,
+                        false, false, false, maxLength, null, false, null, cancellation: cancellation);
+#else
                 if (window == null) {
                     window = Application.Current?.Windows.OfType<Window>().SingleOrDefault(x => x.IsActive) ?? Application.Current?.MainWindow;
                     if (window == null) {
@@ -202,6 +207,7 @@ namespace AcManager.Tools.Miscellaneous {
                 }
 
                 return string.IsNullOrWhiteSpace(code) ? null : code.Trim();
+#endif
             }
 
             /// <summary>Returns a dictionary that contains the handle and title of all the open windows.</summary>

@@ -55,6 +55,7 @@ namespace AcManager.Tools.Helpers {
 
         public virtual void OnActionSelected() {}
 
+#if !LINUX // The Linux UI picks the parameters template by ParamsTemplateKey itself.
         private static ResourceDictionary _commonBatchActionsResources;
 
         private static ResourceDictionary CommonBatchActionsResources
@@ -78,6 +79,10 @@ namespace AcManager.Tools.Helpers {
                 return null;
             }
         }
+#else
+        [CanBeNull]
+        public string ParamsTemplateKey => _paramsTemplateKey;
+#endif
 
         public virtual int OnSelectionChanged(IList list) {
             return list.Count;

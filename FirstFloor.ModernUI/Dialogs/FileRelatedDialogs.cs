@@ -100,6 +100,7 @@ namespace FirstFloor.ModernUI.Dialogs {
         public bool CreatePrompt { get; set; } = false;
     }
 
+#if !LINUX // The Linux build has its own FileRelatedDialogs, shown by the Linux UI.
     public static class FileRelatedDialogs {
         [CanBeNull]
         private static string OpenFallback([CanBeNull] string key) {
@@ -288,4 +289,5 @@ namespace FirstFloor.ModernUI.Dialogs {
             }
         }
     }
+#endif
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- File types Content Manager opens, as on Windows: CM's presets (shared or saved) and AC's replays. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-cm-preset">
+    <comment>Content Manager preset</comment>
+    <glob pattern="*.cmpreset"/>
+  </mime-type>
+  <mime-type type="application/x-acreplay">
+    <comment>Assetto Corsa replay</comment>
+    <glob pattern="*.acreplay"/>
+  </mime-type>
+</mime-info>

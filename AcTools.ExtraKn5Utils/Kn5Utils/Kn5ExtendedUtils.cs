@@ -9,6 +9,9 @@ using AcTools.Utils;
 using AcTools.Utils.Helpers;
 using K4os.Compression.LZ4;
 using SystemHalf;
+#if LINUX
+using Half = SystemHalf.Half; // modern .NET has System.Half too
+#endif
 
 namespace AcTools.ExtraKn5Utils.Kn5Utils {
     public static class Kn5ExtendedUtils { 

@@ -112,7 +112,11 @@ namespace AcTools.Utils {
                     image.Crop((int)maxWidth, (int)maxHeight, Gravity.Center);
                 }
 
+#if LINUX
+                image.Quality = (uint)ImageUtilsOptions.JpegQuality;
+#else
                 image.Quality = ImageUtilsOptions.JpegQuality;
+#endif
                 image.Density = new Density(96, 96);
                 if (File.Exists(destination)) {
                     try {
@@ -286,7 +290,11 @@ namespace AcTools.Utils {
                 image.AddProfile(profile);
             }
 
+#if LINUX
+            image.Quality = (uint)(quality ?? ImageUtilsOptions.JpegQuality);
+#else
             image.Quality = quality ?? ImageUtilsOptions.JpegQuality;
+#endif
             image.Density = new Density(96, 96);
             image.Write(destination, format);
         }

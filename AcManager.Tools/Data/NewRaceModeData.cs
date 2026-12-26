@@ -84,7 +84,11 @@ namespace AcManager.Tools.Data {
         public static Holder Instance => _instance ?? (_instance = new Holder());
 
         private static string NewModesDirectory() {
+#if LINUX
+            return Path.Combine(AcRootDirectory.Instance.RequireValue, PatchHelper.PatchDirectoryName, "lua", "new-modes");
+#else
             return Path.Combine(AcRootDirectory.Instance.RequireValue, PatchHelper.PatchDirectoryName, @"lua\new-modes");
+#endif
         }
 
         [CanBeNull]
@@ -127,8 +131,13 @@ namespace AcManager.Tools.Data {
         }
 
         public string GetUserSettingsFilename() {
+#if LINUX
+            return Path.Combine(AcPaths.GetDocumentsCfgDirectory(), PatchHelper.PatchDirectoryName,
+                    "state", "lua", "new_modes", $@"{Id}__settings.ini");
+#else
             return Path.Combine(AcPaths.GetDocumentsCfgDirectory(), PatchHelper.PatchDirectoryName,
                     @"state\lua\new_modes", $@"{Id}__settings.ini");
+#endif
         }
 
         public string Id { get; }

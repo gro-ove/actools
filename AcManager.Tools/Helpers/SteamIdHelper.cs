@@ -111,10 +111,16 @@ namespace AcManager.Tools.Helpers {
 
             Vdf parsed;
             try {
+#if LINUX
+                // No registry: Steam’s own folder (~/.local/share/Steam or ~/.steam/steam) has the same config.
+                var steamPath = AcTools.Platform.ProtonEnvironment.Instance.SteamRoot;
+                if (steamPath == null) yield break;
+#else
                 var regKey = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");
                 if (regKey == null) yield break;
 
                 var steamPath = regKey.GetValue("SteamPath").ToString();
+#endif
                 var config = File.ReadAllText(Path.Combine(steamPath, @"config", @"loginusers.vdf"));
 
                 parsed = Vdf.Parse(config).Children.GetValueOrDefault("users");

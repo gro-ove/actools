@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Content Manager’s Linux UI, built with Avalonia (GPU-rendered through Skia). All the logic comes from the shared
+    AcManager.Tools; this project only has views, view models and the Linux UI host.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>content-manager</AssemblyName>
+    <!-- Same version as the Windows build this is ported from (AcManager/Properties/AssemblyInfo.cs): CM uses it for
+         its API requests and for which presets and data it accepts. -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <AssemblyVersion>0.8.2870.40271</AssemblyVersion>
+    <FileVersion>0.8.2870.40271</FileVersion>
+    <InformationalVersion>0.8.2870.40271-linux</InformationalVersion>
+    <Product>Content Manager</Product>
+    <RootNamespace>AcManager.Avalonia</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest />
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+    <!-- CM’s assists logic and saved values, shared with Windows (its WPF wrapper is replaced by QuickDriveAssists). -->
+    <Compile Include="..\..\AcManager.Controls\ViewModels\AssistsViewModelBase.cs" Link="Shared\AssistsViewModelBase.cs" />
+    <Compile Include="..\..\AcManager.Controls\ViewModels\RealismLevel.cs" Link="Shared\RealismLevel.cs" />
+    <!-- CM’s fixes for content errors and the strings they use (dialog-based fixes are left out on Linux). -->
+    <Compile Include="..\..\AcManager\Tools\AcErrors\SolutionsFactory.cs" Link="Shared\SolutionsFactory.cs" />
+    <Compile Include="..\..\AcManager\AppStrings.Designer.cs" Link="Shared\AppStrings.Designer.cs" />
+    <EmbeddedResource Include="..\..\AcManager\AppStrings.resx" Link="Shared\AppStrings.resx" LogicalName="AcManager.AppStrings.resources" />
+    <!-- CM’s paint shop: its rules and items, AcTools.Render’s models for them and the license plates generator, all
+         unchanged; PaintShop/ has Linux copies of the two DirectX-bound models and the Magick.NET renderer. -->
+    <Compile Include="..\..\AcManager\Tools\CarSoundReplacer.cs" Link="Shared\CarSoundReplacer.cs" />
+    <Compile Include="..\..\AcManager\Tools\ContentRepairUi\**\*.cs" Link="Shared\ContentRepairUi\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- CM's Discord rich presence (Unix socket on Linux) and its car/track image names. -->
+    <Compile Include="..\..\AcManager.DiscordRpc\*.cs" Link="Shared\DiscordRpc\%(Filename)%(Extension)" />
+    <Compile Include="..\..\AcManager\Tools\DiscordImages.cs" Link="Shared\DiscordImages.cs" />
+    <!-- CM's model tools (KsAnim switches, tree and UV2 converters, FBX): managed code; the three SlimDX files aren't needed. -->
+    <Compile Include="..\..\AcTools.ExtraKn5Utils\**\*.cs" Exclude="..\..\AcTools.ExtraKn5Utils\Properties\**;..\..\AcTools.ExtraKn5Utils\obj\**;..\..\AcTools.ExtraKn5Utils\bin\**;..\..\AcTools.ExtraKn5Utils\FbxUtils\FbxVertex.cs;..\..\AcTools.ExtraKn5Utils\FbxUtils\FbxIndexer.cs;..\..\AcTools.ExtraKn5Utils\Kn5Utils\Kn5VectorUtils.cs" Link="Shared\ExtraKn5Utils\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\AcManager.ContentRepair\**\*.cs" Exclude="..\..\AcManager.ContentRepair\Properties\**;..\..\AcManager.ContentRepair\obj\**;..\..\AcManager.ContentRepair\bin\**" Link="Shared\ContentRepair\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\AcManager\CustomShowroom\AmbientShadowParams.cs" Link="Shared\CustomShowroom\AmbientShadowParams.cs" />
+    <Compile Include="..\..\AcManager\PaintShop\*.cs" Link="Shared\PaintShop\%(Filename)%(Extension)" />
+    <Compile Include="..\..\LicensePlates\PlateValueBase.cs" Link="Shared\LicensePlates\PlateValueBase.cs" />
+    <Compile Include="..\..\AcTools.Render\Kn5SpecificForward\IPaintShopRenderer.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopAlignment.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopPatternColorReference.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopPatternDecal.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopPatternFlag.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopPatternLabel.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopPatternNumber.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopPatternPiece.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopSourceChannel.cs;..\..\AcTools.Render\Kn5SpecificForward\PaintShopSourceParams.cs;..\..\AcTools.Render\Utils\PreferredDdsFormat.cs;..\..\AcTools.Render\Utils\PreferredDdsFormatExtension.cs" Link="Shared\PaintShopRender\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AcManager.Tools\AcManager.Tools.Linux.csproj" />
+    <ProjectReference Include="..\FirstFloor.ModernUI\FirstFloor.ModernUI.Linux.csproj" />
+    <ProjectReference Include="..\AcTools\AcTools.Linux.csproj" />
+    <ProjectReference Include="..\StringBasedFilter\StringBasedFilter.Linux.csproj" />
+    <ProjectReference Include="..\WpfCompat\AcTools.WpfCompat.csproj" />
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- CM’s content repairs (car analyzer) read zips with SharpCompress, as AcManager.Tools does. -->
+    <Reference Include="SharpCompress" HintPath="$(RepoRoot)Libraries\SharpCompress\SharpCompress.dll" />
+    <Reference Include="K4os.Compression.LZ4" HintPath="$(RepoRoot)Libraries\K4os.Compression.LZ4\K4os.Compression.LZ4.dll" />
+  </ItemGroup>
+</Project>

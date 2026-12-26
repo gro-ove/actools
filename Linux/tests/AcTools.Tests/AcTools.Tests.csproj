@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Linux run of ../../../AcTools.Tests (NUnit), compiled in place: `dotnet test Linux/tests/AcTools.Tests`. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <SharedSrc>$(RepoRoot)AcTools.Tests\</SharedSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)**\*.cs" Exclude="$(SharedSrc)obj\**;$(SharedSrc)bin\**;$(SharedSrc)Properties\AssemblyInfo.cs;$(SharedSrc)LutTest.cs">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+  <!-- LutTest.cs is left out: it draws WinForms charts (System.Windows.Forms.DataVisualization). -->
+  <ItemGroup>
+    <AnyCpuLibrary Include="$(RepoRoot)Libraries\AcTools\AcTools.AcdEncryption.dll" />
+    <Reference Include="AcTools.AcdEncryption" HintPath="$(AnyCpuLibsDir)AcTools.AcdEncryption.dll" />
+    <ProjectReference Include="..\..\AcTools\AcTools.Linux.csproj" />
+  </ItemGroup>
+</Project>

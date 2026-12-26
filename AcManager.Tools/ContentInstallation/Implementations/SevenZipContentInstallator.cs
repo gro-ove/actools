@@ -34,12 +34,31 @@ namespace AcManager.Tools.ContentInstallation.Implementations {
         private SevenZipContentInstallator([NotNull] string filename, [NotNull] ContentInstallationParams installationParams) : base(installationParams) {
             _filename = filename;
 
+#if LINUX
+            _executable = FindSystemExecutable() ?? throw new FileNotFoundException("7-Zip executable not found (install the 7zip package)");
+#else
             var plugin = PluginsManager.Instance.GetById(KnownPlugins.SevenZip);
             if (plugin?.IsReady != true) throw new Exception("Plugin 7-Zip is required");
 
             _executable = plugin.GetFilename("7z.exe");
             if (!File.Exists(_executable)) throw new FileNotFoundException("7-Zip executable not found", filename);
+#endif
         }
+
+#if LINUX
+        /// <summary>7-Zip installed on the system (7zip or p7zip packages), used in place of CM’s 7-Zip plugin.</summary>
+        [CanBeNull]
+        public static string FindSystemExecutable() {
+            var path = Environment.GetEnvironmentVariable("PATH") ?? "/usr/bin";
+            foreach (var name in new[] { "7z", "7zz", "7za" }) {
+                foreach (var directory in path.Split(new[] { ':' }, StringSplitOptions.RemoveEmptyEntries)) {
+                    var candidate = Path.Combine(directory, name);
+                    if (File.Exists(candidate)) return candidate;
+                }
+            }
+            return null;
+        }
+#endif
 
         #region Processes
         private static string[] Split(string o) {
@@ -271,7 +290,11 @@ namespace AcManager.Tools.ContentInstallation.Implementations {
                 _archiveEntry = archiveEntry;
             }
 
+#if LINUX
+            public string Key => _archiveEntry.Key.Replace('\\', '/');
+#else
             public string Key => _archiveEntry.Key.Replace('/', '\\');
+#endif
         }
 
         private class SevenZipFileInfo : IFileInfo {
@@ -285,7 +308,11 @@ namespace AcManager.Tools.ContentInstallation.Implementations {
                 _tester = tester;
             }
 
+#if LINUX
+            public string Key => _archiveEntry.Key.Replace('\\', '/');
+#else
             public string Key => _archiveEntry.Key.Replace('/', '\\');
+#endif
 
             public long Size => _archiveEntry.Size;
 

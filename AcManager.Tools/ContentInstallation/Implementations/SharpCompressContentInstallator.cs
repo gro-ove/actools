@@ -68,7 +68,11 @@ namespace AcManager.Tools.ContentInstallation.Implementations {
                 _archiveEntry = archiveEntry;
             }
 
+#if LINUX
+            public string Key => _archiveEntry.Key.Replace('\\', '/');
+#else
             public string Key => _archiveEntry.Key.Replace('/', '\\');
+#endif
         }
 
         private class SimpleFileInfo : IFileInfo {
@@ -80,7 +84,11 @@ namespace AcManager.Tools.ContentInstallation.Implementations {
             
             public DateTime? LastModified => _archiveEntry.LastModifiedTime ?? _archiveEntry.CreatedTime;
 
+#if LINUX
+            public string Key => _archiveEntry.Key.Replace('\\', '/');
+#else
             public string Key => _archiveEntry.Key.Replace('/', '\\');
+#endif
             public long Size => _archiveEntry.Size;
 
             public virtual Task<byte[]> ReadAsync() {

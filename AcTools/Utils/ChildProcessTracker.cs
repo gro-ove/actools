@@ -19,13 +19,41 @@ namespace AcTools.Utils {
         /// first, that's fine, too.</summary>
         /// <param name="process"></param>
         public static void AddProcess([NotNull] Process process) {
+#if LINUX
+            // No job objects on Linux: tracked processes still running are killed when this process exits normally.
+            lock (Tracked) {
+                Tracked.RemoveAll(x => x.HasExited);
+                Tracked.Add(process);
+                if (!_exitHooked) {
+                    _exitHooked = true;
+                    AppDomain.CurrentDomain.ProcessExit += (s, e) => {
+                        lock (Tracked) {
+                            foreach (var p in Tracked) {
+                                try {
+                                    if (!p.HasExited) p.Kill(true);
+                                } catch {
+                                    // ignored
+                                }
+                            }
+                        }
+                    };
+                }
+            }
+#else
             if (_jobHandle == IntPtr.Zero) return;
             if (!AssignProcessToJobObject(_jobHandle, process.Handle)) {
                 throw new Win32Exception();
             }
+#endif
         }
 
+#if LINUX
+        private static readonly System.Collections.Generic.List<Process> Tracked = new System.Collections.Generic.List<Process>();
+        private static bool _exitHooked;
+#endif
+
         static ChildProcessTracker() {
+#if !LINUX
             // This feature requires Windows 8 or later. To support Windows 7 requires
             //  registry settings to be added if you are using Visual Studio plus an
             //  app.manifest change.
@@ -58,6 +86,7 @@ namespace AcTools.Utils {
             } finally {
                 Marshal.FreeHGlobal(extendedInfoPtr);
             }
+#endif
         }
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]

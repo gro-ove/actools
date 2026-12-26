@@ -19,6 +19,14 @@ namespace AcTools.Utils {
             return s.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
         }
 
+#if LINUX
+        private const char NormalSeparator = '/';
+        private const char OtherSeparator = '\\';
+#else
+        private const char NormalSeparator = '\\';
+        private const char OtherSeparator = '/';
+#endif
+
         [NotNull]
         public static string NormalizePath([NotNull] string filename) {
             var result = new StringBuilder(filename.Length);
@@ -33,20 +41,20 @@ namespace AcTools.Utils {
                             break;
                         } else if (lastSep && filename[i + 1] == '.' && (i >= filename.Length - 2 || IsSeparator(filename[i + 2]))) {
                             int j;
-                            for (j = Math.Max(result.Length - 2, 0); j > 0 && result[j] != '\\'; j--){}
+                            for (j = Math.Max(result.Length - 2, 0); j > 0 && result[j] != NormalSeparator; j--){}
                             result.Remove(j, result.Length - (j == 0 ? 0 : j + 1));
                             i += 2;
                             allGood = false;
                             break;
                         }
                         goto default;
-                    case '/':
+                    case OtherSeparator:
                         allGood = false;
-                        goto case '\\';
-                    case '\\':
+                        goto case NormalSeparator;
+                    case NormalSeparator:
                         if (!lastSep){
                             lastSep = true;
-                            result.Append('\\');
+                            result.Append(NormalSeparator);
                         }
                         break;
                     default:
@@ -56,7 +64,7 @@ namespace AcTools.Utils {
                 }
             }
 
-            return result.Length > 0 && result[result.Length - 1] == '\\'
+            return result.Length > 0 && result[result.Length - 1] == NormalSeparator
                     ? result.ToString(0, result.Length - 1)
                     : allGood ? filename : result.ToString();
 
@@ -134,6 +142,13 @@ namespace AcTools.Utils {
             filename = NormalizePath(filename);
             directory = NormalizePath(directory);
 
+#if LINUX
+            try {
+                return Path.GetRelativePath(directory, filename);
+            } catch {
+                return filename;
+            }
+#else
             try {
                 var builder = new StringBuilder(1024);
                 var result = PathRelativePathTo(builder, NormalizePath(directory) + '\\', 0, NormalizePath(filename), 0);
@@ -141,6 +156,7 @@ namespace AcTools.Utils {
             } catch {
                 return filename;
             }
+#endif
         }
 
         [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]

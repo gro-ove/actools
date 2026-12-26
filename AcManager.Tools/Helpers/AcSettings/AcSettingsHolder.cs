@@ -76,9 +76,13 @@ namespace AcManager.Tools.Helpers.AcSettings {
             }
 
             public object GetPreview(string serializedData) {
+#if LINUX
+                return FormsSettings.Load(GetFormsIniFromPresetInner(serializedData)).GetVisibleForms() ?? "Empty";
+#else
                 return new TextBlock {
                     Text = FormsSettings.Load(GetFormsIniFromPresetInner(serializedData)).GetVisibleForms() ?? "Empty"
                 };
+#endif
             }
         }
 

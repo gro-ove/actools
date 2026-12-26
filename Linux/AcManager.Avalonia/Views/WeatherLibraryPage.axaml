@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AcManager.Avalonia.ViewModels"
+             xmlns:o="using:AcManager.Tools.Objects"
+             xmlns:e="using:AcManager.Tools.AcErrors"
+             xmlns:c="using:AcManager.Avalonia.Controls"
+             x:Class="AcManager.Avalonia.Views.WeatherLibraryPage"
+             x:DataType="vm:WeatherLibraryViewModel">
+  <Grid ColumnDefinitions="300,16,*">
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+      <TextBox Text="{Binding Filter}" PlaceholderText="Filter: name, type:rain…" Margin="0,0,0,8" />
+      <ListBox x:Name="List" Grid.Row="1" Classes="compact" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="o:WeatherObject">
+            <StackPanel Orientation="Horizontal" Spacing="10" Classes.disabled="{Binding !Enabled}">
+              <Border CornerRadius="4" ClipToBounds="True" Width="56" Height="32"
+                      IsVisible="{Binding PreviewImage, Converter={x:Static vm:Converters.FileExists}}">
+                <c:CachedImage Filename="{Binding PreviewImage}" DecodeWidth="112" Stretch="UniformToFill" />
+              </Border>
+              <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="2,6,0,0">
+        <TextBlock Classes="dim" FontSize="12" VerticalAlignment="Center" Text="{Binding Summary}" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding SortModes}" SelectedItem="{Binding CurrentSort}" IsVisible="{Binding HasSortModes}"
+                  FontSize="12" MinHeight="24" Padding="8,2" ToolTip.Tip="Sort by" />
+      </Grid>
+      <ContentControl x:Name="BatchHost" Grid.Row="3" />
+    </Grid>
+
+    <ScrollViewer Grid.Column="2" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <StackPanel Spacing="14" Margin="0,0,12,16">
+        <Border Classes="panel" ClipToBounds="True">
+          <Panel MinHeight="150">
+            <TextBlock Classes="dim" Text="No preview" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       IsVisible="{Binding !Selected.PreviewImage, Converter={x:Static vm:Converters.FileExists}}" />
+            <c:CachedImage Filename="{Binding Selected.PreviewImage}" DecodeWidth="1920" Stretch="Uniform" MaxHeight="560" />
+          </Panel>
+        </Border>
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel>
+            <SelectableTextBlock Text="{Binding Selected.DisplayName}" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="dim" Text="{Binding Subtitle}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+            <Button Content="Update preview" Command="{Binding UpdatePreviewCommand}" IsEnabled="{Binding Selected.Enabled}"
+                    ToolTip.Tip="A race with this weather and your Quick Drive settings: take shots with F8, then pick one for the preview (CM’s Update preview)" />
+            <Button Content="…" Command="{Binding UpdatePreviewDirectCommand}" ToolTip.Tip="Use an existing image for the preview" />
+            <Button Content="Open folder" Command="{Binding Selected.ViewInExplorerCommand}" />
+            <Button Content="{Binding ToggleLabel}" Command="{Binding Selected.ToggleCommand}" />
+            <Button Content="Reload" Command="{Binding Selected.ReloadCommand}" />
+          </StackPanel>
+        </Grid>
+        <ItemsControl ItemsSource="{Binding Specs}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel ItemSpacing="10" LineSpacing="10" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SpecItem">
+              <Border Classes="panel" Padding="12,8" MinWidth="120">
+                <StackPanel>
+                  <TextBlock Classes="dim" FontSize="12" Text="{Binding Name}" />
+                  <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Value}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Selected.Errors}" IsVisible="{Binding Selected.HasErrors}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="e:IAcError">
+              <c:ErrorRow />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

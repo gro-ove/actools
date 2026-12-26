@@ -203,6 +203,106 @@ namespace AcManager.Tools.AcManagersNew {
 #endif
         }
 
+        private static string NormalizeLocation([CanBeNull] string location) {
+#if LINUX
+            // Paths are case-sensitive: a lowercased one (“…/share/steam/…”) wouldn’t exist, and new content would be ignored.
+            return location;
+#else
+            return location?.ToLowerInvariant();
+#endif
+        }
+
+#if LINUX
+        private static readonly TimeSpan SettlingPeriod = TimeSpan.FromSeconds(2);
+        private readonly Dictionary<string, DateTime> _settling = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Files put in a just created directory might be missed: on Linux, each directory needs its own watch, and it’s added
+        /// a bit later. So, an object with a new directory gets reloaded once nothing has changed in it for a while.
+        /// </summary>
+        private void Settle(string objectLocation, string fullPath, bool created) {
+            lock (_settling) {
+                var pending = _settling.ContainsKey(objectLocation);
+                if (!pending && !(created && Directory.Exists(fullPath))) return;
+                _settling[objectLocation] = DateTime.Now + SettlingPeriod;
+                if (!pending) _ = SettleAsync(objectLocation);
+            }
+        }
+
+        private async Task SettleAsync(string objectLocation) {
+            while (true) {
+                TimeSpan left;
+                lock (_settling) {
+                    left = _settling[objectLocation] - DateTime.Now;
+                    if (left <= TimeSpan.Zero) {
+                        _settling.Remove(objectLocation);
+                        break;
+                    }
+                }
+                await Task.Delay(left + TimeSpan.FromMilliseconds(50)).ConfigureAwait(false);
+            }
+
+            ActionExtension.InvokeInMainThreadAsync(() => {
+                try {
+                    if (Directories == null || !Directory.Exists(objectLocation)) return;
+                    var id = Directories.GetId(objectLocation);
+                    if (GetWrapperById(id) == null) {
+                        // Wasn’t complete enough to be listed before (see Filter())
+                        ((IWatchingChangeApplier)this).ApplyChange(objectLocation, new WatchingChange { Type = WatcherChangeTypes.Created });
+                    } else if (GetWrapperById(id).Value is T obj && !obj.Changed) {
+                        obj.Reload();
+                    }
+                } catch (Exception e) {
+                    Logging.Error(e);
+                }
+            });
+        }
+
+        /// <summary>
+        /// Compares the list with what’s on disk: adds new entries, removes missing ones, moves enabled/disabled ones and
+        /// reloads those with errors (for example, loaded while still being copied). Everything else, unsaved changes
+        /// included, stays as it is. Call from the UI thread.
+        /// </summary>
+        /// <returns>Numbers of added and removed entries.</returns>
+        public async Task<Tuple<int, int>> SyncWithDiskAsync() {
+            // Not used yet: the list will be read from disk when it’s first needed.
+            if (Directories == null || !IsScanned) return Tuple.Create(0, 0);
+            await EnsureLoadedAsync();
+
+            var found = await Task.Run(() => {
+                var result = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+                foreach (var item in ScanOverride()) {
+                    if (!result.ContainsKey(item.Id)) result[item.Id] = item.Enabled;
+                }
+                return result;
+            });
+
+            int added = 0, removed = 0;
+            foreach (var wrapper in InnerWrappersList.ToList()) {
+                var id = wrapper.Value.Id;
+                if (!found.TryGetValue(id, out var enabled)) {
+                    RemoveFromList(id);
+                    removed++;
+                } else if (enabled != wrapper.Value.Enabled) {
+                    RemoveFromList(id);
+                } else if (wrapper.Value is T obj && obj.HasErrors && !obj.Changed) {
+                    obj.Reload();
+                }
+            }
+
+            foreach (var item in found) {
+                if (GetWrapperById(item.Key) != null) continue;
+                var obj = await Task.Run(() => CreateAndLoadAcObject(item.Key, item.Value, false));
+                if (GetWrapperById(item.Key) != null) continue; // the watcher was faster
+                obj.PastLoad();
+                AddInList(new AcItemWrapper(this, obj));
+                added++;
+            }
+
+            return Tuple.Create(added, removed);
+        }
+#endif
+
         private void OnChanged(string fullPath) {
             // ignore all directories changes — we’ll receive events on sublevel anyway
             try {
@@ -211,8 +311,11 @@ namespace AcManager.Tools.AcManagersNew {
                 return;
             }
 
-            var objectLocation = GetLocationByFilename(fullPath, out var inner)?.ToLowerInvariant();
+            var objectLocation = NormalizeLocation(GetLocationByFilename(fullPath, out var inner));
             if (objectLocation == null || Directories == null) return;
+#if LINUX
+            Settle(objectLocation, fullPath, false);
+#endif
 
             var objectId = Directories.GetId(objectLocation);
             if (!Filter(objectId, objectLocation)) {
@@ -234,8 +337,11 @@ namespace AcManager.Tools.AcManagersNew {
         protected virtual void OnCreatedIgnored(string filename) {}
 
         private void OnCreated(string fullPath) {
-            var objectLocation = GetLocationByFilename(fullPath, out var inner)?.ToLowerInvariant();
+            var objectLocation = NormalizeLocation(GetLocationByFilename(fullPath, out var inner));
             if (objectLocation == null || Directories == null) return;
+#if LINUX
+            Settle(objectLocation, fullPath, true);
+#endif
 
             var objectId = Directories.GetId(objectLocation);
             if (!Filter(objectId, objectLocation)) {
@@ -276,7 +382,7 @@ namespace AcManager.Tools.AcManagersNew {
         protected virtual void OnDeletedIgnored(string filename, string pseudoId) {}
 
         private void OnDeleted(string fullPath) {
-            var objectLocation = GetLocationByFilename(fullPath, out var inner)?.ToLowerInvariant();
+            var objectLocation = NormalizeLocation(GetLocationByFilename(fullPath, out var inner));
             if (objectLocation == null || Directories == null) return;
 
             var objectId = Directories.GetId(objectLocation);

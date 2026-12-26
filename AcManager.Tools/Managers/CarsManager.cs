@@ -71,6 +71,10 @@ namespace AcManager.Tools.Managers {
             if (base.ShouldSkipFile(objectLocation, filename)) return true;
 
             var inner = filename.SubstringExt(objectLocation.Length + 1).ToLowerInvariant();
+#if LINUX
+            // The lists below use Windows separators: “ui\ui_car.json”, “skins\…”.
+            inner = inner.Replace('/', '\\');
+#endif
             if (WatchedFiles.ArrayContains(inner)) {
                 return false;
             }

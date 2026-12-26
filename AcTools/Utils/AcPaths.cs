@@ -15,7 +15,12 @@ namespace AcTools.Utils {
 
         [NotNull, Pure]
         public static string GetDocumentsDirectory() {
+#if LINUX
+            // AC runs inside a Proton prefix, so its Documents folder lives there, not in ~/Documents.
+            return Path.Combine(AcTools.Platform.ProtonEnvironment.Instance.PrefixDocumentsDirectory, "Assetto Corsa");
+#else
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Assetto Corsa");
+#endif
         }
 
         [NotNull, Pure]

@@ -1028,6 +1028,21 @@ namespace AcManager.Tools.ContentInstallation {
                 return SharpCompressContentInstallator.Create(filename, installationParams, cancellation);
             }
 
+#if LINUX
+            // No CM plugins on Linux: the system’s 7-Zip takes the place of CM’s 7-Zip plugin (solid 7z archives need it),
+            // and SharpCompress reads zip, rar and tar archives without it.
+            if (SevenZipContentInstallator.FindSystemExecutable() != null) {
+                try {
+                    Logging.Write("System 7-Zip is available");
+                    return SevenZipContentInstallator.Create(filename, installationParams, cancellation);
+                } catch (Exception e) {
+                    NonfatalError.NotifyBackground("Can’t use 7-Zip to unpack", e);
+                }
+            }
+
+            Logging.Warning("7-Zip is not installed");
+            return SharpCompressContentInstallator.Create(filename, installationParams, cancellation);
+#else
             if (PluginsManager.Instance.IsPluginEnabled(KnownPlugins.SevenZip)) {
                 try {
                     Logging.Write("7-Zip plugin is available");
@@ -1039,6 +1054,7 @@ namespace AcManager.Tools.ContentInstallation {
 
             Logging.Warning("7-Zip plugin is not available");
             return SharpCompressContentInstallator.Create(filename, installationParams, cancellation);
+#endif
         }
         #endregion
 

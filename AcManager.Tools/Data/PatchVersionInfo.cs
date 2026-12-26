@@ -548,7 +548,9 @@ namespace AcManager.Tools.Data {
             _installing = true;
 
             var installationEntry = new ContentInstallationEntry("Custom Shaders Patch", ContentInstallationParams.DefaultWithoutExecutables) {
+#if !LINUX
                 FileIcon = AppIconService.GetAppIcon().ToImageSource(),
+#endif
                 Version = Version,
                 Virtual = true,
             };

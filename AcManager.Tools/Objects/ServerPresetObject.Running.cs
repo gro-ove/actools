@@ -368,8 +368,29 @@ namespace AcManager.Tools.Objects {
         }
 
         public static string GetServerExecutableFilename() {
+#if LINUX
+            // Kunos ships a native Linux server (a static Go binary) next to the Windows one.
+            var native = Path.Combine(AcRootDirectory.Instance.RequireValue, @"server", @"acServer");
+            if (File.Exists(native)) {
+                EnsureExecutable(native);
+                return native;
+            }
+#endif
             return Path.Combine(AcRootDirectory.Instance.RequireValue, @"server", @"acServer.exe");
         }
+
+#if LINUX
+        private static void EnsureExecutable(string filename) {
+            try {
+                var mode = File.GetUnixFileMode(filename);
+                if ((mode & UnixFileMode.UserExecute) == 0) {
+                    File.SetUnixFileMode(filename, mode | UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
+                }
+            } catch (Exception e) {
+                Logging.Warning(e);
+            }
+        }
+#endif
 
         public void StopServer() {
             if (IsRunning) {
@@ -530,6 +551,14 @@ namespace AcManager.Tools.Objects {
 
             RunningLog = log;
 
+#if LINUX
+            // CM’s wrapper is a Windows program downloaded from CM’s server; the Linux build runs acServer directly
+            // (details then go through the CM plugin or the name, as with the other details modes).
+            if (ProvideDetails && DetailsMode == ServerPresetDetailsMode.ViaWrapper) {
+                LogAction(LogMessageType.Info, "The server wrapper isn’t available on Linux, starting acServer directly");
+                await RunAcServer(serverExecutable, LogAction, progress, cancellation);
+            } else
+#endif
             if (ProvideDetails && DetailsMode == ServerPresetDetailsMode.ViaWrapper) {
                 await RunWrapper(serverExecutable, LogAction, progress, cancellation);
             } else {
@@ -690,8 +719,13 @@ namespace AcManager.Tools.Objects {
                                 : $"different processes ({conflicting.Select(GetProcessName).JoinToReadableString()})";
                         if (MessageDialog.Show($"Selected ports are already taken by {takenBy}. Kill those processes and try again?",
                                 "Failed to start a server", MessageDialogButton.YesNo, @".serverFailure.port") == MessageBoxResult.Yes) {
+#if LINUX
+                            await conflicting.Select(x => ProcessExtension.Start("kill", new[] { "-9", x.ToInvariantString() }).WaitForExitAsync())
+                                    .WhenAll();
+#else
                             await conflicting.Select(x => ProcessExtension.Start("taskkill", new[] { "/F", "/PID", x.ToInvariantString() }).WaitForExitAsync())
                                     .WhenAll();
+#endif
                             await Task.Delay(500);
                             RunServerCommand.ExecuteAsync().Ignore();
                         }
@@ -713,6 +747,31 @@ namespace AcManager.Tools.Objects {
         }
 
         private static IEnumerable<Tuple<bool, int, int>> GetOpenPorts() {
+#if LINUX
+            // iproute2’s ss: “tcp LISTEN 0 4096 0.0.0.0:8081 0.0.0.0:* users:(("acServer",pid=1234,fd=3))”.
+            using (var proc = new Process {
+                StartInfo = new ProcessStartInfo {
+                    FileName = "ss",
+                    Arguments = "-H -t -u -l -n -p",
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true
+                }
+            }) {
+                proc.Start();
+                var ret = proc.StandardOutput.ReadToEnd();
+                proc.WaitForExit();
+                foreach (var line in ret.Split(new[] { "\n" }, StringSplitOptions.RemoveEmptyEntries)) {
+                    var tokens = Regex.Split(line.Trim(), @"\s+");
+                    if (tokens.Length < 5) continue;
+                    var pid = Regex.Match(line, @"pid=(\d+)");
+                    if (!pid.Success) continue;
+                    var local = tokens[4];
+                    yield return Tuple.Create(tokens[0] == @"tcp",
+                            local.Substring(local.LastIndexOf(':') + 1).As(0), pid.Groups[1].Value.As(0));
+                }
+            }
+#else
             using (var proc = new Process {
                 StartInfo = new ProcessStartInfo {
                     FileName = "netstat.exe",
@@ -747,6 +806,7 @@ namespace AcManager.Tools.Objects {
                     }
                 }
             }
+#endif
         }
 
         [ItemCanBeNull]

@@ -8,7 +8,9 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+#if !LINUX
 using System.Windows.Forms;
+#endif
 using AcTools.Utils.Helpers;
 using JetBrains.Annotations;
 
@@ -60,6 +62,10 @@ namespace AcTools.Utils {
         private static bool DeleteFile(string[] path, FileOperationFlags flags) {
             path = path?.Where(Exists).ToArray();
             if (path == null || path.Length == 0 || path.All(x => x == null)) return false;
+#if LINUX
+            return AcTools.Platform.LinuxFileOperations.Delete(path.Where(x => x != null).ToArray(),
+                    (flags & FileOperationFlags.FOF_ALLOWUNDO) != 0);
+#else
             try {
                 var fs = new SHFILEOPSTRUCT {
                     wFunc = FileOperationType.FO_DELETE,
@@ -71,6 +77,7 @@ namespace AcTools.Utils {
             } catch (Exception) {
                 return false;
             }
+#endif
         }
 
         public static bool RecycleVisible([CanBeNull] params string[] path) {
@@ -117,6 +124,9 @@ namespace AcTools.Utils {
         }
 
         public static bool Undo() {
+#if LINUX
+            return false;
+#else
             var handle = User32.FindWindowEx(
                     User32.FindWindowEx(User32.FindWindow("Progman", "Program Manager"), IntPtr.Zero, "SHELLDLL_DefView", ""),
                     IntPtr.Zero, "SysListView32", "FolderView");
@@ -129,6 +139,7 @@ namespace AcTools.Utils {
             } else {
                 return false;
             }
+#endif
         }
         #endregion
 
@@ -411,7 +422,11 @@ namespace AcTools.Utils {
                 File.Delete(destination);
             }
 
+#if LINUX
+            return AcTools.Platform.LinuxFileOperations.HardLink(source, destination);
+#else
             return Kernel32.CreateHardLink(destination, source, IntPtr.Zero);
+#endif
         }
 
         [Obsolete]
@@ -596,6 +611,9 @@ namespace AcTools.Utils {
 
         [NotNull]
         public static string GetMountPoint([NotNull] string filename) {
+#if LINUX
+            return AcTools.Platform.LinuxFileOperations.GetMountPoint(filename);
+#endif
             const uint stringLength = 256;
             var sb = new StringBuilder((int)stringLength);
             Kernel32.GetVolumePathName(filename, sb, stringLength);
@@ -604,6 +622,9 @@ namespace AcTools.Utils {
 
         [NotNull]
         public static string[] GetFileSiblingHardLinks([NotNull] string filename, [NotNull] string mountPoint) {
+#if LINUX
+            return AcTools.Platform.LinuxFileOperations.GetFileSiblingHardLinks(filename, mountPoint);
+#endif
             var result = new List<string>();
             try {
                 uint stringLength = 256;

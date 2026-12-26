@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Linux run of ../../../StringBasedFilter.Tests (NUnit), compiled in place: `dotnet test Linux/tests/StringBasedFilter.Tests`. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <SharedSrc>$(RepoRoot)StringBasedFilter.Tests\</SharedSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)**\*.cs" Exclude="$(SharedSrc)obj\**;$(SharedSrc)bin\**;$(SharedSrc)Properties\AssemblyInfo.cs">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\StringBasedFilter\StringBasedFilter.Linux.csproj" />
+  </ItemGroup>
+</Project>

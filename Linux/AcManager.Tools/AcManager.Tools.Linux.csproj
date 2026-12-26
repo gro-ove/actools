@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Linux build of AcManager.Tools (content objects, managers, settings, online, race helpers), compiled in place
+    from ../../AcManager.Tools. Vendored libraries are referenced from ../../Libraries to keep their exact APIs.
+  -->
+  <PropertyGroup>
+    <AssemblyName>AcManager.Tools</AssemblyName>
+    <RootNamespace>AcManager.Tools</RootNamespace>
+    <SharedSrc>$(RepoRoot)AcManager.Tools\</SharedSrc>
+    <Libs>$(RepoRoot)Libraries\</Libs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)**\*.cs" Exclude="$(SharedSrc)obj\**;$(SharedSrc)bin\**;$(SharedSrc)Properties\AssemblyInfo.cs">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+    <!-- WPF-only: data template selector, embedded browser, a tyre-diagram control, scripted textures drawn with WPF
+         (replaced by Platform/CarObject.Textures.cs), and the AC Service starter (Windows service + WCF). -->
+    <Compile Remove="$(SharedSrc)Objects\PythonAppConfigOptionsTemplateSelector.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\WebBrowserHelper.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\Tyres\TyresPlace.cs" />
+    <Compile Remove="$(SharedSrc)Objects\CarObject.Extra.CmTexturesScript.cs" />
+    <Compile Remove="$(SharedSrc)Starters\SidePassageStarter.cs" />
+    <Compile Remove="$(SharedSrc)GameProperties\ExtraHotkeysRaceHelper.cs" />
+    <Compile Remove="$(SharedSrc)GameProperties\AcPatchTrackOutline.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\IconManager.cs" />
+
+    <Compile Include="Compat\**\*.cs" />
+    <Compile Include="Platform\**\*.cs" />
+
+    <EmbeddedResource Include="$(SharedSrc)ToolsStrings.resx">
+      <Link>Shared\ToolsStrings.resx</Link>
+      <LogicalName>AcManager.Tools.ToolsStrings.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(SharedSrc)BinaryResources.resx">
+      <Link>Shared\BinaryResources.resx</Link>
+      <LogicalName>AcManager.Tools.BinaryResources.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AcTools\AcTools.Linux.csproj" />
+    <ProjectReference Include="..\FirstFloor.ModernUI\FirstFloor.ModernUI.Linux.csproj" />
+    <ProjectReference Include="..\StringBasedFilter\StringBasedFilter.Linux.csproj" />
+    <ProjectReference Include="..\AcTools.LapTimes\AcTools.LapTimes.Linux.csproj" />
+    <ProjectReference Include="..\AcTools.GenericMods\AcTools.GenericMods.Linux.csproj" />
+    <ProjectReference Include="..\AcTools.WheelAngles\AcTools.WheelAngles.Linux.csproj" />
+    <ProjectReference Include="..\WpfCompat\AcTools.WpfCompat.csproj" />
+
+    <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.7.0" />
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
+    <PackageReference Include="xxHashSharp" Version="1.0.0" />
+    <PackageReference Include="System.Management" Version="9.0.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+    <PackageReference Include="System.Resources.Extensions" Version="9.0.0" />
+
+    <AnyCpuLibrary Include="$(Libs)AcManager.Internal\AcManager.Internal.dll" />
+    <Reference Include="AcManager.Internal" HintPath="$(AnyCpuLibsDir)AcManager.Internal.dll" />
+    <Reference Include="AcTools.CookerHood" HintPath="$(Libs)AcTools\AcTools.CookerHood.dll" />
+    <Reference Include="MegaApiClient" HintPath="$(Libs)MegaApiClient\MegaApiClient.dll" />
+    <Reference Include="NAudio" HintPath="$(Libs)NAudio\NAudio.dll" />
+    <Reference Include="SharpCompress" HintPath="$(Libs)SharpCompress\SharpCompress.dll" />
+    <AnyCpuLibrary Include="$(Libs)Steamworks.NET\Steamworks.NET.dll" />
+    <AnyCpuLibrary Include="$(Libs)AcTools\AcTools.AcdEncryption.dll" />
+    <Reference Include="AcTools.AcdEncryption" HintPath="$(AnyCpuLibsDir)AcTools.AcdEncryption.dll" />
+    <Reference Include="Steamworks.NET" HintPath="$(AnyCpuLibsDir)Steamworks.NET.dll" />
+    <Reference Include="Unosquare.Labs.EmbedIO" HintPath="$(Libs)Unosquare.Labs.EmbedIO\Unosquare.Labs.EmbedIO.dll" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+</Project>

@@ -20,6 +20,19 @@ namespace AcManager.Tools.GameProperties {
             Logging.Write($"Executing command: “{commandResolved}”");
 
             try {
+#if LINUX
+                // No cmd.exe on Linux: the command runs in the user’s POSIX shell.
+                var info = new ProcessStartInfo {
+                    FileName = "/bin/sh",
+                    UseShellExecute = false,
+                    WorkingDirectory = workingDirectory,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                };
+                info.ArgumentList.Add("-c");
+                info.ArgumentList.Add(commandResolved);
+                var proc = Process.Start(info);
+#else
                 var proc = Process.Start(new ProcessStartInfo {
                     FileName = "cmd",
                     Arguments = $"/C \"{commandResolved}\"",
@@ -28,6 +41,7 @@ namespace AcManager.Tools.GameProperties {
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                 });
+#endif
 
                 if (proc == null) {
                     throw new Exception(ToolsStrings.GameCommand_UnknownProblem);

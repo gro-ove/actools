@@ -137,7 +137,11 @@ namespace AcManager.Tools.Managers {
         }
 
         public Task UpdateProgressViaSidePassage(IProgress<string> progress, CancellationToken cancellation) {
+#if LINUX // No AC Service on Linux; ask Steam directly.
+            return UpdateProgressViaSteamStarter(progress, cancellation);
+#else
             return UpdateProgressViaSteamStatisticsReader(SidePassageStarter.GetAchievementsAsync, progress, cancellation);
+#endif
         }
 
         public Task UpdateProgressViaSteamStarter(IProgress<string> progress, CancellationToken cancellation) {

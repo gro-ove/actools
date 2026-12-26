@@ -19,6 +19,13 @@ namespace AcTools.DataFile {
     }
 
     public class IniFile : DataFileBase, IEnumerable<KeyValuePair<string, IniFileSection>> {
+#if LINUX
+        // AC’s files use Windows line breaks; keep them when CM rewrites a file on Linux.
+        private const string LineBreak = "\r\n";
+#else
+        private static readonly string LineBreak = Environment.NewLine;
+#endif
+
         public static IniFile Empty => new IniFile();
 
         public static readonly object Nothing = new object();
@@ -397,7 +404,7 @@ namespace AcTools.DataFile {
                     s.Append(commentary);
                 }
 
-                s.Append(Environment.NewLine);
+                s.Append(LineBreak);
 
                 var commentaries = section.Commentaries;
                 foreach (var sub in section) {
@@ -410,10 +417,10 @@ namespace AcTools.DataFile {
                         s.Append(commentary);
                     }
 
-                    s.Append(Environment.NewLine);
+                    s.Append(LineBreak);
                 }
 
-                s.Append(Environment.NewLine);
+                s.Append(LineBreak);
             }
 
             return s.ToString();

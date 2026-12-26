@@ -371,6 +371,12 @@ namespace AcManager.Tools.Helpers {
             public override Task ApplyAsync(IList list, IProgress<AsyncProgressEntry> progress, CancellationToken cancellation) {
                 var objs = OfType(list).ToList();
                 if (objs.Count == 0) return Task.Delay(0);
+#if LINUX
+                FirstFloor.ModernUI.Platform.UiHost.Current.OpenPage(new Uri("/Pages/ContentTools/FilesCompressor.xaml", UriKind.Relative)
+                        .AddQueryParam("Type", objs.First().FileAcManager.Id)
+                        .AddQueryParam("Items", objs.Select(x => x.Id).JoinToString("\n")), "Compress files");
+                return Task.Delay(0);
+#else
                 var dialog = new ModernDialog {
                     Title = "Compress files",
                     SizeToContent = SizeToContent.Manual,
@@ -389,6 +395,7 @@ namespace AcManager.Tools.Helpers {
                     }
                 };
                 return dialog.ShowAndWaitAsync();
+#endif
             }
         }
         #endregion

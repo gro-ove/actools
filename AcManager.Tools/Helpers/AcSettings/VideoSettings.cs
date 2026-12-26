@@ -229,6 +229,9 @@ namespace AcManager.Tools.Helpers.AcSettings {
 
         [MethodImpl(MethodImplOptions.NoInlining), HandleProcessCorruptedStateExceptions, SecurityCritical]
         private static IReadOnlyList<ResolutionEntry> GetResolutions() {
+#if LINUX // acVideoModes.dll and EnumDisplaySettings are Windows-only; ask the desktop instead.
+            return AcManager.Tools.Platform.LinuxDisplayModes.Get();
+#else
             if (File.Exists(AcVideoModesLibrary)) {
                 try {
                     return AcVideoModes.GetResolutionEntries().ToList();
@@ -245,6 +248,7 @@ namespace AcManager.Tools.Helpers.AcSettings {
                     .Select(i => User32.EnumDisplaySettings(null, i, ref d)
                             ? new ResolutionEntry(i + 1, d.dmPelsWidth, d.dmPelsHeight, d.dmDisplayFrequency) : null)
                     .TakeWhile(x => x != null).Distinct().ToList();
+#endif
         }
 
         private static class AcVideoModes {

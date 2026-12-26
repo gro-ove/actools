@@ -9,6 +9,10 @@ namespace AcManager.Tools.Starters {
     public static class AcsStarterFactory {
         [NotNull]
         private static IAcsStarter CreateFromSettings() {
+#if LINUX
+            // On Linux, AC always runs through Proton; Windows starter types don’t apply.
+            return new AcTools.Platform.ProtonStarter();
+#else
             var type = SettingsHolder.Drive.SelectedStarterType;
 
             if (type == SettingsHolder.DriveSettings.OfficialStarterType) {
@@ -54,6 +58,7 @@ namespace AcManager.Tools.Starters {
             }
 
             throw new ArgumentOutOfRangeException(nameof(SettingsHolder.Drive.SelectedStarterType));
+#endif
         }
 
         private static void SetPlatform([NotNull] this IAcsStarter starter) {
@@ -64,9 +69,13 @@ namespace AcManager.Tools.Starters {
 
         [NotNull]
         private static IAcsStarter CreateFallback() {
+#if LINUX
+            return new AcTools.Platform.ProtonStarter();
+#else
             return new TrickyStarter(AcRootDirectory.Instance.Value) {
                 Use32BitVersion = SettingsHolder.Drive.Use32BitVersion
             };
+#endif
         }
 
         [NotNull]

@@ -1,0 +1,137 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AcManager.Avalonia.ViewModels"
+             xmlns:on="using:AcManager.Tools.Managers.Online"
+             xmlns:c="using:AcManager.Avalonia.Controls"
+             x:Class="AcManager.Avalonia.Views.OnlinePage"
+             x:DataType="vm:OnlineViewModel">
+  <Grid ColumnDefinitions="520,16,*">
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+      <DockPanel Margin="0,0,0,8">
+        <ComboBox DockPanel.Dock="Left" ItemsSource="{Binding Lists}" SelectedItem="{Binding CurrentList}" Width="140" Margin="0,0,8,0"
+                  ToolTip.Tip="Which servers: all, favourites, recent, LAN, hidden or your own lists" />
+        <Button DockPanel.Dock="Right" Content="Add…" Margin="8,0,0,0" Click="OnAddServerClick"
+                ToolTip.Tip="Add a server by address (to favourites, or to the list of your own shown)" />
+        <TextBox Text="{Binding Filter}" PlaceholderText="Filter: name, track, car… or track:spa drivers&gt;5 !full"
+                 ToolTip.Tip="Words match server, track and car names. CM's filters work too: track:…, car:…, country:…, drivers&gt;5, full, password, booking, and &amp; | ! to combine" />
+      </DockPanel>
+      <WrapPanel Grid.Row="1" ItemSpacing="14" Margin="0,0,0,8">
+        <CheckBox Content="Hide empty" IsChecked="{Binding HideEmpty}" />
+        <CheckBox Content="Hide full" IsChecked="{Binding HideFull}" />
+        <CheckBox Content="Installed content only" IsChecked="{Binding OnlyAvailable}" />
+        <ComboBox ItemsSource="{Binding SortModes}" SelectedItem="{Binding SortMode}" Width="120" ToolTip.Tip="Sort by" />
+      </WrapPanel>
+      <Panel Grid.Row="2">
+        <ListBox Classes="compact" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="on:ServerEntry">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="1">
+                  <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="dim" FontSize="11" TextTrimming="CharacterEllipsis">
+                    <TextBlock.Text>
+                      <MultiBinding Converter="{x:Static vm:Converters.ServerSubtitle}">
+                        <Binding />
+                        <Binding Path="TrackId" />
+                        <Binding Path="Country" />
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="8,0,4,0">
+                  <TextBlock Text="★" Foreground="{DynamicResource SystemAccentColor}" IsVisible="{Binding IsFavourite}" />
+                  <TextBlock FontWeight="SemiBold">
+                    <Run Text="{Binding CurrentDriversCount}" /><Run Text="/" /><Run Text="{Binding Capacity}" />
+                  </TextBlock>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Classes="dim" Text="{Binding Status}" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap"
+                   IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </Panel>
+      <TextBlock Grid.Row="3" Classes="dim" FontSize="12" Margin="2,6,0,0" Text="{Binding Summary}" />
+    </Grid>
+
+    <ScrollViewer Grid.Column="2" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <StackPanel Spacing="12" Margin="0,0,12,16">
+        <Border Classes="panel" ClipToBounds="True" IsVisible="{Binding Selected.Track, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Panel MinHeight="120">
+            <c:CachedImage Filename="{Binding Selected.Track.PreviewImage}" DecodeWidth="1920" Stretch="Uniform" MaxHeight="560" />
+            <Border Background="#B0000000" CornerRadius="6" Padding="8" Margin="12" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+              <c:CachedImage Filename="{Binding Selected.Track.OutlineImage}" Width="110" Height="110" DecodeWidth="220" />
+            </Border>
+          </Panel>
+        </Border>
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel>
+            <SelectableTextBlock Text="{Binding Selected.DisplayName}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="dim" TextWrapping="Wrap">
+              <TextBlock.Text>
+                <MultiBinding Converter="{x:Static vm:Converters.ServerSubtitle}">
+                  <Binding Path="Selected" />
+                  <Binding Path="Selected.TrackId" />
+                  <Binding Path="Selected.Country" />
+                  <Binding Path="Selected.Ip" />
+                </MultiBinding>
+              </TextBlock.Text>
+            </TextBlock>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+            <TextBox Text="{Binding Selected.Password}" PasswordChar="•" PlaceholderText="Password" Width="160"
+                     IsVisible="{Binding Selected.PasswordRequired}" />
+            <ToggleButton IsChecked="{Binding Selected.IsFavourite}" ToolTip.Tip="Favourite (CM’s favourites list)">
+              <TextBlock Text="★" FontSize="15" />
+            </ToggleButton>
+            <ToggleButton IsChecked="{Binding Selected.IsExcluded}" Content="Hide" ToolTip.Tip="Hide this server from the list (see “Hidden”)" />
+            <Button Classes="accent" Content="Join" Command="{Binding Selected.JoinCommand}" />
+          </StackPanel>
+        </Grid>
+        <TextBlock Text="Wrong password" Foreground="#E07050" IsVisible="{Binding Selected.PasswordWasWrong}" />
+        <WrapPanel ItemSpacing="10" LineSpacing="10">
+          <Border Classes="panel" Padding="12,8" MinWidth="120">
+            <StackPanel><TextBlock Classes="dim" FontSize="12" Text="Drivers" />
+              <TextBlock FontSize="17" FontWeight="SemiBold"><Run Text="{Binding Selected.CurrentDriversCount}" /><Run Text=" / " /><Run Text="{Binding Selected.Capacity}" /></TextBlock></StackPanel>
+          </Border>
+          <Border Classes="panel" Padding="12,8" MinWidth="120">
+            <StackPanel><TextBlock Classes="dim" FontSize="12" Text="Ping" />
+              <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Selected.Ping, StringFormat='{}{0} ms', TargetNullValue='—'}" /></StackPanel>
+          </Border>
+          <Border Classes="panel" Padding="12,8" MinWidth="120">
+            <StackPanel><TextBlock Classes="dim" FontSize="12" Text="Time left" />
+              <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Selected.DisplayTimeLeft, TargetNullValue='—'}" /></StackPanel>
+          </Border>
+          <Border Classes="panel" Padding="12,8" MinWidth="120">
+            <StackPanel><TextBlock Classes="dim" FontSize="12" Text="Time of day" />
+              <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Selected.Time, TargetNullValue='—'}" /></StackPanel>
+          </Border>
+        </WrapPanel>
+        <SelectableTextBlock Text="{Binding DescriptionText}" TextWrapping="Wrap"
+                             IsVisible="{Binding DescriptionText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <StackPanel Spacing="2" IsVisible="{Binding ConditionsText, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Classes="dim" FontSize="12" Text="Conditions" />
+          <TextBlock Text="{Binding ConditionsText}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Spacing="2" IsVisible="{Binding RulesText, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Classes="dim" FontSize="12" Text="Rules" />
+          <TextBlock Text="{Binding RulesText}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Spacing="2">
+          <TextBlock Classes="dim" FontSize="12" Text="Sessions" />
+          <TextBlock Text="{Binding SessionsText}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Spacing="2">
+          <TextBlock Classes="dim" FontSize="12" Text="Cars" />
+          <TextBlock Text="{Binding CarsText}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Spacing="2">
+          <TextBlock Classes="dim" FontSize="12" Text="Connected" />
+          <TextBlock Text="{Binding DriversText}" TextWrapping="Wrap" />
+        </StackPanel>
+        <TextBlock Foreground="{DynamicResource SystemAccentColor}" TextWrapping="Wrap" Text="Some content for this server isn’t installed."
+                   IsVisible="{Binding !Selected.IsAvailable}" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

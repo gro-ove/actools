@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Linux build of FirstFloor.ModernUI's non-visual half: helpers, settings storage, commands, view-model base
+    classes and dialog entry points. These are compiled in place from ../../FirstFloor.ModernUI. The WPF controls,
+    converters and effects stay Windows-only; the Linux UI gets its own versions. The few WPF types the shared code
+    touches are provided by Compat/.
+  -->
+  <PropertyGroup>
+    <AssemblyName>FirstFloor.ModernUI</AssemblyName>
+    <RootNamespace>FirstFloor.ModernUI</RootNamespace>
+    <SharedSrc>$(RepoRoot)FirstFloor.ModernUI\</SharedSrc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(SharedSrc)*.cs;$(SharedSrc)Helpers\*.cs;$(SharedSrc)Presentation\*.cs;$(SharedSrc)Commands\*.cs;$(SharedSrc)Dialogs\*.cs;$(SharedSrc)Serialization\*.cs;$(SharedSrc)Localizable\*.cs;$(SharedSrc)Win32\*.cs"
+             Exclude="$(SharedSrc)**\*.xaml.cs">
+      <Link>Shared\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+    <Compile Include="$(SharedSrc)Windows\Converters\PluralizingConverter.cs">
+      <Link>Shared\Windows\Converters\PluralizingConverter.cs</Link>
+    </Compile>
+    <Compile Include="$(SharedSrc)Windows\Controls\EmojiSupport.cs">
+      <Link>Shared\Windows\Controls\EmojiSupport.cs</Link>
+    </Compile>
+    <Compile Include="$(SharedSrc)Windows\CompositionTargetEx.cs">
+      <Link>Shared\Windows\CompositionTargetEx.cs</Link>
+    </Compile>
+    <Compile Include="$(SharedSrc)Windows\TaskbarService.cs">
+      <Link>Shared\Windows\TaskbarService.cs</Link>
+    </Compile>
+    <Compile Include="$(SharedSrc)Windows\Attached\IDraggableCloneable.cs">
+      <Link>Shared\Windows\Attached\IDraggableCloneable.cs</Link>
+    </Compile>
+    <Compile Include="$(SharedSrc)Windows\Navigation\ICommandWithToolTip.cs">
+      <Link>Shared\Windows\Navigation\ICommandWithToolTip.cs</Link>
+    </Compile>
+
+    <!-- WPF-only helpers: visual tree, popups, context menus, scrolling, XAML bindings and resources. -->
+    <Compile Remove="$(SharedSrc)ActualUnloadedHelper.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\BitmapSourceExtension.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\ContextMenuExtension.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\DisableTransparencyHelper.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\ElementPool.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\GenericObjectFactoryExtension.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\HorizontalScrollBehavior.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\HorizontalScrollViewerBehavior.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\MixedDataTemplateSelector.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\PopupHelper.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\ScreenInterrogatory.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\Stored.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\TreeViewExtension.cs" />
+    <Compile Remove="$(SharedSrc)Helpers\UacIcon.cs" />
+    <Compile Remove="$(SharedSrc)Presentation\AppearanceManager.cs" />
+    <Compile Remove="$(SharedSrc)Presentation\AppearanceManager.Behavior.cs" />
+    <Compile Remove="$(SharedSrc)Presentation\AutoCompleteBehavior.cs" />
+    <Compile Remove="$(SharedSrc)Presentation\BindingProxy.cs" />
+    <Compile Remove="$(SharedSrc)Presentation\SharedResourceDictionary.cs" />
+    <!-- Not part of the Windows project either (stale duplicate). -->
+    <Compile Remove="$(SharedSrc)Helpers\ValuesStorage_EncryptionKey.cs" />
+    <!-- Replaced by Linux versions in Platform/ with the same public API, shown through IUiHost. -->
+    <Compile Remove="$(SharedSrc)Dialogs\MessageDialog.cs" />
+    <Compile Remove="$(SharedSrc)Dialogs\ErrorMessage.cs" />
+    <Compile Remove="$(SharedSrc)Dialogs\FatalErrorMessage.cs" />
+
+    <Compile Include="Compat\**\*.cs" />
+    <Compile Include="Platform\**\*.cs" />
+
+    <EmbeddedResource Include="$(SharedSrc)UiStrings*.resx">
+      <Link>Shared\%(Filename)%(Extension)</Link>
+      <LogicalName>FirstFloor.ModernUI.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(SharedSrc)BinaryResources.resx">
+      <Link>Shared\BinaryResources.resx</Link>
+      <LogicalName>FirstFloor.ModernUI.BinaryResources.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WpfCompat\AcTools.WpfCompat.csproj" />
+    <!-- Rijndael with 256-bit blocks for StringCipher (.NET has only AES). -->
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
+    <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
+    <PackageReference Include="Microsoft.IO.RecyclableMemoryStream" Version="3.0.1" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
+    <PackageReference Include="SmartThreadPool.dll" Version="2.3.0" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+    <PackageReference Include="System.Resources.Extensions" Version="9.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+</Project>

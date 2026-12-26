@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AcManager.Avalonia.ViewModels"
+             xmlns:o="using:AcManager.Tools.Objects"
+             xmlns:e="using:AcManager.Tools.AcErrors"
+             xmlns:c="using:AcManager.Avalonia.Controls"
+             x:Class="AcManager.Avalonia.Views.ReplaysLibraryPage"
+             x:DataType="vm:ReplaysLibraryViewModel">
+  <Grid ColumnDefinitions="340,16,*">
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+      <TextBox Text="{Binding Filter}" PlaceholderText="Filter: name, car:…, track:…, date&lt;7d…" Margin="0,0,0,8" />
+      <ListBox x:Name="List" Grid.Row="1" Classes="compact" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="o:ReplayObject">
+            <StackPanel Spacing="1" Classes.disabled="{Binding !Enabled}">
+              <TextBlock Classes="groupHeader" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SystemAccentColor}" Margin="0,6,0,2"
+                         IsVisible="{Binding $self.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock.Text>
+                  <MultiBinding Converter="{x:Static vm:Converters.GroupHeader}">
+                    <Binding />
+                    <Binding Path="$parent[ListBox].DataContext.GroupHeaders" />
+                  </MultiBinding>
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="dim" FontSize="11" Text="{Binding CreationDateTime, StringFormat='{}{0:d MMM yyyy, HH:mm}'}" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="2,6,0,0">
+        <TextBlock Classes="dim" FontSize="12" VerticalAlignment="Center" Text="{Binding Summary}" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding SortModes}" SelectedItem="{Binding CurrentSort}" IsVisible="{Binding HasSortModes}"
+                  FontSize="12" MinHeight="24" Padding="8,2" ToolTip.Tip="Sort by" />
+      </Grid>
+      <ContentControl x:Name="BatchHost" Grid.Row="3" />
+    </Grid>
+
+    <ScrollViewer Grid.Column="2" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <StackPanel Spacing="14" Margin="0,0,12,16">
+        <Border Classes="panel" ClipToBounds="True">
+          <Panel MinHeight="150">
+            <TextBlock Classes="dim" Text="Car not installed" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       IsVisible="{Binding !CarPreview, Converter={x:Static vm:Converters.FileExists}}" />
+            <c:CachedImage Filename="{Binding CarPreview}" DecodeWidth="1920" Stretch="Uniform" MaxHeight="560" />
+            <Border Background="#B0000000" CornerRadius="6" Padding="8" Margin="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                    IsVisible="{Binding Track, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <c:CachedImage Filename="{Binding Track.OutlineImage}" Width="120" Height="120" DecodeWidth="240" />
+            </Border>
+          </Panel>
+        </Border>
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel>
+            <SelectableTextBlock Text="{Binding Selected.DisplayName}" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="dim" Text="{Binding Subtitle}" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+            <Button Classes="accent" Content="Watch" Command="{Binding WatchCommand}" />
+            <Button Content="Open folder" Command="{Binding Selected.ViewInExplorerCommand}" />
+            <Button Content="Delete" Command="{Binding Selected.DeleteCommand}" />
+          </StackPanel>
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBox Text="{Binding NewName}" Width="360" PlaceholderText="Name" />
+          <AutoCompleteBox Text="{Binding NewCategory}" ItemsSource="{Binding Categories}" Width="180" MinimumPrefixLength="0"
+                           FilterMode="StartsWith" Watermark="Folder (none: main)" ToolTip.Tip="CM’s replay categories: a subfolder of AC’s replay folder" />
+          <Button Content="Save" Command="{Binding RenameCommand}" ToolTip.Tip="Renames the file, or moves it to the folder" />
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Specs}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel ItemSpacing="10" LineSpacing="10" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SpecItem">
+              <Border Classes="panel" Padding="12,8" MinWidth="120">
+                <StackPanel>
+                  <TextBlock Classes="dim" FontSize="12" Text="{Binding Name}" />
+                  <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Value}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Selected.Errors}" IsVisible="{Binding Selected.HasErrors}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="e:IAcError">
+              <c:ErrorRow />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

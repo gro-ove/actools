@@ -34,16 +34,47 @@ namespace AcManager.Tools.Helpers {
 
         [Localizable(false)]
         public static void ViewDirectory([NotNull] string directory) {
+#if LINUX
+            XdgOpen(FileUtils.NormalizePath(directory));
+#else
             ProcessExtension.Start(@"explorer", new [] { FileUtils.NormalizePath(directory) });
+#endif
         }
+
+#if LINUX
+        private static void XdgOpen(string target) {
+            try {
+                Process.Start(new ProcessStartInfo("xdg-open") { ArgumentList = { target }, UseShellExecute = false });
+            } catch (Exception e) {
+                NonfatalError.Notify("Can’t open", target, e);
+            }
+        }
+#endif
 
         [Localizable(false)]
         public static void ViewFile([NotNull] string filename) {
+#if LINUX
+            // Ask the file manager to open the folder with the file selected (Dolphin, Nautilus, Nemo… support it).
+            try {
+                var uri = new Uri(Path.GetFullPath(filename)).AbsoluteUri;
+                using (var p = Process.Start(new ProcessStartInfo("dbus-send") {
+                    ArgumentList = { "--session", "--print-reply", "--dest=org.freedesktop.FileManager1", "/org/freedesktop/FileManager1",
+                            "org.freedesktop.FileManager1.ShowItems", $"array:string:{uri}", "string:" },
+                    UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true
+                })) {
+                    if (p != null && p.WaitForExit(3000) && p.ExitCode == 0) return;
+                }
+            } catch (Exception) {
+                // No D-Bus file manager
+            }
+            XdgOpen(Path.GetDirectoryName(filename) ?? filename);
+#else
             Process.Start(new ProcessStartInfo {
                 FileName = "explorer",
                 WorkingDirectory = Path.GetDirectoryName(filename) ?? "",
                 Arguments = "/select,\"" + Path.GetFileName(filename) + "\""
             });
+#endif
         }
 
         [Localizable(false)]
@@ -52,7 +83,11 @@ namespace AcManager.Tools.Helpers {
 
             url = url.IsWebUrl() ? url : $"http://{url}";
             try {
+#if LINUX
+                Process.Start(new ProcessStartInfo("xdg-open") { ArgumentList = { url }, UseShellExecute = false });
+#else
                 Process.Start(url);
+#endif
             } catch (Exception) {
                 NonfatalError.Notify("Can’t open link", $"App tried to open: “{url}”");
             }
@@ -68,10 +103,12 @@ namespace AcManager.Tools.Helpers {
             Process.Start(filename);
         }
 
+#if !LINUX
         [NotNull]
         public static IEnumerable<string> GetInputFiles(this DragEventArgs e) {
             return e.Data.GetInputFiles();
         }
+#endif
 
         [NotNull]
         public static IEnumerable<string> GetInputFiles(this IDataObject data) {

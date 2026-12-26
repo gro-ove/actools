@@ -132,9 +132,11 @@ namespace AcManager.Tools.Helpers {
                                 (Action)(() => { ModernDialog.ShowMessage(ToolsStrings.Settings_Starter_UiModule_JustInstalled); }));
                     }
 
+#if !LINUX
                     if (value != SidePassageStarterType) {
                         SidePassageStarter.UninstallSidePassage();
                     }
+#endif
                 }
             }
 

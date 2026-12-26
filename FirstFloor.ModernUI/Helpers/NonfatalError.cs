@@ -37,7 +37,11 @@ namespace FirstFloor.ModernUI.Helpers {
         public ObservableCollection<NonfatalErrorEntry> Errors { get; } = new ObservableCollection<NonfatalErrorEntry>();
 
         public ICommand ViewErrorsCommand { get; } = new DelegateCommand(() => {
+#if LINUX
+            FirstFloor.ModernUI.Platform.UiHost.Current.ShowNonfatalErrors(Instance.Errors);
+#else
             new NonfatalErrorsDialog().ShowDialog();
+#endif
         });
 
         private static readonly TimeSpan ErrorsTimeout = TimeSpan.FromSeconds(0.3);

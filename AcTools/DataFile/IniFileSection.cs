@@ -360,7 +360,12 @@ namespace AcTools.DataFile {
         }
 
         private static string DoubleToString(double d) {
+#if LINUX
+            // As on Windows (.NET Framework’s G15), not .NET (Core)’s shortest round-trip text.
+            return d.ToString("G15", CultureInfo.InvariantCulture);
+#else
             return d.ToString(CultureInfo.InvariantCulture);
+#endif
             // return s.IndexOf('.') == -1 ? $"{s}.0" : s;
         }
 

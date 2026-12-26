@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ci="using:AcManager.Tools.ContentInstallation"
+             xmlns:ce="using:AcManager.Tools.ContentInstallation.Entries"
+             xmlns:vm="using:AcManager.Avalonia.ViewModels"
+             x:Class="AcManager.Avalonia.Views.InstallPage"
+             x:DataType="vm:InstallViewModel">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,12">
+      <TextBlock Classes="dim" TextWrapping="Wrap"
+                 Text="Install cars, tracks, showrooms, skins and other content from archives (zip, rar, 7z), folders or download links. Drop them onto the window, or pick them here. Content Manager shows what it found before installing anything." />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Classes="accent" Content="Add archives…" Click="OnAddFiles" />
+        <Button Content="Add folder…" Click="OnAddFolder" />
+        <Button Content="Add link…" Click="OnAddLink"
+                ToolTip.Tip="Download and install from a link: direct downloads, Google Drive, Mega, Dropbox, OneDrive, Yandex Disk and other sites CM knows" />
+        <Button Content="Remove finished" Command="{Binding Manager.RemoveCompletedCommand}" />
+      </StackPanel>
+    </StackPanel>
+
+    <Panel>
+      <TextBlock Classes="dim" Text="Nothing to install yet." HorizontalAlignment="Center" VerticalAlignment="Center"
+                 IsVisible="{Binding !Manager.DownloadList.Count}" />
+      <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding Manager.DownloadList}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="ci:ContentInstallationEntry">
+              <Border Classes="panel" Padding="16" Margin="0,0,16,10">
+                <StackPanel Spacing="8">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                      <Button Classes="accent" Content="Install" Command="{Binding ConfirmCommand}" IsVisible="{Binding WaitingForConfirmation}" />
+                      <Button Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding State, Converter={x:Static vm:InstallViewModel.IsNotFinished}}" />
+                      <Button Content="Show source" Command="{Binding ViewInExplorerCommand}" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding DisplayName}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="dim" Text="{Binding State, Converter={x:Static vm:InstallViewModel.StateText}}" />
+                    </StackPanel>
+                  </DockPanel>
+
+                  <StackPanel Spacing="4" IsVisible="{Binding State, Converter={x:Static vm:InstallViewModel.IsLoading}}">
+                    <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress.Progress}" IsIndeterminate="{Binding Progress.IsIndeterminate}" />
+                    <TextBlock Classes="dim" Text="{Binding Progress.Message}" TextWrapping="Wrap" />
+                  </StackPanel>
+
+                  <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsPasswordRequired}">
+                    <TextBox Text="{Binding InputPassword}" PasswordChar="•" PlaceholderText="Archive password" Width="260" />
+                    <Button Content="Unlock" Command="{Binding ApplyPasswordCommand}" />
+                    <TextBlock Text="Wrong password" Foreground="#E07050" VerticalAlignment="Center" IsVisible="{Binding PasswordIsInvalid}" />
+                  </StackPanel>
+
+                  <StackPanel IsVisible="{Binding IsFailed}" Spacing="2">
+                    <TextBlock Text="{Binding FailedMessage}" Foreground="#E07050" TextWrapping="Wrap" />
+                    <TextBlock Classes="dim" Text="{Binding FailedCommentary}" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <TextBlock Classes="dim" Text="No content found in this source." IsVisible="{Binding IsEmpty}" />
+
+                  <!-- What was found: tick what to install and how to treat existing copies -->
+                  <ItemsControl ItemsSource="{Binding Entries}" IsVisible="{Binding WaitingForConfirmation}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="ce:ContentEntryBase">
+                        <DockPanel Margin="0,4">
+                          <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding UpdateOptions}" SelectedItem="{Binding SelectedOption}"
+                                    DisplayMemberBinding="{Binding DisplayName}" MinWidth="220" IsVisible="{Binding !IsNew}" />
+                          <CheckBox IsChecked="{Binding Active}" VerticalAlignment="Center">
+                            <StackPanel Spacing="1">
+                              <TextBlock Text="{Binding DisplayName}" TextWrapping="Wrap" />
+                              <TextBlock Classes="dim" FontSize="12">
+                                <Run Text="{Binding GenericModTypeName}" />
+                                <Run Text="·" />
+                                <Run Text="{Binding DisplayId}" />
+                                <Run Text="{Binding Version, StringFormat='· v{0}', TargetNullValue=''}" />
+                              </TextBlock>
+                            </StackPanel>
+                          </CheckBox>
+                        </DockPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Panel>
+  </DockPanel>
+</UserControl>

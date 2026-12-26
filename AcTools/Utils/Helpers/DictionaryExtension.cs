@@ -28,12 +28,14 @@ namespace AcTools.Utils.Helpers {
             return result;
         }
 
+#if !LINUX // Modern .NET has the same method built in (CollectionExtensions.GetValueOrDefault).
         [CanBeNull]
         public static TValue GetValueOrDefault<TKey, TValue>([NotNull] this IReadOnlyDictionary<TKey, TValue> dictionary, [NotNull, Localizable(false)]  TKey key) {
             if (dictionary == null) throw new ArgumentNullException(nameof(dictionary));
             if (key == null) throw new ArgumentNullException(nameof(key));
             return dictionary.TryGetValue(key, out var result) ? result : default;
         }
+#endif
 
         public static void RemoveDeadReferences<TKey, TValue>([NotNull] this IDictionary<TKey, WeakReference<TValue>> dictionary) where TValue : class {
             if (dictionary == null) throw new ArgumentNullException(nameof(dictionary));

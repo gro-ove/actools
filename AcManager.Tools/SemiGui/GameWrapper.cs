@@ -239,7 +239,9 @@ namespace AcManager.Tools.SemiGui {
                 // properties.SetAdditional(new AcPatchTrackOutline());
             }
 
+#if !LINUX // A WPF overlay window drawn over the game; not available on Linux yet.
             properties.SetAdditional(new ExtraHotkeysRaceHelper());
+#endif
 
             if (SettingsHolder.Drive.CopyFilterToSystemForOculus
                     && (AcSettingsHolder.Video.CameraMode.Id == "OCULUS" || AcSettingsHolder.Video.CameraMode.Id == "OPENVR")) {
@@ -351,7 +353,12 @@ namespace AcManager.Tools.SemiGui {
                             await PrepareReplay(properties, ui, cancellationToken);
                         }
 
+#if LINUX
+                        // CSP’s data updaters aren’t started on Linux yet.
+                        if (PatchHelper.IsActive() && PatchUpdater.Instance?.DownloadMissingData.Value == true) {
+#else
                         if (PatchHelper.IsActive() && PatchUpdater.Instance.DownloadMissingData.Value) {
+#endif
                             var trackId = string.IsNullOrWhiteSpace(properties.BasicProperties?.TrackConfigurationId)
                                     ? properties.BasicProperties?.TrackId
                                     : properties.BasicProperties?.TrackId + @"/" + properties.BasicProperties?.TrackConfigurationId;

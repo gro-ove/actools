@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AcManager.Avalonia.ViewModels"
+             xmlns:o="using:AcManager.Tools.Objects"
+             xmlns:e="using:AcManager.Tools.AcErrors"
+             xmlns:c="using:AcManager.Avalonia.Controls"
+             x:Class="AcManager.Avalonia.Views.SkinsLibraryPage"
+             x:DataType="vm:SkinsLibraryViewModel">
+  <Grid ColumnDefinitions="260,16,*">
+    <!-- Car -->
+    <Grid RowDefinitions="Auto,*,Auto" DataContext="{Binding Cars}" x:DataType="vm:SkinCarsViewModel">
+      <TextBox Text="{Binding Filter}" PlaceholderText="Filter cars…" Margin="0,0,0,8" />
+      <ListBox Grid.Row="1" Classes="compact" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="o:CarObject">
+            <StackPanel Orientation="Horizontal" Spacing="8" Classes.disabled="{Binding !Enabled}">
+              <c:CachedImage Filename="{Binding BrandBadge}" DecodeWidth="24" Width="20" Height="20" />
+              <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Grid.Row="2" Classes="dim" FontSize="12" Margin="2,6,0,0" Text="{Binding Summary}" />
+    </Grid>
+
+    <Grid Grid.Column="2" RowDefinitions="Auto,12,Auto,*,Auto">
+      <!-- Selected skin: preview and editor -->
+      <Grid ColumnDefinitions="*,16,340" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Border Classes="panel" ClipToBounds="True">
+          <c:CachedImage Filename="{Binding Selected.PreviewImage}" DecodeWidth="1920" Stretch="Uniform" MaxHeight="560" />
+        </Border>
+        <StackPanel Grid.Column="2" Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <c:CachedImage Filename="{Binding Selected.LiveryImage}" DecodeWidth="96" Width="44" Height="44" />
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="{Binding Selected.DisplayName}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="dim" FontSize="12" Text="{Binding Selected.Id}" />
+            </StackPanel>
+          </StackPanel>
+          <Grid ColumnDefinitions="70,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
+            <TextBlock Classes="dim" Text="Name" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Text="{Binding Selected.NameEditable}" AutomationProperties.Name="Skin name" />
+            <TextBlock Grid.Row="1" Classes="dim" Text="Driver" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Selected.DriverName}" AutomationProperties.Name="Driver" />
+            <TextBlock Grid.Row="2" Classes="dim" Text="Team" VerticalAlignment="Center" />
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Selected.Team}" AutomationProperties.Name="Team" />
+            <TextBlock Grid.Row="3" Classes="dim" Text="Number" VerticalAlignment="Center" />
+            <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Selected.SkinNumber}" AutomationProperties.Name="Number" />
+            <TextBlock Grid.Row="4" Classes="dim" Text="Country" VerticalAlignment="Center" />
+            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Selected.Country}" AutomationProperties.Name="Country" />
+          </Grid>
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button Classes="accent" Content="Save" Command="{Binding Selected.SaveCommand}" />
+            <Button Content="Drive" Command="{Binding DriveCommand}" />
+            <Button Content="Livery icon…" Click="OnLiveryClick" ToolTip.Tip="Make this skin’s livery.png from CM’s livery styles and shapes" />
+            <Button Content="Paint shop…" Click="OnPaintShopClick" ToolTip.Tip="CM’s paint shop: change this skin’s colours, patterns, numbers and more, or make a new skin" />
+            <Button Content="Open folder" Command="{Binding Selected.ViewInExplorerCommand}" />
+            <Button Content="{Binding ToggleLabel}" Command="{Binding Selected.ToggleCommand}" />
+          </WrapPanel>
+          <ItemsControl ItemsSource="{Binding Selected.Errors}" IsVisible="{Binding Selected.HasErrors}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="e:IAcError">
+                <c:ErrorRow />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Grid>
+
+      <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+        <TextBox Text="{Binding Filter}" PlaceholderText="Filter skins: name, driver:…, team:…, number:…" />
+        <TextBlock Grid.Column="1" Classes="dim" Margin="12,0,0,0" VerticalAlignment="Center" Text="{Binding Summary}" />
+      </Grid>
+
+      <!-- All skins of the car -->
+      <ListBox x:Name="List" Grid.Row="3" ItemsSource="{Binding Skins}" SelectedItem="{Binding Selected}" Background="Transparent">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="o:CarSkinObject">
+            <StackPanel Width="190" Spacing="4" Opacity="{Binding Enabled, Converter={x:Static vm:Converters.EnabledOpacity}}">
+              <Border CornerRadius="4" ClipToBounds="True" Height="107">
+                <c:CachedImage Filename="{Binding PreviewImage}" DecodeWidth="380" Stretch="UniformToFill" />
+              </Border>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <c:CachedImage Filename="{Binding LiveryImage}" DecodeWidth="40" Width="18" Height="18" />
+                <TextBlock Text="{Binding DisplayName}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" MaxWidth="160" />
+              </StackPanel>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <ContentControl x:Name="BatchHost" Grid.Row="4" />
+    </Grid>
+  </Grid>
+</UserControl>

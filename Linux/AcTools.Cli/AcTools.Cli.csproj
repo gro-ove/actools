@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Small test tool for the Linux port: shows what was detected and starts a practice session through Proton. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>actools-cli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <ProjectReference Include="..\AcTools\AcTools.Linux.csproj" />
+    <ProjectReference Include="..\AcManager.Tools\AcManager.Tools.Linux.csproj" />
+  </ItemGroup>
+</Project>

@@ -15,8 +15,10 @@ using AcTools.Utils.Helpers;
 using FirstFloor.ModernUI.Helpers;
 using FirstFloor.ModernUI.Windows.Controls;
 using JetBrains.Annotations;
+#if !LINUX
 using Path = System.Windows.Shapes.Path;
 using VerticalAlignment = System.Windows.VerticalAlignment;
+#endif
 
 namespace AcManager.Tools.Helpers {
     public static class ContentUtils {
@@ -60,6 +62,7 @@ namespace AcManager.Tools.Helpers {
             return Registered.GetValueOrDefault(category.ToLowerInvariant())?.GetString(key, CultureInfo.CurrentUICulture) ?? key;
         }
 
+#if !LINUX // Icons as WPF elements; the Linux UI builds its own from the same icon strings.
         private static FrameworkElement ToImage(byte[] bytes, int? decodeWidth) {
             return ToImage(BetterImage.LoadBitmapSourceFromBytes(bytes, decodeWidth ?? -1).ImageSource);
         }
@@ -190,5 +193,6 @@ namespace AcManager.Tools.Helpers {
                 }
             }
         }
+#endif
     }
 }

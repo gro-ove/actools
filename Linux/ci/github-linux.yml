@@ -1,0 +1,47 @@
+# GitHub Actions workflow for the Linux build. Not active where it is: to use it, copy it to
+# .github/workflows/linux.yml (it's kept here so nothing runs on the upstream repository by accident).
+#
+# Builds the Linux projects (app, CLI), runs CM's unit tests (known failures are listed in
+# Linux/tests/run-tests.sh, so that step only reports) and the smoke test (no AC install needed).
+# The Windows solution isn't built here: it needs Windows, .NET Framework 4.x targeting packs and
+# WPF (see Linux/PLAN.md, F3).
+name: Linux build
+
+on:
+  push:
+    paths: [ 'Linux/**', 'AcTools/**', 'AcManager.Tools/**', 'FirstFloor.ModernUI/**', 'StringBasedFilter/**', 'AcManager/Tools/**' ]
+  pull_request:
+    paths: [ 'Linux/**', 'AcTools/**', 'AcManager.Tools/**', 'FirstFloor.ModernUI/**', 'StringBasedFilter/**', 'AcManager/Tools/**' ]
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build the app and the CLI
+        run: |
+          dotnet build Linux/AcManager.Avalonia -c Release
+          dotnet build Linux/AcTools.Cli -c Release
+
+      - name: Unit tests (CM's own; known failures listed in the script)
+        continue-on-error: true
+        run: Linux/tests/run-tests.sh
+
+      - name: Smoke test (fake AC folder; draws the app under Xvfb)
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          xvfb-run -a Linux/tests/smoke.sh
+
+      - name: Release build
+        run: Linux/packaging/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-manager-linux
+          path: Linux/dist/content-manager/

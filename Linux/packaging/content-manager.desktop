@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Content Manager
+GenericName=Assetto Corsa launcher
+Comment=Content manager and launcher for Assetto Corsa (runs the game through Proton)
+Exec=content-manager %U
+Icon=content-manager
+Terminal=false
+Categories=Game;Simulation;
+Keywords=Assetto Corsa;AC;racing;mods;
+StartupWMClass=content-manager
+MimeType=x-scheme-handler/acmanager;application/x-cm-preset;application/x-acreplay;application/zip;application/x-7z-compressed;application/vnd.rar;application/x-rar;

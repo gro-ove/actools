@@ -16,7 +16,11 @@ namespace FirstFloor.ModernUI {
         public static bool IsInDesignMode {
             get {
                 if (!_isInDesignMode.HasValue) {
+#if LINUX
+                    _isInDesignMode = false;
+#else
                     _isInDesignMode = DesignerProperties.GetIsInDesignMode(new DependencyObject());
+#endif
                 }
                 return _isInDesignMode.Value;
             }

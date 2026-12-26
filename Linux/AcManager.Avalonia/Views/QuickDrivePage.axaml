@@ -1,0 +1,471 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AcManager.Avalonia.ViewModels"
+             xmlns:o="using:AcManager.Tools.Objects"
+             xmlns:c="using:AcManager.Avalonia.Controls"
+             xmlns:p="using:AcTools.Processes"
+             x:Class="AcManager.Avalonia.Views.QuickDrivePage"
+             x:DataType="vm:QuickDriveViewModel">
+  <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,16,*">
+
+    <!-- Car -->
+    <Grid Grid.Column="0" ColumnDefinitions="260,12,*" RowDefinitions="Auto,*">
+      <DockPanel x:Name="CarFilterRow" Grid.ColumnSpan="3" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Content="Random" Command="{Binding RandomCarCommand}" Margin="8,0,0,0" ToolTip.Tip="A random car from the ones the filter shows" />
+        <TextBox Text="{Binding CarsFilter}" PlaceholderText="Filter cars: name, brand:ferrari, bhp>300…" />
+      </DockPanel>
+      <ListBox x:Name="CarList" Grid.Row="1" Classes="compact" ItemsSource="{Binding Cars}" SelectedItem="{Binding SelectedCar}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="o:CarObject">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <c:CachedImage Filename="{Binding BrandBadge}" DecodeWidth="24" Width="20" Height="20" />
+              <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <ScrollViewer Grid.Row="1" Grid.Column="2">
+        <StackPanel Spacing="10" DataContext="{Binding SelectedCar}" x:DataType="o:CarObject">
+          <Border Classes="panel" ClipToBounds="True">
+            <c:CachedImage Filename="{Binding SelectedSkin.PreviewImage}" DecodeWidth="1280" Stretch="Uniform" MaxHeight="480" />
+          </Border>
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <c:CachedImage Filename="{Binding BrandBadge}" DecodeWidth="48" Width="36" Height="36" />
+            <StackPanel>
+              <TextBlock Text="{Binding DisplayName}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <TextBlock Classes="dim">
+                <Run Text="{Binding SpecsBhp}" />
+                <Run Text="·" />
+                <Run Text="{Binding SpecsWeight}" />
+                <Run Text="·" />
+                <Run Text="{Binding SpecsTopSpeed}" />
+              </TextBlock>
+              <c:RatingBar Margin="0,4,0,0" />
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Track -->
+    <Grid Grid.Column="2" ColumnDefinitions="260,12,*" RowDefinitions="Auto,*">
+      <DockPanel x:Name="TrackFilterRow" Grid.ColumnSpan="3" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Content="Random" Command="{Binding RandomTrackCommand}" Margin="8,0,0,0" ToolTip.Tip="A random track (and layout) from the ones the filter shows" />
+        <TextBox Text="{Binding TracksFilter}" PlaceholderText="Filter tracks: name, country:italy, length>5000…" />
+      </DockPanel>
+      <ListBox x:Name="TrackList" Grid.Row="1" Classes="compact" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="o:TrackObject">
+            <StackPanel>
+              <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="dim" FontSize="11" Text="{Binding Country}" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <ScrollViewer Grid.Row="1" Grid.Column="2">
+        <StackPanel Spacing="10">
+          <Border Classes="panel" ClipToBounds="True">
+            <Panel MinHeight="120">
+              <c:CachedImage Filename="{Binding SelectedLayout.PreviewImage}" DecodeWidth="1280" Stretch="Uniform" MaxHeight="480" />
+              <c:CachedImage Filename="{Binding SelectedLayout.OutlineImage}" DecodeWidth="240" Width="110" Height="110"
+                             HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8" />
+            </Panel>
+          </Border>
+          <ComboBox AutomationProperties.Name="Track layout" ItemsSource="{Binding Layouts}" SelectedItem="{Binding SelectedLayout}" IsVisible="{Binding HasLayouts}" HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="o:TrackObjectBase">
+                <TextBlock Text="{Binding LayoutName}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <StackPanel DataContext="{Binding SelectedLayout}" x:DataType="o:TrackObjectBase">
+            <TextBlock Text="{Binding DisplayName}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="dim">
+              <Run Text="{Binding City}" />
+              <Run Text="·" />
+              <Run Text="{Binding Country}" />
+              <Run Text="·" />
+              <Run Text="{Binding SpecsLength}" />
+              <Run Text="·" />
+              <Run Text="{Binding SpecsPitboxes}" />
+              <Run Text="pits" />
+            </TextBlock>
+          </StackPanel>
+          <c:RatingBar DataContext="{Binding SelectedTrack}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Skins, under the car -->
+    <!-- Conditions and Go -->
+    <Border Grid.Row="1" Grid.ColumnSpan="3" Classes="panel" Margin="0,12,0,0" Padding="16,12">
+      <Grid ColumnDefinitions="Auto,24,*,24,Auto" RowDefinitions="Auto,Auto,Auto">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="heading" Text="Skin" />
+          <!-- Wraps onto more rows; past about three rows it scrolls (cars like karts have dozens of skins). -->
+          <ListBox x:Name="SkinList" AutomationProperties.Name="Skin" ItemsSource="{Binding Skins}" SelectedItem="{Binding SelectedSkin}"
+                   MaxWidth="460" MaxHeight="150" Background="Transparent"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="o:CarSkinObject">
+                <c:CachedImage Filename="{Binding LiveryImage}" DecodeWidth="64" Width="32" Height="32"
+                               ToolTip.Tip="{Binding DisplayName}" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <!-- A setup picked on the car page (“Drive” on a saved setup) -->
+          <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasCarSetup}" MaxWidth="460">
+            <TextBlock Text="{Binding CarSetupLabel}" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" MaxWidth="400" />
+            <Button Content="✕" Padding="6,0" FontSize="11" Command="{Binding ClearCarSetupCommand}" ToolTip.Tip="Start with the car’s last setup instead" />
+          </StackPanel>
+        </StackPanel>
+
+        <WrapPanel Grid.Column="2" Orientation="Horizontal" ItemSpacing="20" LineSpacing="8">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="heading" Text="Mode" />
+            <ComboBox AutomationProperties.Name="Mode" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" Width="130">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:QuickDriveMode">
+                  <TextBlock Text="{Binding Converter={x:Static vm:Converters.ModeName}}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <!-- CSP’s new modes: which one, what it is, and whether the car and track fit it -->
+            <ComboBox AutomationProperties.Name="CSP mode" ItemsSource="{Binding CspModes}" SelectedItem="{Binding SelectedCspMode}" Width="130" IsVisible="{Binding IsCspMode}"
+                      ToolTip.Tip="{Binding SelectedCspMode.Description}" />
+            <Button x:Name="CspSettingsButton" Classes="link" Content="Mode settings…" FontSize="12" Padding="0" Click="OnCspSettingsClick"
+                    IsVisible="{Binding CspModeHasSettings}" />
+            <TextBlock Text="{Binding CspModesStatus}" Classes="dim" FontSize="12" TextWrapping="Wrap" MaxWidth="200"
+                       IsVisible="{Binding CspModesStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Text="{Binding CspModeWarning}" Foreground="{DynamicResource SystemAccentColor}" FontSize="12" TextWrapping="Wrap" MaxWidth="200"
+                       IsVisible="{Binding CspModeWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <StackPanel Spacing="4" Width="200">
+            <TextBlock Classes="heading">
+              <Run Text="Time" />
+              <Run Text="{Binding DisplayTime}" Foreground="{DynamicResource CmStrongTextBrush}" />
+            </TextBlock>
+            <Slider AutomationProperties.Name="Time of day" Minimum="28800" Maximum="64800" Value="{Binding Time}" />
+          </StackPanel>
+          <StackPanel Spacing="4" Width="200">
+            <TextBlock Classes="heading" TextWrapping="Wrap">
+              <Run Text="Temperature" />
+              <Run Text="{Binding DisplayTemperature}" Foreground="{DynamicResource CmStrongTextBrush}" />
+              <Run Text="{Binding DisplayRoadTemperature}" />
+            </TextBlock>
+            <Slider AutomationProperties.Name="Temperature" Minimum="0" Maximum="40" Value="{Binding Temperature}" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Classes="heading" Text="Weather" />
+            <ComboBox AutomationProperties.Name="Weather" ItemsSource="{Binding Weathers}" SelectedItem="{Binding SelectedWeather}" Width="190" IsEnabled="{Binding !RandomWeather}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="o:WeatherObject">
+                  <TextBlock Text="{Binding DisplayName}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <!-- CM’s extended conditions: time speed, wind, random weather. -->
+            <Button Classes="link" x:Name="ExtendedButton" FontSize="12" Padding="0" HorizontalAlignment="Left" MaxWidth="190">
+              <TextBlock Text="{Binding ExtendedSummary}" TextTrimming="CharacterEllipsis" />
+              <Button.Flyout>
+                <Flyout Placement="Top">
+                  <StackPanel Spacing="8" Width="340">
+                    <TextBlock Classes="heading">
+                      <Run Text="Time speed" />
+                      <Run Text="{Binding TimeMultiplier, StringFormat='×{0:0}'}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                    </TextBlock>
+                    <Slider AutomationProperties.Name="Time speed" Minimum="0" Maximum="60" Value="{Binding TimeMultiplier}" />
+                    <TextBlock Classes="dim" FontSize="12" TextWrapping="Wrap" Text="1 is real time; 0 stops the clock." />
+                    <TextBlock Classes="heading">
+                      <Run Text="Wind" />
+                      <Run Text="{Binding WindSpeedMin, StringFormat='{}{0:0}'}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                      <Run Text="–" Foreground="{DynamicResource CmStrongTextBrush}" />
+                      <Run Text="{Binding WindSpeedMax, StringFormat='{}{0:0} km/h'}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                    </TextBlock>
+                    <Slider AutomationProperties.Name="Lowest wind speed" Minimum="0" Maximum="40" Value="{Binding WindSpeedMin}" ToolTip.Tip="Lowest speed" />
+                    <Slider AutomationProperties.Name="Highest wind speed" Minimum="0" Maximum="40" Value="{Binding WindSpeedMax}" ToolTip.Tip="Highest speed" />
+                    <TextBlock Classes="heading" IsEnabled="{Binding !WindRandomDirection}">
+                      <Run Text="Direction" />
+                      <Run Text="{Binding WindDirection, StringFormat='{}{0:0}°'}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                    </TextBlock>
+                    <Slider AutomationProperties.Name="Wind direction" Minimum="0" Maximum="359" Value="{Binding WindDirection}" IsEnabled="{Binding !WindRandomDirection}" />
+                    <CheckBox Content="Random direction" IsChecked="{Binding WindRandomDirection}" />
+                    <CheckBox Content="Random weather" IsChecked="{Binding RandomWeather}" ToolTip.Tip="Picks one of the weathers at Go" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <CheckBox Content="Specific date" IsChecked="{Binding UseSpecificDate}" VerticalAlignment="Center"
+                                ToolTip.Tip="For the sun’s and stars’ positions; used by Custom Shaders Patch" />
+                      <CalendarDatePicker AutomationProperties.Name="Date" SelectedDate="{Binding SpecificDateOffset}" IsEnabled="{Binding UseSpecificDate}" Width="150" />
+                    </StackPanel>
+                    <Separator Margin="0,4" />
+                    <Button Content="Use real time and weather" Command="{Binding RealConditionsCommand}"
+                            ToolTip.Tip="The track’s local time and its weather now, as CM’s real conditions (needs the track’s location)" />
+                    <TextBlock Classes="dim" FontSize="12" TextWrapping="Wrap" Text="{Binding RealConditionsStatus}"
+                               IsVisible="{Binding RealConditionsStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Classes="heading" Text="Track state" />
+            <ComboBox AutomationProperties.Name="Track state" ItemsSource="{Binding TrackStates}" SelectedItem="{Binding SelectedTrackState}" Width="130" />
+            <Button x:Name="TrackStateButton" Classes="link" Content="Edit values" FontSize="12" Padding="0" IsVisible="{Binding IsCustomTrackState}"
+                    ToolTip.Tip="{Binding CustomTrackStateSummary}">
+              <Button.Flyout>
+                <Flyout Placement="Top">
+                  <StackPanel Spacing="6" Width="300">
+                    <TextBlock Classes="heading" Text="Custom track state" />
+                    <TextBlock Text="{Binding CustomGripStart, StringFormat='Grip at start: {0:0.#}%'}" />
+                    <Slider AutomationProperties.Name="Grip at start" Minimum="80" Maximum="100" SmallChange="0.5" Value="{Binding CustomGripStart}" />
+                    <TextBlock Text="{Binding CustomGripTransfer, StringFormat='Grip kept between sessions: {0:0}%'}" />
+                    <Slider AutomationProperties.Name="Grip transfer" Minimum="0" Maximum="100" Value="{Binding CustomGripTransfer}" />
+                    <TextBlock Text="{Binding CustomGripRandomness, StringFormat='Randomness: {0:0.#}%'}" />
+                    <Slider AutomationProperties.Name="Grip randomness" Minimum="0" Maximum="10" SmallChange="0.5" Value="{Binding CustomGripRandomness}" />
+                    <TextBlock Text="{Binding CustomLapGain, StringFormat='Laps for 1% more grip: {0:0}'}" />
+                    <Slider AutomationProperties.Name="Laps to full grip" Minimum="1" Maximum="500" Value="{Binding CustomLapGain}" />
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Classes="heading" Text="Assists" />
+            <Button Content="Assists…" Width="110">
+              <Button.Flyout>
+                <Flyout Placement="Top">
+                  <StackPanel Spacing="10" Width="420" DataContext="{Binding Assists}" x:DataType="vm:QuickDriveAssists">
+                    <ItemsControl ItemsSource="{Binding Presets}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:QuickDriveAssists+Preset">
+                          <Button Content="{Binding Name}" Click="OnAssistsPresetClick" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="4">
+                      <TextBlock Classes="dim" Text="ABS" VerticalAlignment="Center" />
+                      <ComboBox AutomationProperties.Name="ABS" Grid.Column="1" ItemsSource="{Binding AssistStates}" SelectedItem="{Binding Abs}" Width="140" />
+                      <TextBlock Grid.Row="1" Classes="dim" Text="Traction control" VerticalAlignment="Center" />
+                      <ComboBox AutomationProperties.Name="Traction control" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding AssistStates}" SelectedItem="{Binding TractionControl}" Width="140" />
+                      <TextBlock Grid.Row="2" Classes="dim" Text="Stability control" VerticalAlignment="Center" />
+                      <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Slider AutomationProperties.Name="Stability control" Minimum="0" Maximum="100" Value="{Binding StabilityControl}" Width="180" />
+                        <TextBlock Text="{Binding StabilityControl, StringFormat='{}{0}%'}" VerticalAlignment="Center" />
+                      </StackPanel>
+                      <TextBlock Grid.Row="3" Classes="dim" Text="Automatic clutch" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Row="3" Grid.Column="1" IsChecked="{Binding AutoClutch}" OnContent="" OffContent="" />
+                      <TextBlock Grid.Row="4" Classes="dim" Text="Automatic shifting" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Row="4" Grid.Column="1" IsChecked="{Binding AutoShifter}" OnContent="" OffContent="" />
+                      <TextBlock Grid.Row="5" Classes="dim" Text="Auto-blip" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Row="5" Grid.Column="1" IsChecked="{Binding AutoBlip}" OnContent="" OffContent="" />
+                      <TextBlock Grid.Row="6" Classes="dim" Text="Braking help" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Row="6" Grid.Column="1" IsChecked="{Binding AutoBrake}" OnContent="" OffContent="" />
+                      <TextBlock Grid.Row="7" Classes="dim" Text="Ideal line" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Row="7" Grid.Column="1" IsChecked="{Binding IdealLine}" OnContent="" OffContent="" />
+                      <TextBlock Grid.Row="8" Classes="dim" Text="Tyre blankets" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Row="8" Grid.Column="1" IsChecked="{Binding TyreBlankets}" OnContent="" OffContent="" />
+                      <TextBlock Grid.Row="9" Classes="dim" Text="Damage" VerticalAlignment="Center" />
+                      <StackPanel Grid.Row="9" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Slider AutomationProperties.Name="Damage" Minimum="0" Maximum="100" Value="{Binding Damage}" Width="180" />
+                        <TextBlock Text="{Binding Damage, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" />
+                      </StackPanel>
+                      <TextBlock Grid.Row="10" Classes="dim" Text="Fuel consumption" VerticalAlignment="Center" />
+                      <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Slider AutomationProperties.Name="Fuel consumption" Minimum="0" Maximum="5" SmallChange="0.1" Value="{Binding FuelConsumption}" Width="180" />
+                        <TextBlock Text="{Binding FuelConsumption, StringFormat='×{0:F1}'}" VerticalAlignment="Center" />
+                      </StackPanel>
+                      <TextBlock Grid.Row="11" Classes="dim" Text="Tyre wear" VerticalAlignment="Center" />
+                      <StackPanel Grid.Row="11" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Slider AutomationProperties.Name="Tyre wear" Minimum="0" Maximum="5" SmallChange="0.1" Value="{Binding TyreWearMultiplier}" Width="180" />
+                        <TextBlock Text="{Binding TyreWearMultiplier, StringFormat='×{0:F1}'}" VerticalAlignment="Center" />
+                      </StackPanel>
+                      <TextBlock Grid.Row="12" Classes="dim" Text="Slipstream" VerticalAlignment="Center" />
+                      <StackPanel Grid.Row="12" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Slider AutomationProperties.Name="Slipstream" Minimum="0" Maximum="10" SmallChange="0.1" Value="{Binding SlipsteamMultiplier}" Width="180" />
+                        <TextBlock Text="{Binding SlipsteamMultiplier, StringFormat='×{0:F1}'}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Grid>
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+          </StackPanel>
+        </WrapPanel>
+
+        <StackPanel Grid.Column="4" VerticalAlignment="Center" Spacing="6">
+          <Button Classes="accent go" Content="Go" Command="{Binding GoCommand}" HorizontalAlignment="Right" />
+          <TextBlock Classes="dim" Text="AC is running…" IsVisible="{Binding IsRunning}" HorizontalAlignment="Right" />
+          <ContentControl x:Name="PresetsHost" HorizontalAlignment="Right" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <!-- Mode options: AI opponents (race, weekend, track day, drag), weekend sessions, drift start -->
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="5" Margin="0,12,0,0" Spacing="8" IsVisible="{Binding HasModeOptions}">
+          <WrapPanel ItemSpacing="20" LineSpacing="8">
+            <StackPanel Spacing="4" IsVisible="{Binding IsDrift}">
+              <TextBlock Classes="heading" Text="Start" />
+              <ComboBox AutomationProperties.Name="Start" ItemsSource="{Binding DriftStartTypes}" SelectedItem="{Binding DriftStartType}" DisplayMemberBinding="{Binding Name}" Width="150" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsWeekend}">
+              <TextBlock Classes="heading" Text="Practice, min" />
+              <NumericUpDown AutomationProperties.Name="Practice, minutes" Value="{Binding PracticeDuration}" Minimum="0" Maximum="300" Increment="5" FormatString="0" Width="120"
+                             ToolTip.Tip="0 skips practice" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsWeekend}">
+              <TextBlock Classes="heading" Text="Qualifying, min" />
+              <NumericUpDown AutomationProperties.Name="Qualifying, minutes" Value="{Binding QualificationDuration}" Minimum="0" Maximum="300" Increment="5" FormatString="0" Width="120"
+                             ToolTip.Tip="0 skips qualifying" />
+            </StackPanel>
+            <StackPanel Spacing="4" Width="180" IsVisible="{Binding ShowOpponentsCount}">
+              <TextBlock Classes="heading">
+                <Run Text="Opponents" />
+                <Run Text="{Binding Opponents}" Foreground="{DynamicResource CmStrongTextBrush}" />
+              </TextBlock>
+              <Slider AutomationProperties.Name="Number of opponents" Minimum="1" Maximum="{Binding MaxOpponents}" Value="{Binding Opponents}" IsSnapToTickEnabled="True" TickFrequency="1" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding HasOpponents}">
+              <TextBlock Classes="heading" Text="Opponents’ cars" />
+              <ComboBox AutomationProperties.Name="Opponents’ cars" ItemsSource="{Binding OpponentsSources}" SelectedItem="{Binding OpponentsSource}" Width="150">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:OpponentsSource">
+                    <TextBlock Text="{Binding Converter={x:Static vm:Converters.OpponentsSourceName}}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding ShowGridTypes}">
+              <TextBlock Classes="heading" Text="Grid mode" />
+              <ComboBox AutomationProperties.Name="Grid mode" ItemsSource="{Binding GridTypes}" SelectedItem="{Binding SelectedGridType}" Width="220"
+                        PlaceholderText="No modes (CM’s data has them)" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding ShowCandidates}">
+              <TextBlock Classes="heading" Text="{Binding CandidatesSummary}" />
+              <Button x:Name="CandidatesButton" Content="Edit candidates…" Click="OnEditCandidatesClick" Width="150" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding ShowGrid}">
+              <TextBlock Classes="heading" Text="{Binding GridSummary}" />
+              <Button x:Name="GridButton" Content="Edit grid…" Click="OnEditGridClick" Width="130" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding ShowOpponentsFilter}">
+              <TextBlock Classes="heading" Text="Car filter" />
+              <TextBox AutomationProperties.Name="Opponents’ car filter" Text="{Binding OpponentsFilter}" PlaceholderText="class:race bhp&lt;300, brand:mazda…" Width="240" />
+            </StackPanel>
+            <StackPanel Spacing="4" Width="180" IsVisible="{Binding HasAiLevel}">
+              <DockPanel>
+                <Button x:Name="AiLevelOptions" DockPanel.Dock="Right" Content="⋮" Padding="6,0" Background="Transparent"
+                        AutomationProperties.Name="AI strength options" ToolTip.Tip="How opponents’ strengths are spread">
+                  <Button.Flyout>
+                    <Flyout Placement="Top">
+                      <StackPanel Spacing="10" Width="260">
+                        <CheckBox x:Name="AiLevelRangeToggle" IsChecked="{Binding AiLevelRange}" Content="Use a range (±)" />
+                        <TextBlock Classes="dim" TextWrapping="Wrap"
+                                   Text="With a range, opponents are spread evenly from the strongest to the weakest." />
+                        <CheckBox IsChecked="{Binding AiLevelReverse}" Content="Weakest at the front of the grid" IsEnabled="{Binding AiLevelRange}" />
+                        <CheckBox IsChecked="{Binding AiLevelPowerRatio}" Content="Based on power/weight: quicker cars get weaker drivers" IsEnabled="{Binding AiLevelRange}" />
+                        <StackPanel Spacing="2" IsEnabled="{Binding AiLevelRange}">
+                          <TextBlock Classes="heading">
+                            <Run Text="Randomness" />
+                            <Run Text="{Binding AiLevelRandom, StringFormat='{}{0:P0}'}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                          </TextBlock>
+                          <Slider AutomationProperties.Name="AI strength randomness" Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1"
+                                  Value="{Binding AiLevelRandom}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+                <TextBlock Classes="heading" VerticalAlignment="Center">
+                  <Run Text="AI strength" />
+                  <Run Text="{Binding DisplayAiLevel}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                </TextBlock>
+              </DockPanel>
+              <c:RangeSlider Minimum="70" Maximum="100" LowerValue="{Binding AiLevelMin}" UpperValue="{Binding AiLevel}" IsVisible="{Binding AiLevelRange}"
+                             LowerName="Weakest AI" UpperName="Strongest AI" Unit="%" Margin="0,6,0,0" />
+              <Slider AutomationProperties.Name="AI strength" Minimum="70" Maximum="100" Value="{Binding AiLevel}"
+                      IsVisible="{Binding !AiLevelRange}" />
+            </StackPanel>
+            <StackPanel Spacing="4" Width="180" IsVisible="{Binding HasGrid}">
+              <DockPanel>
+                <Button x:Name="AiAggressionOptions" DockPanel.Dock="Right" Content="⋮" Padding="6,0" Background="Transparent"
+                        AutomationProperties.Name="AI aggression options" ToolTip.Tip="How opponents’ aggression is spread">
+                  <Button.Flyout>
+                    <Flyout Placement="Top">
+                      <StackPanel Spacing="10" Width="260">
+                        <CheckBox IsChecked="{Binding AiAggressionRange}" Content="Use a range (±)" />
+                        <TextBlock Classes="dim" TextWrapping="Wrap"
+                                   Text="With a range, opponents are spread evenly from the most aggressive to the calmest." />
+                        <CheckBox IsChecked="{Binding AiAggressionReverse}" Content="Calmest at the front of the grid" IsEnabled="{Binding AiAggressionRange}" />
+                        <StackPanel Spacing="2" IsEnabled="{Binding AiAggressionRange}">
+                          <TextBlock Classes="heading">
+                            <Run Text="Randomness" />
+                            <Run Text="{Binding AiAggressionRandom, StringFormat='{}{0:P0}'}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                          </TextBlock>
+                          <Slider AutomationProperties.Name="AI aggression randomness" Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1"
+                                  Value="{Binding AiAggressionRandom}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+                <TextBlock Classes="heading" VerticalAlignment="Center">
+                  <Run Text="Aggression" />
+                  <Run Text="{Binding DisplayAiAggression}" Foreground="{DynamicResource CmStrongTextBrush}" />
+                </TextBlock>
+              </DockPanel>
+              <c:RangeSlider Minimum="0" Maximum="100" LowerValue="{Binding AiAggressionMin}" UpperValue="{Binding AiAggression}"
+                             IsVisible="{Binding AiAggressionRange}" LowerName="Calmest AI" UpperName="Most aggressive AI" Unit="%" Margin="0,6,0,0" />
+              <Slider AutomationProperties.Name="AI aggression" Minimum="0" Maximum="100" Value="{Binding AiAggression}"
+                      IsVisible="{Binding !AiAggressionRange}" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsDrag}">
+              <TextBlock Classes="heading" Text="Matches" />
+              <NumericUpDown AutomationProperties.Name="Matches" Value="{Binding DragMatches}" Minimum="1" Maximum="50" Increment="1" FormatString="0" Width="120" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsRace}">
+              <TextBlock Classes="heading" Text="Laps" />
+              <NumericUpDown AutomationProperties.Name="Laps" Value="{Binding Laps}" Minimum="1" Maximum="200" Increment="1" FormatString="0" Width="120" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsRace}">
+              <TextBlock Classes="heading" Text="Jump start" />
+              <ComboBox AutomationProperties.Name="Jump start penalty" ItemsSource="{Binding JumpStartPenalties}" SelectedItem="{Binding JumpStartPenalty}" Width="150">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="p:Game+JumpStartPenaltyType">
+                    <TextBlock Text="{Binding Converter={x:Static vm:Converters.JumpStartName}}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding HasPenalties}" VerticalAlignment="Bottom">
+              <CheckBox Content="Penalties" IsChecked="{Binding Penalties}" ToolTip.Tip="AC’s penalties for cutting the track" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsHotlap}" VerticalAlignment="Bottom">
+              <CheckBox Content="Ghost car" IsChecked="{Binding GhostCar}" ToolTip.Tip="Race against your best lap’s ghost (and record it)" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding IsRace}" Width="170">
+              <TextBlock Classes="heading">
+                <Run Text="Start" />
+                <Run Text="{Binding DisplayStartingPosition}" Foreground="{DynamicResource CmStrongTextBrush}" />
+              </TextBlock>
+              <Slider AutomationProperties.Name="Starting position" Minimum="0" Maximum="{Binding MaxOpponents}" Value="{Binding StartingPosition}" IsSnapToTickEnabled="True" TickFrequency="1"
+                      ToolTip.Tip="Far left: last on the grid" />
+            </StackPanel>
+          </WrapPanel>
+          <TextBlock Text="{Binding AiWarning}" Foreground="{DynamicResource SystemAccentColor}"
+                     IsVisible="{Binding AiWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="5" Margin="0,8,0,0" Text="{Binding LastResult}" TextWrapping="Wrap"
+                   IsVisible="{Binding LastResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>
