@@ -94,6 +94,7 @@ namespace AcManager.Pages.Drive {
             _sourcesMenuItems = new Sublist<MenuItem>(list, list.Count - 1, 0);
 
             UpdateCarsView();
+            UpdateContentInstallations();
             UpdateIcons();
             UpdateBindings();
             Model.Entry.PropertyChanged += OnEntryPropertyChanged;
@@ -181,6 +182,7 @@ namespace AcManager.Pages.Drive {
             Model.Entry.PropertyChanged -= OnEntryPropertyChanged;
             Model.ChangeEntry(entry);
             UpdateCarsView();
+            UpdateContentInstallations();
             UpdateIcons();
             UpdateBindings();
             UpdateCheckedMenuItems();
@@ -188,6 +190,10 @@ namespace AcManager.Pages.Drive {
             Model.Entry.RaiseSelectedCarChanged();
             CommandManager.InvalidateRequerySuggested();
             return true;
+        }
+
+        private void UpdateContentInstallations() {
+            ContentInstallations.SetActiveFilter(Model.Entry.IsInstallingContentFor);
         }
 
         private void UpdateBindings() {
@@ -531,6 +537,10 @@ namespace AcManager.Pages.Drive {
             Model.OnPropertyChanged(e);
 
             switch (e.PropertyName) {
+                case nameof(ServerEntry.Cars):
+                case nameof(ServerEntry.TrackId):
+                    UpdateContentInstallations();
+                    break;
                 case nameof(ServerEntry.Status):
                     UpdateCarsView();
                     ResizingStuff();

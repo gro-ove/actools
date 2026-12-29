@@ -14,6 +14,7 @@ using FirstFloor.ModernUI;
 using FirstFloor.ModernUI.Helpers;
 using FirstFloor.ModernUI.Windows;
 using FirstFloor.ModernUI.Windows.Media;
+using JetBrains.Annotations;
 
 namespace AcManager.UserControls {
     public partial class InstallAdditionalContentList {
@@ -27,10 +28,26 @@ namespace AcManager.UserControls {
             InitializeComponent();
 
             this.AddWidthCondition(x => (x - 104).Clamp(120, 240)).Add(x => Resources[@"ButtonsRowWidth"] = x);
-            Plugins.Ready += OnPluginsReady;
         }
 
-        private async void OnPluginsReady(object sender, EventArgs e) {
+        /// <summary>
+        /// Show only active or failed installations fitting the filter. Successfully finished ones are getting hidden.
+        /// </summary>
+        public void SetActiveFilter([NotNull] Func<ContentInstallationEntry, bool> filter) {
+            if (DownloadListView.IsLiveFiltering != true) {
+                DownloadListView.LiveFilteringProperties.Add(nameof(ContentInstallationEntry.State));
+                DownloadListView.LiveFilteringProperties.Add(nameof(ContentInstallationEntry.IsFailed));
+                DownloadListView.LiveFilteringProperties.Add(nameof(ContentInstallationEntry.IsEmpty));
+                DownloadListView.IsLiveFiltering = true;
+            }
+
+            DownloadListView.Filter = x => x is ContentInstallationEntry v
+                    && (v.State != ContentInstallationEntryState.Finished || v.IsFailed || v.IsEmpty)
+                    && filter(v);
+        }
+
+        // Static, because the requirement is shared between lists and shouldn’t keep them alive
+        private static async void OnPluginsReady(object sender, EventArgs e) {
             var list = ContentInstallationManager.Instance.DownloadList.Where(
                     x => x.RetryCommand.IsAbleToExecute && (x.State == ContentInstallationEntryState.WaitingForConfirmation || x.IsFailed)).ToList();
             Logging.Debug(list.Count);
@@ -43,7 +60,13 @@ namespace AcManager.UserControls {
         }
 
         private static PluginsRequirement _requirement;
-        public PluginsRequirement Plugins => _requirement ?? (_requirement = new PluginsRequirement(KnownPlugins.SevenZip));
+        public PluginsRequirement Plugins => _requirement ?? (_requirement = CreateRequirement());
+
+        private static PluginsRequirement CreateRequirement() {
+            var requirement = new PluginsRequirement(KnownPlugins.SevenZip);
+            requirement.Ready += OnPluginsReady;
+            return requirement;
+        }
 
         private void OnPasswordBoxKeyDown(object sender, KeyEventArgs e) {
             if (e.Key == Key.Enter) {
@@ -69,8 +92,17 @@ namespace AcManager.UserControls {
         private void OnMouseWheel(object sender, MouseWheelEventArgs e) {
             var scrollViewer = ((FrameworkElement)sender).FindVisualChild<ScrollViewer>();
             if (scrollViewer == null) return;
-            scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - e.Delta);
             e.Handled = true;
+
+            if (scrollViewer.ScrollableHeight > 0d) {
+                scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - e.Delta);
+            } else {
+                // Nothing to scroll here, but the list might be a part of a scrollable page
+                (Parent as UIElement)?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
+                    RoutedEvent = MouseWheelEvent,
+                    Source = sender
+                });
+            }
         }
     }
 }

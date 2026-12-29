@@ -40,6 +40,18 @@ namespace AcManager.Tools.ContentInstallation {
         [CanBeNull]
         public string Version { get; set; }
 
+        /// <summary>
+        /// Specifies which content this installation was started for, so its progress could be shown next to the thing requiring
+        /// that content. Use <see cref="GetContentKey"/> to get a value.
+        /// </summary>
+        [CanBeNull]
+        public string ContentKey { get; set; }
+
+        [NotNull]
+        public static string GetContentKey(CupContentType type, [NotNull] string id) {
+            return $@"{type.CupID()}:{id.ToLowerInvariant()}";
+        }
+
         // CUP-related
         public CupContentType? CupType { get; set; }
 
