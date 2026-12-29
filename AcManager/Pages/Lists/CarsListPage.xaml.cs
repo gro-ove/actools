@@ -97,6 +97,10 @@ namespace AcManager.Pages.Lists {
 
         #region Batch actions
         protected override IEnumerable<BatchAction> GetBatchActions() {
+            return GetCarBatchActions();
+        }
+
+        internal static IEnumerable<BatchAction> GetCarBatchActions() {
             var ret = CommonBatchActions.GetDefaultSet<CarObject>().Concat(new BatchAction[] {
                 BatchAction_FixBrand.Instance,
                 BatchAction_FixCarClass.Instance,
