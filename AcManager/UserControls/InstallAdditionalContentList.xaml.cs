@@ -41,9 +41,9 @@ namespace AcManager.UserControls {
                 DownloadListView.IsLiveFiltering = true;
             }
 
-            DownloadListView.Filter = o => o is ContentInstallationEntry entry
-                    && (entry.State != ContentInstallationEntryState.Finished || entry.IsFailed || entry.IsEmpty)
-                    && filter(entry);
+            DownloadListView.Filter = x => x is ContentInstallationEntry v
+                    && (v.State != ContentInstallationEntryState.Finished || v.IsFailed || v.IsEmpty)
+                    && filter(v);
         }
 
         // Static, because the requirement is shared between lists and shouldn’t keep them alive

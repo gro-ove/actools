@@ -49,7 +49,7 @@ namespace AcManager.Tools.ContentInstallation {
 
         [NotNull]
         public static string GetContentKey(CupContentType type, [NotNull] string id) {
-            return $@"{type}:{id}".ToLowerInvariant();
+            return $@"{type.CupID()}:{id.ToLowerInvariant()}";
         }
 
         // CUP-related
