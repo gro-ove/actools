@@ -10,6 +10,7 @@ using System.Windows;
 using AcManager.Tools.ContentInstallation;
 using AcManager.Tools.Helpers;
 using AcManager.Tools.Helpers.Api.Kunos;
+using AcManager.Tools.Miscellaneous;
 using AcManager.Tools.Objects;
 using AcTools.Utils;
 using AcTools.Utils.Helpers;
@@ -313,6 +314,7 @@ namespace AcManager.Tools.Managers.Online {
                             var url = carPair.Value.GetStringValueOnly("url") ??
                                     $@"http://{Ip}:{DetailsPort}/content/car/{carPair.Key}{passwordPostfix.Value}";
                             yield return ContentInstallationManager.Instance.InstallAsync(url, new ContentInstallationParams(false) {
+                                ContentKey = ContentInstallationParams.GetContentKey(CupContentType.Car, carPair.Key),
                                 FallbackId = carPair.Key,
                                 Checksum = carPair.Value.GetStringValueOnly("checksum"),
                                 UseSteamAuth = carPair.Value.GetBoolValueOnly("steamAuth") ?? false
@@ -325,6 +327,7 @@ namespace AcManager.Tools.Managers.Online {
                             var url = skinPair.Value.GetStringValueOnly("url") ??
                                     $@"http://{Ip}:{DetailsPort}/content/skin/{carPair.Key}/{skinPair.Key}{passwordPostfix.Value}";
                             yield return ContentInstallationManager.Instance.InstallAsync(url, new ContentInstallationParams(false) {
+                                ContentKey = GetCarSkinContentKey(carPair.Key, skinPair.Key),
                                 CarId = carPair.Key,
                                 FallbackId = skinPair.Key,
                                 Checksum = skinPair.Value.GetStringValueOnly("checksum"),
@@ -343,6 +346,7 @@ namespace AcManager.Tools.Managers.Online {
                     var url = weatherPair.Value.GetStringValueOnly("url") ??
                             $@"http://{Ip}:{DetailsPort}/content/weather/{weatherPair.Key}{passwordPostfix.Value}";
                     yield return ContentInstallationManager.Instance.InstallAsync(url, new ContentInstallationParams(false) {
+                        ContentKey = GetWeatherContentKey(weatherPair.Key),
                         FallbackId = weatherPair.Key,
                         Checksum = weatherPair.Value.GetStringValueOnly("checksum"),
                         UseSteamAuth = weatherPair.Value.GetBoolValueOnly("steamAuth") ?? false
@@ -358,12 +362,41 @@ namespace AcManager.Tools.Managers.Online {
                     var url = track.GetStringValueOnly("url") ??
                             $@"http://{Ip}:{DetailsPort}/content/track{passwordPostfix.Value}";
                     yield return ContentInstallationManager.Instance.InstallAsync(url, new ContentInstallationParams(false) {
+                        ContentKey = GetTrackContentKey(),
                         FallbackId = TrackBaseId,
                         Checksum = track.GetStringValueOnly("checksum"),
                         UseSteamAuth = track.GetBoolValueOnly("steamAuth") ?? false
                     });
                 }
             }
+        }
+
+        [NotNull]
+        private static string GetCarSkinContentKey([NotNull] string carId, [NotNull] string skinId) {
+            return $@"skin:{carId}/{skinId}".ToLowerInvariant();
+        }
+
+        [NotNull]
+        private static string GetWeatherContentKey([NotNull] string weatherId) {
+            return $@"weather:{weatherId}".ToLowerInvariant();
+        }
+
+        [CanBeNull]
+        private string GetTrackContentKey() {
+            // Layouts are installed together with the track, same as in IndexDirectDownloader
+            return TrackId == null ? null : ContentInstallationParams.GetContentKey(CupContentType.Track, TrackId.Split('/')[0]);
+        }
+
+        /// <summary>
+        /// Returns true if installation is going to add something used by this server, no matter where installation was started from.
+        /// </summary>
+        public bool IsInstallingContentFor([NotNull] ContentInstallationEntry installation) {
+            var key = installation.InstallationParams.ContentKey;
+            if (key == null) return false;
+            return key == GetTrackContentKey()
+                    || Cars?.Any(x => key == ContentInstallationParams.GetContentKey(CupContentType.Car, x.Id)
+                            || key.StartsWith(GetCarSkinContentKey(x.Id, string.Empty), StringComparison.Ordinal)) == true
+                    || GetKeys(_missingContentReferences?[@"weather"]).Any(x => key == GetWeatherContentKey(x));
         }
 
         private AsyncCommand _installMissingContentCommand;

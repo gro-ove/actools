@@ -324,6 +324,10 @@
               </mui:BooleanSwitch>
             </StackPanel>
 
+            <!-- Downloads and installations of content required for this server -->
+            <uc:InstallAdditionalContentList x:Name="ContentInstallations" DockPanel.Dock="Top" Margin="0 0 0 20" VerticalContentAlignment="Top"
+                Visibility="{Binding DownloadListView.Count, RelativeSource={RelativeSource Self}, Converter={StaticResource MoreToVisibilityConverter}}" />
+
             <!-- Password -->
             <mui:BooleanSwitch DockPanel.Dock="Top" Value="{Binding PasswordRequired}" x:Name="PasswordPanel" Margin="0 6 1 0">
               <mui:BooleanSwitch.True>

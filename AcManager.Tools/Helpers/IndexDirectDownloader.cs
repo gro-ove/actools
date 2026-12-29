@@ -125,6 +125,7 @@ namespace AcManager.Tools.Helpers {
                         WindowsHelper.ViewInBrowser(redirect.Item1);
                     } else {
                         await ContentInstallationManager.Instance.InstallAsync(redirect.Item1, new ContentInstallationParams(false) {
+                            ContentKey = ContentInstallationParams.GetContentKey(type, id),
                             ForcedFileName = redirect.Item2,
                             DisplayName = entry.Name,
                             Version = entry.Version,
