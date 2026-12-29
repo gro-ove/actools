@@ -429,6 +429,7 @@
     <Compile Include="Helpers\BeepingNoise.cs" />
     <Compile Include="Helpers\CamberExtravaganzaHelper.cs" />
     <Compile Include="Helpers\CommonBatchActions.cs" />
+    <Compile Include="Helpers\LiveContentListRequest.cs" />
     <Compile Include="Helpers\ContentCategory.cs" />
     <Compile Include="Helpers\DirectInput\DirectInputDeviceUtils.cs" />
     <Compile Include="Helpers\DirectInput\KeyHelper.cs" />

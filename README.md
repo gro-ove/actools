@@ -68,6 +68,25 @@ Set of utils and apps designed for Assetto Corsa. Some obsolete projects are mov
     [![Content Manager](http://i.imgur.com/WsovqYV.png)](http://i.imgur.com/WsovqYV.png)
     [![Content Manager](http://i.imgur.com/wvM1SMY.png)](http://i.imgur.com/wvM1SMY.png)
     
+### Opening Content from a user Live service
+
+Call `window.AC.openContentList(kind, ids, options)` from a button on the active Live page. Each call opens a temporary tab in **Content → Cars** or **Content → Tracks**. Use one call per type. A track ID represents the **whole track, including every layout**.
+
+```js
+// Each example is a separate user action.
+await AC.openContentList('car', ['example_a', 'example_b'])
+await AC.openContentList('track', ['example_circuit'], { select: true })
+await AC.openContentList('car', ['example_a', 'example_b'], { action: 'remove' })
+```
+
+By default CM shows the filtered list. `select: true` checks the matching rows and leaves the action blank. Supplying `action` implies selection. Use a native `BatchAction.Id` such as `BatchAction_AddTag` or omit the `BatchAction_` prefix. Names are case insensitive. `remove` maps to `BatchAction_Delete`. Cars use the current car menu. Tracks offer the common file, favourite and rating actions. CM still decides when the action is available.
+
+The driver can change the selection, choose another action or close the panel. **Only the driver can run the action in CM.** Preparing removal requires enabled content and deletion confirmation. Always let drivers review shared mods and personal changes. An ID match alone says nothing about who installed a mod.
+
+Use the configured Live origin over HTTPS (HTTP is allowed on loopback). Supply 1–96 distinct folder IDs, each up to 120 ASCII letters, digits, underscores, dots or hyphens, starting with a letter, digit or underscore. For selection, every ID must be installed and eligible. CM rejects recognized official content and unsaved edits. Track management requires full access.
+
+Check for the method before use. A result of `true` means CM queued navigation. CM rechecks the visible rows before selecting them. A result of `false` means the request was declined.
+
 ## Other apps
     
 - ### [CustomPreviewUpdater](https://github.com/gro-ove/actools/tree/master/CustomPreviewUpdater)

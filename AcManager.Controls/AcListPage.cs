@@ -228,6 +228,34 @@ namespace AcManager.Controls {
                 typeof(AcListPage), new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.Inherits));
 
         private bool _batchActionsSet;
+        private bool _preparingSelection;
+
+        // Only used on a fresh temporary page. In particular, never restore the last
+        // batch action for a request which only asks to highlight the rows.
+        public void PrepareLiveSelection(LiveContentListRequest request, BatchAction[] actions, [CanBeNull] BatchAction action) {
+            if (!IsLoaded || !IsVisible || BatchMenuVisible || _batchActionsSet || _list == null ||
+                    !request.Select || _list.Items.Count != request.Ids.Count || actions.Length == 0 ||
+                    (action == null ? request.Action != null : !actions.Contains(action))) return;
+            var rows = _list.Items.OfType<AcItemWrapper>().ToArray();
+            if (!request.MatchesSelection(rows.Select(x => x.Id))) return;
+
+            _preparingSelection = true;
+            try {
+                _batchActionsArray = actions;
+                SetMultiSelectionMode(true);
+                if (!BatchMenuVisible) return;
+                _list.SelectAll();
+                if (_list.SelectedItems.Count != rows.Length ||
+                        !request.MatchesSelection(_list.SelectedItems.OfType<AcItemWrapper>().Select(x => x.Id))) {
+                    SetMultiSelectionMode(false);
+                    return;
+                }
+                SelectedBatchAction = action;
+                PrepareBatchAction();
+            } finally {
+                _preparingSelection = false;
+            }
+        }
 
         private void SetMultiSelectionMode(bool? newValue = null) {
             if (BatchMenuVisible == newValue) return;
@@ -386,6 +414,7 @@ namespace AcManager.Controls {
                 _batchActionKey = "batchAction:" + GetType().Name;
             }
 
+            if (_preparingSelection) return;
             var selected = ValuesStorage.Get<string>(_batchActionKey);
             SelectedBatchAction = (selected == null ? null : grouped.GetByIdOrDefault<BatchAction>(selected)) ??
                     grouped.Flatten().OfType<BatchAction>().OrderByDescending(x => x.Priority).FirstOrDefault();
@@ -412,7 +441,7 @@ namespace AcManager.Controls {
             }
 
             _selectedBatchAction = newValue;
-            if (_batchActionKey != null && _selectedBatchAction != null) {
+            if (!_preparingSelection && _batchActionKey != null && _selectedBatchAction != null) {
                 ValuesStorage.Set(_batchActionKey, _selectedBatchAction.Id);
             }
 
